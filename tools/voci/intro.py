@@ -100,6 +100,18 @@ INTRO = [
   ('k', 'Apoi facem schimb! Pe a doua apă curentul trage pluta înapoi: învârte repede!', None,
         'Then we swap! On the second water the current pulls the raft back: turn fast!', None),
  ]),
+ ('cave', [
+  ('k', 'Ce întuneric e în peștera asta! Monștrii de aici sunt umbre. Nu intră în lumină.', None,
+        "It's so dark in this cave! The monsters here are shadows. They can't go into the light.", None),
+  ('b', 'Lovește ciupercile mari și se aprind. Lumina lor ne apără.', None,
+        'Hit the big mushrooms and they light up. Their light keeps us safe.', None),
+  ('k', 'Cine duce Cristalul-Soare nu are puteri. Celălalt îl apără!', None,
+        'Whoever carries the Sun Crystal has no powers. The other one protects them!', None),
+  ('b', 'Pune cristalul pe piedestal și stai lângă el. Așa se deschide ușa pentru prieten.', None,
+        'Put the crystal on its stand and stay next to it. That opens the door for your friend.', None),
+  ('k', 'La a doua ușă, fiecare își duce cristalul lui: Boon pe cel turcoaz, eu pe cel albastru.', None,
+        'At the second door, each of us carries our own crystal: Boon the turquoise one, me the blue one.', None),
+ ]),
  ('arena', [
   ('k', 'Asta e arena lui George! Stă pe tronul lui de piatră.', None,
         "This is George's arena! He sits on his stone throne.", None),
@@ -112,10 +124,17 @@ INTRO = [
  ]),
 ]
 
-def lines(lang, who):
-    """[(chapter, index in the chapter, spoken text)] for one language ('ro' / 'en') and one hero ('b' / 'k'), in order."""
+# Chapters added after the first recording (28 November 2026) have their own batch, one file per hero and language:
+# intro-raw/<hero>_<lang>_<chapter>.mp3. The first batches keep their lines (lines(..., later=False)).
+LATER = ['cave']
+
+def lines(lang, who, later=None):
+    """[(chapter, index in the chapter, spoken text)] for one language ('ro' / 'en') and one hero ('b' / 'k'), in order.
+    later=None: every chapter; False: only the chapters of the first batches; a chapter key: only that chapter."""
     out = []
     for key, L in INTRO:
+        if later is False and key in LATER: continue
+        if later and key != later: continue
         for i, (w, ro, ros, en, ens) in enumerate(L):
             if w != who: continue
             out.append((key, i, (ros or ro) if lang == 'ro' else (ens or en)))

@@ -189,12 +189,12 @@ Starea e cea din `main` la 21 noiembrie 2026 (PR-urile #5 - #12 mergeate). **Mod
 | T7.3 | Facut (26 noiembrie 2026) | T7.2 | Opus | 1,5 - 2,5 h |
 | T7.4 | Facut (26 noiembrie 2026) | T7.3 | Opus | 2 - 3 h |
 | T7.5 | Facut (27 noiembrie 2026) | T7.4 | Sonnet | 1,5 - 2,5 h |
-| T8 | De facut | T7.5 | Sonnet | 2 - 4 h |
-| T9 | De facut | T7 (si T8, ca ordine) | Sonnet | 2 - 4 h |
+| T8 | Facut (27 noiembrie 2026) | T7.5 | Sonnet | 2 - 4 h |
+| T9 | Pe jumatate: nivelul 10 facut (28 noiembrie 2026), nivelul 11 asteapta harta Krea | T7 (si T8, ca ordine) | Sonnet | 2 - 4 h |
 | T10 | De facut | T9 | Sonnet | 2 - 4 h |
 | T11 | De facut | T10 | Sonnet | 2 - 3 h |
 | T12 | De facut | T11 | Sonnet | 3 - 5 h |
-| T13 | De facut | T12, T1 | Sonnet | 2 - 4 h |
+| T13 | Facut altfel (28 noiembrie 2026): 44 de replici inregistrate pe erou, nu 1000 de cuvinte (`26-limba-personajelor.md`) | T12, T1 | Sonnet | 2 - 4 h |
 | T14.1 | Facut (22 noiembrie 2026) | T1, T2 | Sonnet | 45 - 90 min |
 | T14.2 | Facut (22 noiembrie 2026) | T14.1 | Opus | 1 - 2 h |
 | T14.3 | Facut (22 noiembrie 2026) | T2 | Haiku | 30 - 60 min |

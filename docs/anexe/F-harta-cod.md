@@ -10,7 +10,7 @@ Fiecare fisier este impartit in sectiuni. O sectiune incepe la un comentariu-tit
 |---|---|
 | 1-16 | tot fisierul |
 
-## 01-config.js (364 linii)
+## 01-config.js (372 linii)
 
 | Liniile | Sectiunea |
 |---|---|
@@ -21,31 +21,31 @@ Fiecare fisier este impartit in sectiuni. O sectiune incepe la un comentariu-tit
 | 63-71 | Difficulty, chosen per player on the start screen |
 | 72-76 | Nest: a hero in it is hidden on every level, the wind does not move it, nothing can hit it |
 | 77-86 | Rescue: a hero who was hit cannot walk until the friend comes and presses □ (both games) |
-| 87-124 | Co-op mechanisms of levels 7 - 12 (T7): bands cut the map, each crossing opens only when both heroes do their part. |
-| 125-133 | The ten seconds: a hit hero waits for his friend, and if nobody comes the level starts again |
-| 134-148 | Small enemies: beetles and pinecones (robots, snails and birds in the second game) |
-| 149-157 | Obstacles |
-| 158-164 | Helpers |
-| 165-172 | Boss |
-| 173-191 | Two mini-fights per level: one in the middle of the path, one at the nest |
-| 192-200 | Controls (keys and controller/keyboard are chosen in Setări). |
-| 201-214 | Run: press the left stick (L3) |
-| 215-219 | Sound |
-| 220-239 | The voices of Boon and Killer (T13): short recorded lines of two children playing dinosaurs (docs/26-limba-personajelor.md) |
-| 240-245 | Look |
-| 246-287 | The look of levels 7 - 12 and of the heroes (docs/24-sisteme-noi.md, S7) |
-| 288-364 | The second game, "Cea mai grea luptă" (invented by the children) |
+| 87-132 | Co-op mechanisms of levels 7 - 12 (T7): bands cut the map, each crossing opens only when both heroes do their part. |
+| 133-141 | The ten seconds: a hit hero waits for his friend, and if nobody comes the level starts again |
+| 142-156 | Small enemies: beetles and pinecones (robots, snails and birds in the second game) |
+| 157-165 | Obstacles |
+| 166-172 | Helpers |
+| 173-180 | Boss |
+| 181-199 | Two mini-fights per level: one in the middle of the path, one at the nest |
+| 200-208 | Controls (keys and controller/keyboard are chosen in Setări). |
+| 209-222 | Run: press the left stick (L3) |
+| 223-227 | Sound |
+| 228-247 | The voices of Boon and Killer (T13): short recorded lines of two children playing dinosaurs (docs/26-limba-personajelor.md) |
+| 248-253 | Look |
+| 254-295 | The look of levels 7 - 12 and of the heroes (docs/24-sisteme-noi.md, S7) |
+| 296-372 | The second game, "Cea mai grea luptă" (invented by the children) |
 
-## 015-lang.js (268 linii)
+## 015-lang.js (274 linii)
 
 | Liniile | Sectiunea |
 |---|---|
 | 2-10 | SETTINGS chosen in the game's "Setări" menu (saved on this computer) and |
 | 11-13 | Puts the chosen game's own heroes, villain and boss values into CONFIG. |
 | 14-99 | A text of one of the two games, whichever game is being played (for the screen where the game is chosen). |
-| 100-256 | the second game, "Cea mai grea luptă". A key that starts with L: takes the place of the same key without it. |
-| 257-259 | The start card as a talk between the heroes (tools/voci/intro.py): [{ w: 0 Boon / 1 Killer, text }], or null for a chapter without one. |
-| 260-268 | Readable name of a keyboard key, for the "choose the keys" screen. |
+| 100-262 | the second game, "Cea mai grea luptă". A key that starts with L: takes the place of the same key without it. |
+| 263-265 | The start card as a talk between the heroes (tools/voci/intro.py): [{ w: 0 Boon / 1 Killer, text }], or null for a chapter without one. |
+| 266-274 | Readable name of a keyboard key, for the "choose the keys" screen. |
 
 ## 02-core.js (812 linii)
 
@@ -125,7 +125,7 @@ Fiecare fisier este impartit in sectiuni. O sectiune incepe la un comentariu-tit
 | 341-346 | The small enemy that comes down a lane: a rolling pinecone, or a sticky snail. |
 | 347-360 | A big gear that rolls down its lane (T8): painted tin, a ring of teeth that turns with the rolling, a bright hub. |
 
-## 055-lupta.js (830 linii)
+## 055-lupta.js (901 linii)
 
 | Liniile | Sectiunea |
 |---|---|
@@ -136,85 +136,89 @@ Fiecare fisier este impartit in sectiuni. O sectiune incepe la un comentariu-tit
 | 171-233 | Killer's 10, "sewn on": a patch around the digits and a dotted cream stitch just outside them. |
 | 234-286 | KILLER: the big one's hero. A footballer all in blue, number 10, big red boots, a round head with big eyes and a wide grin. |
 | 287-377 | Killer's ball, like in the drawing: white, with hexagons. |
-| 378-470 | One of George's robots: asleep (a slow light), awake (!), chasing, dizzy. Same states as the beetle of the first game. |
-| 471-502 | A sticky snail that crawls down its lane and leaves a shiny trail. o.state 'stun' = it hides in its shell. |
-| 503-527 | A big jungle bird. It flies high: only its shadow touches the ground. o.grab = it carries a hero. o.spy = the small one that brings news to George. |
-| 528-551 | A rainbow crystal: a cut gem in one of the seven colors, with a soft glow. |
-| 552-610 | The secret star hidden behind the door: big, golden, with a ring in all the rainbow colors. |
-| 611-640 | The seesaw of level 7 (T7.4): the Krea picture, rocking around its log. |
-| 641-653 | The stepping lilies that grow over a water crossing when it opens (a gate that opens by itself or for a hero who waits for help). |
-| 654-671 | The crank: a wooden post with a wheel and a handle, and a rope that runs to the raft. It turns a third of a circle for each turn. |
-| 672-686 | The raft: a giant lily leaf with a raised rim and a pink flower. It bobs a little on the water, and more when it moves. |
-| 687-721 | The sliding door of a tin wall (T8): a panel with chevrons that goes up when the gate opens. Behind it the floor of the crossing. |
-| 722-745 | The arrows that run on a conveyor belt (T8). |
-| 746-759 | The helper of the second game: a little rocket. Whoever touches it makes both heroes fast. |
-| 760-772 | Things thrown in the second game: a glowing rock (George) and a spear (his soldiers). |
-| 773-799 | One of George's soldiers: a small lizard with a helmet and a spear. They stand around the arena. throwT > 0 = it just threw. |
-| 800-812 | One goalkeeper glove: red, white palm, a blue star in the palm. sd = which side it points to. |
-| 813-825 | Boon's boomerang bone: two round ends and a shaft, cream amber, with a small crack. |
-| 826-830 | What a thrown thing looks like: Killer's and Leo's ball, or Boon's bone. |
+| 378-471 | One of George's robots: asleep (a slow light), awake (!), chasing, dizzy. Same states as the beetle of the first game. |
+| 472-503 | A sticky snail that crawls down its lane and leaves a shiny trail. o.state 'stun' = it hides in its shell. |
+| 504-528 | A big jungle bird. It flies high: only its shadow touches the ground. o.grab = it carries a hero. o.spy = the small one that brings news to George. |
+| 529-552 | A rainbow crystal: a cut gem in one of the seven colors, with a soft glow. |
+| 553-611 | The secret star hidden behind the door: big, golden, with a ring in all the rainbow colors. |
+| 612-641 | The seesaw of level 7 (T7.4): the Krea picture, rocking around its log. |
+| 642-654 | The stepping lilies that grow over a water crossing when it opens (a gate that opens by itself or for a hero who waits for help). |
+| 655-672 | The crank: a wooden post with a wheel and a handle, and a rope that runs to the raft. It turns a third of a circle for each turn. |
+| 673-687 | The raft: a giant lily leaf with a raised rim and a pink flower. It bobs a little on the water, and more when it moves. |
+| 688-722 | The sliding door of a tin wall (T8): a panel with chevrons that goes up when the gate opens. Behind it the floor of the crossing. |
+| 723-750 | The arrows that run on a conveyor belt (T8). |
+| 751-784 | The crystal a hero carries: above his head, held up. |
+| 785-816 | The stone door of the cave: violet slabs with the sign of the crystal that opens it. It sinks into the ground when the gate opens. |
+| 817-830 | The helper of the second game: a little rocket. Whoever touches it makes both heroes fast. |
+| 831-843 | Things thrown in the second game: a glowing rock (George) and a spear (his soldiers). |
+| 844-870 | One of George's soldiers: a small lizard with a helmet and a spear. They stand around the arena. throwT > 0 = it just threw. |
+| 871-883 | One goalkeeper glove: red, white palm, a blue star in the palm. sd = which side it points to. |
+| 884-896 | Boon's boomerang bone: two round ends and a shaft, cream amber, with a small crack. |
+| 897-901 | What a thrown thing looks like: Killer's and Leo's ball, or Boon's bone. |
 
-## 06-level.js (1411 linii)
-
-| Liniile | Sectiunea |
-|---|---|
-| 2-67 | LEVELS: definitions, generator (with a reachability check so every egg can |
-| 68-134 | The tin wall of level 8 (T8): riveted panels with seams, a lit top edge and a violet shadow on its right side. The sliding door is drawn every frame (drawDoor). |
-| 135-140 | The palette of a level: PALS, with the calm Krea colors over it when the new look is on. |
-| 141-164 | What the slow ground looks like: mud in the first game; slime, quicksand or tangled vines in the second. [dark rim, body, light, blotch 1, blotch 2, shine] |
-| 165-207 | The order of the second game before 27 November 2026: six levels, the big fight, then the levels of Part Two. |
-| 208-233 | How long a level lasts (seconds): the sun, the medal and the help in updatePlay read this, not CONFIG.levelDuration. |
-| 234-250 | the path from the start to the nest |
-| 251-284 | water |
-| 285-331 | bands (T7, levels 7 - 12): a chasm, water, lava or a wall from the top to the bottom |
-| 332-393 | bonus stars: one per third of the map |
-| 394-402 | the toy of the level (T7.4): a seesaw from a fallen trunk. Two heroes at its ends make it rock; it gives nothing |
-| 403-411 | the toy of level 8 (T8): a big red button. Pressed, every robot on the screen dances for 5 seconds (once in 30 seconds) |
-| 412-421 | the toy of level 9 (T8): three giant lily pads on a bank. Whoever steps on one jumps high (only how it looks) with a "boing" |
-| 422-450 | mud, pinecone lanes, windmills |
-| 451-476 | trees, rocks, haystacks |
-| 477-517 | reachability (flood fill from the start) |
-| 518-535 | beetles |
-| 536-548 | sparkling trees (hide eggs) and the treetop star |
-| 549-588 | T15: enough small enemies to give the diamonds (they are the only place diamonds come from) |
-| 589-612 | golden eggs, in waves from left to right |
-| 613-627 | lanterns along the path (sunset level) |
-| 628-676 | painting |
-| 677-695 | The decor of the second game: as many kinds, with the same ways of reacting, but the things of a jungle at night. |
-| 696-741 | One picture of a kind of decor, drawn once and cached. v = which of the 4 looks it has. |
-| 742-831 | The decor of the second game (the jungle at night). Glowing things get a soft halo of their own color. |
-| 832-1118 | Second game: a rock with little crystals growing on it, a big glowing mushroom, a torch, a totem with a rainbow pinwheel. |
-| 1119-1130 | A bunch of hanging vines with leaves and a few glowing flowers. sway moves the lower ends (the bunch over the door is drawn every frame). |
-| 1131-1141 | The door of the hideout: an arched wooden door with a rainbow knob. x = middle, y = the ground line. |
-| 1142-1306 | Granulation speckles, watercolor blooms and the warm afternoon light (at night: the cool light of the moon). |
-| 1307-1411 | The boss arena: one screen, the tallest tree in the valley. |
-
-## 065-mech.js (514 linii)
+## 06-level.js (1448 linii)
 
 | Liniile | Sectiunea |
 |---|---|
-| 1-31 | MECHANISMS (T7): the bands that cut a new level from top to bottom, and the gates |
-| 32-92 | The band's middle at height y, and its left and right edges there. |
-| 93-110 | startPlay: every gate is closed. The cells of the crossing get the code of the band back (2 or 3). |
-| 111-115 | "Ușor": the easiest difficulty of the players who play. |
-| 116-119 | A hero on the crossing of a gate (with his own size). |
-| 120-131 | A hero standing on the cells of the crossing itself (over the band), not on the land next to it. |
-| 132-144 | A hero who is crossing somewhere: on any crossing, or carried by a raft (T9). He cannot press anything. |
-| 145-164 | The hero who presses a plate (-1 = nobody). Only the one who is pressing gets the vibration (T7.2). |
-| 165-173 | A power of hero h (powerSweep: once per power id). |
-| 174-190 | Every frame: the flash runs down, and a bone or a ball in the air counts once when it reaches a target. |
-| 191-258 | Boon's or Killer's spin close to a crank (powerSweep: once per power id). The one who rides turns nothing. |
-| 259-259 | helpers of the safety rules (T7.3, docs/25-niveluri-7-12.md, 3.6) |
-| 260-261 | How many bands lie left of (x, y): two places with the same number are on the same side of every band. |
-| 262-268 | The hero who plays alone (0 or 1), or -1 when both play or nobody does. |
-| 269-270 | G8: the gate the players are stuck at: closed, and no progress for CONFIG.mech.hintAfter seconds. |
-| 271-273 | The gate in front of the heroes: the first one that is not fixed yet (G2 fixes every gate both have passed). |
-| 274-412 | Every frame, after the heroes and the thrown things (updatePlay). docs/25, 3.2 and 3.6. |
-| 413-444 | The step of hero h at the gate in front, for the arrow (guideTarget). |
-| 445-471 | A power of hero h (spin or stomp; powerSweep calls this once per power id, and the spin every frame). |
-| 472-514 | Every frame: the wobble runs down, and a ball thrown by a hero counts once when it passes the cage. |
+| 2-74 | LEVELS: definitions, generator (with a reachability check so every egg can |
+| 75-156 | The tin wall of level 8 (T8): riveted panels with seams, a lit top edge and a violet shadow on its right side. The sliding door is drawn every frame (drawDoor). |
+| 157-162 | The palette of a level: PALS, with the calm Krea colors over it when the new look is on. |
+| 163-186 | What the slow ground looks like: mud in the first game; slime, quicksand or tangled vines in the second. [dark rim, body, light, blotch 1, blotch 2, shine] |
+| 187-229 | The order of the second game before 27 November 2026: six levels, the big fight, then the levels of Part Two. |
+| 230-255 | How long a level lasts (seconds): the sun, the medal and the help in updatePlay read this, not CONFIG.levelDuration. |
+| 256-272 | the path from the start to the nest |
+| 273-306 | water |
+| 307-353 | bands (T7, levels 7 - 12): a chasm, water, lava or a wall from the top to the bottom |
+| 354-428 | bonus stars: one per third of the map |
+| 429-437 | the toy of the level (T7.4): a seesaw from a fallen trunk. Two heroes at its ends make it rock; it gives nothing |
+| 438-446 | the toy of level 8 (T8): a big red button. Pressed, every robot on the screen dances for 5 seconds (once in 30 seconds) |
+| 447-456 | the toy of level 9 (T8): three giant lily pads on a bank. Whoever steps on one jumps high (only how it looks) with a "boing" |
+| 457-485 | mud, pinecone lanes, windmills |
+| 486-511 | trees, rocks, haystacks |
+| 512-554 | reachability (flood fill from the start) |
+| 555-572 | beetles |
+| 573-585 | sparkling trees (hide eggs) and the treetop star |
+| 586-625 | T15: enough small enemies to give the diamonds (they are the only place diamonds come from) |
+| 626-649 | golden eggs, in waves from left to right |
+| 650-664 | lanterns along the path (sunset level) |
+| 665-713 | painting |
+| 714-732 | The decor of the second game: as many kinds, with the same ways of reacting, but the things of a jungle at night. |
+| 733-778 | One picture of a kind of decor, drawn once and cached. v = which of the 4 looks it has. |
+| 779-868 | The decor of the second game (the jungle at night). Glowing things get a soft halo of their own color. |
+| 869-1155 | Second game: a rock with little crystals growing on it, a big glowing mushroom, a torch, a totem with a rainbow pinwheel. |
+| 1156-1167 | A bunch of hanging vines with leaves and a few glowing flowers. sway moves the lower ends (the bunch over the door is drawn every frame). |
+| 1168-1178 | The door of the hideout: an arched wooden door with a rainbow knob. x = middle, y = the ground line. |
+| 1179-1343 | Granulation speckles, watercolor blooms and the warm afternoon light (at night: the cool light of the moon). |
+| 1344-1448 | The boss arena: one screen, the tallest tree in the valley. |
 
-## 07-play.js (1192 linii)
+## 065-mech.js (685 linii)
+
+| Liniile | Sectiunea |
+|---|---|
+| 1-37 | MECHANISMS (T7): the bands that cut a new level from top to bottom, and the gates |
+| 38-131 | The band's middle at height y, and its left and right edges there. |
+| 132-153 | startPlay: every gate is closed. The cells of the crossing get the code of the band back (2 or 3). |
+| 154-158 | "Ușor": the easiest difficulty of the players who play. |
+| 159-162 | A hero on the crossing of a gate (with his own size). |
+| 163-174 | A hero standing on the cells of the crossing itself (over the band), not on the land next to it. |
+| 175-188 | A hero who is crossing somewhere: on any crossing, or carried by a raft (T9). He cannot press anything. |
+| 189-198 | The hero who presses a plate (-1 = nobody). Only the one who is pressing gets the vibration (T7.2). |
+| 199-255 | T9: the hero who holds the Sun Crystal on its pedestal (-1 = nobody). Like a plate: the one who crosses cannot be the one who holds. |
+| 256-308 | T9: the mushroom lanterns of the cave light up when a power hits them (a spin close, or a thrown thing), and go out after a while. |
+| 309-317 | A power of hero h (powerSweep: once per power id). |
+| 318-334 | Every frame: the flash runs down, and a bone or a ball in the air counts once when it reaches a target. |
+| 335-402 | Boon's or Killer's spin close to a crank (powerSweep: once per power id). The one who rides turns nothing. |
+| 403-403 | helpers of the safety rules (T7.3, docs/25-niveluri-7-12.md, 3.6) |
+| 404-405 | How many bands lie left of (x, y): two places with the same number are on the same side of every band. |
+| 406-416 | The hero who plays alone (0 or 1), or -1 when both play or nobody does. |
+| 417-418 | G8: the gate the players are stuck at: closed, and no progress for CONFIG.mech.hintAfter seconds. |
+| 419-421 | The gate in front of the heroes: the first one that is not fixed yet (G2 fixes every gate both have passed). |
+| 422-583 | Every frame, after the heroes and the thrown things (updatePlay). docs/25, 3.2 and 3.6. |
+| 584-615 | The step of hero h at the gate in front, for the arrow (guideTarget). |
+| 616-642 | A power of hero h (spin or stomp; powerSweep calls this once per power id, and the spin every frame). |
+| 643-685 | Every frame: the wobble runs down, and a ball thrown by a hero counts once when it passes the cage. |
+
+## 07-play.js (1204 linii)
 
 | Liniile | Sectiunea |
 |---|---|
@@ -240,18 +244,18 @@ Fiecare fisier este impartit in sectiuni. O sectiune incepe la un comentariu-tit
 | 402-418 | rescue: the friend helps a hero who was hit |
 | 419-442 | □ pressed. The first hero must stand close (a hug, healing hands). The second one may stand far: he sends a magic ball. |
 | 443-451 | A small enemy loses one of its hits. true = that was the last one: it disappears, another one comes later. |
-| 452-498 | powers |
-| 499-500 | The gloves shake the controller in three short beats (0, 0.28 and 0.56 s), so they feel different in the hand. |
-| 501-516 | A stomp (or the claws) next to the big tree, or next to George's throne, shakes it. |
-| 517-540 | This hero can throw again: everything of his is home, or his cooldown is over. |
-| 541-690 | A second press while his things are still out (inside the cooldown) calls back everything of HIS. The friend's stay out. |
-| 691-711 | The spin (claws, gloves, or Bubu's stomp) of one hero, on its own button. |
-| 712-740 | The throw (balls or bones) of one hero, on its own button. |
-| 741-879 | One ball in the air. Returns false when the ball has come home to Leo and can go. |
-| 880-880 | boss: Ciori in the tallest tree (first game), George on his stone throne (second game) |
-| 881-952 | Where the ball must land. Ciori: the nest in the tree. George: George himself, while he lies dizzy on the ground. |
-| 953-1015 | second game: big birds that pick a hero up and carry him a little way (it does not hurt) |
-| 1016-1192 | Thrown things (pinecones, mud balls) fly in an arc and land on a marked spot. |
+| 452-499 | powers |
+| 500-501 | The gloves shake the controller in three short beats (0, 0.28 and 0.56 s), so they feel different in the hand. |
+| 502-517 | A stomp (or the claws) next to the big tree, or next to George's throne, shakes it. |
+| 518-541 | This hero can throw again: everything of his is home, or his cooldown is over. |
+| 542-693 | A second press while his things are still out (inside the cooldown) calls back everything of HIS. The friend's stay out. |
+| 694-714 | The spin (claws, gloves, or Bubu's stomp) of one hero, on its own button. |
+| 715-743 | The throw (balls or bones) of one hero, on its own button. |
+| 744-891 | One ball in the air. Returns false when the ball has come home to Leo and can go. |
+| 892-892 | boss: Ciori in the tallest tree (first game), George on his stone throne (second game) |
+| 893-964 | Where the ball must land. Ciori: the nest in the tree. George: George himself, while he lies dizzy on the ground. |
+| 965-1027 | second game: big birds that pick a hero up and carry him a little way (it does not hurt) |
+| 1028-1204 | Thrown things (pinecones, mud balls) fly in an arc and land on a marked spot. |
 
 ## 075-duel.js (442 linii)
 
@@ -274,28 +278,28 @@ Fiecare fisier este impartit in sectiuni. O sectiune incepe la un comentariu-tit
 | 405-418 | Things on the ground during a mini-fight: where the next attack will land, shadows. (The shelter ring is in drawNestShelter.) |
 | 419-442 | Things above everything: flying guardians, thrown pinecones, leaves, hearts. |
 
-## 08-draw.js (1022 linii)
+## 08-draw.js (1028 linii)
 
 | Liniile | Sectiunea |
 |---|---|
 | 2-42 | DRAWING THE GAME: world, heroes, effects, HUD |
 | 43-203 | Boon's claws while they spin: rainbow slashes that run around him, on a soft shield. |
-| 204-429 | Small enemies show how many hits they still take, once they were hit. |
-| 430-556 | The helper arrow: a soft arrow next to a hero that shows where to go and, in a small bubble, what waits there. |
-| 557-610 | How far the level is: eggs in groups, then the guardian, then the nest. |
-| 611-622 | The round picture of a hero (the one painted after the children's drawings) in a ring of his color; r = the radius of the ring. |
-| 623-632 | A round green tick, painted: the quota is found. |
-| 633-654 | The corner badge: portrait, name, difficulty and, when the level has a quota, "found / quota" in green (done) or red (still missing). 300 x 108, inside the band (16 to 124). |
-| 655-655 | "We wait for X in the nest": it used to be written in the world, over the nest. Now it is a banner in the band. |
-| 656-670 | "Ajută-l pe Boon! ○" while a friend is down and the seconds are running. It comes before any other banner. |
-| 671-766 | The card in the middle, with what a banner says when there is one. A banner never comes down over the world. |
-| 767-963 | A little four-pointed sparkle (the rocket's shine). |
-| 964-973 | The last three seconds: the edge of the screen breathes in the fallen hero's own color. Never red-dark, never black. |
-| 974-981 | The shelter ring around the nest. It is there on every level: lighter when a hero stands inside, stronger during a mini-fight. |
-| 982-997 | The moving decor on screen (snails, ladybugs), every frame. All other decor is already in the level picture. |
-| 998-1022 | George's arena (the last level of the second game) |
+| 204-430 | Small enemies show how many hits they still take, once they were hit. |
+| 431-557 | The helper arrow: a soft arrow next to a hero that shows where to go and, in a small bubble, what waits there. |
+| 558-611 | How far the level is: eggs in groups, then the guardian, then the nest. |
+| 612-623 | The round picture of a hero (the one painted after the children's drawings) in a ring of his color; r = the radius of the ring. |
+| 624-633 | A round green tick, painted: the quota is found. |
+| 634-655 | The corner badge: portrait, name, difficulty and, when the level has a quota, "found / quota" in green (done) or red (still missing). 300 x 108, inside the band (16 to 124). |
+| 656-656 | "We wait for X in the nest": it used to be written in the world, over the nest. Now it is a banner in the band. |
+| 657-671 | "Ajută-l pe Boon! ○" while a friend is down and the seconds are running. It comes before any other banner. |
+| 672-767 | The card in the middle, with what a banner says when there is one. A banner never comes down over the world. |
+| 768-969 | A little four-pointed sparkle (the rocket's shine). |
+| 970-979 | The last three seconds: the edge of the screen breathes in the fallen hero's own color. Never red-dark, never black. |
+| 980-987 | The shelter ring around the nest. It is there on every level: lighter when a hero stands inside, stronger during a mini-fight. |
+| 988-1003 | The moving decor on screen (snails, ladybugs), every frame. All other decor is already in the level picture. |
+| 1004-1028 | George's arena (the last level of the second game) |
 
-## 09-screens.js (1085 linii)
+## 09-screens.js (1089 linii)
 
 | Liniile | Sectiunea |
 |---|---|
@@ -318,14 +322,14 @@ Fiecare fisier este impartit in sectiuni. O sectiune incepe la un comentariu-tit
 | 216-358 | What the chosen button does, once every player who joined is "Ready!". |
 | 359-431 | the little picture at the top of a card: the level's sky and ground and the three pictures of its story card. Painted once. |
 | 432-452 | level story card |
-| 453-518 | The pictures on the story card of the second game. Returns false for a picture that is the same in both games. |
-| 519-519 | level end |
-| 520-652 | Three little medals give the bigger player something extra to aim for. |
-| 653-677 | pause |
-| 678-857 | settings |
-| 858-872 | After a restart: send each hero's sounds to the speaker chosen last time, if Chrome still shows it. |
-| 873-1016 | the Sunset Festival |
-| 1017-1085 | the dictionary (T13, docs/26-limba-personajelor.md) |
+| 453-522 | The pictures on the story card of the second game. Returns false for a picture that is the same in both games. |
+| 523-523 | level end |
+| 524-656 | Three little medals give the bigger player something extra to aim for. |
+| 657-681 | pause |
+| 682-861 | settings |
+| 862-876 | After a restart: send each hero's sounds to the speaker chosen last time, if Chrome still shows it. |
+| 877-1020 | the Sunset Festival |
+| 1021-1089 | the dictionary (T13, docs/26-limba-personajelor.md) |
 
 ## 10-main.js (152 linii)
 

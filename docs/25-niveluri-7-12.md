@@ -244,6 +244,8 @@ Paleta `lake`: `g0 '#3F6A8A'`, `g1 '#34587A'`, `canopy ['#3FB08A', '#5AC08A', '#
 
 ### Nivelul 10: Peștera Ecoului (`cave`)
 
+> **Facut (T9, 28 noiembrie 2026).** Diferente fata de text: umbrele sunt monstrii copiilor (nu un inamic nou); Cristalul-Soare sta departe de carare, iar piedestalul lui la 700 de trecere si merge doar cu un erou langa el; muzica e `l1`; imaginile sunt decupate din harta Krea aprobata. Vezi `09-niveluri.md` si `10-gameplay.md`.
+
 **Ideea:** unul duce lumina, celalalt il apara. Ramaneti impreuna.
 
 | | |

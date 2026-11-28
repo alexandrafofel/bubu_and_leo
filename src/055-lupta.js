@@ -431,11 +431,12 @@ function drawRobot(c, b, t) {
 function drawKidEnemy(c, b, t) {
   const n = b.look, K = CONFIG.kids;
   if (!(artOn() && artOk(n))) return drawRobot(c, b, t);
-  const f = (b.face || 1) * (K.face[n] || 1), h = K.size[n] || 80, sl = b.state === 'sleep';
+  const f = (b.face || 1) * (K.face[n] || 1), sl = b.state === 'sleep', h = (K.size[n] || 80) * (b.shy > 0 ? 0.8 : 1);      // T9: a shadow at the edge of the light gets small
   c.fillStyle = rgba(SHADOW, 0.24); c.beginPath(); c.ellipse(b.x, b.y + 2, 32, 10, 0, 0, TAU); c.fill();
   c.save(); c.translate(b.x, b.y);
   if (b.state === 'knock') { c.translate(0, -h / 2); c.rotate(t * 9); c.translate(0, h / 2); }
   if (sl) c.globalAlpha = 0.92;
+  if (P.L && P.L.def.dark && !b.thrown) { c.globalAlpha *= b.shy > 0 ? 0.6 : 0.88; }      // T9: in the cave the monsters are shadows, a little see-through
   drawArtChar(c, n, 0, 0, { face: f, t: t + (b.seed || 0), moving: b.dance || b.state === 'chase' || b.state === 'return', walk: t * (b.dance ? 20 : 12) + (b.seed || 0), squash: sl ? 0.08 : 0 }, h, 0.5);
   c.globalAlpha = 1; c.restore();
   if (sl) {
@@ -732,10 +733,80 @@ function drawBelts(c, t) {
     c.strokeStyle = rgba(M[0], 0.8); c.lineWidth = 6; c.strokeRect(b.x - 60, b.y0, 120, b.y1 - b.y0);
   }
 }
+/* ---------- level 10 (T9): the cave ----------
+   The crystals to carry (the Sun Crystal, Boon's turquoise one, Killer's blue one), their pedestals, the mushroom lanterns
+   and the five singing crystals. The pictures are cut out of the approved map (cave_*); without them simple shapes. */
+const ORB_ART = { sun: 'cave_sun', turq: 'cave_chime0', blue: 'cave_chime1' }, ORB_COL = { sun: '#FFD84A', turq: '#3FD0C0', blue: '#4A78E0' };
+function drawOrb(c, o, x, y, h, t) {
+  const n = ORB_ART[o.kind], bob = Math.sin(t * 2.4 + o.id) * 4, wob = o.wobT > 0 ? Math.sin(t * 40) * 6 * o.wobT : 0;
+  if (artOn() && artOk(n)) drawArt(c, n, x + wob, y + bob, h, 0.5);
+  else { c.fillStyle = ORB_COL[o.kind]; c.beginPath(); c.arc(x + wob, y + bob - h * 0.45, h * 0.4, 0, TAU); c.fill(); }
+}
+function drawOrbGround(c, o, t) {
+  c.fillStyle = rgba(SHADOW, 0.25); c.beginPath(); c.ellipse(o.x, o.y + 6, 34, 11, 0, 0, TAU); c.fill();
+  const u = (t * 0.9 + o.id * 0.3) % 1;                       // a ring of its color rises from it: "take me"
+  c.strokeStyle = rgba(ORB_COL[o.kind], (1 - u) * 0.7); c.lineWidth = 5 * (1 - u) + 2; c.beginPath(); c.ellipse(o.x, o.y + 4, 40 + u * 40, 16 + u * 16, 0, 0, TAU); c.stroke();
+  drawOrb(c, o, o.x, o.y + 4, o.kind === 'sun' ? 96 : 76, t);
+}
+/* The crystal a hero carries: above his head, held up. */
+function drawCarriedOrb(c, h, t) { const o = h.orb; if (o) drawOrb(c, o, h.x, h.y - 112 - (h.z || 0), o.kind === 'sun' ? 74 : 58, t); }
+function drawPedestal(c, p, t) {
+  const col = p.who === 0 ? '#3FD0C0' : p.who === 1 ? '#4A78E0' : '#FFD84A';
+  c.fillStyle = rgba(SHADOW, 0.25); c.beginPath(); c.ellipse(p.x + 4, p.y + 14, 54, 16, 0, 0, TAU); c.fill();
+  c.strokeStyle = rgba(col, p.orb ? 0.9 : 0.55 + 0.25 * Math.sin(t * 3)); c.lineWidth = 6; c.beginPath(); c.ellipse(p.x, p.y + 12, 58, 20, 0, 0, TAU); c.stroke();
+  if (artOn() && artOk('cave_ped')) drawArt(c, 'cave_ped', p.x, p.y + 18, 96, 0.5);
+  else { c.fillStyle = '#7A6AB0'; c.fillRect(p.x - 34, p.y - 70, 68, 84); c.fillStyle = '#9A8AD0'; c.fillRect(p.x - 40, p.y - 80, 80, 16); }
+  if (p.orb) {
+    drawOrb(c, p.orb, p.x, p.y - 66, p.orb.kind === 'sun' ? 86 : 66, t);
+    if (p.hand && p.on) { const u = (t * 1.2) % 1; c.strokeStyle = rgba('#FFF3C0', (1 - u) * 0.8); c.lineWidth = 6 * (1 - u) + 2; c.beginPath(); c.ellipse(p.x, p.y + 12, 60 + u * 50, 22 + u * 22, 0, 0, TAU); c.stroke(); }
+  } else {                                                    // empty: the shape of the crystal it waits for, faint
+    c.globalAlpha = 0.3 + 0.15 * Math.sin(t * 3); drawOrb(c, { kind: p.who === 0 ? 'turq' : p.who === 1 ? 'blue' : 'sun', id: 0, wobT: 0 }, p.x, p.y - 66, p.who < 0 ? 86 : 66, 0); c.globalAlpha = 1;
+  }
+}
+function drawShroomLantern(c, ln, t) {
+  const k = ln.lit || 0;
+  c.fillStyle = rgba(SHADOW, 0.25); c.beginPath(); c.ellipse(ln.x + 3, ln.y + 6, 30, 10, 0, 0, TAU); c.fill();
+  if (artOn() && artOk('cave_shroom')) { c.globalAlpha = 0.6 + 0.4 * k; drawArt(c, 'cave_shroom', ln.x, ln.y + 8, 70 + 6 * k, 0.5); c.globalAlpha = 1; }
+  else { c.fillStyle = '#EDE6FF'; c.fillRect(ln.x - 6, ln.y - 26, 12, 30); c.fillStyle = mix('#7A5AB8', '#D8B0FF', k); c.beginPath(); c.ellipse(ln.x, ln.y - 30, 30, 18, 0, Math.PI, 0); c.fill(); }
+  if (ln.litT > 0 && ln.litT < 4 && Math.sin(t * 12) > 0.3) { c.fillStyle = rgba('#FFF3C0', 0.35); c.beginPath(); c.arc(ln.x, ln.y - 34, 22, 0, TAU); c.fill(); }     // it is about to go out: it flickers
+}
+function drawChimes(c, ch, t) {
+  for (const b of ch.bells) {
+    const n = 'cave_chime' + b.n, k = 1 + b.flash * 0.15, y = b.y + 70;
+    if (b.flash > 0.05) { c.strokeStyle = rgba(CHIME_COLS[b.n], b.flash); c.lineWidth = 5; c.beginPath(); c.arc(b.x, b.y, 60 + (1 - b.flash) * 50, 0, TAU); c.stroke(); }
+    c.save(); c.translate(b.x, y); c.scale(k, k);
+    c.globalAlpha = b.sung ? 1 : 0.75;
+    if (artOn() && artOk(n)) drawArt(c, n, 0, 0, 130, 0.5);
+    else { c.fillStyle = CHIME_COLS[b.n]; c.beginPath(); c.moveTo(0, -130); c.lineTo(26, -40); c.lineTo(0, 0); c.lineTo(-26, -40); c.closePath(); c.fill(); }
+    c.globalAlpha = 1; c.restore();
+    if (b.flash > 0.4) text(c, '♪', b.x + 30, b.y - 70 - (1 - b.flash) * 60, 40, CHIME_COLS[b.n], { halo: 0, shadow: 0, weight: 'bold' });
+  }
+}
+/* The stone door of the cave: violet slabs with the sign of the crystal that opens it. It sinks into the ground when the gate opens. */
+function drawStoneDoor(c, g, t) {
+  const v = clamp(g.vis || 0, 0, 1), x0 = g.x - g.half - 8, w = g.half * 2 + 16, y0 = g.y - g.h / 2 + 4, hh = g.h - 8, W = P.L.pal.wall || ['#5A4A90', '#7A6AB0', '#B8A8E8', '#3A2E6A'];
+  if (v > 0.02) { c.fillStyle = P.L.pal.path; c.fillRect(x0, y0, w, hh); c.fillStyle = rgba(SHADOW, 0.22); c.fillRect(x0, y0, w, 10); }
+  const ph = hh * (1 - v); if (ph < 2) return;
+  const y1 = y0 + hh - ph;                                    // it sinks: the top comes down
+  c.fillStyle = W[3]; c.fillRect(x0, y1, w, ph);
+  c.fillStyle = W[0]; c.fillRect(x0 + 5, y1 + 5, w - 10, ph - 10);
+  c.fillStyle = rgba(W[1], 0.8); for (let k = 0; k < 3; k++) c.fillRect(x0 + 10 + k * (w - 20) / 3, y1 + 10, (w - 20) / 3 - 6, Math.max(0, ph - 20));
+  const gi = P.L.gates.indexOf(g), want = (P.L.orbs || []).filter(o => o.gate === gi);
+  want.forEach((o, i) => {                                    // the sign of each crystal it waits for: lit when that crystal is on its pedestal
+    const cx = g.x + (i - (want.length - 1) / 2) * 44, cy = y1 + ph / 2;
+    if (cy < y1 + 16) return;
+    c.fillStyle = o.put ? ORB_COL[o.kind] : rgba(ORB_COL[o.kind], 0.35); c.beginPath(); c.arc(cx, cy, 15, 0, TAU); c.fill();
+    if (o.put) { c.strokeStyle = rgba('#FFFFFF', 0.6 + 0.3 * Math.sin(t * 4)); c.lineWidth = 3; c.beginPath(); c.arc(cx, cy, 20, 0, TAU); c.stroke(); }
+  });
+}
 function drawMechs(c, t) {
   const L = P.L; if (!L) return;
   drawBelts(c, t);
-  for (const g of L.gates || []) if (g.kind === 'chasm') drawBridge(c, g, t); else if (g.kind === 'wall') drawDoor(c, g, t); else if (g.kind === 'water') drawLilyPath(c, g, t);
+  if (L.def.dark) for (const ln of L.lanterns) drawShroomLantern(c, ln, t);
+  if (L.chimes) drawChimes(c, L.chimes, t);
+  for (const p of L.inputs || []) if (p.kind === 'pedestal') drawPedestal(c, p, t);
+  for (const o of L.orbs || []) if (!o.put && !o.carrier) drawOrbGround(c, o, t);
+  for (const g of L.gates || []) if (g.kind === 'chasm') drawBridge(c, g, t); else if (g.kind === 'wall') (L.def.dark ? drawStoneDoor : drawDoor)(c, g, t); else if (g.kind === 'water') drawLilyPath(c, g, t);
   for (const p of L.inputs || []) if (p.kind === 'crank') drawCrank(c, p, L.gates[p.gate], t);
   for (const r of L.rafts || []) drawRaft(c, r, t);
   for (const p of L.inputs || []) if (p.kind === 'target') drawTarget(c, p, L.gates[p.gate], t);

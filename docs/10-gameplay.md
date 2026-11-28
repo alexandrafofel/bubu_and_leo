@@ -565,3 +565,28 @@ Retetele `raft1` si `raft2` (`src/065-mech.js`) au regula `'raft'`. Fiecare poar
 - `CONFIG.kids.every` este 1: fiecare robot, melc si inamic aruncat de George e un monstru al copiilor, pe rand (`CONFIG.kids.looks`). Numarul pe nivel e acelasi ca inainte. Micul George ramane.
 - Nivelul 2 se numeste "Jungla Monștrilor", nivelul 3 "Râul Lipicios" (urmele lipicioase raman, melcii nu mai sunt).
 - Traducerile replicilor `beetleWake`, `beetleStun`, `guardGone` spun "monstru" in loc de "robot" (sunetul e acelasi).
+
+## Update 28 noiembrie 2026: cristalele, umbrele si ciupercile pesterii (T9, nivelul 10)
+
+Retetele `orb1` si `orb2` (`src/065-mech.js`) au lista `orbs`: cristalele care se duc pe piedestale.
+
+**Purtatul (`updateOrbs`).**
+- Un erou care trece la cel mult `CONFIG.mech.orbTake` (60) de un cristal pe care il poate duce il ia (`h.orb`, `o.carrier`). Cristalul-Soare il poate lua oricine; cel turcoaz doar Boon, cel albastru doar Killer. Celalalt erou doar il face sa tremure.
+- Cine duce un cristal nu are puteri: ✕ si □ nu fac nimic (`updateHero`, `carry`). Prietenul il apara.
+- Un erou lovit (sau care iese din joc) scapa cristalul pe loc. La reinceperea nivelului cristalele se intorc la locul lor (`closeGates`).
+- La cel mult `CONFIG.mech.orbPut` (80) de un piedestal liber al aceleiasi porti, al lui sau al oricui, cristalul se pune (`o.put`, `p.orb`). Asa se aude o lovitura mare (`bigHit`).
+
+**Usa A (`orb1`, regula `any`).** Piedestalul e "apasat" doar cat are cristalul si un erou sta la cel mult `CONFIG.mech.orbHand` (90) de el (`pedestalBy`). Cel care tine nu poate trece (e prea departe de trecere: 700). Pe malul celalalt e o placa pentru cel ramas in urma.
+
+**Usa B (`orb2`, regula `all`).** Fiecare isi duce cristalul lui pe piedestalul lui. Cu amandoua puse, usa ramane deschisa.
+
+**Un singur jucator (G6).** Cristalul-Soare tot trebuie dus, dar piedestalul lui nu mai cere pe nimeni langa el (`inputVirtual` nu face virtuala nicio intrare a unei porti cu cristale pentru oricine). La usa B, piedestalul celuilalt erou e apasat singur.
+
+**Umbrele.** Pe un nivel `dark`, monstrii copiilor (nu cei aruncati de George si nu Micul George) sunt umbre: cand se trezesc merg dupa eroul cel mai apropiat cu `CONFIG.mech.shadeSpeed` (90), nu intra niciodata in lumina (la margine se opresc, se fac mai mici, `b.shy`) si lovesc doar un erou aflat in intuneric. Lumina pentru ei (`darkLights`, `inLight`): cristalele (purtate 360, puse 500; cele mici mai putin), ciupercile aprinse (`CONFIG.mech.lanternLight`, 240), cuibul (300), cristalele cantatoare care au cantat, lucrurile aruncate in zbor (70). Lumina slaba din jurul eroilor nu conteaza.
+
+**Ciupercile-felinar (`lanternSwing`, `updateLanterns`).** Se aprind cand le atinge o putere (invartirea in raza ei + 60, sau un lucru aruncat). Raman aprinse `CONFIG.mech.lanternTime` (25 s; pe "Ușor" 45 s), clipesc in ultimele 4 s si se sting.
+
+**Cristalele cantatoare (`chimeSwing`, `chimeRing`).** O putere la cel mult `CONFIG.mech.chimeReach` (190) sau un lucru aruncat face un cristal sa cante nota lui (do, re, mi, sol, la, sunetul `bridge`). Cand au cantat toate cinci, steaua iese de sub ele.
+
+**Botii si sageata (`mechSteps`).** Cat mai e un cristal jos, cine il duce merge la piedestalul lui, cel mai apropiat erou care il poate lua merge la el, iar celalalt merge langa cel care duce. Apoi regulile obisnuite.
+

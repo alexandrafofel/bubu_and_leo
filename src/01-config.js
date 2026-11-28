@@ -96,6 +96,14 @@ const CONFIG = {
     raftGrace: 1.5,            // seconds after a turn before the current starts to pull
     raftSolo: 1.1,             // alone, the other hero's crank turns by itself this often (seconds)
     crankReach: 200,           // a spin this close to a crank is a turn
+    orbTake: 60,               // level 10 (T9): a hero who walks this close to a crystal on the ground picks it up (the one who carries has no powers)
+    orbPut: 80,                // ... and this close to his pedestal he puts it on
+    orbHand: 90,               // the Sun Crystal opens the door only while a hero stands this close to its pedestal (whoever holds it cannot cross)
+    orbLight: 360, orbLightPut: 500,   // the light of a carried crystal, and of a crystal on its pedestal
+    lanternTime: 25,           // a mushroom lantern of the cave stays lit this many seconds after a power hit it ("Ușor": x easy)
+    lanternLight: 240,         // ... and lights this far
+    shadeSpeed: 90,            // the monsters of the cave walk after the nearest hero this fast. They never step into light
+    chimeReach: 190,           // a power this close to a singing crystal of the cave makes it sing
     autoOpen: 180,             // seconds without progress before a gate opens by itself (T7.3). 0 = never
     hintAfter: 40,             // seconds without progress before both players get an arrow to their own switch (T7.3)
     easy: 1.6,                 // on "Ușor": time windows and "stays open" times are this much longer
@@ -335,20 +343,20 @@ const CONFIG = {
       roarRadius: 520,         // back on the throne George roars: heroes closer than this are pushed away (it does not hurt)
       roarPush: 1500
     },
-    levels: 9,                         // levels of the second game that exist. Part Two (levels 7 - 12) raises it as each new level is made
-    duelHp: [3, 3, 4, 5, 5, 6, 6, 7, 7],        // hits George takes in the middle fight, per level (the first game: CONFIG.duel.hp)
-    duelFinalHp: [5, 6, 6, 7, 8, 9, 9, 10, 10],   // hits George takes at the nest, per level (the first game: CONFIG.duel.finalHp)
+    levels: 10,                        // levels of the second game that exist. Part Two (levels 7 - 12) raises it as each new level is made
+    duelHp: [3, 3, 4, 5, 5, 6, 6, 7, 7, 7],        // hits George takes in the middle fight, per level (the first game: CONFIG.duel.hp)
+    duelFinalHp: [5, 6, 6, 7, 8, 9, 9, 10, 10, 10],   // hits George takes at the nest, per level (the first game: CONFIG.duel.finalHp)
     // T15 (docs/28-t15-george-de-doua-ori.md): diamonds come only from defeated small enemies, George comes at half and at all of the team's quota.
     // The numbers per level are starting points, to be tuned while the children play.
-    fieldEnemies: [12, 14, 15, 15, 17, 18, 18, 20, 20],   // small enemies on a level: robots, snails from the glowing trees and pinecones. Robots fill up the rest
+    fieldEnemies: [12, 14, 15, 15, 17, 18, 18, 20, 20, 20],   // small enemies on a level: robots, snails from the glowing trees and pinecones. Robots fill up the rest
     treeSnails: 2,             // snails that crawl out of a glowing tree when it is shaken; like every small enemy they come back after a while
     enemyDrop: 1,              // diamonds a defeated small enemy leaves on the ground
-    miniGeorge: { hp: 3, perLevel: [1, 1, 1, 2, 2, 2, 2, 2, 2], speed: 110, near: 640, drop: 1 },   // Little George: follows the nearest hero (within `near`), never hits
+    miniGeorge: { hp: 3, perLevel: [1, 1, 1, 2, 2, 2, 2, 2, 2, 2], speed: 110, near: 640, drop: 1 },   // Little George: follows the nearest hero (within `near`), never hits
     george: {
       minT: 20,                                // the middle fight never starts in the first seconds of a level
-      midThrows: [2, 3, 3, 4, 4, 5, 5, 5, 5],           // bones and balls George throws in the middle fight, per level: they daze, like pinecones
-      nestEnemies: [2, 4, 5, 6, 8, 10, 10, 11, 11],        // small enemies he throws in the nest fight, in all, per level (half at half his hearts, the rest at his last heart)
-      enemyHp: [2, 2, 3, 3, 3, 3, 3, 3, 3],             // hearts of a thrown enemy, per level
+      midThrows: [2, 3, 3, 4, 4, 5, 5, 5, 5, 5],           // bones and balls George throws in the middle fight, per level: they daze, like pinecones
+      nestEnemies: [2, 4, 5, 6, 8, 10, 10, 11, 11, 11],        // small enemies he throws in the nest fight, in all, per level (half at half his hearts, the rest at his last heart)
+      enemyHp: [2, 2, 3, 3, 3, 3, 3, 3, 3, 3],             // hearts of a thrown enemy, per level
       chaseSpeed: 120,                         // how fast the enemies thrown at his last heart follow the heroes (a hero walks at about 150)
       boneEvery: 2,                            // in the nest fight, above half his hearts: bones and balls thrown each time he loses a heart
       flight: 0.9                              // seconds a thrown thing flies before it lands

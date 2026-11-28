@@ -459,6 +459,7 @@ function powerSweep(h, id) {
   crankSwing(h, id);                                  // T8: a spin close to a crank of the raft is a turn
   targetSwing(h, id);                                 // T8: a power close to a target of this hero's color is a hit on it
   cageSwing(h, id);                                   // T7.2: a power this close to the star cage is a hit on it
+  lanternSwing(h, id); chimeSwing(h, id);             // T9: a power lights the mushroom lanterns of the cave and makes its crystals sing
   for (const s of P.stars) if (s.pillar && !s.got && !s.hidden && !s.pop && dist(s.x, s.y, h.x, h.y) < R + 110) collectStar(s, h.k);   // the star on the pillar: a stomp from the edge shakes it down too
   for (const b of L.beetles) if (b.state !== 'dead' && b.sweep !== id && dist(b.x, b.y, h.x, h.y) < R + b.r) {
     b.sweep = id; stunned++;
@@ -621,6 +622,8 @@ function updateHero(h, dt) {
     if (m > 60) { const f = Math.min(1, (m - 40) / 120); ix = dx / m * f; iy = dy / m * f; } else { ix = iy = 0; }
   }
   if (P.done || (P.boss && P.boss.state === 'won')) { ix = iy = 0; aP = aR = aH = false; }
+  const carry = !!h.orb;                  // T9: whoever carries a crystal has no powers: the friend protects him
+  if (carry) aP = aR = aH = false;
   // the nest is a shelter on every level: a hero standing in it cannot be hit and the wind does not move it
   const wasSafe = h.safe;
   h.safe = !!CONFIG.nestSafe && !L.boss && dist(h.x, h.y, L.nest.x, L.nest.y) < CONFIG.nestSafeRadius;   // not on the boss level: that nest is Ciori's, up in the tree
@@ -685,7 +688,7 @@ function updateHero(h, dt) {
   if (h.boost > 0 && Math.random() < dt * 14) part(h.x + (Math.random() - 0.5) * 40, h.y - 30 - Math.random() * 40, { vy: -20, life: 0.7, max: 0.7, size: 6, col: '#FFD48A', kind: 'spark' });
   // the two powers: each ability runs on the button this hero has it on (✕ = power, □ = power2)
   if (cfg.power === 'spin') updateSpin(h, dt, aP); else if (cfg.power === 'throw') updateThrow(h, dt, aP, aR, aH);
-  if (cfg.power2 === 'spin') updateSpin(h, dt, s.cP); else if (cfg.power2 === 'throw') updateThrow(h, dt, s.cP, s.cR, s.c);
+  if (cfg.power2 === 'spin') updateSpin(h, dt, s.cP && !carry); else if (cfg.power2 === 'throw') updateThrow(h, dt, s.cP && !carry, s.cR && !carry, s.c && !carry);
   if (!hasAbil(h.k, 'spin')) h.shield = false;
 }
 /* The spin (claws, gloves, or Bubu's stomp) of one hero, on its own button. */
@@ -838,6 +841,7 @@ function updateEnemies(dt) {
     b.t -= dt; b.cool = Math.max(0, (b.cool || 0) - dt);
     if (L.toy && L.toy.danceT > 0 && (!b.look || isKidLook(b.look)) && b.state !== 'stun' && b.state !== 'knock') { b.dance = true; b.px = b.x; b.py = b.y; continue; }      // T8: the robots dance, they do not hunt
     b.dance = false;
+    const shade = !!L.def.dark && !b.thrown && b.look !== 'mini';      // T9: the monsters of the dark cave are shadows
     let near = null, nd = 1e9;
     for (const h of P.heroes) { const d = dist(h.x, h.y, b.x, b.y); if (d < nd) { nd = d; near = h; } }
     const mul = enemyMul(b.x, b.y);
@@ -850,6 +854,14 @@ function updateEnemies(dt) {
     } else if (b.state === 'sleep') {
       if (b.cool <= 0 && nd < CONFIG.beetleWakeRadius * D(near.k).wakeRadius && near.inv <= 0 && !near.safe) { b.state = 'wake'; b.t = 0.6; Snd.play('wake'); say(near.k, 'beetleWake'); b.face = near.x > b.x ? 1 : -1; }
     } else if (b.state === 'wake') { if (b.t <= 0) { b.state = 'chase'; b.t = 5; } }
+    else if (b.state === 'chase' && shade) {        // T9: the cave. A shadow walks after the nearest hero, slowly, and never steps into light:
+      b.shy = Math.max(0, (b.shy || 0) - dt);         // at its edge it stops, gets small and closes its eyes
+      const dx = near.x - b.x, dy = near.y - b.y, m = Math.hypot(dx, dy) || 1, sp = CONFIG.mech.shadeSpeed * mul * dt;
+      if (inLight(b.x, b.y)) { let lq = null, ld = 1e9; for (const q of _dark) { const d2 = dist(b.x, b.y, q.x, q.y); if (d2 < q.r && d2 < ld) { ld = d2; lq = q; } }      // caught by a light that came on: it backs away
+        if (lq) { const ex = b.x - lq.x, ey = b.y - lq.y, em = Math.hypot(ex, ey) || 1; b.x += ex / em * sp * 1.5; b.y += ey / em * sp * 1.5; } b.shy = 0.5; }
+      else { const nx = b.x + dx / m * sp, ny = b.y + dy / m * sp; if (inLight(nx, ny)) b.shy = 0.5; else { b.x = nx; b.y = ny; b.face = dx > 0 ? 1 : -1; } }
+      if (b.t <= 0 || nd > 700 || near.safe) { b.state = 'return'; b.cool = 2; }
+    }
     else if (b.state === 'chase') {
       const dx = near.x - b.x, dy = near.y - b.y, m = Math.hypot(dx, dy) || 1, sp = (b.chase || CONFIG.beetleSpeed * (b.look === 'snail' || b.wasSnail ? 0.7 : 1)) * mul * dt;      // snails are slower; George's last enemies have their own speed
       b.x += dx / m * sp; b.y += dy / m * sp; b.face = dx > 0 ? 1 : -1;
@@ -860,7 +872,7 @@ function updateEnemies(dt) {
     } else if (b.state === 'stun') { if (b.t <= 0) { b.state = 'return'; b.cool = 2.5; } }
     else if (b.state === 'knock') { b.x += b.vx * dt; b.y += b.vy * dt; b.vx *= 1 - Math.min(1, dt * 3); b.vy *= 1 - Math.min(1, dt * 3); if (b.t <= 0) { b.state = 'stun'; b.t = 3; } }
     if (b.state !== 'sleep') collide(L, b, 22, false);
-    if ((b.state === 'chase' || b.state === 'wake') && b.look !== 'mini') for (const h of P.heroes) if (!h.safe && dist(h.x, h.y, b.x, b.y) < b.r + HERO_R - 8 && h.dizzy <= 0 && h.inv <= 0) { hitHero(h, b.x, b.y); b.state = 'return'; b.cool = 3; }
+    if ((b.state === 'chase' || b.state === 'wake') && b.look !== 'mini') for (const h of P.heroes) if (!h.safe && dist(h.x, h.y, b.x, b.y) < b.r + HERO_R - 8 && h.dizzy <= 0 && h.inv <= 0 && !(shade && inLight(h.x, h.y))) { hitHero(h, b.x, b.y); b.state = 'return'; b.cool = 3; }
   }
   if (L.beetles.some(b => b.thrown && b.state === 'dead')) L.beetles = L.beetles.filter(b => !(b.thrown && b.state === 'dead'));      // George's thrown enemies do not come back
   const cs = CONFIG.pineconeSpeed * (L.def.coneSpeed || 1);
@@ -1153,7 +1165,7 @@ function updatePlay(dt) {
     }
   }
   // lanterns, cave, waterfall glints
-  for (const l of L.lanterns) {
+  if (!L.def.dark) for (const l of L.lanterns) {      // T9: the mushrooms of the cave are lit by powers (updateLanterns)
     if (l.lit === 0) { for (const h of P.heroes) if (dist(h.x, h.y, l.x, l.y) < 200) { l.lit = 0.01; Snd.play('lantern'); burst(l.x + 20, l.y - 76, 8, { speed: 90, life: 0.8, cols: ['#FFE9B0', '#FFD48A'] }); break; } }
     else if (l.lit < 1) l.lit = Math.min(1, l.lit + dt * 1.5);
   }

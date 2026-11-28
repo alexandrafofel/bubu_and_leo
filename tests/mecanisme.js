@@ -499,6 +499,91 @@ const boot = require('./common.js');
   check('nivelul 9: un erou la pamant deschide totul (G3)', Lk.g3, Lk.g3);
   for (const d of Lk.duel) check('nivelul 9: George (' + d.kind + ') si inamicii aruncati sunt pe partea eroilor', d.george && d.enemies, d);
 
+  // ---------- partea T9: nivelul 10 (pestera, cristalele de purtat, umbrele, ciupercile, cristalele cantatoare) ----------
+  const n10 = await page.evaluate(() => {
+    const G = __game, M = G.CONFIG.mech, keep = M.autoOpen, out = {};
+    G.Game.diff[0] = G.Game.diff[1] = 'normal';
+    const fresh = (solo) => { joined[0] = true; joined[1] = !solo; go(chIdx('level', 9)); step(3); const P = G.P, L = P.L;
+      L.beetles.length = 0; L.cones.length = 0; G.CONFIG.lupta.george.on = false; P.wind.power = 0;
+      for (const h of P.heroes) { h.x = L.spawn.x; h.y = L.spawn.y + 200; h.vx = h.vy = 0; } step(2);
+      return { P, L, A: L.gates[0], B: L.gates[1], a: P.heroes[0], b: P.heroes[1], sun: L.orbs.find(o => o.kind === 'sun'), turq: L.orbs.find(o => o.kind === 'turq'), blue: L.orbs.find(o => o.kind === 'blue') }; };
+    const put = (h, x, y) => { h.x = h.px = x; h.y = h.py = y; h.vx = h.vy = 0; };
+    const solid = g => g.cells.every(i => G.P.L.grid[i] === g.code);
+    const sec = t => step(Math.round(t * 60));
+    const ped = (Z, g, who) => Z.L.inputs.find(p => p.kind === 'pedestal' && p.gate === Z.L.gates.indexOf(g) && p.who === who);
+    // the start: both closed, three crystals, the right recipes
+    let Z = fresh(); out.key = Z.L.def.key; out.recipes = Z.L.gates.map(g => g.mech).join(','); out.orbs = Z.L.orbs.map(o => o.kind).join(',');
+    out.closed = solid(Z.A) && solid(Z.B);
+    // carrying: a hero picks up the Sun Crystal; while he carries it he has no powers
+    Z = fresh(); { const { a, sun } = Z; put(a, sun.x, sun.y); step(3); out.took = a.orb === sun && sun.carrier === a;
+      const cd0 = a.spinT; inp[0].aP = true; step(4); out.noPower = a.spinT < 0 && a.stompT < 0;
+      a.down = true; step(2); out.dropped = !a.orb && !sun.carrier && Math.hypot(sun.x - a.x, sun.y - a.y) < 60; a.down = false; step(2); }
+    // the wrong hero cannot take a small crystal
+    Z = fresh(); { const { A, a, b, turq, blue } = Z; A.state = 'fixed'; step(2); put(a, blue.x, blue.y); step(3); put(b, turq.x, turq.y); step(3); out.wrongOrb = !a.orb && !b.orb && !turq.carrier && !blue.carrier; }
+    // gate A: the crystal on its pedestal opens only with a hand on it; the one who holds cannot cross alone
+    Z = fresh(); { const { A, a, b, sun } = Z, p = ped(Z, A, -1);
+      put(a, sun.x, sun.y); step(3); put(a, p.x, p.y); step(3); out.put = sun.put === p && p.orb === sun;
+      step(4); out.handOpens = !solid(A) || A.state === 'open';
+      put(a, p.x - 300, p.y); sec(1); out.noHandCloses = solid(A);
+      // the holder walks to the crossing: it closes before he gets there
+      put(a, p.x, p.y); sec(1); for (let f = 0; f < 600 && a.x < bandRight(A, a.y) + 80; f++) { inp[0] = { x: Math.sign(A.x - a.x) || 1, y: Math.sign(A.y - a.y) * 0.5 }; step(1); } inp[0] = { x: 0, y: 0 };
+      out.aloneBlocked = a.x < bandRight(A, a.y);
+      // with two: Killer holds, Boon crosses
+      put(b, p.x, p.y); put(a, A.x - A.w / 2 - 60, A.y); sec(1); inp[0] = { x: 1, y: 0 }; sec(3); inp[0] = { x: 0, y: 0 }; out.twoCross = a.x > bandRight(A, a.y); }
+    // gate B: each his own crystal. One alone does not open it; both do, and it stays open
+    Z = fresh(); { const { A, B, a, b, turq, blue } = Z; A.state = 'fixed'; step(2); const pt = ped(Z, B, 0), pb = ped(Z, B, 1);
+      put(a, turq.x, turq.y); step(3); put(a, pt.x, pt.y); step(3); sec(1); out.oneOrb = solid(B);
+      put(b, blue.x, blue.y); step(3); put(b, pb.x, pb.y); step(3); sec(1); out.twoOrbs = !solid(B);
+      put(a, B.x - 500, B.y); put(b, B.x - 500, B.y + 80); sec(7); out.staysOpen = !solid(B); }
+    // G6: one player. A: the Sun Crystal on its pedestal is enough. B: his own crystal is enough
+    Z = fresh(true); { const { A, B, a, sun, turq } = Z, p = ped(Z, A, -1);
+      out.soloClosedFirst = solid(A);
+      put(a, sun.x, sun.y); step(3); put(a, p.x, p.y); step(3); put(a, p.x - 400, p.y); sec(1); out.soloA = !solid(A);
+      A.state = 'fixed'; step(2); const pt = ped(Z, B, 0); put(a, turq.x, turq.y); step(3); put(a, pt.x, pt.y); step(3); sec(1); out.soloB = !solid(B); }
+    // G3 and G7 still work
+    Z = fresh(); { Z.b.down = true; step(40); out.g3 = Z.A.state === 'open' && Z.B.state === 'open'; Z.b.down = false; }
+    M.autoOpen = 5;
+    Z = fresh(); { const { A, a, b } = Z; for (let f = 0; f < 5.6 * 60; f++) { put(a, A.x - 300, A.y); put(b, A.x - 340, A.y + 80); step(1); } out.autoA = A.state === 'fixed' && A.auto; }
+    M.autoOpen = keep;
+    // a restart puts every crystal back
+    Z = fresh(); { const { a, sun } = Z; put(a, sun.x, sun.y); step(3); closeGates(Z.L); out.reset = !sun.carrier && !a.orb && sun.x === sun.hx; }
+    // the mushroom lanterns: a power lights one, it goes out after a while
+    Z = fresh(); { const ln = Z.L.lanterns[0], { a } = Z; put(a, ln.x + 40, ln.y); step(2); lanternSwing(a, 777); step(30); out.lit = ln.lit > 0.3 && ln.litT > 0;
+      sec(M.lanternTime + 3); out.out = ln.lit === 0; }
+    // the shadows: they never step into light, and they do not hit a hero in the light
+    Z = fresh(); { const { L, a, b, sun } = Z; put(b, 200, L.spawn.y + 400); put(a, sun.x, sun.y); step(3);   // Boon carries the Sun Crystal: a light of 360 around him
+      let sx = a.x, sy = a.y; for (const [dx, dy] of [[600, 0], [-600, 0], [0, 600], [0, -600], [450, 450], [-450, 450], [450, -450], [-450, -450]]) { const x = a.x + dx, y = a.y + dy; if (x > 60 && y > L.top + 60 && x < L.W - 60 && y < L.H - 60 && L.grid[L.ci(x, y)] === 0 && bandSide(L, x, y) === bandSide(L, a.x, a.y) && !L.solids.some(o => Math.hypot(o.x - x, o.y - y) < o.r + 40)) { sx = x; sy = y; break; } }   // a free place 600 away, on the same side of the walls
+      const sh = { hx: sx, hy: sy, x: sx, y: sy, vx: 0, vy: 0, state: 'chase', t: 30, face: 1, seed: 1, r: 28, look: 'kid_bat', hp: 2 }; L.beetles.push(sh);
+      let minD = 1e9; for (let f = 0; f < 600; f++) { put(a, sun.hx, sun.hy); step(1); minD = Math.min(minD, Math.hypot(sh.x - a.x, sh.y - a.y)); }
+      out.shadeStops = minD > M.orbLight * 0.85 && !a.down && a.dizzy <= 0; out.shadeMin = Math.round(minD);
+      a.orb = null; sun.carrier = null; sun.x = 9999; sun.y = 9999; step(2);       // no light: now it comes
+      sh.state = 'chase'; sh.t = 30; let hitDark = false; for (let f = 0; f < 900 && !hitDark; f++) { put(a, sun.hx, sun.hy); step(1); if (a.dizzy > 0 || a.down) hitDark = true; }
+      out.shadeHitsDark = hitDark; }
+    // the singing crystals: all five, then the star shows
+    Z = fresh(); { const ch = Z.L.chimes, { a } = Z; out.chimes = !!ch && ch.bells.length === 5; const st = Z.L.stars.find(s => s.kind === 'chime');
+      if (ch) { let id = 5000; for (const bl of ch.bells.slice(0, 4)) chimeRing(ch, bl, 0); step(2); out.notYet = st && st.hidden;      // four of the five: not yet
+        put(a, ch.bells[4].x, ch.bells[4].y + 120); chimeSwing(a, ++id); sec(1.2); out.starShown = st && !st.hidden && G.P.L.grid[G.P.L.ci(st.x, st.y)] < 2; } }
+    joined[1] = true; G.CONFIG.lupta.george.on = true;
+    return out;
+  });
+  console.log(JSON.stringify(n10));
+  check('nivelul 10: cave cu orb1 si orb2, trei cristale (soare, turcoaz, albastru)', n10.key === 'cave' && n10.recipes === 'orb1,orb2' && n10.orbs === 'sun,turq,blue', [n10.key, n10.recipes, n10.orbs]);
+  check('nivelul 10: ambele usi inchise la inceput', n10.closed, n10.closed);
+  check('nivelul 10: un erou ia Cristalul-Soare, nu mai are puteri cat il duce', n10.took && n10.noPower, [n10.took, n10.noPower]);
+  check('nivelul 10: un erou lovit scapa cristalul pe loc', n10.dropped, n10.dropped);
+  check('nivelul 10: un erou nu poate lua cristalul mic al prietenului', n10.wrongOrb, n10.wrongOrb);
+  check('nivelul 10, usa A: cristalul pe piedestal deschide doar cu cineva langa el', n10.put && n10.handOpens && n10.noHandCloses, [n10.put, n10.handOpens, n10.noHandCloses]);
+  check('nivelul 10, usa A: cel care tine cristalul nu trece singur', n10.aloneBlocked, n10.aloneBlocked);
+  check('nivelul 10, usa A: unul tine, celalalt trece', n10.twoCross, n10.twoCross);
+  check('nivelul 10, usa B: un singur cristal nu deschide, doua da, si ramane deschisa', n10.oneOrb && n10.twoOrbs && n10.staysOpen, [n10.oneOrb, n10.twoOrbs, n10.staysOpen]);
+  check('nivelul 10: un singur jucator (G6) duce cristalele si trece', n10.soloClosedFirst && n10.soloA && n10.soloB, [n10.soloClosedFirst, n10.soloA, n10.soloB]);
+  check('nivelul 10: un erou la pamant deschide totul (G3), autoOpen (G7)', n10.g3 && n10.autoA, [n10.g3, n10.autoA]);
+  check('nivelul 10: la reincepere cristalele se intorc la locul lor', n10.reset, n10.reset);
+  check('nivelul 10: o putere aprinde ciuperca, care se stinge dupa un timp', n10.lit && n10.out, [n10.lit, n10.out]);
+  check('nivelul 10: umbrele nu intra in lumina', n10.shadeStops, n10.shadeMin);
+  check('nivelul 10: in intuneric umbrele lovesc', n10.shadeHitsDark, n10.shadeHitsDark);
+  check('nivelul 10: cele cinci cristale cantatoare scot steaua', n10.chimes && n10.notYet && n10.starShown, [n10.chimes, n10.notYet, n10.starShown]);
+
   console.log(bad.length ? 'NEREUSIT: ' + bad.join(', ') : 'mecanisme OK');
   await done();
 })();

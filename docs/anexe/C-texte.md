@@ -4,7 +4,7 @@
 
 Textele sunt in `STR` din src/015-lang.js. Cheia este numele folosit in cod: `T('cheie')`. `{0}` si `{1}` sunt locuri completate de cod (un nume, un numar).
 
-Total: 244 texte in romana si 243 in engleza.
+Total: 247 texte in romana si 246 in engleza.
 
 | Cheie | Linia (ro) | Romana | Engleza |
 |---|---|---|---|
@@ -289,9 +289,20 @@ K: Apoi facem schimb! Pe a doua apă curentul trage pluta înapoi: învârte rep
 K: One of us climbs on the raft. The other turns the crank on the bank.
 B: I turn the crank with ✕. Killer turns it with □.
 K: Then we swap! On the second water the current pulls the raft back: turn fast! |
-| `lvl.works.name` | 128 | Atelierul lui George | George's Workshop |
-| `lvl.works.intro` | 129 | Aici își face George monștrii! Zidurile se deschid doar dacă lovim țintele. Țintele albastre sunt ale mele. Cele turcoaz sunt ale lui Boon. La al doilea zid le lovim pe rând. Și ferește-te de benzile care te duc! Butonul roșu îi face pe monștri să danseze! | This is where George makes his monsters! The walls only open if we hit the targets. The blue targets are mine. The turquoise ones are Boon's. At the second wall we hit them in order. And watch out for the moving belts! The red button makes the monsters dance! |
-| `lvl.works.talk` | 130 | K: Aici își face George monștrii!
+| `lvl.cave.name` | 128 | Peștera Ecoului | The Echo Cave |
+| `lvl.cave.intro` | 129 | Ce întuneric e în peștera asta! Monștrii de aici sunt umbre. Nu intră în lumină. Lovește ciupercile mari și se aprind. Lumina lor ne apără. Cine duce Cristalul-Soare nu are puteri. Celălalt îl apără! Pune cristalul pe piedestal și stai lângă el. Așa se deschide ușa pentru prieten. La a doua ușă, fiecare își duce cristalul lui: Boon pe cel turcoaz, eu pe cel albastru. | It's so dark in this cave! The monsters here are shadows. They can't go into the light. Hit the big mushrooms and they light up. Their light keeps us safe. Whoever carries the Sun Crystal has no powers. The other one protects them! Put the crystal on its stand and stay next to it. That opens the door for your friend. At the second door, each of us carries our own crystal: Boon the turquoise one, me the blue one. |
+| `lvl.cave.talk` | 130 | K: Ce întuneric e în peștera asta! Monștrii de aici sunt umbre. Nu intră în lumină.
+B: Lovește ciupercile mari și se aprind. Lumina lor ne apără.
+K: Cine duce Cristalul-Soare nu are puteri. Celălalt îl apără!
+B: Pune cristalul pe piedestal și stai lângă el. Așa se deschide ușa pentru prieten.
+K: La a doua ușă, fiecare își duce cristalul lui: Boon pe cel turcoaz, eu pe cel albastru. | K: It's so dark in this cave! The monsters here are shadows. They can't go into the light.
+B: Hit the big mushrooms and they light up. Their light keeps us safe.
+K: Whoever carries the Sun Crystal has no powers. The other one protects them!
+B: Put the crystal on its stand and stay next to it. That opens the door for your friend.
+K: At the second door, each of us carries our own crystal: Boon the turquoise one, me the blue one. |
+| `lvl.works.name` | 131 | Atelierul lui George | George's Workshop |
+| `lvl.works.intro` | 132 | Aici își face George monștrii! Zidurile se deschid doar dacă lovim țintele. Țintele albastre sunt ale mele. Cele turcoaz sunt ale lui Boon. La al doilea zid le lovim pe rând. Și ferește-te de benzile care te duc! Butonul roșu îi face pe monștri să danseze! | This is where George makes his monsters! The walls only open if we hit the targets. The blue targets are mine. The turquoise ones are Boon's. At the second wall we hit them in order. And watch out for the moving belts! The red button makes the monsters dance! |
+| `lvl.works.talk` | 133 | K: Aici își face George monștrii!
 B: Zidurile se deschid doar dacă lovim țintele.
 K: Țintele albastre sunt ale mele. Cele turcoaz sunt ale lui Boon.
 B: La al doilea zid le lovim pe rând. Și ferește-te de benzile care te duc!
@@ -300,18 +311,18 @@ B: The walls only open if we hit the targets.
 K: The blue targets are mine. The turquoise ones are Boon's.
 B: At the second wall we hit them in order. And watch out for the moving belts!
 K: The red button makes the monsters dance! |
-| `lvl.road.name` | 131 | Drumul Torțelor | Torch Road |
-| `lvl.road.intro` | 132 | Torțele se aprind când trecem pe lângă ele. E ultimul drum până la arena lui George. Gropi, monștri și vânt... Nu ne despărțim! Împreună suntem cei mai tari. Rrrr! | The torches light up when we walk past them. It's the last road to George's arena. Pits, monsters and wind... We don't split up! Together we're the strongest. Rrrr! |
-| `lvl.road.talk` | 133 | K: Torțele se aprind când trecem pe lângă ele.
+| `lvl.road.name` | 134 | Drumul Torțelor | Torch Road |
+| `lvl.road.intro` | 135 | Torțele se aprind când trecem pe lângă ele. E ultimul drum până la arena lui George. Gropi, monștri și vânt... Nu ne despărțim! Împreună suntem cei mai tari. Rrrr! | The torches light up when we walk past them. It's the last road to George's arena. Pits, monsters and wind... We don't split up! Together we're the strongest. Rrrr! |
+| `lvl.road.talk` | 136 | K: Torțele se aprind când trecem pe lângă ele.
 B: E ultimul drum până la arena lui George.
 K: Gropi, monștri și vânt... Nu ne despărțim!
 B: Împreună suntem cei mai tari. Rrrr! | K: The torches light up when we walk past them.
 B: It's the last road to George's arena.
 K: Pits, monsters and wind... We don't split up!
 B: Together we're the strongest. Rrrr! |
-| `lvl.arena.name` | 134 | Arena lui George | George's Arena |
-| `lvl.arena.intro` | 135 | Asta e arena lui George! Stă pe tronul lui de piatră. Eu zgârii tronul cu ghearele, ca să cadă George! Și când George cade, eu îl lovesc cu mingea! De {0} ori! Împreună putem! | This is George's arena! He sits on his stone throne. I scratch the throne with my claws, so George falls down! And when George falls, I hit him with the ball! {0} times! Together we can do it! |
-| `lvl.arena.talk` | 136 | K: Asta e arena lui George! Stă pe tronul lui de piatră.
+| `lvl.arena.name` | 137 | Arena lui George | George's Arena |
+| `lvl.arena.intro` | 138 | Asta e arena lui George! Stă pe tronul lui de piatră. Eu zgârii tronul cu ghearele, ca să cadă George! Și când George cade, eu îl lovesc cu mingea! De {0} ori! Împreună putem! | This is George's arena! He sits on his stone throne. I scratch the throne with my claws, so George falls down! And when George falls, I hit him with the ball! {0} times! Together we can do it! |
+| `lvl.arena.talk` | 139 | K: Asta e arena lui George! Stă pe tronul lui de piatră.
 B: Eu zgârii tronul cu ghearele, ca să cadă George!
 K: Și când George cade, eu îl lovesc cu mingea!
 B: De {0} ori! Împreună putem! | K: This is George's arena! He sits on his stone throne.

@@ -81,5 +81,18 @@ const boot = require('./common.js');
   await ev(() => { const P = __game.P, L = P.L, A = L.gates[0], B = L.gates[1], a = P.heroes[0], b = P.heroes[1], c = L.inputs.find(i => i.kind === 'crank' && i.gate === 1 && i.side === 'near'); A.state = 'fixed'; step(5);
     a.x = B.x - B.half - 45; a.y = B.y; b.x = c.x + 60; b.y = c.y + 40; step(60); crankSwing(b, 9303); step(50); });
   await shot('p2_lake_pluta_b_curent');
+  // T9: nivelul 10 (pestera: cristalele, piedestalele, ciupercile, cristalele cantatoare)
+  await ev(() => { __game.Game.diff = ['normal', 'normal']; go(chIdx('level', 9)); step(30); });
+  await ev((c) => { eval('(' + c + ')()'); }, String(calm));
+  await shot('p2_cave_inceput');
+  await ev(() => { const P = __game.P, L = P.L, sun = L.orbs[0], a = P.heroes[0], b = P.heroes[1]; a.x = sun.x; a.y = sun.y; b.x = sun.x - 110; b.y = sun.y + 50; step(40); for (const ln of L.lanterns.slice(0, 3)) lanternLight(ln, 1); step(30); });
+  await shot('p2_cave_cristal_soare');
+  await ev(() => { const P = __game.P, L = P.L, A = L.gates[0], p = L.inputs.find(i => i.kind === 'pedestal' && i.gate === 0), a = P.heroes[0], b = P.heroes[1]; a.x = p.x; a.y = p.y; step(10); a.x = p.x + 40; a.y = p.y + 30; b.x = A.x - A.w / 2 - 60; b.y = A.y; step(40); });
+  await shot('p2_cave_usa_a');
+  await ev(() => { const P = __game.P, L = P.L, ch = L.chimes, a = P.heroes[0], b = P.heroes[1]; L.gates[0].state = 'fixed'; if (ch) { a.x = ch.x - 60; a.y = ch.y + 250; b.x = ch.x + 80; b.y = ch.y + 280; step(20); for (const bl of ch.bells) chimeRing(ch, bl, 0); } step(40); });
+  await shot('p2_cave_cristale_cantatoare');
+  await ev(() => { const P = __game.P, L = P.L, B = L.gates[1], a = P.heroes[0], b = P.heroes[1], t = L.orbs.find(o => o.kind === 'turq'), u = L.orbs.find(o => o.kind === 'blue'); a.x = t.x; a.y = t.y; b.x = u.x; b.y = u.y; step(10);
+    const pt = L.inputs.find(i => i.kind === 'pedestal' && i.who === 0), pb = L.inputs.find(i => i.kind === 'pedestal' && i.who === 1); a.x = pt.x; a.y = pt.y; step(10); b.x = pb.x - 60; b.y = pb.y - 200; step(40); });
+  await shot('p2_cave_usa_b');
   await done();
 })();

@@ -599,3 +599,15 @@ Hotararea de proces: `balanseaza()` sta in `tests/common.js` si cheama `giveEgg`
 - **Inamicii desenati de copii (27 noiembrie 2026).** Proprietara a adus un desen al copiilor cu cinci personaje si a cerut ca ele sa fie inamici pe toate nivelurile, fara sa creasca numarul total. Fiecare al doilea inamic mic e unul dintre ei. Negrul din desen e violet inchis in imagine (regula 4).
 - **Toti inamicii mici sunt monstrii copiilor (28 noiembrie 2026).** Proprietara a cerut ca cei zece monstri desenati de copii sa ia locul robotilor, melcilor si celorlalti inamici mici. Micul George a ramas: e fiul lui George, parte din povestea luptei, nu un inamic oarecare.
 - **Cartonasul de inceput e un dialog al eroilor, cu vocile lor (28 noiembrie 2026).** Ceruta de proprietara: "sa vorbeasca amandoi in fiecare descriere, ca si cum ar explica copiilor ce trebuie sa faca". Eroii vorbesc aici in romana sau engleza (limba jocului), nu in limba lor: copiii trebuie sa inteleaga ce au de facut. Butoanele se spun in cuvinte ("butonul X", "cercul", "patratul").
+
+
+## Update 28 noiembrie 2026: T9, nivelul 10 (Peștera Ecoului)
+
+- **Harta aprobata, nivelul facut.** Proprietara a aprobat harta Krea a nivelului 10 si a cerut implementarea lui inainte de nivelul 11 (a carui harta asteapta credite Krea).
+- **Imaginile sunt decupate din harta aprobata.** Contul Krea nu mai avea credit pentru imagini noi. Lucrurile din harta (cristale, stalagmite, ciuperci, Cristalul-Soare, piedestalul) au fost decupate si puse in joc. Proprietara le-a vazut deja in harta.
+- **Monstrii copiilor sunt umbrele pesterii.** Specificatia cerea o umbra noua (un ghem violet cu ochi). Proprietara a cerut ca toti inamicii mici sa fie cei zece monstri ai copiilor, deci in pestera ei se poarta ca umbre (nu intra in lumina, lovesc doar in intuneric) si sunt putin transparenti.
+- **Cine tine Cristalul-Soare nu poate trece.** Daca cristalul ar fi deschis usa singur, un singur copil ar fi putut trece. Ca la placa din nivelul 7, piedestalul lui sta la 700 de trecere si merge doar cu cineva langa el. Cristalul-Soare sta departe de carare, ca sa trebuiasca dus.
+- **Usa B ramane deschisa cu ambele cristale puse.** Fiecare copil isi duce cristalul lui: e nevoie de amandoi, fara sa mai stea cineva pe loc.
+- **Un singur jucator tot duce Cristalul-Soare.** Altfel nivelul nu ar mai avea nicio sarcina pentru el; piedestalul nu ii mai cere sa stea langa el.
+- **Muzica `l1`.** `l9` din specificatie nu exista.
+- **Cartonasul de inceput are text, dar inca nu are vocile eroilor.** S-a inregistrat doar Killer in romana (17 unitati Krea); restul asteapta credite. Pana atunci cartonasul e citit de vocea sistemului, ca inainte de vocile eroilor. Liniile sunt in `tools/voci/intro.py` (capitolul `cave`, in `LATER`): fiecare capitol nou are fisierele lui (`intro-raw/<erou>_<limba>_cave.mp3`), ca sa nu se schimbe clipurile vechi.

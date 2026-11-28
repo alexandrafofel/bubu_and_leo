@@ -402,3 +402,21 @@ Retetele (`plates1`, `plates2`, apoi cele din T8 - T12) sunt in `MECH_RECIPES`, 
 - `raftBoard` (0.35), `raftBack` (140), `raftGrace` (1.5), `raftDrift` (0.05), `raftSolo` (1.1), `crankReach` (200): plutele si manivelele nivelului 9.
 - Atentie: o cheie scrisa de doua ori in acelasi obiect se calca fara eroare. `raftDrift` a fost o data de doua ori; verifica cu `grep`.
 - `CONFIG.lupta.levels` este 9; fiecare lista pe niveluri are al noualea numar.
+
+## Update 28 noiembrie 2026: nivelul 10 (T9)
+
+`CONFIG.lupta.levels` este 10. Fiecare lista pe niveluri din `CONFIG.lupta` are al zecelea numar.
+
+Chei noi in `CONFIG.mech`:
+
+| Cheie | Valoare | Ce face |
+|---|---|---|
+| `orbTake` | 60 | Un erou care trece atat de aproape de un cristal pe care il poate duce il ia. |
+| `orbPut` | 80 | Atat de aproape de piedestalul lui, il pune. |
+| `orbHand` | 90 | Cristalul-Soare deschide usa doar cat un erou sta atat de aproape de piedestal. |
+| `orbLight`, `orbLightPut` | 360, 500 | Lumina unui cristal purtat si a unuia pus (cele mici au mai putina). |
+| `lanternTime` | 25 | Secunde cat sta aprinsa o ciuperca-felinar (pe "Ușor" de `easy` x 1.125 ori mai mult, adica 45). |
+| `lanternLight` | 240 | Cat de departe lumineaza o ciuperca aprinsa. |
+| `shadeSpeed` | 90 | Viteza monstrilor-umbra din pestera. |
+| `chimeReach` | 190 | O putere atat de aproape de un cristal cantator il face sa cante. |
+

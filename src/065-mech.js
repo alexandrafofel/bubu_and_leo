@@ -25,7 +25,13 @@ const MECH_RECIPES = {
                                              { kind: 'target', who: 1, side: 'near', dy: -140, face: true }, { kind: 'target', who: 0, side: 'near', dy: 430, face: true }] },
   // Level 9 (T8): the raft. A hero rides, the other one turns the crank (a spin close to it) on his own bank. need = turns to cross.
   raft1: { rule: 'raft', need: 3, inputs: [{ kind: 'crank', who: -1, side: 'near', dy: -330 }, { kind: 'crank', who: -1, side: 'far', dy: -330 }] },
-  raft2: { rule: 'raft', need: 3, current: true, inputs: [{ kind: 'crank', who: -1, side: 'near', dy: -330 }, { kind: 'crank', who: -1, side: 'far', dy: -330 }] }
+  raft2: { rule: 'raft', need: 3, current: true, inputs: [{ kind: 'crank', who: -1, side: 'near', dy: -330 }, { kind: 'crank', who: -1, side: 'far', dy: -330 }] },
+  // Level 10 (T9): the crystals. orbs: the crystals to carry (who -1 = anyone, 0 = Boon's turquoise one, 1 = Killer's blue one).
+  // orb1: the Sun Crystal on its pedestal opens the door only while a hero stands at it (hand): he cannot cross, the other one can.
+  //       The pedestal is on the path, plateGap from the crossing, like the first plate of level 7; a plate on the far bank holds it for the one left behind.
+  // orb2: each hero carries his own small crystal to his own pedestal. Once both are on, the door stays open.
+  orb1: { rule: 'any', stay: 1.5, orbs: [-1], inputs: [{ kind: 'pedestal', who: -1, side: 'near', along: true, hand: true }, { kind: 'plate', who: -1, side: 'far', along: true }] },
+  orb2: { rule: 'all', stay: 5, orbs: [0, 1], inputs: [{ kind: 'pedestal', who: 0, side: 'near', dy: -300, face: true }, { kind: 'pedestal', who: 1, side: 'near', dy: 300, face: true }] }
 };
 const MECH_INPUT_R = { plate: 60, target: 46, crank: 50, pedestal: 50, cage: 70, test: 40 };
 
@@ -51,7 +57,7 @@ function placeMechInputs(L, r, mark) {
   for (let gi = 0; gi < L.gates.length; gi++) {
     const g = L.gates[gi], R = MECH_RECIPES[g.mech];
     if (!R) { console.error('T7: no recipe called ' + g.mech); return false; }
-    g.rule = R.rule; g.stay = R.stay || 0; g.window = R.window || 0; g.need = R.need || 0; g.current = !!R.current;
+    g.rule = R.rule; g.stay = R.stay || 0; g.window = R.window || 0; g.need = R.need || 0; g.current = !!R.current; g.orbs = R.orbs || null;
     const next = L.gates[gi + 1], prev = L.gates[gi - 1];
     for (const d of R.inputs) {
       const rad = MECH_INPUT_R[d.kind] || 50;
@@ -82,7 +88,7 @@ function placeMechInputs(L, r, mark) {
       }
       if (!spot) return false;
       const inp = { id: L.inputs.length, gate: gi, kind: d.kind, x: spot.x, y: spot.y, r: rad, who: d.who, side: d.side,
-        on: false, raw: false, was: false, onT: 0, lastT: -99, n: 0, need: 1 };
+        on: false, raw: false, was: false, onT: 0, lastT: -99, n: 0, need: 1, hand: !!d.hand, orb: null };
       L.inputs.push(inp); g.inputs.push(inp.id);
       mark(spot.x, spot.y, rad + 30, 3);           // no trees, no eggs on an input
     }
@@ -90,6 +96,39 @@ function placeMechInputs(L, r, mark) {
   return true;
 }
 
+/* T9: the crystals of the gates that have them (recipe.orbs). The Sun Crystal (who -1) lies far before the first wall, off the path,
+   further from the wall than its pedestal; the two small ones lie in the middle third, one in the upper half and one in the lower half.
+   Returns false when one finds no place: genLevel then tries the next seed. */
+function placeOrbs(L, r, mark) {
+  L.orbs = [];
+  const ok = (x, y) => {
+    if (x < 120 || x > L.W - 120 || y < L.top + 120 || y > L.H - 120) return false;
+    const i = L.ci(x, y); if (!L.reach[i] || L.grid[i] !== 0 || (L.flag[i] & 32)) return false;
+    for (const s of L.solids) if (dist(x, y, s.x, s.y) < s.r + 70) return false;
+    for (const p of L.inputs) if (dist(x, y, p.x, p.y) < 260) return false;
+    for (const o of L.orbs) if (dist(x, y, o.x, o.y) < 500) return false;
+    return dist(x, y, L.spawn.x, L.spawn.y) > 300 && dist(x, y, L.nest.x, L.nest.y) > 300;
+  };
+  for (let gi = 0; gi < L.gates.length; gi++) {
+    const g = L.gates[gi]; if (!g.orbs) continue;
+    const prev = L.gates[gi - 1], x0 = prev ? bandRight(prev, g.y) + 200 : 260;
+    for (const who of g.orbs) {
+      let spot = null;
+      for (let t = 0; t < 600 && !spot; t++) {
+        const x = lerp(x0, bandLeft(g, g.y) - 250, r()), y = who < 0 ? lerp(L.top + 160, L.H - 160, r()) : who === 0 ? lerp(L.top + 160, g.y - 200, r()) : lerp(g.y + 200, L.H - 160, r());
+        if (bandSide(L, x, y) !== gi || !ok(x, y)) continue;
+        if (who < 0 && L.pathDist(x, y) < 300) continue;        // the Sun Crystal waits in a corner of its own, not on the way
+        spot = { x, y };
+      }
+      if (!spot) return false;
+      const kind = who < 0 ? 'sun' : who === 0 ? 'turq' : 'blue';
+      L.orbs.push({ id: L.orbs.length, gate: gi, who, kind, x: spot.x, y: spot.y, hx: spot.x, hy: spot.y, carrier: null, put: null, wobT: 0, noT: 0 });
+      mark(spot.x, spot.y, 90, 3);
+    }
+  }
+  for (const g of L.gates) g.hasOrb = !!g.orbs;
+  return true;
+}
 /* startPlay: every gate is closed. The cells of the crossing get the code of the band back (2 or 3). */
 function closeGates(L) {
   for (const g of L.gates || []) {
@@ -97,7 +136,11 @@ function closeGates(L) {
     for (const i of g.cells) L.grid[i] = g.code;
   }
   for (const p of L.inputs || []) { p.on = p.raw = p.was = p.realWas = false; p.onT = 0; p.lastT = -99; p.n = 0; p.sink = 0; p.turnAnim = 0; p.ang = 0; }
-  for (const h of P.heroes || []) h.riding = null;
+  for (const h of P.heroes || []) { h.riding = null; h.orb = null; }
+  for (const o of L.orbs || []) Object.assign(o, { x: o.hx, y: o.hy, carrier: null, put: null, wobT: 0, noT: 0 });     // T9: every crystal back in its place
+  for (const p of L.inputs || []) p.orb = null;
+  for (const ln of L.lanterns || []) { ln.lit = 0; ln.litT = 0; }
+  if (L.chimes) { L.chimes.done = false; for (const b of L.chimes.bells) { b.sung = false; b.flash = 0; } for (const st of L.stars) if (st.kind === 'chime') st.hidden = true; }
   L.rafts = (L.gates || []).filter(g => g.kind === 'water').map(g => ({ g, u: 0, tu: 0, riders: [], emptyT: 0, lastTurn: -99, soloT: 0, board: [0, 0], dis: [0, 0], x: 0, y: g.y, wob: 0, moving: false }));
   for (const r of L.rafts) { r.g.raft = r; raftPlace(r); }
   // G10: on a restart everything starts from zero: the gates, the time without progress, the cage and its star
@@ -140,6 +183,7 @@ function heroCrossing(h) {
 function inputRaw(inp) {
   if (inp.kind === 'plate') return plateBy(inp) >= 0;
   if (inp.kind === 'target') return P.time < (inp.hitUntil || 0);          // a hit by the right hero keeps it on for a moment (targetHit)
+  if (inp.kind === 'pedestal') return !!inp.orb && (!inp.hand || soloK() >= 0 || pedestalBy(inp) >= 0);   // T9: a crystal on it (the Sun Crystal: and a hand on it)
   return !!inp.raw;
 }
 /* The hero who presses a plate (-1 = nobody). Only the one who is pressing gets the vibration (T7.2). */
@@ -150,6 +194,106 @@ function plateBy(inp) {
     if (dist(h.x, h.y, inp.x, inp.y) < 55) return h.k;
   }
   return -1;
+}
+
+/* T9: the hero who holds the Sun Crystal on its pedestal (-1 = nobody). Like a plate: the one who crosses cannot be the one who holds. */
+function pedestalBy(inp) {
+  for (const h of P.heroes) {
+    if (!isJoined(h.k) || h.down || h.carried || heroCrossing(h)) continue;
+    if (dist(h.x, h.y, inp.x, inp.y) < CONFIG.mech.orbHand) return h.k;
+  }
+  return -1;
+}
+
+/* ---------- the crystals of level 10 (T9, docs/25-niveluri-7-12.md, level 10) ----------
+   A hero who walks over a crystal he may carry picks it up; while he carries it he has no powers (07-play.js, updateHero).
+   Near a free pedestal of the same gate that is his (or anyone's) he puts it on. A hero who is hit drops it where he stands.
+   The wrong hero who walks over a small crystal only makes it shake. */
+function orbMine(o, h) { return o.who < 0 || o.who === h.k; }
+function updateOrbs(dt) {
+  const L = P.L; if (!L.orbs || !L.orbs.length) return;
+  const M = CONFIG.mech;
+  for (const o of L.orbs) {
+    o.wobT = Math.max(0, o.wobT - dt); o.noT = Math.max(0, o.noT - dt);
+    if (o.put) { o.x = o.put.x; o.y = o.put.y; continue; }
+    const h = o.carrier;
+    if (h) {
+      if (!isJoined(h.k) || h.down || h.carried || h.riding) {                 // hit (or gone): the crystal falls where he is
+        o.carrier = null; h.orb = null; o.x = h.x; o.y = h.y + 20; o.wobT = 0.6; Snd.play('plateOff'); continue;
+      }
+      o.x = h.x; o.y = h.y;
+      for (const p of L.inputs) {
+        if (p.kind !== 'pedestal' || p.gate !== o.gate || p.orb || !(p.who < 0 || p.who === o.who) || dist(h.x, h.y, p.x, p.y) > M.orbPut) continue;
+        o.put = p; p.orb = o; o.carrier = null; h.orb = null; o.x = p.x; o.y = p.y;
+        mechClick(p.x, p.y); bigHit(); Snd.play('cage'); say(h.k, 'nestOpen'); burst(p.x, p.y - 70, 16, { speed: 200, life: 0.8, cols: o.kind === 'sun' ? ['#FFE88A', '#FFF6D0'] : o.kind === 'turq' ? ['#7AF0C8', '#E0FFF4'] : ['#7AB8FF', '#E0F0FF'] });
+        for (let k = 0; k < 2; k++) if (isJoined(k)) Input.rumble(k, 0.3, 0.5, 160);
+        break;
+      }
+      continue;
+    }
+    for (const q of P.heroes) {
+      if (!isJoined(q.k) || q.down || q.carried || q.riding || q.orb || dist(q.x, q.y, o.x, o.y) > M.orbTake) continue;
+      if (!orbMine(o, q)) { if (o.noT <= 0) { o.noT = 1.5; o.wobT = 0.5; Snd.play('click'); } continue; }
+      o.carrier = q; q.orb = o; Snd.play('plate', 0, q.k); Input.rumble(q.k, 0, 0.4, 90); burst(o.x, o.y - 40, 8, { speed: 120, life: 0.5 });
+      break;
+    }
+  }
+}
+/* T9: the light of the cave, for the monsters that are shadows here (they never step into light and hit only a hero in the dark).
+   Only what really gives light counts, not the faint glow around a hero. Built once a frame (updateMechs). */
+const _dark = [];
+function darkLights() {
+  const L = P.L, M = CONFIG.mech; _dark.length = 0;
+  if (!L.def.dark) return _dark;
+  for (const o of L.orbs || []) _dark.push({ x: o.x, y: o.y - 40, r: o.put ? (o.kind === 'sun' ? M.orbLightPut : M.orbLightPut * 0.6) : (o.kind === 'sun' ? M.orbLight : M.orbLight * 0.55) });
+  for (const ln of L.lanterns) if (ln.lit > 0.3) _dark.push({ x: ln.x, y: ln.y - 30, r: M.lanternLight });
+  _dark.push({ x: L.nest.x, y: L.nest.y, r: 300 });
+  if (L.chimes) for (const b of L.chimes.bells) if (b.sung) _dark.push({ x: b.x, y: b.y + 40, r: 170 });
+  for (const f of P.flock) if (f.state === 'fly') _dark.push({ x: f.x, y: f.y, r: 70 });
+  return _dark;
+}
+function inLight(x, y) { for (const q of _dark) if ((x - q.x) * (x - q.x) + (y - q.y) * (y - q.y) < q.r * q.r) return true; return false; }
+/* T9: the mushroom lanterns of the cave light up when a power hits them (a spin close, or a thrown thing), and go out after a while. */
+function lanternSwing(h, id) {
+  const L = P.L; if (!L.def.dark || !isJoined(h.k)) return;
+  for (const ln of L.lanterns) if (ln.sweep !== h.k + ':' + id && dist(h.x, h.y, ln.x, ln.y) < abil(h.k, 'spin').radius + 60) { ln.sweep = h.k + ':' + id; lanternLight(ln, h.k); }
+}
+function lanternLight(ln, k) {
+  const was = ln.litT > 0; ln.litT = CONFIG.mech.lanternTime * (mechEasy() ? CONFIG.mech.easy * 1.125 : 1);      // "Ușor": 45 s instead of 25
+  if (!was) { Snd.play('lantern', 0, k); burst(ln.x, ln.y - 40, 10, { speed: 110, life: 0.8, cols: ['#FFE9B0', '#D8C8FF', '#7AF0C8'] }); if (ln.lit <= 0) ln.lit = 0.01; }
+}
+function updateLanterns(dt) {
+  const L = P.L; if (!L.def.dark) return;
+  for (const ln of L.lanterns) {
+    if (!(ln.litT > 0)) for (const f of P.flock) if (f.state === 'fly' && isJoined(f.owner) && dist(f.x, f.y, ln.x, ln.y - 30) < 60) { lanternLight(ln, f.owner); break; }
+    ln.litT = Math.max(0, (ln.litT || 0) - dt);
+    ln.lit = ln.litT > 0 ? Math.min(1, ln.lit + dt * 1.5) : Math.max(0, ln.lit - dt * 0.8);
+  }
+}
+/* T9: the singing crystals of the cave (the toy of the level). Each hit sings its note (do, re, mi, sol, la); when all five
+   have sung, the star shows above them. */
+const CHIME_NOTE = [0, 1, 2, 4, 5];
+function chimeSwing(h, id) {
+  const ch = P.L.chimes; if (!ch || !isJoined(h.k)) return;
+  for (const b of ch.bells) if (b.sweep !== h.k + ':' + id && dist(h.x, h.y, b.x, b.y + 30) < CONFIG.mech.chimeReach) { b.sweep = h.k + ':' + id; chimeRing(ch, b, h.k); }
+}
+function chimeRing(ch, b, k) {
+  b.flash = 1; Snd.play('bridge', CHIME_NOTE[b.n], k); if (k >= 0) Input.rumble(k, 0, 0.3, 60);
+  if (!b.sung) { b.sung = true; burst(b.x, b.y - 30, 8, { speed: 120, life: 0.7, cols: [CHIME_COLS[b.n], '#FFFFFF'] }); }
+  if (!ch.done && ch.bells.every(q => q.sung)) {
+    ch.done = true;
+    const s = P.L.stars.find(x => x.kind === 'chime' && !x.got);
+    if (s) { s.hidden = false; s.sx = ch.x; s.sy = ch.y; s.x = ch.x; s.y = ch.y; s.tx = ch.x; s.ty = ch.y + 190; s.pop = 0.001; }
+    for (let j = 0; j < 2; j++) if (isJoined(j)) Input.rumble(j, 0.3, 0.5, 200);
+  }
+}
+const CHIME_COLS = ['#7AF0C8', '#7AB8FF', '#D89AFF', '#FF8AD8', '#FFD84A'];
+function updateChimes(dt) {
+  const ch = P.L.chimes; if (!ch) return;
+  for (const b of ch.bells) {
+    b.flash = Math.max(0, b.flash - dt * 1.6);
+    for (const f of P.flock) if (f.state === 'fly' && f.chime !== b && isJoined(f.owner) && dist(f.x, f.y, b.x, b.y + 20) < 60) { f.chime = b; chimeRing(ch, b, f.owner); }
+  }
 }
 
 /* ---------- the targets of level 8 (T8, docs/25-niveluri-7-12.md, 3.4) ----------
@@ -263,7 +407,11 @@ function bandSide(L, x, y) { let n = 0; for (const g of L.gates || []) if (x > b
 function soloK() { const a = isJoined(0), b = isJoined(1); return a && !b ? 0 : b && !a ? 1 : -1; }
 /* G6: with one player, the inputs of the hero nobody plays are always pressed. An input for anyone (who -1) counts too:
    alone, nobody could stand on it and cross at the same time. */
-function inputVirtual(inp, solo) { return solo >= 0 && (inp.who === -1 || inp.who === 1 - solo); }
+function inputVirtual(inp, solo) {
+  if (solo < 0) return false;
+  if (inp.who === -1 && P.L.gates[inp.gate] && P.L.gates[inp.gate].hasOrb) return false;      // T9: alone, the Sun Crystal is still carried; its pedestal then needs no hand
+  return inp.who === -1 || inp.who === 1 - solo;
+}
 function mechDuel() { return !!(P.duel && !P.duel.over); }
 function heroPast(h, g) { return h.x > bandRight(g, h.y) + 60; }
 /* G8: the gate the players are stuck at: closed, and no progress for CONFIG.mech.hintAfter seconds. */
@@ -273,7 +421,7 @@ function frontGate(L) { for (const g of L.gates || []) if (g.state !== 'fixed') 
 
 /* Every frame, after the heroes and the thrown things (updatePlay). docs/25, 3.2 and 3.6. */
 function updateMechs(dt) {
-  updateCage(dt); updateToy(dt); updateTargets(dt); updateRafts(dt);
+  updateCage(dt); updateToy(dt); updateTargets(dt); updateRafts(dt); updateOrbs(dt); updateLanterns(dt); updateChimes(dt); darkLights();
   const L = P.L; if (!L.gates || !L.gates.length) return;
   const M = CONFIG.mech, easy = mechEasy(), ef = easy ? M.easy : 1, solo = soloK();
   for (const inp of L.inputs) {
@@ -350,7 +498,7 @@ function mechSteps(g) {
   if (!g || g.state === 'fixed') return out;
   const ins = g.inputs.map(id => L.inputs[id]), solo = soloK();
   const far = h => h.x > bandX(g, h.y);
-  const actOf = p => p.kind === 'target' ? 'throw' : p.kind === 'crank' ? 'spin' : p.kind === 'pedestal' ? 'carry' : p.kind === 'slot' ? 'push' : 'stand';
+  const actOf = p => p.kind === 'target' ? 'throw' : p.kind === 'crank' ? 'spin' : p.kind === 'pedestal' ? (p.orb ? 'stand' : 'carry') : p.kind === 'slot' ? 'push' : 'stand';
   // a target: stand a little way from it, where there is room (the nearest free place of a few), and aim at it
   const spot = p => {
     for (const [dx, dy] of [[-130, 0], [-100, -70], [-100, 70], [-70, 0], [-70, -90], [-70, 90], [0, 0]]) {
@@ -382,6 +530,29 @@ function mechSteps(g) {
     if (!rider) { const nh = hs.filter(h => !far(h)); if (nh.length) rider = nh.reduce((a, b) => dist(a.x, a.y, dock.x, dock.y) <= dist(b.x, b.y, dock.x, dock.y) ? a : b); }
     for (const h of hs) out[h.k] = h === rider ? (h.riding ? hold : dock) : (crankAt(h) || cross(h));
     return out;
+  }
+  if (g.hasOrb && !open) {                 // T9: first the crystals. Whoever carries one goes to his pedestal; a crystal on the ground goes to
+    const gi = L.gates.indexOf(g), orbs = (L.orbs || []).filter(o => o.gate === gi && !o.put);      // the nearest hero who may carry it; the other walks by the carrier
+    if (orbs.length) {
+      const taken = new Set();
+      for (const h of hs) if (h.orb && h.orb.gate === gi) {
+        const p = ins.find(q => q.kind === 'pedestal' && !q.orb && (q.who < 0 || q.who === h.orb.who));
+        if (p) out[h.k] = { x: p.x, y: p.y, act: 'carry', inp: p.id }; taken.add(h.orb);
+      }
+      for (const o of orbs) {
+        if (o.carrier || taken.has(o)) continue;
+        const free = hs.filter(h => !out[h.k] && !h.orb && orbMine(o, h) && !far(h));
+        if (!free.length) continue;
+        const h = free.reduce((a, b) => dist(a.x, a.y, o.x, o.y) <= dist(b.x, b.y, o.x, o.y) ? a : b);
+        out[h.k] = { x: o.x, y: o.y, act: 'carry' }; taken.add(o);
+      }
+      const carrier = hs.find(h => h.orb && h.orb.gate === gi);
+      for (const h of hs) if (!out[h.k]) {
+        const p = ins.find(q => q.kind === 'pedestal' && q.orb && q.who === h.k);
+        out[h.k] = p ? { x: p.x, y: p.y, act: 'stand', inp: p.id } : carrier && carrier !== h ? { x: carrier.x - 90 * (carrier.face || 1), y: carrier.y + 30, act: 'stand' } : cross(h);
+      }
+      return out;
+    }
   }
   if (hs.length === 1) {                   // G6: alone, his own input (if he has one), then over
     const h = hs[0], p = open ? null : pick(h);

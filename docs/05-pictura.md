@@ -326,3 +326,9 @@ Planul din fata (`paintFront`) isi ia culoarea din lumina nivelului (`levelAmbie
 - `drawRaft` (frunza de nufar cu margini ridicate, sageata spre malul urmator, un sector albastru care arata cat din drum a facut), `drawCrank` (manivela de lemn cu franghie spre pluta), `drawLilyPath` (nuferii care apar cand apa se face drum), `drawToy` pentru nuferii-trambulina.
 - Nivelul 8: tinte turcoaz si albastre (`drawTarget`), usa glisanta (`drawDoor`), benzi rulante cu sageti in miscare (`drawBelts`).
 - Nivelul 8 are imagini Krea (`works_*`, `PALS_ART.works`): piese de masini marite, facute la fel (o foaie cu sase obiecte, decupate). Zidul de tabla ramane pictat pe canvas (`PALS.works.wall`).
+
+## Update 28 noiembrie 2026: imaginile pesterii (nivelul 10)
+
+- Imaginile nivelului 10 (`cave_*`, `PALS_ART.cave`) sunt decupate din harta aprobata `art/krea-ref/nivel10-harta.jpg`, nu generate din nou: contul Krea nu mai avea credit. Decuparea s-a facut cu GrabCut (OpenCV) pe un dreptunghi in jurul fiecarui lucru; piedestalul era gri si a fost recolorat in violet.
+- Pestera e intunecata: harta de lumina (`drawLightMap`) are ambianta `#3A2E6A`. Se vad bine doar locurile luminate (cristalele, ciupercile aprinse, cuibul). In jurul eroilor lumina e mai mare decat pe alte niveluri (190 in loc de 150), ca un copil sa isi vada mereu eroul.
+- Monstrii sunt putin transparenti in pestera (umbre), si mai transparenti si mai mici la marginea luminii.
