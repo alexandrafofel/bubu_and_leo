@@ -51,10 +51,20 @@ def choose(dur, gaps, texts):
 
 os.makedirs('intro-clips/ro', exist_ok=True); os.makedirs('intro-clips/en', exist_ok=True); rep = {}
 for lang in ('ro', 'en'):
-    for who, files in (('k', ['k_' + lang]), ('b', ['b_%s1' % lang, 'b_%s2' % lang])):
-        L = I.lines(lang, who); per = -(-len(L) // len(files))
+    batches = [(who, files, I.lines(lang, who, False)) for who, files in (('k', ['k_' + lang]), ('b', ['b_%s1' % lang, 'b_%s2' % lang]))]
+    for key in I.LATER:                                  # chapters recorded later: one file per hero (intro-raw/<hero>_<lang>_<key>.mp3)
+        for who in ('k', 'b'):
+            Lk = I.lines(lang, who, key)
+            if Lk and os.path.exists('intro-raw/%s_%s_%s.mp3' % (who, lang, key)): batches.append((who, ['%s_%s_%s' % (who, lang, key)], Lk))
+    for who, files, L in batches:
+        per = -(-len(L) // len(files))
         for fi, f in enumerate(files):
             part = L[fi * per:(fi + 1) * per]; path = 'intro-raw/%s.mp3' % f
+            if len(part) == 1:                           # one line: the whole file, without the silence around it
+                dur, gaps = probe(path); s0 = gaps[0][1] if gaps and gaps[0][0] <= 0.15 else 0.0; e0 = gaps[-1][0] if gaps and gaps[-1][1] >= dur - 0.05 else dur
+                key, i, t = part[0]; out = 'intro-clips/%s/%s_%d.mp3' % (lang, key, i)
+                subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', path, '-ss', '%.3f' % max(0, s0 - 0.06), '-to', '%.3f' % min(dur, e0 + 0.12), '-ac', '1', '-ar', '24000', '-b:a', '40k', out], check=True)
+                rep[out] = [round(s0, 2), round(e0, 2), t]; continue
             dur, gaps = probe(path); segs, a = choose(dur, gaps, [t for _, _, t in part])
             for (key, i, t), (s, e) in zip(part, segs):
                 s = max(0, s - 0.06); e = min(dur, e + 0.12); out = 'intro-clips/%s/%s_%d.mp3' % (lang, key, i)

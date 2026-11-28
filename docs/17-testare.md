@@ -739,3 +739,14 @@ Ce au gasit botii in nivelul 9 (nu in joc, in teste):
 Un test nou cu o lovitura de tinta foloseste `targetHit(inp, inp.who)`, nu `inp.raw` (`raw` nu are efect la tinte). O lovitura de manivela: `crankSwing(h, id)` cu un `id` nou.
 
 - `tests/intro-voci.js` (28 noiembrie 2026): fiecare capitol are dialog in romana si engleza, cu un clip pe replica si acelasi erou; amandoi vorbesc; pe cartonas replicile se spun pe rand, fiecare in difuzorul eroului ei; ✕ le opreste. E un test de sunet: se ruleaza singur.
+
+## Update 28 noiembrie 2026: T9, nivelul 10
+
+| Test | Ce face | Rezultat |
+|---|---|---|
+| `mecanisme.js`, partea T9 | Nivelul 10: retetele si cele trei cristale, usile inchise la inceput, luatul Cristalului-Soare si puterile oprite, cristalul scapat la lovitura, cristalul prietenului, usa A doar cu mana pe piedestal, cel care tine nu trece singur, unul tine si celalalt trece, usa B cu unul si cu doua cristale, un singur jucator (G6), G3, G7, cristalele inapoi la reincepere, ciuperca aprinsa si stinsa, umbrele si lumina, cristalele cantatoare si steaua. | trece |
+| `nivele-bot-mers.js` | Nivelul 10, singur si in doi (Ușor/Normal, Normal/Normal). `CAPITOL=9` porneste doar nivelul 10. | trece: singur 79 s, in doi 127 s si 125 s, cel mai lung blocaj 10 s |
+| `capturi-ecran.js` | `p2_cave_*` (inceput, Cristalul-Soare cu ciuperci aprinse, usa A, cristalele cantatoare, usa B). | privite |
+| `intro-voci.js` | Numara capitolele din joc (acum 11). Un capitol fara voci inregistrate inca (`cave`) e scris ca NOTA si cartonasul lui e citit de vocea sistemului. | trece |
+
+Un test care pune o umbra langa un erou trebuie sa o puna pe o celula libera, de aceeasi parte a zidurilor (altfel ramane prinsa in zid).

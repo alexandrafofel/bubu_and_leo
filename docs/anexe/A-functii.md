@@ -4,7 +4,7 @@
 
 Fiecare functie, functie sageata si metoda din cod, in ordinea din fisier. Coloana "Comentariul din cod" este textul scris chiar langa functie. Explicatiile pe larg sunt in capitolele din docs/.
 
-Total: 733 intrari.
+Total: 753 intrari.
 
 ## 01-config.js
 
@@ -18,11 +18,11 @@ Nicio functie.
 | 12 | `applyGameConfig()` | functie | Puts the chosen game's own heroes, villain and boss values into CONFIG. |
 | 15 | `TG(id, k, ...a)` | functie | A text of one of the two games, whichever game is being played (for the screen where the game is chosen). |
 | 27 | `playerOf(k)` | functie sageata | which player (0 or 1) plays hero k |
-| 248 | `T(k, a, b)` | functie | T('key') gives the text in the chosen language. {0} and {1} are filled in from the extra arguments. In the second game a text with the key 'L:key' takes the place of 'key' (its own title, its own words for crystals...). |
-| 256 | `lvlName(def)` | functie sageata |  |
-| 258 | `lvlTalk(def)` | functie sageata | {0} = how many goals the boss needs |
-| 259 | `eggWord(n)` | functie sageata |  |
-| 261 | `keyName(code)` | functie | Readable name of a keyboard key, for the "choose the keys" screen. |
+| 254 | `T(k, a, b)` | functie | T('key') gives the text in the chosen language. {0} and {1} are filled in from the extra arguments. In the second game a text with the key 'L:key' takes the place of 'key' (its own title, its own words for crystals...). |
+| 262 | `lvlName(def)` | functie sageata |  |
+| 264 | `lvlTalk(def)` | functie sageata | {0} = how many goals the boss needs |
+| 265 | `eggWord(n)` | functie sageata |  |
+| 267 | `keyName(code)` | functie | Readable name of a keyboard key, for the "choose the keys" screen. |
 
 ## 02-core.js
 
@@ -324,169 +324,189 @@ Nicio functie.
 | 379 | `paintRobotBody(c, b, t)` | functie | One of George's robots: asleep (a slow light), awake (!), chasing, dizzy. Same states as the beetle of the first game. |
 | 397 | `drawRobot(c, b, t)` | functie |  |
 | 431 | `drawKidEnemy(c, b, t)` | functie | An enemy drawn by the children (CONFIG.kids, art/krea/kid_*): the picture, a shadow, a little sleep or a "!" like the robots. Without the picture (art off or missing) it is drawn as a robot. |
-| 450 | `drawMiniGeorge(c, b, t)` | functie | Little George (T15): George, small, in other colors (green and blue instead of pink and brown). He follows the nearest hero and never hits. Painted once per walk frame into a sprite (the colors come from a hue filter, applied only then), so a frame costs one drawImage. |
-| 472 | `drawSnail(c, x, y, t, o)` | functie | A sticky snail that crawls down its lane and leaves a shiny trail. o.state 'stun' = it hides in its shell. |
-| 504 | `drawBird(c, x, y, o)` | functie | A big jungle bird. It flies high: only its shadow touches the ground. o.grab = it carries a hero. o.spy = the small one that brings news to George. |
-| 529 | `gemPath(c, r)` | functie | A rainbow crystal: a cut gem in one of the seven colors, with a soft glow. |
-| 532 | `drawCrystal(c, x, y, r, t, seed, z, hue)` | functie |  |
-| 553 | `drawSecretStar(c, x, y, r, t, z)` | functie | The secret star hidden behind the door: big, golden, with a ring in all the rainbow colors. |
-| 566 | `drawPlate(c, p, t)` | functie | The stone plate (T7.2, 3.4): a painted print on a stone, sunk when a hero stands on it, a ring of light rising from it. who: -1 anyone (both prints cut in half), 0 Boon's green claw, 1 Killer's blue ice print. |
-| 579 | `drawCage(c, cg, t)` | functie | The star cage (T7.2, 3.4): shut with the star inside, open when both heroes hit it. One hero alone only shakes it, and above it the two faces show up: the one who has not hit yet blinks. |
-| 598 | `drawBridge(c, g, t)` | functie | The bridge of light of a chasm (T7.4): seven planks, one for every color of the rainbow. They appear one after the other from the bank of the plate that was pressed, and go out the same way (g.vis comes from mechMove). |
-| 612 | `drawToy(c, toy)` | functie | The seesaw of level 7 (T7.4): the Krea picture, rocking around its log. |
-| 642 | `drawLilyPath(c, g, t)` | functie | The stepping lilies that grow over a water crossing when it opens (a gate that opens by itself or for a hero who waits for help). |
-| 655 | `drawCrank(c, p, g, t)` | functie | The crank: a wooden post with a wheel and a handle, and a rope that runs to the raft. It turns a third of a circle for each turn. |
-| 673 | `drawRaft(c, r, t)` | functie | The raft: a giant lily leaf with a raised rim and a pink flower. It bobs a little on the water, and more when it moves. |
-| 688 | `drawDoor(c, g, t)` | functie | The sliding door of a tin wall (T8): a panel with chevrons that goes up when the gate opens. Behind it the floor of the crossing. |
-| 703 | `drawTarget(c, inp, g, t)` | functie | A target (T8): a round board on a stake, turquoise for Boon, blue for Killer. It flashes when it is hit and shakes when the wrong hero hits it. In a sequence a lamp above it tells whose turn it is. |
-| 723 | `drawBelts(c, t)` | functie | The arrows that run on a conveyor belt (T8). |
-| 735 | `drawMechs(c, t)` | functie |  |
-| 747 | `drawRocket(c, x, y, t, s)` | functie | The helper of the second game: a little rocket. Whoever touches it makes both heroes fast. |
-| 761 | `drawRockProj(c, x, y, rot, r)` | functie | Things thrown in the second game: a glowing rock (George) and a spear (his soldiers). |
-| 766 | `drawSpear(c, x, y, ang, s)` | functie |  |
-| 774 | `drawSoldier(c, so, t)` | functie | One of George's soldiers: a small lizard with a helmet and a spear. They stand around the arena. throwT > 0 = it just threw. |
-| 801 | `drawGlove(c, x, y, r, sd, t)` | functie | One goalkeeper glove: red, white palm, a blue star in the palm. sd = which side it points to. |
-| 814 | `drawBone(c, x, y, r, spin)` | functie | Boon's boomerang bone: two round ends and a shaft, cream amber, with a small crack. |
-| 827 | `drawThrown(c, x, y, r, spin, look)` | functie | What a thrown thing looks like: Killer's and Leo's ball, or Boon's bone. |
+| 451 | `drawMiniGeorge(c, b, t)` | functie | Little George (T15): George, small, in other colors (green and blue instead of pink and brown). He follows the nearest hero and never hits. Painted once per walk frame into a sprite (the colors come from a hue filter, applied only then), so a frame costs one drawImage. |
+| 473 | `drawSnail(c, x, y, t, o)` | functie | A sticky snail that crawls down its lane and leaves a shiny trail. o.state 'stun' = it hides in its shell. |
+| 505 | `drawBird(c, x, y, o)` | functie | A big jungle bird. It flies high: only its shadow touches the ground. o.grab = it carries a hero. o.spy = the small one that brings news to George. |
+| 530 | `gemPath(c, r)` | functie | A rainbow crystal: a cut gem in one of the seven colors, with a soft glow. |
+| 533 | `drawCrystal(c, x, y, r, t, seed, z, hue)` | functie |  |
+| 554 | `drawSecretStar(c, x, y, r, t, z)` | functie | The secret star hidden behind the door: big, golden, with a ring in all the rainbow colors. |
+| 567 | `drawPlate(c, p, t)` | functie | The stone plate (T7.2, 3.4): a painted print on a stone, sunk when a hero stands on it, a ring of light rising from it. who: -1 anyone (both prints cut in half), 0 Boon's green claw, 1 Killer's blue ice print. |
+| 580 | `drawCage(c, cg, t)` | functie | The star cage (T7.2, 3.4): shut with the star inside, open when both heroes hit it. One hero alone only shakes it, and above it the two faces show up: the one who has not hit yet blinks. |
+| 599 | `drawBridge(c, g, t)` | functie | The bridge of light of a chasm (T7.4): seven planks, one for every color of the rainbow. They appear one after the other from the bank of the plate that was pressed, and go out the same way (g.vis comes from mechMove). |
+| 613 | `drawToy(c, toy)` | functie | The seesaw of level 7 (T7.4): the Krea picture, rocking around its log. |
+| 643 | `drawLilyPath(c, g, t)` | functie | The stepping lilies that grow over a water crossing when it opens (a gate that opens by itself or for a hero who waits for help). |
+| 656 | `drawCrank(c, p, g, t)` | functie | The crank: a wooden post with a wheel and a handle, and a rope that runs to the raft. It turns a third of a circle for each turn. |
+| 674 | `drawRaft(c, r, t)` | functie | The raft: a giant lily leaf with a raised rim and a pink flower. It bobs a little on the water, and more when it moves. |
+| 689 | `drawDoor(c, g, t)` | functie | The sliding door of a tin wall (T8): a panel with chevrons that goes up when the gate opens. Behind it the floor of the crossing. |
+| 704 | `drawTarget(c, inp, g, t)` | functie | A target (T8): a round board on a stake, turquoise for Boon, blue for Killer. It flashes when it is hit and shakes when the wrong hero hits it. In a sequence a lamp above it tells whose turn it is. |
+| 724 | `drawBelts(c, t)` | functie | The arrows that run on a conveyor belt (T8). |
+| 740 | `drawOrb(c, o, x, y, h, t)` | functie |  |
+| 745 | `drawOrbGround(c, o, t)` | functie |  |
+| 752 | `drawCarriedOrb(c, h, t)` | functie | The crystal a hero carries: above his head, held up. |
+| 753 | `drawPedestal(c, p, t)` | functie |  |
+| 766 | `drawShroomLantern(c, ln, t)` | functie |  |
+| 773 | `drawChimes(c, ch, t)` | functie |  |
+| 786 | `drawStoneDoor(c, g, t)` | functie | The stone door of the cave: violet slabs with the sign of the crystal that opens it. It sinks into the ground when the gate opens. |
+| 802 | `drawMechs(c, t)` | functie |  |
+| 818 | `drawRocket(c, x, y, t, s)` | functie | The helper of the second game: a little rocket. Whoever touches it makes both heroes fast. |
+| 832 | `drawRockProj(c, x, y, rot, r)` | functie | Things thrown in the second game: a glowing rock (George) and a spear (his soldiers). |
+| 837 | `drawSpear(c, x, y, ang, s)` | functie |  |
+| 845 | `drawSoldier(c, so, t)` | functie | One of George's soldiers: a small lizard with a helmet and a spear. They stand around the arena. throwT > 0 = it just threw. |
+| 872 | `drawGlove(c, x, y, r, sd, t)` | functie | One goalkeeper glove: red, white palm, a blue star in the palm. sd = which side it points to. |
+| 885 | `drawBone(c, x, y, r, spin)` | functie | Boon's boomerang bone: two round ends and a shaft, cream amber, with a small crack. |
+| 898 | `drawThrown(c, x, y, r, spin, look)` | functie | What a thrown thing looks like: Killer's and Leo's ball, or Boon's bone. |
 
 ## 06-level.js
 
 | Linia | Nume si parametri | Tip | Comentariul din cod |
 |---|---|---|---|
-| 69 | `paintWall(c, L, P, r)` | functie | The tin wall of level 8 (T8): riveted panels with seams, a lit top edge and a violet shadow on its right side. The sliding door is drawn every frame (drawDoor). |
-| 73 | `poly(k, off)` | functie sageata |  |
-| 136 | `palOf(def)` | functie | The palette of a level: PALS, with the calm Krea colors over it when the new look is on. |
-| 138 | `levelCount(id)` | functie sageata |  |
-| 139 | `levelDefs()` | functie sageata |  |
-| 140 | `levelDef(idx)` | functie sageata |  |
-| 145 | `skyTOf(idx)` | functie sageata | the sky goes from afternoon to dusk over the levels. In the second game it is always counted over 6 levels: Part Two has its own colors |
-| 152 | `chapters(id)` | functie | The chapters of a game, in order: every level and every big fight. This is what "Continue", the Chapters screen and the save count in. Game.levelIdx is the index of a chapter; L.idx is still the number of the level (0-based) inside it. first game: levels 1 - 6, then the fight with Ciori (7 chapters) second game: levels 1 - 6, George's Arena, then the levels of Part Two (7 chapters now, 14 when Part Two is made) The Throne Hall, the last fight of Part Two, is added after the Part Two levels when it exists (task T11). |
-| 164 | `chapterId(ch)` | functie sageata | A name for a chapter that does not change when chapters are added or moved: 'L0'... for the levels, 'boss' for the big fight. The save keeps the order of these names (sl.order), so the results find their chapter again (remapSave, 09-screens.js). |
-| 166 | `oldChapterOrder(n)` | functie | The order of the second game before 27 November 2026: six levels, the big fight, then the levels of Part Two. |
-| 168 | `chapterLabel(i, id)` | functie | how a chapter is named in "Continue: ...": "Level 3", or the name of the big fight |
-| 173 | `levelsBefore(i, id)` | functie sageata | how many levels (not fights) come before chapter i: used for "stars found / stars there are" |
-| 175 | `spline(pts, stepLen)` | functie | Catmull-Rom through points, resampled evenly |
-| 198 | `quotaOf(idx)` | functie |  |
-| 209 | `levelDurationOf(L)` | functie | How long a level lasts (seconds): the sun, the medal and the help in updatePlay read this, not CONFIG.levelDuration. |
-| 214 | `genLevel(idx, seed)` | functie |  |
-| 223 | `inW(cx, cy)` | functie sageata |  |
-| 224 | `ci(x, y)` | functie sageata |  |
-| 225 | `mark(x, y, rad, bits)` | functie sageata |  |
-| 229 | `region(k)` | functie sageata |  |
-| 230 | `dv(arr, k)` | functie sageata |  |
-| 231 | `starRegion(i)` | functie sageata |  |
-| 247 | `pathDist(x, y)` | functie sageata |  |
-| 252 | `setWater(cx, cy)` | functie sageata | ---- water ---------------------------------------------------------------- |
-| 274 | `crossing(by, list)` | functie sageata |  |
-| 306 | `pathFar(x, y, d)` | functie sageata |  |
-| 307 | `areaClear(x, y, rad)` | functie sageata |  |
-| 314 | `addSolid(x, y, rad, kind, extra)` | functie sageata |  |
-| 315 | `mudEllipse(x, y, rx, ry)` | functie sageata |  |
-| 325 | `beltStrip(x, y)` | functie sageata |  |
-| 452 | `spotFree(x, y, rad)` | functie sageata | ---- trees, rocks, haystacks ---------------------------------------------- |
-| 460 | `scatter(count, rmin, rmax, kind, gap)` | functie sageata |  |
-| 502 | `reachCells(x, y, r0, r1, bits)` | functie sageata |  |
-| 516 | `shuffle(a)` | functie sageata |  |
-| 520 | `addBeetle(x, y)` | functie sageata |  |
-| 556 | `place(gap)` | functie sageata |  |
-| 597 | `far(x, y, d)` | functie sageata |  |
-| 632 | `paintChasm(c, L, P, r)` | functie | The chasms of a level with bands (T7.4, docs/25-niveluri-7-12.md, level 7). Painted once into the picture of the level: deep blue at the bottom (P.chasm[0]), a lighter middle (P.chasm[1]), mist (P.chasm[2]) and far little lights, the salmon rock lip on both edges. The crossings are painted as chasm too: their bridge of light is drawn every frame (drawBridge). |
-| 635 | `band(g, k)` | functie sageata | the band as one smooth shape, k = how much of its width |
-| 657 | `edge(off)` | functie sageata |  |
-| 680 | `makeDecor(L, seed)` | functie |  |
-| 683 | `pickType()` | functie sageata |  |
-| 697 | `paintDecor(cc, type, v, seed)` | functie | One picture of a kind of decor, drawn once and cached. v = which of the 4 looks it has. |
-| 743 | `paintDecorL(cc, type, v, r, pick)` | functie | The decor of the second game (the jungle at night). Glowing things get a soft halo of their own color. |
-| 792 | `decorSprite(type, v)` | functie sageata |  |
-| 793 | `paintDecorStill(c, L)` | functie | all the decor that stays put goes into the level picture, once |
-| 806 | `paintTree(c, t, P, ox, oy)` | functie |  |
-| 833 | `paintCrystalRock(c, x, y, R, col, seed)` | functie | Second game: a rock with little crystals growing on it, a big glowing mushroom, a torch, a totem with a rainbow pinwheel. |
-| 838 | `paintShroom(c, x, y, R, seed)` | functie |  |
-| 847 | `paintTorch(c, x, y)` | functie |  |
-| 852 | `drawFlame(c, x, y, t, s, glow)` | functie | a torch flame that flickers (glow: 0 to 1). Not "lit": that is the painter in 02-core.js |
-| 861 | `paintTotem(c, x, y)` | functie | x,y = base center. The totem rises about 200 px; the pinwheel turns on top. |
-| 873 | `drawPinwheel(c, x, y, ang)` | functie | the rainbow pinwheel on top of a totem: it turns faster when the wind blows |
-| 879 | `paintRock(c, x, y, R, col, seed)` | functie |  |
-| 886 | `paintHay(c, x, y, R, seed)` | functie |  |
-| 898 | `paintMillTower(c, x, y)` | functie | x,y = base center. Tower rises 250 px. |
-| 900 | `body(inset, col, a)` | functie sageata |  |
-| 909 | `drawMillBlades(c, x, y, ang)` | functie |  |
-| 921 | `paintLantern(c, x, y)` | functie |  |
-| 927 | `cellBlobs(c, L, type, rad, col, alpha, seed, jit)` | functie |  |
-| 938 | `paintLevel(L)` | functie |  |
-| 944 | `typeAt(x, y)` | functie sageata |  |
-| 1085 | `room(grow, col, al)` | functie sageata | rounded cave room plus the short tunnel to the waterfall |
-| 1120 | `paintVines(c, x, y, w, len, seed, sway, P)` | functie | A bunch of hanging vines with leaves and a few glowing flowers. sway moves the lower ends (the bunch over the door is drawn every frame). |
-| 1132 | `paintDoor(c, x, y)` | functie | The door of the hideout: an arched wooden door with a rainbow knob. x = middle, y = the ground line. |
-| 1151 | `isDiorama(L)` | functie | ---------- The frame of the new levels (docs/24-sisteme-noi.md, S7.4 and S7.5) ---------- A level with look: 'diorama' (levels 7 - 12, or every level with CONFIG.look.preview) gets, once, at loading: - haze over its far part (the top of the picture): paler and bluer, like air between the eye and the far away; - the front plane (L.front): big dark blurred things at the edges of the screen; - the paper texture multiplied into the picture itself (L.paperBaked), when the light map is on: the light map then takes the place of the whole overlay (paper + night vignette). On the slow test machine every full-screen pass costs a few ms, and the light map is already one. Levels 1 - 6 stay as they are. |
-| 1152 | `levelAmbient(L)` | functie |  |
-| 1153 | `finishLook(L)` | functie |  |
-| 1177 | `paintWater(L, c)` | functie | The water of the new levels (T6.8). Once, at loading: - L.water.path: the water cells as one Path2D (a rectangle for every run of cells on a row, a little smaller than the cells, so the waves stop before the bank); every frame fills it twice with the wave pattern (drawWater); - the reflection: the bank above every column of water, upside down, faint and out of focus, painted into the picture. It is made at a quarter of the size (that is what makes it soft), faded with depth, cut with a mask of soft discs (the shore of the water is not square), then laid over the water with a low alpha; - L.water.spark: the places where it sparkles. |
-| 1214 | `frontSlots()` | functie | where the things can be: two tall corners at the top, the two sides, two places at the bottom |
-| 1222 | `paintFront(L)` | functie |  |
-| 1248 | `paintFrontThing(t, kind, at, x, y, w, h, r, base, base2)` | functie |  |
-| 1289 | `frontLeaf(t, x, y, len, ang, col)` | functie | a long pointed leaf from (x, y) in the direction ang, with a pale midrib |
-| 1295 | `finishPaint(c, w, h, skyT, r, night, calm)` | functie |  |
-| 1308 | `genBoss()` | functie | The boss arena: one screen, the tallest tree in the valley. |
-| 1350 | `genArena()` | functie | The last level of the second game: George's arena. A clearing with mountains behind it, torches of fire all around, soldiers with spears, and in the middle the stone throne on which George sits. |
-| 1387 | `slab(w, y0, h, col)` | functie sageata |  |
-| 1404 | `kidLook(was)` | functie |  |
-| 1410 | `isKidLook(l)` | functie sageata |  |
+| 76 | `paintWall(c, L, P, r)` | functie | The tin wall of level 8 (T8): riveted panels with seams, a lit top edge and a violet shadow on its right side. The sliding door is drawn every frame (drawDoor). |
+| 80 | `poly(k, off)` | functie sageata |  |
+| 158 | `palOf(def)` | functie | The palette of a level: PALS, with the calm Krea colors over it when the new look is on. |
+| 160 | `levelCount(id)` | functie sageata |  |
+| 161 | `levelDefs()` | functie sageata |  |
+| 162 | `levelDef(idx)` | functie sageata |  |
+| 167 | `skyTOf(idx)` | functie sageata | the sky goes from afternoon to dusk over the levels. In the second game it is always counted over 6 levels: Part Two has its own colors |
+| 174 | `chapters(id)` | functie | The chapters of a game, in order: every level and every big fight. This is what "Continue", the Chapters screen and the save count in. Game.levelIdx is the index of a chapter; L.idx is still the number of the level (0-based) inside it. first game: levels 1 - 6, then the fight with Ciori (7 chapters) second game: levels 1 - 6, George's Arena, then the levels of Part Two (7 chapters now, 14 when Part Two is made) The Throne Hall, the last fight of Part Two, is added after the Part Two levels when it exists (task T11). |
+| 186 | `chapterId(ch)` | functie sageata | A name for a chapter that does not change when chapters are added or moved: 'L0'... for the levels, 'boss' for the big fight. The save keeps the order of these names (sl.order), so the results find their chapter again (remapSave, 09-screens.js). |
+| 188 | `oldChapterOrder(n)` | functie | The order of the second game before 27 November 2026: six levels, the big fight, then the levels of Part Two. |
+| 190 | `chapterLabel(i, id)` | functie | how a chapter is named in "Continue: ...": "Level 3", or the name of the big fight |
+| 195 | `levelsBefore(i, id)` | functie sageata | how many levels (not fights) come before chapter i: used for "stars found / stars there are" |
+| 197 | `spline(pts, stepLen)` | functie | Catmull-Rom through points, resampled evenly |
+| 220 | `quotaOf(idx)` | functie |  |
+| 231 | `levelDurationOf(L)` | functie | How long a level lasts (seconds): the sun, the medal and the help in updatePlay read this, not CONFIG.levelDuration. |
+| 236 | `genLevel(idx, seed)` | functie |  |
+| 245 | `inW(cx, cy)` | functie sageata |  |
+| 246 | `ci(x, y)` | functie sageata |  |
+| 247 | `mark(x, y, rad, bits)` | functie sageata |  |
+| 251 | `region(k)` | functie sageata |  |
+| 252 | `dv(arr, k)` | functie sageata |  |
+| 253 | `starRegion(i)` | functie sageata |  |
+| 269 | `pathDist(x, y)` | functie sageata |  |
+| 274 | `setWater(cx, cy)` | functie sageata | ---- water ---------------------------------------------------------------- |
+| 296 | `crossing(by, list)` | functie sageata |  |
+| 328 | `pathFar(x, y, d)` | functie sageata |  |
+| 329 | `areaClear(x, y, rad)` | functie sageata |  |
+| 336 | `addSolid(x, y, rad, kind, extra)` | functie sageata |  |
+| 337 | `mudEllipse(x, y, rx, ry)` | functie sageata |  |
+| 347 | `beltStrip(x, y)` | functie sageata |  |
+| 487 | `spotFree(x, y, rad)` | functie sageata | ---- trees, rocks, haystacks ---------------------------------------------- |
+| 495 | `scatter(count, rmin, rmax, kind, gap)` | functie sageata |  |
+| 537 | `reachCells(x, y, r0, r1, bits)` | functie sageata |  |
+| 553 | `shuffle(a)` | functie sageata |  |
+| 557 | `addBeetle(x, y)` | functie sageata |  |
+| 593 | `place(gap)` | functie sageata |  |
+| 634 | `far(x, y, d)` | functie sageata |  |
+| 669 | `paintChasm(c, L, P, r)` | functie | The chasms of a level with bands (T7.4, docs/25-niveluri-7-12.md, level 7). Painted once into the picture of the level: deep blue at the bottom (P.chasm[0]), a lighter middle (P.chasm[1]), mist (P.chasm[2]) and far little lights, the salmon rock lip on both edges. The crossings are painted as chasm too: their bridge of light is drawn every frame (drawBridge). |
+| 672 | `band(g, k)` | functie sageata | the band as one smooth shape, k = how much of its width |
+| 694 | `edge(off)` | functie sageata |  |
+| 717 | `makeDecor(L, seed)` | functie |  |
+| 720 | `pickType()` | functie sageata |  |
+| 734 | `paintDecor(cc, type, v, seed)` | functie | One picture of a kind of decor, drawn once and cached. v = which of the 4 looks it has. |
+| 780 | `paintDecorL(cc, type, v, r, pick)` | functie | The decor of the second game (the jungle at night). Glowing things get a soft halo of their own color. |
+| 829 | `decorSprite(type, v)` | functie sageata |  |
+| 830 | `paintDecorStill(c, L)` | functie | all the decor that stays put goes into the level picture, once |
+| 843 | `paintTree(c, t, P, ox, oy)` | functie |  |
+| 870 | `paintCrystalRock(c, x, y, R, col, seed)` | functie | Second game: a rock with little crystals growing on it, a big glowing mushroom, a torch, a totem with a rainbow pinwheel. |
+| 875 | `paintShroom(c, x, y, R, seed)` | functie |  |
+| 884 | `paintTorch(c, x, y)` | functie |  |
+| 889 | `drawFlame(c, x, y, t, s, glow)` | functie | a torch flame that flickers (glow: 0 to 1). Not "lit": that is the painter in 02-core.js |
+| 898 | `paintTotem(c, x, y)` | functie | x,y = base center. The totem rises about 200 px; the pinwheel turns on top. |
+| 910 | `drawPinwheel(c, x, y, ang)` | functie | the rainbow pinwheel on top of a totem: it turns faster when the wind blows |
+| 916 | `paintRock(c, x, y, R, col, seed)` | functie |  |
+| 923 | `paintHay(c, x, y, R, seed)` | functie |  |
+| 935 | `paintMillTower(c, x, y)` | functie | x,y = base center. Tower rises 250 px. |
+| 937 | `body(inset, col, a)` | functie sageata |  |
+| 946 | `drawMillBlades(c, x, y, ang)` | functie |  |
+| 958 | `paintLantern(c, x, y)` | functie |  |
+| 964 | `cellBlobs(c, L, type, rad, col, alpha, seed, jit)` | functie |  |
+| 975 | `paintLevel(L)` | functie |  |
+| 981 | `typeAt(x, y)` | functie sageata |  |
+| 1122 | `room(grow, col, al)` | functie sageata | rounded cave room plus the short tunnel to the waterfall |
+| 1157 | `paintVines(c, x, y, w, len, seed, sway, P)` | functie | A bunch of hanging vines with leaves and a few glowing flowers. sway moves the lower ends (the bunch over the door is drawn every frame). |
+| 1169 | `paintDoor(c, x, y)` | functie | The door of the hideout: an arched wooden door with a rainbow knob. x = middle, y = the ground line. |
+| 1188 | `isDiorama(L)` | functie | ---------- The frame of the new levels (docs/24-sisteme-noi.md, S7.4 and S7.5) ---------- A level with look: 'diorama' (levels 7 - 12, or every level with CONFIG.look.preview) gets, once, at loading: - haze over its far part (the top of the picture): paler and bluer, like air between the eye and the far away; - the front plane (L.front): big dark blurred things at the edges of the screen; - the paper texture multiplied into the picture itself (L.paperBaked), when the light map is on: the light map then takes the place of the whole overlay (paper + night vignette). On the slow test machine every full-screen pass costs a few ms, and the light map is already one. Levels 1 - 6 stay as they are. |
+| 1189 | `levelAmbient(L)` | functie |  |
+| 1190 | `finishLook(L)` | functie |  |
+| 1214 | `paintWater(L, c)` | functie | The water of the new levels (T6.8). Once, at loading: - L.water.path: the water cells as one Path2D (a rectangle for every run of cells on a row, a little smaller than the cells, so the waves stop before the bank); every frame fills it twice with the wave pattern (drawWater); - the reflection: the bank above every column of water, upside down, faint and out of focus, painted into the picture. It is made at a quarter of the size (that is what makes it soft), faded with depth, cut with a mask of soft discs (the shore of the water is not square), then laid over the water with a low alpha; - L.water.spark: the places where it sparkles. |
+| 1251 | `frontSlots()` | functie | where the things can be: two tall corners at the top, the two sides, two places at the bottom |
+| 1259 | `paintFront(L)` | functie |  |
+| 1285 | `paintFrontThing(t, kind, at, x, y, w, h, r, base, base2)` | functie |  |
+| 1326 | `frontLeaf(t, x, y, len, ang, col)` | functie | a long pointed leaf from (x, y) in the direction ang, with a pale midrib |
+| 1332 | `finishPaint(c, w, h, skyT, r, night, calm)` | functie |  |
+| 1345 | `genBoss()` | functie | The boss arena: one screen, the tallest tree in the valley. |
+| 1387 | `genArena()` | functie | The last level of the second game: George's arena. A clearing with mountains behind it, torches of fire all around, soldiers with spears, and in the middle the stone throne on which George sits. |
+| 1424 | `slab(w, y0, h, col)` | functie sageata |  |
+| 1441 | `kidLook(was)` | functie |  |
+| 1447 | `isKidLook(l)` | functie sageata |  |
 
 ## 065-mech.js
 
 | Linia | Nume si parametri | Tip | Comentariul din cod |
 |---|---|---|---|
-| 33 | `bandX(g, y)` | functie | The band's middle at height y, and its left and right edges there. |
-| 34 | `bandLeft(g, y)` | functie |  |
-| 35 | `bandRight(g, y)` | functie |  |
-| 39 | `placeMechInputs(L, r, mark)` | functie | Places the inputs of every gate (genLevel calls this after the reachability check, while every gate is still open). Returns false when an input finds no good place: genLevel then tries the next seed. |
-| 41 | `ok(x, y, rad)` | functie sageata |  |
-| 50 | `sideOk(g, x, y, side, rad)` | functie sageata |  |
-| 94 | `closeGates(L)` | functie | startPlay: every gate is closed. The cells of the crossing get the code of the band back (2 or 3). |
-| 112 | `mechEasy()` | functie | "Ușor": the easiest difficulty of the players who play. |
-| 117 | `onGate(h, g)` | functie | A hero on the crossing of a gate (with his own size). |
-| 121 | `onGateCells(h, g)` | functie | A hero standing on the cells of the crossing itself (over the band), not on the land next to it. |
-| 129 | `nearGate(h, g, d)` | functie |  |
-| 133 | `heroCrossing(h)` | functie | A hero who is crossing somewhere: on any crossing, or carried by a raft (T9). He cannot press anything. |
-| 140 | `inputRaw(inp)` | functie | Whether an input is pressed right now, before the rule of its gate. Kinds without their own code yet ('test', and the ones of T8 - T12) keep the value someone else gave them in inp.raw. |
-| 146 | `plateBy(inp)` | functie | The hero who presses a plate (-1 = nobody). Only the one who is pressing gets the vibration (T7.2). |
-| 158 | `targetHit(inp, k)` | functie | ---------- the targets of level 8 (T8, docs/25-niveluri-7-12.md, 3.4) ---------- Turquoise ones listen only to Boon, blue ones only to Killer. Any power of the right hero counts: the claws spinning or a stomp close to it, a bone or a ball that flies into it. A hit of the wrong hero only shakes it. |
-| 166 | `targetSwing(h, id)` | functie | A power of hero h (powerSweep: once per power id). |
-| 175 | `updateTargets(dt)` | functie | Every frame: the flash runs down, and a bone or a ball in the air counts once when it reaches a target. |
-| 189 | `raftEnds(r)` | functie |  |
-| 190 | `raftPlace(r)` | functie |  |
-| 192 | `crankSwing(h, id)` | functie | Boon's or Killer's spin close to a crank (powerSweep: once per power id). The one who rides turns nothing. |
-| 199 | `raftTurn(r, inp, k)` | functie |  |
-| 204 | `raftDismount(r, h, far)` | functie |  |
-| 209 | `updateRafts(dt)` | functie |  |
-| 261 | `bandSide(L, x, y)` | functie | How many bands lie left of (x, y): two places with the same number are on the same side of every band. |
-| 263 | `soloK()` | functie | The hero who plays alone (0 or 1), or -1 when both play or nobody does. |
-| 266 | `inputVirtual(inp, solo)` | functie | G6: with one player, the inputs of the hero nobody plays are always pressed. An input for anyone (who -1) counts too: alone, nobody could stand on it and cross at the same time. |
-| 267 | `mechDuel()` | functie |  |
-| 268 | `heroPast(h, g)` | functie |  |
-| 270 | `gateHinting(g)` | functie | G8: the gate the players are stuck at: closed, and no progress for CONFIG.mech.hintAfter seconds. |
-| 272 | `frontGate(L)` | functie | The gate in front of the heroes: the first one that is not fixed yet (G2 fixes every gate both have passed). |
-| 275 | `updateMechs(dt)` | functie | Every frame, after the heroes and the thrown things (updatePlay). docs/25, 3.2 and 3.6. |
-| 348 | `mechSteps(g)` | functie | What each hero has to do at gate g right now (3.7): [step of Boon, step of Killer], each { x, y, act, inp } or null (a hero nobody plays, or nothing to do). act: 'stand' (on a plate, or wait there), 'throw', 'spin', 'push', 'carry', 'ride', 'cross'. The arrow (guideTarget), the hints (drawHints) and the bots (T7.5) use it. |
-| 352 | `far(h)` | functie sageata |  |
-| 353 | `actOf(p)` | functie sageata |  |
-| 355 | `spot(p)` | functie sageata | a target: stand a little way from it, where there is room (the nearest free place of a few), and aim at it |
-| 363 | `at(p, h)` | functie sageata |  |
-| 364 | `cross(h)` | functie sageata | wait by the crossing; once open, go |
-| 365 | `go(h)` | functie sageata |  |
-| 366 | `mine(h, p)` | functie sageata |  |
-| 370 | `pick(h)` | functie sageata | the nearest free input of this hero, the next one of a sequence first |
-| 379 | `crankAt(h)` | functie sageata |  |
-| 414 | `mechGuide(h)` | functie | The step of hero h at the gate in front, for the arrow (guideTarget). |
-| 419 | `openGate(L, g)` | functie |  |
-| 431 | `stepGateOpen(L, g, dt, to)` | functie | g.open goes smoothly to 1 or 0 in CONFIG.mech.openTime. The cells are free once it is open above 0.9. When it closes, the cells close at once (the bridge fades in the drawing): a hero who left the plate cannot run over in the half second the bridge takes to fade. They never close under a hero (G1). |
-| 444 | `cageEasy()` | functie | ---------- the star cage (T7.2, docs/25-niveluri-7-12.md, 3.4) ---------- Both heroes must hit it, with any power, within cageWindow of each other. One alone only shakes it. |
-| 446 | `cageSwing(h, id)` | functie | A power of hero h (spin or stomp; powerSweep calls this once per power id, and the spin every frame). |
-| 452 | `cageHitBy(cg, k)` | functie |  |
-| 459 | `cageOpen(cg, k)` | functie |  |
-| 473 | `updateCage(dt)` | functie | Every frame: the wobble runs down, and a ball thrown by a hero counts once when it passes the cage. |
-| 486 | `updateToy(dt)` | functie |  |
+| 39 | `bandX(g, y)` | functie | The band's middle at height y, and its left and right edges there. |
+| 40 | `bandLeft(g, y)` | functie |  |
+| 41 | `bandRight(g, y)` | functie |  |
+| 45 | `placeMechInputs(L, r, mark)` | functie | Places the inputs of every gate (genLevel calls this after the reachability check, while every gate is still open). Returns false when an input finds no good place: genLevel then tries the next seed. |
+| 47 | `ok(x, y, rad)` | functie sageata |  |
+| 56 | `sideOk(g, x, y, side, rad)` | functie sageata |  |
+| 102 | `placeOrbs(L, r, mark)` | functie | T9: the crystals of the gates that have them (recipe.orbs). The Sun Crystal (who -1) lies far before the first wall, off the path, further from the wall than its pedestal; the two small ones lie in the middle third, one in the upper half and one in the lower half. Returns false when one finds no place: genLevel then tries the next seed. |
+| 104 | `ok(x, y)` | functie sageata |  |
+| 133 | `closeGates(L)` | functie | startPlay: every gate is closed. The cells of the crossing get the code of the band back (2 or 3). |
+| 155 | `mechEasy()` | functie | "Ușor": the easiest difficulty of the players who play. |
+| 160 | `onGate(h, g)` | functie | A hero on the crossing of a gate (with his own size). |
+| 164 | `onGateCells(h, g)` | functie | A hero standing on the cells of the crossing itself (over the band), not on the land next to it. |
+| 172 | `nearGate(h, g, d)` | functie |  |
+| 176 | `heroCrossing(h)` | functie | A hero who is crossing somewhere: on any crossing, or carried by a raft (T9). He cannot press anything. |
+| 183 | `inputRaw(inp)` | functie | Whether an input is pressed right now, before the rule of its gate. Kinds without their own code yet ('test', and the ones of T8 - T12) keep the value someone else gave them in inp.raw. |
+| 190 | `plateBy(inp)` | functie | The hero who presses a plate (-1 = nobody). Only the one who is pressing gets the vibration (T7.2). |
+| 200 | `pedestalBy(inp)` | functie | T9: the hero who holds the Sun Crystal on its pedestal (-1 = nobody). Like a plate: the one who crosses cannot be the one who holds. |
+| 212 | `orbMine(o, h)` | functie | ---------- the crystals of level 10 (T9, docs/25-niveluri-7-12.md, level 10) ---------- A hero who walks over a crystal he may carry picks it up; while he carries it he has no powers (07-play.js, updateHero). Near a free pedestal of the same gate that is his (or anyone's) he puts it on. A hero who is hit drops it where he stands. The wrong hero who walks over a small crystal only makes it shake. |
+| 213 | `updateOrbs(dt)` | functie |  |
+| 245 | `darkLights()` | functie |  |
+| 255 | `inLight(x, y)` | functie |  |
+| 257 | `lanternSwing(h, id)` | functie | T9: the mushroom lanterns of the cave light up when a power hits them (a spin close, or a thrown thing), and go out after a while. |
+| 261 | `lanternLight(ln, k)` | functie |  |
+| 265 | `updateLanterns(dt)` | functie |  |
+| 276 | `chimeSwing(h, id)` | functie |  |
+| 280 | `chimeRing(ch, b, k)` | functie |  |
+| 291 | `updateChimes(dt)` | functie |  |
+| 302 | `targetHit(inp, k)` | functie | ---------- the targets of level 8 (T8, docs/25-niveluri-7-12.md, 3.4) ---------- Turquoise ones listen only to Boon, blue ones only to Killer. Any power of the right hero counts: the claws spinning or a stomp close to it, a bone or a ball that flies into it. A hit of the wrong hero only shakes it. |
+| 310 | `targetSwing(h, id)` | functie | A power of hero h (powerSweep: once per power id). |
+| 319 | `updateTargets(dt)` | functie | Every frame: the flash runs down, and a bone or a ball in the air counts once when it reaches a target. |
+| 333 | `raftEnds(r)` | functie |  |
+| 334 | `raftPlace(r)` | functie |  |
+| 336 | `crankSwing(h, id)` | functie | Boon's or Killer's spin close to a crank (powerSweep: once per power id). The one who rides turns nothing. |
+| 343 | `raftTurn(r, inp, k)` | functie |  |
+| 348 | `raftDismount(r, h, far)` | functie |  |
+| 353 | `updateRafts(dt)` | functie |  |
+| 405 | `bandSide(L, x, y)` | functie | How many bands lie left of (x, y): two places with the same number are on the same side of every band. |
+| 407 | `soloK()` | functie | The hero who plays alone (0 or 1), or -1 when both play or nobody does. |
+| 410 | `inputVirtual(inp, solo)` | functie | G6: with one player, the inputs of the hero nobody plays are always pressed. An input for anyone (who -1) counts too: alone, nobody could stand on it and cross at the same time. |
+| 415 | `mechDuel()` | functie |  |
+| 416 | `heroPast(h, g)` | functie |  |
+| 418 | `gateHinting(g)` | functie | G8: the gate the players are stuck at: closed, and no progress for CONFIG.mech.hintAfter seconds. |
+| 420 | `frontGate(L)` | functie | The gate in front of the heroes: the first one that is not fixed yet (G2 fixes every gate both have passed). |
+| 423 | `updateMechs(dt)` | functie | Every frame, after the heroes and the thrown things (updatePlay). docs/25, 3.2 and 3.6. |
+| 496 | `mechSteps(g)` | functie | What each hero has to do at gate g right now (3.7): [step of Boon, step of Killer], each { x, y, act, inp } or null (a hero nobody plays, or nothing to do). act: 'stand' (on a plate, or wait there), 'throw', 'spin', 'push', 'carry', 'ride', 'cross'. The arrow (guideTarget), the hints (drawHints) and the bots (T7.5) use it. |
+| 500 | `far(h)` | functie sageata |  |
+| 501 | `actOf(p)` | functie sageata |  |
+| 503 | `spot(p)` | functie sageata | a target: stand a little way from it, where there is room (the nearest free place of a few), and aim at it |
+| 511 | `at(p, h)` | functie sageata |  |
+| 512 | `cross(h)` | functie sageata | wait by the crossing; once open, go |
+| 513 | `go(h)` | functie sageata |  |
+| 514 | `mine(h, p)` | functie sageata |  |
+| 518 | `pick(h)` | functie sageata | the nearest free input of this hero, the next one of a sequence first |
+| 527 | `crankAt(h)` | functie sageata |  |
+| 585 | `mechGuide(h)` | functie | The step of hero h at the gate in front, for the arrow (guideTarget). |
+| 590 | `openGate(L, g)` | functie |  |
+| 602 | `stepGateOpen(L, g, dt, to)` | functie | g.open goes smoothly to 1 or 0 in CONFIG.mech.openTime. The cells are free once it is open above 0.9. When it closes, the cells close at once (the bridge fades in the drawing): a hero who left the plate cannot run over in the half second the bridge takes to fade. They never close under a hero (G1). |
+| 615 | `cageEasy()` | functie | ---------- the star cage (T7.2, docs/25-niveluri-7-12.md, 3.4) ---------- Both heroes must hit it, with any power, within cageWindow of each other. One alone only shakes it. |
+| 617 | `cageSwing(h, id)` | functie | A power of hero h (spin or stomp; powerSweep calls this once per power id, and the spin every frame). |
+| 623 | `cageHitBy(cg, k)` | functie |  |
+| 630 | `cageOpen(cg, k)` | functie |  |
+| 644 | `updateCage(dt)` | functie | Every frame: the wobble runs down, and a ball thrown by a hero counts once when it passes the cage. |
+| 657 | `updateToy(dt)` | functie |  |
 
 ## 07-play.js
 
@@ -545,39 +565,39 @@ Nicio functie.
 | 429 | `updateRescue(dt)` | functie |  |
 | 444 | `hurtSmall(e)` | functie | A small enemy loses one of its hits. true = that was the last one: it disappears, another one comes later. |
 | 455 | `powerSweep(h, id)` | functie | What the first hero's power does to everything around him. id = this stomp (or this spin of the claws): every enemy, tree and guardian feels it once per id. |
-| 478 | `doStomp(h)` | functie |  |
-| 488 | `startSpin(h)` | functie | A hero starts his spin: Bubu jumps and stomps; Boon's claws and Killer's gloves grow and spin around him (a shield that also gathers crystals). Nothing starts while the other power of the same hero is running. |
-| 500 | `spinBeat(h)` | functie | The gloves shake the controller in three short beats (0, 0.28 and 0.56 s), so they feel different in the hand. |
-| 502 | `bossShake(h)` | functie | A stomp (or the claws) next to the big tree, or next to George's throne, shakes it. |
-| 514 | `newBall(x, y, vx, vy, power, life, kick, size, hop, owner, look)` | functie |  |
-| 518 | `throwReady(h)` | functie sageata | This hero can throw again: everything of his is home, or his cooldown is over. |
-| 521 | `throwRing(h, power, ax, ay)` | functie | One throw sends n things out in a circle, so the power goes in every direction. Stick direction = the first one. Killer and Leo throw balls, Boon throws boomerang bones: the same rules, their own numbers and their own look. |
-| 542 | `recallBalls(k)` | functie | A second press while his things are still out (inside the cooldown) calls back everything of HIS. The friend's stay out. |
-| 552 | `heroMotion(h, v, dt)` | functie | The weight of a hero (docs/24-sisteme-noi.md, S7.3, second part): a squash or a stretch when he starts, stops and lands, and the tail that lifts with the speed and comes after the body with a lag. Only numbers here: the painters read them (heroOpts). |
-| 560 | `canRun(h)` | functie |  |
-| 565 | `startRun(h)` | functie |  |
-| 574 | `stopRun(h)` | functie |  |
-| 575 | `updateRun(h, s, ix, iy, dt)` | functie |  |
-| 592 | `updateHero(h, dt)` | functie |  |
-| 692 | `updateSpin(h, dt, pressed)` | functie | The spin (claws, gloves, or Bubu's stomp) of one hero, on its own button. |
-| 713 | `updateThrow(h, dt, pressed, released, held)` | functie | The throw (balls or bones) of one hero, on its own button. |
-| 727 | `updateBall(dt)` | functie |  |
-| 742 | `stepFlyBall(b, dt)` | functie | One ball in the air. Returns false when the ball has come home to Leo and can go. |
-| 792 | `updateEggs(dt)` | functie |  |
-| 820 | `enemyMul(x, y)` | functie | enemies slow down near a player on "Ușor" |
-| 825 | `updateEnemies(dt)` | functie |  |
-| 882 | `bossGoal()` | functie | Where the ball must land. Ciori: the nest in the tree. George: George himself, while he lies dizzy on the ground. |
-| 886 | `bossBall(b)` | functie |  |
-| 901 | `updateBoss(dt)` | functie |  |
-| 956 | `rocketKill(e)` | functie | The rocket (butterflyTime seconds, both heroes): a hero who touches a small enemy turns it into a diamond on the spot, and a hero who touches George takes one heart from him (once in CONFIG.rocketGeorgeCd seconds). |
-| 957 | `updateRocketTouch(dt)` | functie |  |
-| 972 | `hitBird(bd)` | functie |  |
-| 977 | `dropHero(bd)` | functie |  |
-| 993 | `updateBirds(dt)` | functie |  |
-| 1017 | `stepProj(list, dt, spare)` | functie | Thrown things (pinecones, mud balls) fly in an arc and land on a marked spot. |
-| 1033 | `updateDecor(dt)` | functie | The reacting decor. Grass, clover, daisies, reeds, dandelions and leaves send up a little puff of leaves, petals or seeds and rustle when a hero walks past (a stomp makes the dandelions and leaves jump). Snails pull in and a ladybug flies off and comes back. Only what is near a hero or a ball reacts. |
-| 1060 | `updatePlay(dt)` | functie |  |
-| 1183 | `camTarget(L, a, b)` | functie | Where the camera wants to be for two heroes: no side effects, so a test can ask the game itself. Rules: both heroes on screen; nothing of a hero (name included) above the band at the top (HUD_TOP, 08-draw.js); the camera may look up to HUD_TOP + 20 screen pixels above the top edge of the world, and that strip is painted sky. |
+| 479 | `doStomp(h)` | functie |  |
+| 489 | `startSpin(h)` | functie | A hero starts his spin: Bubu jumps and stomps; Boon's claws and Killer's gloves grow and spin around him (a shield that also gathers crystals). Nothing starts while the other power of the same hero is running. |
+| 501 | `spinBeat(h)` | functie | The gloves shake the controller in three short beats (0, 0.28 and 0.56 s), so they feel different in the hand. |
+| 503 | `bossShake(h)` | functie | A stomp (or the claws) next to the big tree, or next to George's throne, shakes it. |
+| 515 | `newBall(x, y, vx, vy, power, life, kick, size, hop, owner, look)` | functie |  |
+| 519 | `throwReady(h)` | functie sageata | This hero can throw again: everything of his is home, or his cooldown is over. |
+| 522 | `throwRing(h, power, ax, ay)` | functie | One throw sends n things out in a circle, so the power goes in every direction. Stick direction = the first one. Killer and Leo throw balls, Boon throws boomerang bones: the same rules, their own numbers and their own look. |
+| 543 | `recallBalls(k)` | functie | A second press while his things are still out (inside the cooldown) calls back everything of HIS. The friend's stay out. |
+| 553 | `heroMotion(h, v, dt)` | functie | The weight of a hero (docs/24-sisteme-noi.md, S7.3, second part): a squash or a stretch when he starts, stops and lands, and the tail that lifts with the speed and comes after the body with a lag. Only numbers here: the painters read them (heroOpts). |
+| 561 | `canRun(h)` | functie |  |
+| 566 | `startRun(h)` | functie |  |
+| 575 | `stopRun(h)` | functie |  |
+| 576 | `updateRun(h, s, ix, iy, dt)` | functie |  |
+| 593 | `updateHero(h, dt)` | functie |  |
+| 695 | `updateSpin(h, dt, pressed)` | functie | The spin (claws, gloves, or Bubu's stomp) of one hero, on its own button. |
+| 716 | `updateThrow(h, dt, pressed, released, held)` | functie | The throw (balls or bones) of one hero, on its own button. |
+| 730 | `updateBall(dt)` | functie |  |
+| 745 | `stepFlyBall(b, dt)` | functie | One ball in the air. Returns false when the ball has come home to Leo and can go. |
+| 795 | `updateEggs(dt)` | functie |  |
+| 823 | `enemyMul(x, y)` | functie | enemies slow down near a player on "Ușor" |
+| 828 | `updateEnemies(dt)` | functie |  |
+| 894 | `bossGoal()` | functie | Where the ball must land. Ciori: the nest in the tree. George: George himself, while he lies dizzy on the ground. |
+| 898 | `bossBall(b)` | functie |  |
+| 913 | `updateBoss(dt)` | functie |  |
+| 968 | `rocketKill(e)` | functie | The rocket (butterflyTime seconds, both heroes): a hero who touches a small enemy turns it into a diamond on the spot, and a hero who touches George takes one heart from him (once in CONFIG.rocketGeorgeCd seconds). |
+| 969 | `updateRocketTouch(dt)` | functie |  |
+| 984 | `hitBird(bd)` | functie |  |
+| 989 | `dropHero(bd)` | functie |  |
+| 1005 | `updateBirds(dt)` | functie |  |
+| 1029 | `stepProj(list, dt, spare)` | functie | Thrown things (pinecones, mud balls) fly in an arc and land on a marked spot. |
+| 1045 | `updateDecor(dt)` | functie | The reacting decor. Grass, clover, daisies, reeds, dandelions and leaves send up a little puff of leaves, petals or seeds and rustle when a hero walks past (a stomp makes the dandelions and leaves jump). Snails pull in and a ladybug flies off and comes back. Only what is near a hero or a ball reacts. |
+| 1072 | `updatePlay(dt)` | functie |  |
+| 1195 | `camTarget(L, a, b)` | functie | Where the camera wants to be for two heroes: no side effects, so a test can ask the game itself. Rules: both heroes on screen; nothing of a hero (name included) above the band at the top (HUD_TOP, 08-draw.js); the camera may look up to HUD_TOP + 20 screen pixels above the top edge of the world, and that strip is painted sky. |
 
 ## 075-duel.js
 
@@ -642,46 +662,46 @@ Nicio functie.
 | 222 | `drawProjWarn(c, list)` | functie | the spot where a thrown pinecone will land |
 | 229 | `drawProjs(c, list)` | functie |  |
 | 240 | `drawWorld(c)` | functie |  |
-| 421 | `hintTarget()` | functie |  |
-| 431 | `nearestEgg(h, reqOnly, maxD)` | functie | The helper arrow: a soft arrow next to a hero that shows where to go and, in a small bubble, what waits there. |
-| 436 | `guideTarget(h)` | functie |  |
-| 460 | `drawGuides(c)` | functie |  |
-| 494 | `drawMechAct(c, k, act, x, y, r, t)` | functie |  |
-| 500 | `drawHints(c, v)` | functie |  |
-| 556 | `pressLabel(k)` | functie sageata |  |
-| 558 | `levelProgress()` | functie | How far the level is: eggs in groups, then the guardian, then the nest. |
-| 573 | `seg(k)` | functie sageata |  |
-| 582 | `drawProgress(c)` | functie |  |
-| 612 | `drawPort(c, k, cx, cy, r, dizzy)` | functie | The round picture of a hero (the one painted after the children's drawings) in a ring of his color; r = the radius of the ring. |
-| 624 | `drawTick(c, x, y, r)` | functie | A round green tick, painted: the quota is found. |
-| 634 | `drawBadge(c, k, x, y)` | functie | The corner badge: portrait, name, difficulty and, when the level has a quota, "found / quota" in green (done) or red (still missing). 300 x 108, inside the band (16 to 124). |
-| 657 | `downBanner()` | functie | "Ajută-l pe Boon! ○" while a friend is down and the seconds are running. It comes before any other banner. |
-| 661 | `waitBanner()` | functie |  |
-| 672 | `drawMidCard(c, ban)` | functie | The card in the middle, with what a banner says when there is one. A banner never comes down over the world. |
-| 741 | `drawHUD(c)` | functie |  |
-| 756 | `lightSprite(col)` | functie |  |
-| 763 | `addLight(x, y, r, col, a, glow)` | functie |  |
-| 768 | `drawStarSpark(c, x, y, r, a)` | functie | A little four-pointed sparkle (the rocket's shine). |
-| 773 | `collectLights(L)` | functie |  |
-| 793 | `drawLightMap(c, v)` | functie |  |
-| 821 | `waterSpark()` | functie |  |
-| 828 | `drawWater(c, L, t, l, tp, vw, vh)` | functie |  |
-| 846 | `moteKind(L)` | functie |  |
-| 848 | `moteSprite(col)` | functie |  |
-| 854 | `moteInit(L)` | functie |  |
-| 862 | `drawMotes(c, v)` | functie |  |
-| 889 | `heroScreenBox(h, v)` | functie |  |
-| 893 | `frontOffset(L, v)` | functie |  |
-| 897 | `updateFront(L, v)` | functie | the alphas: called while drawing, from the time that passed in the game |
-| 914 | `drawFront(c, v)` | functie |  |
-| 927 | `drawWordBubbles(c, v)` | functie | The balloon with the meaning of the word a hero just said (T13): the word as he said it, and under it what it means. One balloon per hero. It sits over his head, in his color; if there is no room above (the band at the top), it goes under him. It never covers a hero and never goes over the band. |
-| 954 | `drawPlay(c)` | functie |  |
-| 965 | `drawEdgePulse(c)` | functie | The last three seconds: the edge of the screen breathes in the fallen hero's own color. Never red-dark, never black. |
-| 975 | `drawNestShelter(c)` | functie | The shelter ring around the nest. It is there on every level: lighter when a hero stands inside, stronger during a mini-fight. |
-| 983 | `drawDecor(c, l, tp, vw, vh)` | functie | The moving decor on screen (snails, ladybugs), every frame. All other decor is already in the level picture. |
-| 999 | `drawArenaBack(c)` | functie | the torches of fire around the arena |
-| 1003 | `drawThrone(c)` | functie |  |
-| 1010 | `drawGeorgeBoss(c, o, t)` | functie |  |
+| 422 | `hintTarget()` | functie |  |
+| 432 | `nearestEgg(h, reqOnly, maxD)` | functie | The helper arrow: a soft arrow next to a hero that shows where to go and, in a small bubble, what waits there. |
+| 437 | `guideTarget(h)` | functie |  |
+| 461 | `drawGuides(c)` | functie |  |
+| 495 | `drawMechAct(c, k, act, x, y, r, t)` | functie |  |
+| 501 | `drawHints(c, v)` | functie |  |
+| 557 | `pressLabel(k)` | functie sageata |  |
+| 559 | `levelProgress()` | functie | How far the level is: eggs in groups, then the guardian, then the nest. |
+| 574 | `seg(k)` | functie sageata |  |
+| 583 | `drawProgress(c)` | functie |  |
+| 613 | `drawPort(c, k, cx, cy, r, dizzy)` | functie | The round picture of a hero (the one painted after the children's drawings) in a ring of his color; r = the radius of the ring. |
+| 625 | `drawTick(c, x, y, r)` | functie | A round green tick, painted: the quota is found. |
+| 635 | `drawBadge(c, k, x, y)` | functie | The corner badge: portrait, name, difficulty and, when the level has a quota, "found / quota" in green (done) or red (still missing). 300 x 108, inside the band (16 to 124). |
+| 658 | `downBanner()` | functie | "Ajută-l pe Boon! ○" while a friend is down and the seconds are running. It comes before any other banner. |
+| 662 | `waitBanner()` | functie |  |
+| 673 | `drawMidCard(c, ban)` | functie | The card in the middle, with what a banner says when there is one. A banner never comes down over the world. |
+| 742 | `drawHUD(c)` | functie |  |
+| 757 | `lightSprite(col)` | functie |  |
+| 764 | `addLight(x, y, r, col, a, glow)` | functie |  |
+| 769 | `drawStarSpark(c, x, y, r, a)` | functie | A little four-pointed sparkle (the rocket's shine). |
+| 774 | `collectLights(L)` | functie |  |
+| 799 | `drawLightMap(c, v)` | functie |  |
+| 827 | `waterSpark()` | functie |  |
+| 834 | `drawWater(c, L, t, l, tp, vw, vh)` | functie |  |
+| 852 | `moteKind(L)` | functie |  |
+| 854 | `moteSprite(col)` | functie |  |
+| 860 | `moteInit(L)` | functie |  |
+| 868 | `drawMotes(c, v)` | functie |  |
+| 895 | `heroScreenBox(h, v)` | functie |  |
+| 899 | `frontOffset(L, v)` | functie |  |
+| 903 | `updateFront(L, v)` | functie | the alphas: called while drawing, from the time that passed in the game |
+| 920 | `drawFront(c, v)` | functie |  |
+| 933 | `drawWordBubbles(c, v)` | functie | The balloon with the meaning of the word a hero just said (T13): the word as he said it, and under it what it means. One balloon per hero. It sits over his head, in his color; if there is no room above (the band at the top), it goes under him. It never covers a hero and never goes over the band. |
+| 960 | `drawPlay(c)` | functie |  |
+| 971 | `drawEdgePulse(c)` | functie | The last three seconds: the edge of the screen breathes in the fallen hero's own color. Never red-dark, never black. |
+| 981 | `drawNestShelter(c)` | functie | The shelter ring around the nest. It is there on every level: lighter when a hero stands inside, stronger during a mini-fight. |
+| 989 | `drawDecor(c, l, tp, vw, vh)` | functie | The moving decor on screen (snails, ladybugs), every frame. All other decor is already in the level picture. |
+| 1005 | `drawArenaBack(c)` | functie | the torches of fire around the arena |
+| 1009 | `drawThrone(c)` | functie |  |
+| 1016 | `drawGeorgeBoss(c, o, t)` | functie |  |
 
 ## 09-screens.js
 
@@ -740,53 +760,53 @@ Nicio functie.
 | 421 | `drawChapters(c, t)` | functie |  |
 | 433 | `drawIntroIcon(c, kind, x, y, t, Lx)` | functie | ---------- level story card ---------- |
 | 454 | `drawIntroIconL(c, kind, x, y, t, Lx)` | functie | The pictures on the story card of the second game. Returns false for a picture that is the same in both games. |
-| 479 | `drawDim(c, a)` | functie |  |
-| 480 | `drawIntro(c, t)` | functie |  |
-| 497 | `drawIntroTalk(c, talk, def, x, y, cw, t)` | functie | The start card as a talk: the three pictures, smaller, then the heroes' lines, each with the hero's name in his color. The line the heroes are saying now (Snd.introLine) is full; the others are a little paler. |
-| 514 | `drawLoading(c, t)` | functie |  |
-| 521 | `levelMedals()` | functie | Three little medals give the bigger player something extra to aim for. |
-| 522 | `drawMedal(c, i, x, y, got, t)` | functie |  |
-| 539 | `drawRetry(c, t)` | functie | "Încă o dată!": the only screen the children see when nobody came in time. No "Game Over", no red, no dark: the two heroes hold hands, the level starts again right after. |
-| 560 | `drawLevelEnd(c, t)` | functie |  |
-| 599 | `menuNav(o, key, rows)` | functie | ---------- menus: pause and settings ---------- A menu is a list of rows. A row is one of: go { label, ok() } a button opt { label, value, chg(dir) } a choice, changed with left / right (or OK) slide { label, v, chg(dir), set(v) } a volume slider, 0 to 1 text { label } a line of text, cannot be chosen |
-| 614 | `drawMenu(c, t, title, rows, sel, o)` | functie |  |
-| 654 | `pauseRows()` | functie | ---------- pause ---------- |
-| 655 | `leave(go)` | functie sageata |  |
-| 665 | `resumeGame()` | functie |  |
-| 666 | `updatePause()` | functie |  |
-| 672 | `drawPause(c, t)` | functie |  |
-| 679 | `openSettings()` | functie | ---------- settings ---------- |
-| 683 | `closeSettings()` | functie |  |
-| 687 | `setMsg(m)` | functie |  |
-| 688 | `setPage(page, p)` | functie |  |
-| 689 | `settingsBack()` | functie |  |
-| 693 | `toggleFullscreen()` | functie |  |
-| 701 | `findSpeakers(k)` | functie |  |
-| 718 | `pickSpeaker(k, d)` | functie |  |
-| 730 | `captureKey(k, f)` | functie |  |
-| 743 | `settingsRows()` | functie |  |
-| 745 | `vol(label, id, test)` | functie sageata |  |
-| 786 | `updateSettings(dt)` | functie |  |
-| 799 | `drawPadTester(c, x, y, g, t)` | functie |  |
-| 801 | `b(n)` | functie sageata |  |
-| 829 | `drawPadBody(c, x, y, cw, k, t)` | functie |  |
-| 831 | `step(n, yy, done, label, w)` | functie sageata |  |
-| 836 | `small(str, yy, col)` | functie sageata |  |
-| 849 | `drawSettings(c, t)` | functie |  |
-| 862 | `restoreSpeakers(ask)` | functie | Chrome only tells the names of the speakers while it has the microphone permission, and for a page opened from a file it forgets that permission when the page is closed. So when the saved speaker is not in the list, the question is asked again (ask = true). If the speaker is still not there, the start screen says so: the sounds are then on the computer. |
-| 874 | `startEnding()` | functie | ---------- the Sunset Festival ---------- |
-| 903 | `updateEnding(dt)` | functie |  |
-| 922 | `drawEndingL(c, t)` | functie | The end of the second game: the Rainbow Party. The crystals are the present, the heroes get medals, and little stars fly in and hug them. |
-| 927 | `bob(k)` | functie sageata |  |
-| 981 | `drawEnding(c, t)` | functie |  |
-| 987 | `bob(k)` | functie sageata |  |
-| 1021 | `dictList(k)` | functie |  |
-| 1022 | `openDict()` | functie |  |
-| 1026 | `closeDict()` | functie |  |
-| 1027 | `dictSay(k, i)` | functie |  |
-| 1031 | `updateDict(dt)` | functie |  |
-| 1035 | `setK(k)` | functie sageata |  |
-| 1051 | `drawDict(c, t)` | functie |  |
+| 483 | `drawDim(c, a)` | functie |  |
+| 484 | `drawIntro(c, t)` | functie |  |
+| 501 | `drawIntroTalk(c, talk, def, x, y, cw, t)` | functie | The start card as a talk: the three pictures, smaller, then the heroes' lines, each with the hero's name in his color. The line the heroes are saying now (Snd.introLine) is full; the others are a little paler. |
+| 518 | `drawLoading(c, t)` | functie |  |
+| 525 | `levelMedals()` | functie | Three little medals give the bigger player something extra to aim for. |
+| 526 | `drawMedal(c, i, x, y, got, t)` | functie |  |
+| 543 | `drawRetry(c, t)` | functie | "Încă o dată!": the only screen the children see when nobody came in time. No "Game Over", no red, no dark: the two heroes hold hands, the level starts again right after. |
+| 564 | `drawLevelEnd(c, t)` | functie |  |
+| 603 | `menuNav(o, key, rows)` | functie | ---------- menus: pause and settings ---------- A menu is a list of rows. A row is one of: go { label, ok() } a button opt { label, value, chg(dir) } a choice, changed with left / right (or OK) slide { label, v, chg(dir), set(v) } a volume slider, 0 to 1 text { label } a line of text, cannot be chosen |
+| 618 | `drawMenu(c, t, title, rows, sel, o)` | functie |  |
+| 658 | `pauseRows()` | functie | ---------- pause ---------- |
+| 659 | `leave(go)` | functie sageata |  |
+| 669 | `resumeGame()` | functie |  |
+| 670 | `updatePause()` | functie |  |
+| 676 | `drawPause(c, t)` | functie |  |
+| 683 | `openSettings()` | functie | ---------- settings ---------- |
+| 687 | `closeSettings()` | functie |  |
+| 691 | `setMsg(m)` | functie |  |
+| 692 | `setPage(page, p)` | functie |  |
+| 693 | `settingsBack()` | functie |  |
+| 697 | `toggleFullscreen()` | functie |  |
+| 705 | `findSpeakers(k)` | functie |  |
+| 722 | `pickSpeaker(k, d)` | functie |  |
+| 734 | `captureKey(k, f)` | functie |  |
+| 747 | `settingsRows()` | functie |  |
+| 749 | `vol(label, id, test)` | functie sageata |  |
+| 790 | `updateSettings(dt)` | functie |  |
+| 803 | `drawPadTester(c, x, y, g, t)` | functie |  |
+| 805 | `b(n)` | functie sageata |  |
+| 833 | `drawPadBody(c, x, y, cw, k, t)` | functie |  |
+| 835 | `step(n, yy, done, label, w)` | functie sageata |  |
+| 840 | `small(str, yy, col)` | functie sageata |  |
+| 853 | `drawSettings(c, t)` | functie |  |
+| 866 | `restoreSpeakers(ask)` | functie | Chrome only tells the names of the speakers while it has the microphone permission, and for a page opened from a file it forgets that permission when the page is closed. So when the saved speaker is not in the list, the question is asked again (ask = true). If the speaker is still not there, the start screen says so: the sounds are then on the computer. |
+| 878 | `startEnding()` | functie | ---------- the Sunset Festival ---------- |
+| 907 | `updateEnding(dt)` | functie |  |
+| 926 | `drawEndingL(c, t)` | functie | The end of the second game: the Rainbow Party. The crystals are the present, the heroes get medals, and little stars fly in and hug them. |
+| 931 | `bob(k)` | functie sageata |  |
+| 985 | `drawEnding(c, t)` | functie |  |
+| 991 | `bob(k)` | functie sageata |  |
+| 1025 | `dictList(k)` | functie |  |
+| 1026 | `openDict()` | functie |  |
+| 1030 | `closeDict()` | functie |  |
+| 1031 | `dictSay(k, i)` | functie |  |
+| 1035 | `updateDict(dt)` | functie |  |
+| 1039 | `setK(k)` | functie sageata |  |
+| 1055 | `drawDict(c, t)` | functie |  |
 
 ## 10-main.js
 

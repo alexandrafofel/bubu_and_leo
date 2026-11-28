@@ -303,6 +303,7 @@ function drawWorld(c) {
     const o = it.o;
     if (it.k === 0) {
       drawHeroFull(c, o);
+      if (o.orb) drawCarriedOrb(c, o, t);          // T9: the crystal he carries, held over his head
       if (hasAbil(o.k, 'throw') && o.homeState === 'held' && !o.down) {       // what he keeps at hand: Leo's and Killer's ball at the feet, Boon's bone on his shoulder
         const b = o.home, look = abil(o.k, 'throw').look;
         if (look === 'bone') drawThrown(c, b.x, b.y, 15, b.spin, 'bone');
@@ -376,7 +377,7 @@ function drawWorld(c) {
     drawSmallHp(c, bd, bd.x, bd.y - 290);
   }
   // lantern glows
-  for (const ln of L.lanterns) if (ln.lit > 0) {
+  if (!L.def.dark) for (const ln of L.lanterns) if (ln.lit > 0) {
     const fl = ln.lit * (0.85 + Math.sin(t * 7 + ln.x) * 0.1), g = c.createRadialGradient(ln.x + 20, ln.y - 76, 4, ln.x + 20, ln.y - 76, 130);
     g.addColorStop(0, 'rgba(255,232,170,' + 0.8 * fl + ')'); g.addColorStop(0.35, 'rgba(255,200,120,' + 0.3 * fl + ')'); g.addColorStop(1, 'rgba(255,190,110,0)');
     c.fillStyle = g; c.beginPath(); c.arc(ln.x + 20, ln.y - 76, 130, 0, TAU); c.fill();
@@ -772,7 +773,7 @@ function drawStarSpark(c, x, y, r, a) {
 }
 function collectLights(L) {
   _lights.length = 0;
-  for (const h of P.heroes) addLight(h.x, h.y - 70, 150, mix(CONFIG.heroes[h.k].color, '#FFF6E0', 0.5), 0.45);
+  for (const h of P.heroes) addLight(h.x, h.y - 70, L.def.dark ? 190 : 150, mix(CONFIG.heroes[h.k].color, '#FFF6E0', 0.5), L.def.dark ? 0.6 : 0.45);      // in the dark cave a little more: the children must always see their hero
   for (const h of P.heroes) if (h.boost > 0) addLight(h.x, h.y - 60, 200, '#FFE9A8', 0.45, true);                  // the rocket: a big warm light around the shining hero
   for (const p of L.inputs || []) if (p.kind === 'plate' && p.on) addLight(p.x, p.y, 110, '#FFF0C0', 0.5);      // a pressed plate glows (T7.2)
   for (const g of L.gates || []) if (g.kind === 'chasm' && g.vis > 0.2) addLight(g.x, g.y, 170, '#FFF2D8', 0.45 * Math.min(1, g.vis), true);   // the bridge of light shines (T7.4)
@@ -781,7 +782,12 @@ function collectLights(L) {
   for (const s of P.stars) if (!s.got && !s.hidden) addLight(s.x, s.y, 60, '#FFF0B8', 0.7, true);
   for (const f of P.flock) addLight(f.x, f.y - 16, 70, '#FFE8C0', 0.6);
   for (const q of P.heal) addLight(q.x, q.y, 90, '#FFF0C8', 0.8);
-  for (const ln of L.lanterns) if (ln.lit > 0) addLight(ln.x + 20, ln.y - 76, 230, '#FFD9A0', 0.85 * ln.lit, true);
+  if (L.def.dark) {                                              // T9: the cave. The mushrooms, the crystals, the singing crystals, the nest
+    for (const ln of L.lanterns) if (ln.lit > 0) addLight(ln.x, ln.y - 34, CONFIG.mech.lanternLight, '#D8C8FF', 0.8 * ln.lit, true);
+    for (const o of L.orbs || []) { const M = CONFIG.mech, sun = o.kind === 'sun', rr = o.put ? M.orbLightPut * (sun ? 1 : 0.6) : M.orbLight * (sun ? 1 : 0.55); addLight(o.x, o.y - (o.carrier ? 112 : 40), rr, sun ? '#FFD890' : mix(ORB_COL[o.kind], '#FFFFFF', 0.25), o.carrier ? 0.32 : 0.45, !o.carrier); }      // soft: the hero who carries it must still be seen (no halo on him)
+    if (L.chimes) for (const b of L.chimes.bells) if (b.sung || b.flash > 0) addLight(b.x, b.y + 20, 160, CHIME_COLS[b.n], 0.5 + 0.4 * b.flash, b.flash > 0.2);
+    addLight(L.nest.x, L.nest.y, 300, '#FFE28C', 0.55, false);
+  } else for (const ln of L.lanterns) if (ln.lit > 0) addLight(ln.x + 20, ln.y - 76, 230, '#FFD9A0', 0.85 * ln.lit, true);
   if (L.torches) for (const tc of L.torches) addLight(tc.x, tc.y - 86, 210, '#FFBE80', 0.85, true);
   if (L.lights) for (const lt of L.lights) addLight(lt.x, lt.y, lt.r, lt.col, lt.a == null ? 0.8 : lt.a, lt.glow !== false);     // the lights a level puts by itself (lava, the Sun Crystal...)
   if (P.nestOpen && !L.boss) addLight(L.nest.x, L.nest.y, 260, '#FFE28C', 0.6, true);

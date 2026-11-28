@@ -61,7 +61,14 @@ const LEVEL_DEFS_L = [
   { key: 'lake', w: 4800, music: 'l2', pal: 'lake', night: true, look: 'diorama', ambient: '#9AA8F0', icons: ['raft', 'crank', 'egg'],
     trees: 50, rocks: 15, beetles: [2, 3, 3], lanes: [1, 1, 1], conesPerLane: 1, coneSpeed: 0.5, mud: [1, 1, 2], slowKind: 'slime', sparkle: [1, 2, 2],
     bands: [{ at: 0.335, kind: 'water', w: 400, mech: 'raft1' }, { at: 0.665, kind: 'water', w: 480, mech: 'raft2' }],
-    stars: ['islet', 'nook', 'guarded'], toy: 'lilies' }
+    stars: ['islet', 'nook', 'guarded'], toy: 'lilies' },
+  // Level 10 (T9): the Echo Cave. Dark: only what gives light is seen. The children's monsters are shadows here, they never step into light.
+  // Two stone walls: the Sun Crystal opens the first (one carries it, the other guards; then one holds it on its pedestal while the other crosses),
+  // two small crystals the second (Boon carries the turquoise one, Killer the blue one). Mushroom lanterns light up when a power hits them.
+  { key: 'cave', music: 'l1', pal: 'cave', night: true, look: 'diorama', ambient: '#3A2E6A', dark: true, icons: ['orb', 'shade', 'lantern'],
+    trees: 20, rocks: 34, beetles: [3, 4, 5], sleeper: 'shade', lanes: [0, 0, 0], mud: [0, 1, 1], slowKind: 'slime', sparkle: [1, 1, 2], lanterns: true, pond: true,
+    bands: [{ at: 0.335, kind: 'wall', w: 160, mech: 'orb1' }, { at: 0.665, kind: 'wall', w: 160, mech: 'orb2' }],
+    stars: ['islet', 'nook', 'chime'], toy: 'chimes' }
 ];
 const BOSS_DEF_L = { key: 'arena', music: 'boss', night: true, icons: ['boon', 'ciori', 'killer'] };
 
@@ -75,6 +82,14 @@ function paintWall(c, L, P, r) {
     c.fillStyle = W[3]; poly(1.06); c.fill();
     c.fillStyle = W[0]; poly(1); c.fill();
     c.fillStyle = rgba(W[1], 0.7); poly(0.62); c.fill();
+    if (L.def.dark) {                                                            // T9: the cave: a wall of violet stones, no rivets
+      for (let y = L.top; y < L.H + 40; y += 46) for (let k = 0; k < 3; k++) {
+        const mx = bandX(g, y) + (k - 1) * g.half * 0.62 + (r() - 0.5) * 12;
+        wash(c, mx, y + (k % 2) * 20, g.half * 0.34, 22, k % 2 ? W[1] : mix(W[0], W[2], 0.25), { a: 0.85, seed: y + k, wob: 0.18, n: 8, edgeA: 0.35 });
+      }
+      for (const sd of [-1, 1]) { const pts = []; for (let y = L.top - 20; y <= L.H + 40; y += 30) pts.push([bandX(g, y) + sd * (g.half - 4), y]); brushLine(c, pts, 9, W[3], 0.6, 31 + sd); }
+      continue;
+    }
     for (let y = L.top; y < L.H + 40; y += 90) {                                // seams between the sheets, and rivets on both edges
       const mx = bandX(g, y);
       c.strokeStyle = rgba(W[3], 0.55); c.lineWidth = 3; c.beginPath(); c.moveTo(mx - g.half, y); c.lineTo(mx + g.half, y); c.stroke();
@@ -101,6 +116,8 @@ const PALS = {
   lake:   { night: true, g0: '#3F6A8A', g1: '#34587A', tints: RAINBOW, canopy: ['#3FB08A', '#5AC08A', '#2F8AA8', '#7AC8A0'], flowers: ['#FFB0D8', '#FFFFFF', '#FFD84A', '#B09AFF'], path: '#8AB0C8', trunk: '#4E5A7A', rock: '#7A98B8', water: ['#1E3A78', '#2A4A8A', '#4A78C0', '#CFE6FF'] },
   works:  { night: true, g0: '#5A6A8A', g1: '#4A587A', tints: RAINBOW, canopy: ['#C8A040', '#D86A4A', '#5AA0A8', '#8A7AC0'], flowers: ['#FFD84A', '#7AF0C8', '#FF8AB8'], path: '#A8B0C8', trunk: '#6A5A7A', rock: '#8A98B8',
             wall: ['#7A86B0', '#A8B4D8', '#E6ECFF', '#4A5278'] },      // level 8: tin and violet, never grey. wall: the tin of the walls, its light, its shine, its shadow
+  cave:   { night: true, g0: '#3E3A7A', g1: '#322E68', tints: ['#46428A', '#3A3676', '#4E4A94', '#3A4A86'], canopy: ['#6A58C8', '#4A8AC8', '#8A5AB8', '#3FA0A8'], flowers: ['#7AF0C8', '#B09AFF', '#FFD84A', '#FF8AB8'], path: '#7A78B8', trunk: '#4A3E7A', rock: '#6A68B0',
+            wall: ['#5A4A90', '#7A6AB0', '#B8A8E8', '#3A2E6A'], water: ['#24306E', '#3A5AA8', '#5A8AD0', '#CFE6FF'] },      // level 10: the cave. wall: violet stone
   sunset: { g0: '#D6B87E', g1: '#C5A674', tints: ['#E4A771', '#DB9C79', '#CBB47C', '#E2BB8C', '#D8A07A'], canopy: ['#D98A52', '#E2A04F', '#C96F4E', '#E6B65A', '#B98A5A'], flowers: ['#F3D36B', '#E58F6B', '#FBF3DE'], path: '#EECFA2', trunk: '#8A5A48', rock: '#C4A08E' }
 };
 /* The calm look of the Krea maps (CONFIG.look.art and CONFIG.look.calm): every level has its own ground color, a clean cream path,
@@ -130,7 +147,12 @@ const PALS_ART = {
   // level 9 (T8): the night lake from the approved Krea map (art/krea-ref/nivel9-harta.jpg): willows, cattails, lilac rocks, blue crystals, lotus flowers
   lake:   { night: true, g0: '#3F7488', g1: '#356A80', tints: ['#46808E', '#3A6E84', '#4E8A94'], path: '#E8D8B0', lane: '#F2B0D8', canopy: ['#4E9AA0', '#5AAAA8', '#6AB8B0'], flowers: ['#FFB0D8', '#FFF6E8', '#FFD84A', '#B09AFF'],
             tree: ['lake_tree1', 'lake_tree2'], spark: 'lake_spark', rock: 'lake_rock', bush: 'lake_bush', flowers2: 'lake_flowers', band: '#2A5A7A',
-            water: ['#1E3A78', '#2A4E90', '#4A7CC4', '#D8ECFF'] }
+            water: ['#1E3A78', '#2A4E90', '#4A7CC4', '#D8ECFF'] },
+  // level 10 (T9): the cave from the approved Krea map (art/krea-ref/nivel10-harta.jpg): crystal clusters, stalagmites, lilac rocks, glowing mushrooms.
+  // The pictures are cut out of the map itself (cave_*): no new Krea pictures were made for this level
+  cave:   { night: true, g0: '#4A4486', g1: '#3E3A7A', tints: ['#524C92', '#44407E', '#5A5498'], path: '#B8B0E8', lane: '#F2B0D8', canopy: ['#6A58C8', '#4A8AC8', '#3FA0A8'], flowers: ['#7AF0C8', '#B09AFF', '#FFD84A', '#FF8AB8'],
+            tree: ['cave_tree1', 'cave_tree2'], spark: 'cave_spark', rock: 'cave_rock', bush: 'cave_bush', flowers2: 'cave_flowers', band: '#2E2660',
+            water: ['#24306E', '#3A5AA8', '#5A8AD0', '#CFE6FF'], wall: ['#5A4A90', '#7A6AB0', '#B8A8E8', '#3A2E6A'] }
 };
 /* The palette of a level: PALS, with the calm Krea colors over it when the new look is on. */
 function palOf(def) { const base = PALS[def.pal], a = artOn() && CONFIG.look.calm && PALS_ART[def.pal]; return a ? Object.assign({}, base, a, { art: true }) : base; }
@@ -389,6 +411,19 @@ function genLevel(idx, seed) {
       }
     }
     if (kind === 'treetop') L.stars.push({ x: 0, y: 0, kind, hidden: true, region: k });
+    if (kind === 'chime' && L.gates.length >= 2) {   // T9: five singing crystals in the wall of the cave, between the two walls. Each one hit sings a note;
+      const xa = L.gates[0].at * WW + L.gates[0].half + 330, xb = L.gates[1].at * WW - L.gates[1].half - 330;   // when all five have sung, the star shows above them
+      for (let t = 0; t < 300 && !done; t++) {
+        const x = lerp(xa, xb, r()), y = top + 60 + r() * 50;
+        if (!areaClear(x, y + 60, 120) || pathDist(x, y + 190) < 120) continue;
+        const bells = []; for (let j = 0; j < 5; j++) bells.push({ x: x + (j - 2) * 115, y: y + (j % 2) * 18, sung: false, flash: 0, n: j });
+        L.chimes = { bells, done: false, x, y };
+        for (const b of bells) addSolid(b.x, b.y, 36, 'chime');
+        mark(x, y + 60, 330, 3);
+        L.stars.push({ x, y: y + 190, kind, hidden: true, check: true }); done = true;
+      }
+      if (!done) { kind = 'guarded'; for (let t = 0; t < 200 && !done; t++) { const x = lerp(x0 + 180, x1 - 180, r()), y = lerp(top + 200, WH - 200, r()); if (!pathFar(x, y, 260) || !areaClear(x, y, 150)) continue; mark(x, y, 170, 1); L.stars.push({ x, y, kind, check: true }); guardSpots.push({ x, y, n: 2, rad: 125 }); done = true; } }
+    }
   }
 
   // ---- the toy of the level (T7.4): a seesaw from a fallen trunk. Two heroes at its ends make it rock; it gives nothing ----
@@ -509,6 +544,8 @@ function genLevel(idx, seed) {
   };
   L.ci = ci;
   if (L.gates.length && !placeMechInputs(L, r, mark)) return null;      // the plates, targets... of every gate (065-mech.js)
+  L.pathDist = pathDist;
+  if (L.gates.length && !placeOrbs(L, r, mark)) return null;            // T9: the crystals the heroes carry to the pedestals (065-mech.js)
   if (def.cage) {                                                        // the star cage next to the nest (T7.2): only where a definition asks for one
     L.cage = { x: L.nest.x - 250, y: L.nest.y + 40, hit: [-99, -99], seen: [-1, -1], done: false, doneT: 0, by: -1, wobT: 0 };
     L.stars.push({ x: L.cage.x, y: L.cage.y - 70, kind: 'cage', hidden: true, region: 0, z: 0 });
@@ -1047,7 +1084,7 @@ function paintLevel(L) {
     if (A && (s.kind === 'rock' || s.kind === 'hay')) { const n = s.kind === 'rock' ? P.rock : P.bush, im = ART[n]; drawArt(c, n, s.x, s.y + s.r * 0.75, Math.min(s.r * 2.4 * im.naturalHeight / im.naturalWidth, s.r * 2.6), 0.5); continue; }
     if (s.kind === 'rock') (N ? paintCrystalRock : paintRock)(c, s.x, s.y, s.r, P.rock, s.seed); else if (s.kind === 'hay') (N ? paintShroom : paintHay)(c, s.x, s.y, s.r, s.seed);
   }
-  for (const l of L.lanterns) { wash(c, l.x - 16, l.y + 4, 22, 8, SHADOW, { a: 0.3, seed: 2, edge: 0 }); if (A) drawArt(c, 'torch', l.x, l.y + 8, 120, 0.5); else (N ? paintTorch : paintLantern)(c, l.x, l.y); }
+  for (const l of L.lanterns) { if (L.def.dark) continue; wash(c, l.x - 16, l.y + 4, 22, 8, SHADOW, { a: 0.3, seed: 2, edge: 0 }); if (A) drawArt(c, 'torch', l.x, l.y + 8, 120, 0.5); else (N ? paintTorch : paintLantern)(c, l.x, l.y); }
   const trees = L.trees.slice().sort((a, b) => a.y - b.y);
   for (const t of trees) if (!t.dyn) paintTree(c, t, P);
   // sprites that are drawn every frame, sorted with the heroes

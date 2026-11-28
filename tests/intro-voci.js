@@ -28,8 +28,11 @@ const { chromium } = require('./pw.js');
     }
     return out;
   });
-  check('10 capitole, fiecare in romana si engleza', t1.length === 20, t1.map(x => x.key + '/' + x.lang));
-  check('dialogul are cate un clip pentru fiecare replica, cu acelasi erou', t1.every(x => x.n > 0 && x.n === x.nv && x.same), t1.filter(x => !(x.n > 0 && x.n === x.nv && x.same)));
+  const nCh = await page.evaluate(() => chapters().length);
+  check(nCh + ' capitole, fiecare in romana si engleza', t1.length === 2 * nCh, t1.map(x => x.key + '/' + x.lang));
+  const fara = t1.filter(x => x.n > 0 && x.nv === 0);          // a chapter not recorded yet: its card is read by the system voice (Voice.say)
+  if (fara.length) console.log('NOTA: fara voci inregistrate inca: ' + fara.map(x => x.key + '/' + x.lang).join(', '));
+  check('dialogul are cate un clip pentru fiecare replica, cu acelasi erou (cele inregistrate)', t1.every(x => x.n > 0 && (x.nv === 0 || (x.n === x.nv && x.same))), t1.filter(x => !(x.n > 0 && (x.nv === 0 || (x.n === x.nv && x.same)))));
   check('amandoi eroii vorbesc in fiecare capitol', t1.every(x => x.both), t1.filter(x => !x.both));
   const t2 = await page.evaluate(async () => {
     const G = __game, S = G.Snd, out = {};
