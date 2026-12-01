@@ -622,3 +622,8 @@ Hotararea de proces: `balanseaza()` sta in `tests/common.js` si cheama `giveEgg`
 - **Vin si pe nivelurile urmatoare.** Odata scoase din cadouri, raman cu eroii (salvat in `g2.pets`).
 - **Nu sunt in cartonasul de inceput si nu au replici inregistrate.** Asta ar cere voci noi (Krea).
 
+## Update 1 decembrie 2026: 3D in acelasi fisier HTML, nu in Unity
+
+- **Unity respins.** Proprietara a respins planul cu Unity: vocile nu ar mai iesi din controller, iar Claude nu ar mai putea scrie si testa direct codul.
+- **Three.js.** Lumea se deseneaza in 3D cu Three.js, in acelasi fisier HTML. Regulile jocului, sunetul si controalele raman neschimbate. Planul: `docs/29-plan-3d.md`. Asteapta aprobarea pentru prima biblioteca din fisier (regula 1).
+
