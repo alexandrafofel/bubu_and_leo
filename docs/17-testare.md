@@ -750,3 +750,8 @@ Un test nou cu o lovitura de tinta foloseste `targetHit(inp, inp.who)`, nu `inp.
 | `intro-voci.js` | Numara capitolele din joc (acum 11). Un capitol fara voci inregistrate inca (`cave`) e scris ca NOTA si cartonasul lui e citit de vocea sistemului. | trece |
 
 Un test care pune o umbra langa un erou trebuie sa o puna pe o celula libera, de aceeasi parte a zidurilor (altfel ramane prinsa in zid).
+
+## Update 1 decembrie 2026: `tests/animale.js`
+
+Lola si Câine: bradul si cele doua cadouri pe nivelul 1 (pe pamant liber), o putere deschide un cadou, o minge aruncata il deschide pe celalalt, salvarea `g2.pets`, animalele merg dupa eroul lor, Lola arunca un pui si Câine face pipi pe monstrii treji, monstrii care dorm sunt lasati in pace, pe nivelul urmator vin cu eroii, fara cadouri deschise nu vin, un singur jucator le are pe amandoua. Intra in `tests/toate.sh`.
+

@@ -140,6 +140,17 @@ const CONFIG = {
   },
 
   // ---- Small enemies: beetles and pinecones (robots, snails and birds in the second game) ----
+  pets: {                      // Lola (Boon's cat) and Câine (Killer's dog), 1 December 2026 (src/076-pets.js, art/krea/pet_*, docs/10-gameplay.md)
+    on: true,
+    giftLevel: 'glade',        // on this level a Christmas tree waits near the start, with a gift in each hero's boots. ✕ or □ on a gift opens it
+    keep: true,                // once out, they come with the heroes on every level after (saved: g2.pets)
+    follow: 120,               // they walk this close behind their hero
+    speed: 560,                // ... at most this fast (a hero runs about 420)
+    far: 900,                  // further than this from their hero (or on the other side of a gate) they hop back next to him
+    guard: 520,                // they defend: an awake monster this close to their hero is a target
+    lola: { reach: 520, cool: 1.5, kitSpeed: 640, size: 66 },     // Lola throws one of her kittens at a monster this far, every cool seconds. The kitten runs back to her
+    dog:  { reach: 110, cool: 2.2, run: 640, pee: 0.6, slip: 1.6, size: 104 }   // Câine runs to a monster, makes a short pee on it (pee s): it is hurt and slips away (slip s)
+  },
   kids: {                      // the enemies drawn by the children (27 - 28 November 2026, art/krea-ref/*desen*.jpg)
     on: true,
     every: 1,                  // every small enemy (robot, snail, George's thrown ones) is one of them, in turn; the total stays the same. 2 = every 2nd

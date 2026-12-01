@@ -590,3 +590,14 @@ Retetele `orb1` si `orb2` (`src/065-mech.js`) au lista `orbs`: cristalele care s
 
 **Botii si sageata (`mechSteps`).** Cat mai e un cristal jos, cine il duce merge la piedestalul lui, cel mai apropiat erou care il poate lua merge la el, iar celalalt merge langa cel care duce. Apoi regulile obisnuite.
 
+## Update 1 decembrie 2026: Lola si Câine
+
+Lola este pisica lui Boon, Câine este cainele lui Killer. Codul e in `src/076-pets.js`, reglajele in `CONFIG.pets`.
+
+- **Cadourile.** Pe nivelul 1 (`CONFIG.pets.giftLevel`, `glade`) un brad de Craciun sta langa start (`P.xmas`, `petsStart`). Sub el sunt ghetutele lui Killer (stanga) si ale lui Boon (dreapta), cu cate un cadou care straluceste. O putere (✕ sau □, ca la monstri: `giftSwing` in `powerSweep`) sau un lucru aruncat deschide un cadou (`openGift`). Din cadoul lui Killer iese Câine, din al lui Boon iese Lola. Oricare erou poate deschide oricare cadou.
+- **Dupa ei.** Animalele merg in urma eroului lor (`CONFIG.pets.follow`, `speed`). Daca raman prea departe (`far`), se blocheaza sau ajung de cealalta parte a unei porti, sar inapoi langa erou, mereu de aceeasi parte a benzilor (G4/G5). Un singur jucator: ambele merg dupa el.
+- **Apara singure.** Tinta e un monstru treaz (`chase` sau `wake`) aproape de eroul lor (`guard`). Monstrii care dorm sunt lasati in pace, ca sa nu termine animalele nivelul in locul copiilor.
+  - Lola arunca un pui de pisica (`P.kits`), o data la `lola.cool` secunde. Puiul zboara in arc, loveste monstrul (`hurtSmall`) si fuge inapoi la ea.
+  - Câine fuge la monstru, face un pipi scurt (`dog.pee`), iar monstrul pierde o inima si aluneca (`knock`). Ramane o balta galbena care dispare.
+- **Pe nivelurile urmatoare.** Cand ambele cadouri au fost deschise, animalele sunt salvate (`g2.pets`, `CONFIG.pets.keep`) si vin cu eroii pe toate nivelurile (nu si in lupta mare). "Joc nou" le sterge. Pe nivelul 1 bradul cu cadourile apare de fiecare data.
+

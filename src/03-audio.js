@@ -513,6 +513,10 @@ const Snd = (() => {
     heal(b, t) { [0, 4, 7, 12].forEach((d, i) => kalimba(b, mtof(72 + d), t + i * 0.06, 0.2)); chime(b, mtof(91), t + 0.26, 0.1); },                    // a friend helped a hero up
     grab(b, t) { osc(b, 'sine', 300, t, 0.3, 0.02, 0.3, { f2: 760, gt: 0.3 }); noise(b, t, 0.12, 0.04, 0.3, 'bandpass', 700, 1900, 1.2); },                 // a bird picks a hero up
     poof(b, t) { noise(b, t, 0.22, 0.01, 0.22, 'lowpass', 1400, 300); osc(b, 'sine', 520, t, 0.2, 0.004, 0.16, { f2: 210 }); },                              // a small enemy disappears
+    meow(b, t, p) { const f = 620 * (p || 1); voc(b, t, f, f * 1.35, 0.12, 0.09, 1500, 2400); voc(b, t + 0.12, f * 1.35, f * 0.8, 0.22, 0.08, 2200, 1200); },      // Lola, or a kitten that is thrown (Lola and Câine, 1 December 2026)
+    woof(b, t) { voc(b, t, 260, 200, 0.12, 0.13, 700, 500); voc(b, t + 0.16, 280, 210, 0.13, 0.12, 750, 520); },                                          // Câine, a soft bark
+    psst(b, t) { noise(b, t, 0.1, 0.05, 0.6, 'bandpass', 2600, 1800, 1.5); noise(b, t + 0.05, 0.05, 0.05, 0.5, 'lowpass', 900, 600); },                   // Câine's little stream
+    gift(b, t) { [0, 4, 7, 11, 12, 16].forEach((d, i) => chime(b, mtof(79 + d), t + i * 0.07, 0.11)); noise(b, t, 0.08, 0.01, 0.3, 'highpass', 3000, 6000); },   // a Christmas gift opens
     bird(b, t) { for (let i = 0; i < 3; i++) osc(b, 'triangle', 1250 - i * 140, t + i * 0.13, 0.09, 0.01, 0.1, { f2: 900 - i * 100, lp: 3200 }); }            // a big bird is coming
   };
   /* The second game has its own sounds for the same moments: glass crystals, claws, bouncy balls, robots, George's roar.

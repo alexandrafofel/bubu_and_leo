@@ -58,7 +58,7 @@ const Save = {
   lexCount() { const sl = this.slot(); const lx = sl && sl.lex; return lx ? (Array.isArray(lx[0]) ? lx[0].length : 0) + (Array.isArray(lx[1]) ? lx[1].length : 0) : 0; },
   lexAdd(k, id) { const l = this.lexOf(k); if (l.indexOf(id) >= 0) return false; l.push(id); this.write(); return true; },
   /* "New game": the progress of the chosen game is erased. The other game and the settings stay. */
-  newGame() { const sl = this.own(); sl.level = 0; sl.max = 0; sl.results = []; sl.eggs = 0; sl.stars = 0; Game.results = []; this.write(); },
+  newGame() { const sl = this.own(); sl.level = 0; sl.max = 0; sl.results = []; sl.eggs = 0; sl.stars = 0; sl.pets = false; Game.results = []; this.write(); },
   /* Chapter i is over with result r. The chapter keeps its best result, "Continue" moves on only if this was the chapter it
      pointed at, and the chapters up to the next one open. */
   finish(i, r) {

@@ -332,3 +332,8 @@ Planul din fata (`paintFront`) isi ia culoarea din lumina nivelului (`levelAmbie
 - Imaginile nivelului 10 (`cave_*`, `PALS_ART.cave`) sunt decupate din harta aprobata `art/krea-ref/nivel10-harta.jpg`, nu generate din nou: contul Krea nu mai avea credit. Decuparea s-a facut cu GrabCut (OpenCV) pe un dreptunghi in jurul fiecarui lucru; piedestalul era gri si a fost recolorat in violet.
 - Pestera e intunecata: harta de lumina (`drawLightMap`) are ambianta `#3A2E6A`. Se vad bine doar locurile luminate (cristalele, ciupercile aprinse, cuibul). In jurul eroilor lumina e mai mare decat pe alte niveluri (190 in loc de 150), ca un copil sa isi vada mereu eroul.
 - Monstrii sunt putin transparenti in pestera (umbre), si mai transparenti si mai mici la marginea luminii.
+
+## Update 1 decembrie 2026: Lola, Câine, bradul si cadourile
+
+Imaginile sunt decupate din imaginile Krea aprobate de proprietara (`art/krea-ref/caine-3d.jpg`, `lola-3d.jpg`, `pui-lola-3d.jpg`, `brad-craciun.jpg`, `cadouri-1-impachetate.jpg`, `ghetute-killer.jpg`, `ghetute-boon.jpg`): `pet_dog`, `pet_lola`, `pet_kit0` - `pet_kit4`, `xmas_tree`, `gift_k`, `gift_b`, `boots_k`, `boot_b`. Fotografiile reale ale animalelor (`art/krea-ref/caine/`, `art/krea-ref/lola/`) au fost doar referinte pentru Krea; cele cu oameni nu au fost trimise. Lola are blana liliachie-cafenie, nu gri. Desenul e in `drawPetThing` (fara gradienti), lumina cadourilor in `collectLights`.
+
