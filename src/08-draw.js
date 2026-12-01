@@ -296,6 +296,7 @@ function drawWorld(c) {
   for (const cn of L.cones) if (cn.state !== 'gone') _sorted.push({ y: cn.y, k: 2, o: cn });
   for (const s of L.sprites) _sorted.push({ y: s.y, k: 3, o: s });
   for (const f of P.flock) _sorted.push({ y: f.y, k: 4, o: f });        // every ball in the air
+  petsSort(_sorted);                                                      // Lola, Câine, the kittens, the Christmas tree and its gifts (076-pets.js)
   if (P.boss) _sorted.push({ y: P.boss.state === 'up' ? 0 : P.boss.y, k: 5, o: P.boss });
   if (P.duel && !P.duel.over && P.duel.z < 70) _sorted.push({ y: P.duel.y, k: 6, o: P.duel });
   _sorted.sort((a, b) => a.y - b.y);
@@ -323,6 +324,7 @@ function drawWorld(c) {
       if (o.state === 'stun') drawDizzyStars(c, o.x, o.y - 66, t); drawSmallHp(c, o, o.x, o.y - 84);
     }
     else if (it.k === 7) drawSoldier(c, o, t);
+    else if (it.k === 8) drawPetThing(c, o, t);
     else if (it.k === 3) {
       const r = o.ref;
       // a hero standing behind a tree or a windmill stays visible
@@ -782,6 +784,7 @@ function collectLights(L) {
   for (const s of P.stars) if (!s.got && !s.hidden) addLight(s.x, s.y, 60, '#FFF0B8', 0.7, true);
   for (const f of P.flock) addLight(f.x, f.y - 16, 70, '#FFE8C0', 0.6);
   for (const q of P.heal) addLight(q.x, q.y, 90, '#FFF0C8', 0.8);
+  if (P.xmas) { for (const g of P.xmas.gifts) if (!g.open) addLight(g.x, g.y - 60, 200, '#FFE28C', 0.55 + 0.25 * Math.sin(P.time * 4 + g.k), true); addLight(P.xmas.x, P.xmas.y - 150, 260, '#FFD9A0', 0.4, false); }      // the gifts glow, the tree has its little lights
   if (L.def.dark) {                                              // T9: the cave. The mushrooms, the crystals, the singing crystals, the nest
     for (const ln of L.lanterns) if (ln.lit > 0) addLight(ln.x, ln.y - 34, CONFIG.mech.lanternLight, '#D8C8FF', 0.8 * ln.lit, true);
     for (const o of L.orbs || []) { const M = CONFIG.mech, sun = o.kind === 'sun', rr = o.put ? M.orbLightPut * (sun ? 1 : 0.6) : M.orbLight * (sun ? 1 : 0.55); addLight(o.x, o.y - (o.carrier ? 112 : 40), rr, sun ? '#FFD890' : mix(ORB_COL[o.kind], '#FFFFFF', 0.25), o.carrier ? 0.32 : 0.45, !o.carrier); }      // soft: the hero who carries it must still be seen (no halo on him)

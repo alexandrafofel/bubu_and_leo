@@ -420,3 +420,15 @@ Chei noi in `CONFIG.mech`:
 | `shadeSpeed` | 90 | Viteza monstrilor-umbra din pestera. |
 | `chimeReach` | 190 | O putere atat de aproape de un cristal cantator il face sa cante. |
 
+## Update 1 decembrie 2026: `CONFIG.pets`
+
+| Cheie | Valoare | Ce face |
+|---|---|---|
+| `on` | true | Lola si Câine exista. |
+| `giftLevel` | `'glade'` | Nivelul cu bradul si cadourile (nivelul 1). |
+| `keep` | true | Odata scoase, vin pe toate nivelurile urmatoare. |
+| `follow`, `speed`, `far` | 120, 560, 900 | Cat de aproape merg in urma eroului, cat de repede, si de la ce distanta sar inapoi langa el. |
+| `guard` | 520 | Un monstru treaz atat de aproape de erou e tinta. |
+| `lola` | reach 520, cool 1.5, kitSpeed 640, size 66 | Lola arunca un pui pana la `reach`, o data la `cool` secunde. |
+| `dog` | reach 110, cool 2.2, run 640, pee 0.6, slip 1.6, size 104 | Câine fuge la monstru si face pipi `pee` secunde; monstrul aluneca `slip` secunde. |
+

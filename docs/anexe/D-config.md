@@ -145,6 +145,23 @@ Valorile asa cum sunt acum in src/01-config.js. Explicatia fiecarei valori si mo
 | `rescue.bothDownRestart` | `true` |  |
 | `rescue.restart` | `"level"` |  |
 | `rescue.retryScreen` | `2.2` |  |
+| `pets.on` | `true` |  |
+| `pets.giftLevel` | `"glade"` |  |
+| `pets.keep` | `true` |  |
+| `pets.follow` | `120` |  |
+| `pets.speed` | `560` | Little George: follows the nearest hero (within `near`), never hits |
+| `pets.far` | `900` |  |
+| `pets.guard` | `520` |  |
+| `pets.lola.reach` | `520` |  |
+| `pets.lola.cool` | `1.5` |  |
+| `pets.lola.kitSpeed` | `640` |  |
+| `pets.lola.size` | `66` |  |
+| `pets.dog.reach` | `110` |  |
+| `pets.dog.cool` | `2.2` |  |
+| `pets.dog.run` | `640` |  |
+| `pets.dog.pee` | `0.6` |  |
+| `pets.dog.slip` | `1.6` |  |
+| `pets.dog.size` | `104` |  |
 | `kids.on` | `true` |  |
 | `kids.every` | `1` |  |
 | `kids.looks` | `["kid_car","kid_dragon","kid_bird","kid_cyclops","kid_frog","kid_bat","kid_boy","kid_kite","kid_penguin","kid_king"]` |  |
