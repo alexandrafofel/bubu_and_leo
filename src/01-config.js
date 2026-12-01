@@ -280,6 +280,10 @@ const CONFIG = {
     waves: true,           // the water of the new levels: two rows of waves, a reflection and sparkles. false = the old shimmer
     waveSpeedA: 14,        // units per second: the first row of waves goes right at this speed, the second goes left (waveSpeedB)
     waveSpeedB: 9,
+    view3d: false,         // the 3D world with Three.js (docs/29-plan-3d.md). Step 1: plain ground, heroes and monsters as colored blobs. Also in Settings ("Lume 3D")
+    view3dTilt: 55,        // degrees: how high the 3D camera looks from. 90 = straight from above. A point on the ground stays where it is in 2D
+    view3dHills: 40,       // units: how high the low hills of the 3D ground are (only in the picture, the rules do not see them)
+    view3dAA: false,       // smooth edges in 3D (antialias). Costs a lot without a graphics card; the watercolor of step 5 softens the edges anyway
     preview: false,        // true = the new frame (light map, front plane, haze) also on levels 1 - 6, to see it before 7 - 12 exist
     frontFade: 0.2,        // seconds a thing of the front plane takes to fade when a hero comes near it
     frontMin: 0.15,        // how much of it stays when it fades

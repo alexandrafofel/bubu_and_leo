@@ -112,13 +112,15 @@ function update(dt) {
 }
 /* The paper and the vignette over the level. None while the light map is drawn on a level that has its paper in the
    picture (finishLook): the light map takes the vignette's place. */
-function levelOverlay(L) { return L.paperBaked && CONFIG.look.lights && Game.state === 'play' ? null : L.overlay; }
+function levelOverlay(L) { if (Game.state === 'play' && view3dOn()) return null;      // the 3D world has no paper yet (step 5 of docs/29-plan-3d.md)
+  return L.paperBaked && CONFIG.look.lights && Game.state === 'play' ? null : L.overlay; }
 function draw() {
   const c = ctx, t = Game.t, st = Game.state;
   c.setTransform(renderScale, 0, 0, renderScale, 0, 0);
   c.globalAlpha = 1; c.globalCompositeOperation = 'source-over';
   UI.hits.length = 0;
   let ov = UI.titleOv;
+  if (st !== 'play') hide3D();
   if (st === 'boot') drawBoot(c, t);
   else if (st === 'title') drawTitle(c, t);
   else if (st === 'chapters') drawChapters(c, t);

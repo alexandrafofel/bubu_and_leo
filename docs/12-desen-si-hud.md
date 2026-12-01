@@ -301,3 +301,12 @@ Facute in T7.3 (26 noiembrie 2026); mutate aici din `25-niveluri-7-12.md`, 3.7.
 - `guideTarget` foloseste `mechGuide(h)`: la o banda, sageata fiecarui erou arata spre locul lui (`mechSteps`).
 - Cand jucatorii stau 40 s la o poarta fara progres (G8), sageata apare si la cel care a oprit-o, iar `drawHints` deseneaza deasupra locului fiecaruia un cerc in culoarea lui, cu `drawMechAct` (ce are de facut) si textul "Al tău". Cercul nu urca peste banda de sus (`HUD_TOP + 60`).
 - Bannerul `gateAuto` ("Poarta s-a deschis singură.") vine din G7.
+
+## Update 1 decembrie 2026: lumea 3D (pasul 1 din `docs/29-plan-3d.md`)
+
+- `worldView()` da partea din lume care se vede: `l`, `tp`, `z` (cu tremuratul si apropierea de la o lovitura mare). `drawWorld` o foloseste, si la fel lumea 3D.
+- `drawPlay` cu "Lume 3D" pornita (`view3dOn()`): sterge canvasul 2D (ramane transparent), cheama `draw3D(v)` (`src/085-draw3d.js`), apoi deseneaza in 2D doar ce sta peste lume: `drawHints`, `drawWordBubbles`, `drawEdgePulse`, `drawHUD`. Fara harta de lumina, fara planul din fata, fara praf: vin in pasii 2 - 5.
+- Canvasul 3D (`#world3d`) e pus in pagina inaintea lui `#game`, deci sub el. Are aceeasi marime (`size3D`). Pe orice alt ecran decat jocul se ascunde (`hide3D`).
+- `draw3D`: un pamant pentru fiecare nivel (`build3D`), cate o pata pentru fiecare erou (culoarea lui, umbra violet `SHADOW`) si pentru fiecare monstru mic viu. Saritura (`h.z`) ridica pata. Un erou cazut se turteste.
+- Camera ortografica e facuta asa incat un punct de pe pamant cade pe ecran unde cade si in 2D. De aceea sagetile si baloanele nu s-au schimbat.
+- Fara WebGL (`init3D` nu reuseste) jocul ramane in 2D, fara eroare.

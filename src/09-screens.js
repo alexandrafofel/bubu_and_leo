@@ -75,7 +75,7 @@ const Save = {
   write() {
     const d = this.data || {};
     d.v = 4; d.game = GAME; d.diff = Game.diff; if (d.g2) d.g2.order = chapters('lupta').map(chapterId);      // the order of the chapters this save was made with d.vol = { music: Snd.vol.music, amb: Snd.vol.amb, chr: Snd.vol.chr };
-    d.opt = { lang: Opt.lang, fullscreen: Opt.fullscreen, vibration: Opt.vibration, swap: Opt.swap, ctrl: Opt.ctrl, keys: Opt.keys, guide: Opt.guide, sink: Opt.sink, words: Opt.words };
+    d.opt = { lang: Opt.lang, fullscreen: Opt.fullscreen, vibration: Opt.vibration, swap: Opt.swap, ctrl: Opt.ctrl, keys: Opt.keys, guide: Opt.guide, sink: Opt.sink, words: Opt.words, view3d: Opt.view3d };
     this.data = d;
     try { localStorage.setItem(CONFIG.saveKey, JSON.stringify(d)); } catch (e) { /* private mode */ }
   },
@@ -90,6 +90,7 @@ const Save = {
     if (typeof o.fullscreen === 'boolean') Opt.fullscreen = o.fullscreen;
     if (typeof o.vibration === 'boolean') Opt.vibration = o.vibration;
     if (typeof o.words === 'boolean') Opt.words = o.words;
+    if (typeof o.view3d === 'boolean') Opt.view3d = o.view3d;
     Opt.swap = !!o.swap;
     for (let k = 0; k < 2; k++) {
       if (o.ctrl && (o.ctrl[k] === 'kb' || o.ctrl[k] === 'pad')) Opt.ctrl[k] = o.ctrl[k];
@@ -757,6 +758,7 @@ function settingsRows() {
     { kind: 'opt', label: T('set.words'), value: yn(Opt.words), chg: () => { Opt.words = !Opt.words; Snd.play('ui'); } },
     { kind: 'go', label: T('set.player', 1, CONFIG.heroes[heroOf(0)].name), dot: CONFIG.heroes[heroOf(0)].color, more: true, ok: () => setPage('player', 0) },
     { kind: 'go', label: T('set.player', 2, CONFIG.heroes[heroOf(1)].name), dot: CONFIG.heroes[heroOf(1)].color, more: true, ok: () => setPage('player', 1) },
+    { kind: 'opt', label: T('set.view3d'), value: yn(Opt.view3d), chg: () => { Opt.view3d = !Opt.view3d; Snd.play('ui'); Save.write(); } },
     { kind: 'go', label: T('set.back'), ok: settingsBack }
   ];
   if (s.page === 'player') return [

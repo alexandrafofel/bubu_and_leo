@@ -298,6 +298,10 @@ Stilul grafic nou (`docs/24-sisteme-noi.md`, S7) are reglajele lui. Fiecare se p
 | `look.lights` | `true` | Harta de lumina care se misca (S7.5). `false` lasa vinieta de noapte de acum. Se foloseste de la T6.7. |
 | `look.front` | `true` | Planul din fata, cu lucruri mari si sterse la marginile ecranului (S7.4). Se foloseste de la T6.6. |
 | `look.lightGlow` | `0.6` | Cat de tari sunt luminile hartii peste ambianta (cu cat ambianta e mai inchisa, cu atat mai tari). T6.7. |
+| `look.view3d` | `false` | Lumea desenata in 3D cu Three.js (`docs/29-plan-3d.md`). Pasul 1: pamant simplu, eroii si monstrii ca pete colorate. E si in Setari ("Lume 3D"), unde alegerea se salveaza (`Opt.view3d`). |
+| `look.view3dTilt` | `55` | Grade: de cat de sus priveste camera 3D. 90 = drept de sus. Un punct de pe pamant ramane unde e in 2D. |
+| `look.view3dHills` | `40` | Unitati: cat de inalte sunt dealurile mici ale pamantului 3D. Doar in desen; regulile nu le vad. |
+| `look.view3dAA` | `false` | Margini netezite in 3D. Fara placa video costa mult; acuarela de la pasul 5 le inmoaie oricum. |
 | `look.preview` | `false` | `true` = cadrul nou (harta de lumina, planul din fata, ceata de aer) si pe nivelurile 1 - 6, ca sa se vada inainte sa existe nivelurile 7 - 12. Altfel il au doar nivelurile cu `look: 'diorama'`. T6.6. |
 | `look.frontFade` | `0.2` | In cate secunde se stinge un lucru din planul din fata cand vine un erou langa el. |
 | `look.frontMin` | `0.15` | Cat ramane din el stins. |

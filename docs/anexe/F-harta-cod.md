@@ -10,7 +10,7 @@ Fiecare fisier este impartit in sectiuni. O sectiune incepe la un comentariu-tit
 |---|---|
 | 1-16 | tot fisierul |
 
-## 01-config.js (383 linii)
+## 01-config.js (387 linii)
 
 | Liniile | Sectiunea |
 |---|---|
@@ -33,19 +33,19 @@ Fiecare fisier este impartit in sectiuni. O sectiune incepe la un comentariu-tit
 | 234-238 | Sound |
 | 239-258 | The voices of Boon and Killer (T13): short recorded lines of two children playing dinosaurs (docs/26-limba-personajelor.md) |
 | 259-264 | Look |
-| 265-306 | The look of levels 7 - 12 and of the heroes (docs/24-sisteme-noi.md, S7) |
-| 307-383 | The second game, "Cea mai grea luptă" (invented by the children) |
+| 265-310 | The look of levels 7 - 12 and of the heroes (docs/24-sisteme-noi.md, S7) |
+| 311-387 | The second game, "Cea mai grea luptă" (invented by the children) |
 
-## 015-lang.js (276 linii)
+## 015-lang.js (277 linii)
 
 | Liniile | Sectiunea |
 |---|---|
 | 2-10 | SETTINGS chosen in the game's "Setări" menu (saved on this computer) and |
 | 11-13 | Puts the chosen game's own heroes, villain and boss values into CONFIG. |
-| 14-99 | A text of one of the two games, whichever game is being played (for the screen where the game is chosen). |
-| 100-264 | the second game, "Cea mai grea luptă". A key that starts with L: takes the place of the same key without it. |
-| 265-267 | The start card as a talk between the heroes (tools/voci/intro.py): [{ w: 0 Boon / 1 Killer, text }], or null for a chapter without one. |
-| 268-276 | Readable name of a keyboard key, for the "choose the keys" screen. |
+| 14-100 | A text of one of the two games, whichever game is being played (for the screen where the game is chosen). |
+| 101-265 | the second game, "Cea mai grea luptă". A key that starts with L: takes the place of the same key without it. |
+| 266-268 | The start card as a talk between the heroes (tools/voci/intro.py): [{ w: 0 Boon / 1 Killer, text }], or null for a chapter without one. |
+| 269-277 | Readable name of a keyboard key, for the "choose the keys" screen. |
 
 ## 02-core.js (812 linii)
 
@@ -278,28 +278,52 @@ Fiecare fisier este impartit in sectiuni. O sectiune incepe la un comentariu-tit
 | 405-418 | Things on the ground during a mini-fight: where the next attack will land, shadows. (The shelter ring is in drawNestShelter.) |
 | 419-442 | Things above everything: flying guardians, thrown pinecones, leaves, hearts. |
 
-## 08-draw.js (1031 linii)
+## 076-pets.js (215 linii)
+
+| Liniile | Sectiunea |
+|---|---|
+| 24-43 | At the start of a level (and again after "Încă o dată!"). |
+| 44-155 | A power close to a gift opens it (powerSweep). |
+| 156-215 | drawing |
+
+## 085-draw3d.js (116 linii)
+
+| Liniile | Sectiunea |
+|---|---|
+| 1-12 | THE 3D WORLD (Three.js), step 1 of docs/29-plan-3d.md |
+| 13-15 | Is the 3D world drawn this frame? Only while playing a level, with the option on and WebGL working. |
+| 16-31 | The WebGL canvas, made once, the first time it is needed. Without WebGL the game stays in 2D (ok = false). |
+| 32-38 | The 3D canvas has the same size and place as the 2D one. |
+| 39-47 | The average color of the painted ground of a level: step 1 has a plain ground in that color. |
+| 48-52 | A soft violet spot under a blob: its shadow (SHADOW, never black). |
+| 53-58 | A colored blob that stands for a hero or a monster until step 2 brings the pictures. |
+| 59-86 | A new level: a new ground (with low hills, never under the heroes' feet in the rules: only in the picture). |
+| 87-113 | Draws the 3D world for this frame. v: the 2D view of worldView (left, top, zoom). |
+| 114-116 | Hides the 3D canvas when the world is drawn in 2D (other screens, option off). |
+
+## 08-draw.js (1042 linii)
 
 | Liniile | Sectiunea |
 |---|---|
 | 2-42 | DRAWING THE GAME: world, heroes, effects, HUD |
 | 43-203 | Boon's claws while they spin: rainbow slashes that run around him, on a soft shield. |
-| 204-432 | Small enemies show how many hits they still take, once they were hit. |
-| 433-559 | The helper arrow: a soft arrow next to a hero that shows where to go and, in a small bubble, what waits there. |
-| 560-613 | How far the level is: eggs in groups, then the guardian, then the nest. |
-| 614-625 | The round picture of a hero (the one painted after the children's drawings) in a ring of his color; r = the radius of the ring. |
-| 626-635 | A round green tick, painted: the quota is found. |
-| 636-657 | The corner badge: portrait, name, difficulty and, when the level has a quota, "found / quota" in green (done) or red (still missing). 300 x 108, inside the band (16 to 124). |
-| 658-658 | "We wait for X in the nest": it used to be written in the world, over the nest. Now it is a banner in the band. |
-| 659-673 | "Ajută-l pe Boon! ○" while a friend is down and the seconds are running. It comes before any other banner. |
-| 674-769 | The card in the middle, with what a banner says when there is one. A banner never comes down over the world. |
-| 770-972 | A little four-pointed sparkle (the rocket's shine). |
-| 973-982 | The last three seconds: the edge of the screen breathes in the fallen hero's own color. Never red-dark, never black. |
-| 983-990 | The shelter ring around the nest. It is there on every level: lighter when a hero stands inside, stronger during a mini-fight. |
-| 991-1006 | The moving decor on screen (snails, ladybugs), every frame. All other decor is already in the level picture. |
-| 1007-1031 | George's arena (the last level of the second game) |
+| 204-239 | Small enemies show how many hits they still take, once they were hit. |
+| 240-437 | What part of the world the screen shows this frame: left, top and zoom. The 2D world and the 3D world (draw3D) use the same. |
+| 438-564 | The helper arrow: a soft arrow next to a hero that shows where to go and, in a small bubble, what waits there. |
+| 565-618 | How far the level is: eggs in groups, then the guardian, then the nest. |
+| 619-630 | The round picture of a hero (the one painted after the children's drawings) in a ring of his color; r = the radius of the ring. |
+| 631-640 | A round green tick, painted: the quota is found. |
+| 641-662 | The corner badge: portrait, name, difficulty and, when the level has a quota, "found / quota" in green (done) or red (still missing). 300 x 108, inside the band (16 to 124). |
+| 663-663 | "We wait for X in the nest": it used to be written in the world, over the nest. Now it is a banner in the band. |
+| 664-678 | "Ajută-l pe Boon! ○" while a friend is down and the seconds are running. It comes before any other banner. |
+| 679-774 | The card in the middle, with what a banner says when there is one. A banner never comes down over the world. |
+| 775-983 | A little four-pointed sparkle (the rocket's shine). |
+| 984-993 | The last three seconds: the edge of the screen breathes in the fallen hero's own color. Never red-dark, never black. |
+| 994-1001 | The shelter ring around the nest. It is there on every level: lighter when a hero stands inside, stronger during a mini-fight. |
+| 1002-1017 | The moving decor on screen (snails, ladybugs), every frame. All other decor is already in the level picture. |
+| 1018-1042 | George's arena (the last level of the second game) |
 
-## 09-screens.js (1089 linii)
+## 09-screens.js (1091 linii)
 
 | Liniile | Sectiunea |
 |---|---|
@@ -308,34 +332,34 @@ Fiecare fisier este impartit in sectiuni. O sectiune incepe la un comentariu-tit
 | 54-55 | the progress of the chosen game, made if it is not there yet |
 | 56-59 | The dictionary (T13): the words each hero has said, by id. Lives in the slot of the game, in the field lex: { '0': [ids], '1': [ids] }. A save without it has no words yet. |
 | 60-81 | "New game": the progress of the chosen game is erased. The other game and the settings stay. |
-| 82-102 | Puts the saved settings back: language, volumes, difficulty, keys, who plays whom. |
-| 103-107 | the furthest chapter open on the Chapters screen (-1: no chapter was ever finished, the button is not shown) |
-| 108-114 | Mouse: every clickable thing adds a rectangle while it is drawn. |
-| 115-116 | Any "go on" press: ✕ on any controller, Enter, Space, a player's power key or a mouse click. |
-| 117-128 | What to press to go on: ✕ when a controller plays, otherwise the power key of a keyboard player. |
-| 129-159 | The two players trade heroes. Controllers, keys, difficulty and the helper arrow stay with the players. |
-| 160-177 | The backdrop of the second game: the jungle at night, under the moon and the northern lights. |
-| 178-182 | The start-screen backdrop of each game is painted once, the first time it is needed. |
-| 183-197 | Sets up the game (the second game is the only one now): its heroes, villain and boss values, its texts, pictures, music and progress. |
-| 198-206 | boot + title |
-| 207-215 | The buttons under the heroes: "Continue: ...", "Chapters", "New game". At the very first start only one, and it says "Start!". |
-| 216-358 | What the chosen button does, once every player who joined is "Ready!". |
-| 359-431 | the little picture at the top of a card: the level's sky and ground and the three pictures of its story card. Painted once. |
-| 432-452 | level story card |
-| 453-522 | The pictures on the story card of the second game. Returns false for a picture that is the same in both games. |
-| 523-523 | level end |
-| 524-656 | Three little medals give the bigger player something extra to aim for. |
-| 657-681 | pause |
-| 682-861 | settings |
-| 862-876 | After a restart: send each hero's sounds to the speaker chosen last time, if Chrome still shows it. |
-| 877-1020 | the Sunset Festival |
-| 1021-1089 | the dictionary (T13, docs/26-limba-personajelor.md) |
+| 82-103 | Puts the saved settings back: language, volumes, difficulty, keys, who plays whom. |
+| 104-108 | the furthest chapter open on the Chapters screen (-1: no chapter was ever finished, the button is not shown) |
+| 109-115 | Mouse: every clickable thing adds a rectangle while it is drawn. |
+| 116-117 | Any "go on" press: ✕ on any controller, Enter, Space, a player's power key or a mouse click. |
+| 118-129 | What to press to go on: ✕ when a controller plays, otherwise the power key of a keyboard player. |
+| 130-160 | The two players trade heroes. Controllers, keys, difficulty and the helper arrow stay with the players. |
+| 161-178 | The backdrop of the second game: the jungle at night, under the moon and the northern lights. |
+| 179-183 | The start-screen backdrop of each game is painted once, the first time it is needed. |
+| 184-198 | Sets up the game (the second game is the only one now): its heroes, villain and boss values, its texts, pictures, music and progress. |
+| 199-207 | boot + title |
+| 208-216 | The buttons under the heroes: "Continue: ...", "Chapters", "New game". At the very first start only one, and it says "Start!". |
+| 217-359 | What the chosen button does, once every player who joined is "Ready!". |
+| 360-432 | the little picture at the top of a card: the level's sky and ground and the three pictures of its story card. Painted once. |
+| 433-453 | level story card |
+| 454-523 | The pictures on the story card of the second game. Returns false for a picture that is the same in both games. |
+| 524-524 | level end |
+| 525-657 | Three little medals give the bigger player something extra to aim for. |
+| 658-682 | pause |
+| 683-863 | settings |
+| 864-878 | After a restart: send each hero's sounds to the speaker chosen last time, if Chrome still shows it. |
+| 879-1022 | the Sunset Festival |
+| 1023-1091 | the dictionary (T13, docs/26-limba-personajelor.md) |
 
-## 10-main.js (152 linii)
+## 10-main.js (154 linii)
 
 | Liniile | Sectiunea |
 |---|---|
 | 2-34 | MAIN: canvas, game states, main loop |
 | 35-40 | cont: from the chapter "Continue" points at. Otherwise a new game from the first chapter (the progress of this game is erased). |
 | 41-58 | One chapter chosen on the Chapters screen. Nothing is erased. |
-| 59-152 | The chapter that is being played is over: its best result is kept and the team total becomes the sum of all results. |
+| 59-154 | The chapter that is being played is over: its best result is kept and the team total becomes the sum of all results. |

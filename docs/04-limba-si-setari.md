@@ -116,3 +116,7 @@ T('fest.bravo', 'Bubu', 'Leo') // "Bravo, Bubu și Leo!"
 **Cand adaugi un text**: daca are sens doar in primul joc (vorbeste de oua, de Ciori, de cuib), adauga si varianta `L:` in ambele limbi. Nicio ramura de test nu verifica asta. Uita-te la ecran in al doilea joc.
 
 **Tasta noua** in `Opt.keys[k]`: `b` = ajuta prietenul. O salvare veche, fara `b`, primeste tasta din `CONFIG.keys`.
+
+## Update 1 decembrie 2026: `Opt.view3d`
+
+`Opt.view3d` spune daca lumea se deseneaza in 3D. Porneste din `CONFIG.look.view3d` (`false`), se schimba in Setari ("Lume 3D", "3D world", cheia `set.view3d`) si se salveaza cu celelalte alegeri (`d.opt.view3d`).

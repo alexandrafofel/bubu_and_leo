@@ -755,3 +755,8 @@ Un test care pune o umbra langa un erou trebuie sa o puna pe o celula libera, de
 
 Lola si Câine: bradul si cele doua cadouri pe nivelul 1 (pe pamant liber), o putere deschide un cadou, o minge aruncata il deschide pe celalalt, salvarea `g2.pets`, animalele merg dupa eroul lor, Lola arunca un pui si Câine face pipi pe monstrii treji, monstrii care dorm sunt lasati in pace, pe nivelul urmator vin cu eroii, fara cadouri deschise nu vin, un singur jucator le are pe amandoua. Intra in `tests/toate.sh`.
 
+## Update 1 decembrie 2026: `tests/lume-3d.js`
+
+Lumea 3D, pasul 1 (`docs/29-plan-3d.md`): Three.js e in fisier, codul jocului ramane `'use strict'` intr-un script separat, lumea 3D porneste cu pamant si doua pete, canvasul 3D e sub cel 2D, petele merg dupa eroi, un punct de pe pamant cade pe ecran la cel mult 2 unitati de unde cade in 2D, sub erou e culoarea lui (citita din WebGL), canvasul 2D e transparent peste lume, fara hartie, cate o pata pentru fiecare monstru viu, canvasul 3D se ascunde fara "Lume 3D" si pe alte ecrane, nivelurile 7, 9 (lat de 4800) si 10 se fac in 3D, randul din Setari, salvarea, textul in ambele limbi. Intra in `tests/toate.sh`.
+
+Bugetul de timp: fiecare cadru asteapta sa fie chiar desenat (`readPixels`, `getImageData`). Aici WebGL e desenat de procesor (SwiftShader), pixel cu pixel: un cadru 3D are cam 35 ms, unul 2D cam 19 ms. Pe Mac il deseneaza placa video. De aceea testul cere doar ca un cadru 3D sa fie sub dublul celui 2D. Masurarea adevarata se face pe Mac, dupa pasul 2.

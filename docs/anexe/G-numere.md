@@ -4,22 +4,22 @@
 
 | Ce | Cate |
 |---|---|
-| Fisiere sursa | 15 |
-| Linii de cod | 9634 |
-| Functii si metode | 757 |
-| Culori hex diferite | 811 |
-| Texte (romana) | 249 |
-| Texte (engleza) | 248 |
+| Fisiere sursa | 17 |
+| Linii de cod | 9985 |
+| Functii si metode | 781 |
+| Culori hex diferite | 825 |
+| Texte (romana) | 250 |
+| Texte (engleza) | 249 |
 | Efecte sonore | 44 |
-| Valori in CONFIG | 383 |
+| Valori in CONFIG | 387 |
 
 ## Linii pe fisier
 
 | Fisier | Linii |
 |---|---|
 | 00-head.html | 16 |
-| 01-config.js | 383 |
-| 015-lang.js | 276 |
+| 01-config.js | 387 |
+| 015-lang.js | 277 |
 | 02-core.js | 812 |
 | 03-audio.js | 667 |
 | 04-input.js | 166 |
@@ -29,6 +29,8 @@
 | 065-mech.js | 685 |
 | 07-play.js | 1206 |
 | 075-duel.js | 442 |
-| 08-draw.js | 1031 |
-| 09-screens.js | 1089 |
-| 10-main.js | 152 |
+| 076-pets.js | 215 |
+| 085-draw3d.js | 116 |
+| 08-draw.js | 1042 |
+| 09-screens.js | 1091 |
+| 10-main.js | 154 |

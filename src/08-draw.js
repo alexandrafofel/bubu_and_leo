@@ -237,12 +237,17 @@ function drawProjs(c, list) {
   }
 }
 
-function drawWorld(c) {
+/* What part of the world the screen shows this frame: left, top and zoom. The 2D world and the 3D world (draw3D) use the same. */
+function worldView() {
   const L = P.L, cam = P.cam, z = cam.zoom * kickZoom(), vw = W / z, vh = H / z, t = P.time;      // kickZoom: the camera comes closer at a big hit (T6.9)
   let l = cam.x - vw / 2, tp = cam.y - vh / 2;
   if (P.shake > 0) { l += Math.sin(t * 90) * P.shake * 22; tp += Math.cos(t * 77) * P.shake * 22; }
   const tpMin = -(HUD_TOP + 20) / z;         // the camera may look above the top edge of the world, so no hero hides under the band
   l = clamp(l, 0, L.W - vw); tp = clamp(tp, tpMin, Math.max(tpMin, L.H - vh));
+  return { l, tp, z };
+}
+function drawWorld(c) {
+  const L = P.L, t = P.time, { l, tp, z } = worldView(), vw = W / z, vh = H / z;
   if (tp < 0) { c.fillStyle = L.skyTop || '#CFE4F2'; c.fillRect(0, 0, W, Math.ceil(-tp * z) + 1); }      // that strip has no painting: it is sky
   c.drawImage(L.bg, l, tp, vw, vh, 0, 0, W, H);
   c.save(); c.scale(z, z); c.translate(-l, -tp);
@@ -961,6 +966,12 @@ function drawWordBubbles(c, v) {
   }
 }
 function drawPlay(c) {
+  if (view3dOn()) {                            // the 3D world (docs/29-plan-3d.md): the 2D canvas keeps only what lies over the world
+    const v = worldView(); c.clearRect(0, 0, W, H); draw3D(v);
+    drawHints(c, v); drawWordBubbles(c, v); drawEdgePulse(c); drawHUD(c);
+    return;
+  }
+  hide3D();
   const v = drawWorld(c);
   drawLightMap(c, v);
   drawMotes(c, v);
