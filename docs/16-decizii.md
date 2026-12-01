@@ -627,3 +627,12 @@ Hotararea de proces: `balanseaza()` sta in `tests/common.js` si cheama `giveEgg`
 - **Unity respins.** Proprietara a respins planul cu Unity: vocile nu ar mai iesi din controller, iar Claude nu ar mai putea scrie si testa direct codul.
 - **Three.js.** Lumea se deseneaza in 3D cu Three.js, in acelasi fisier HTML. Regulile jocului, sunetul si controalele raman neschimbate. Planul: `docs/29-plan-3d.md`. Asteapta aprobarea pentru prima biblioteca din fisier (regula 1).
 
+## Update 1 decembrie 2026: pasul 1 al lumii 3D
+
+- **Proprietara a aprobat Three.js in fisier si un fisier mai mare (pana la 20 - 40 MB).** Regula 1 s-a schimbat: Three.js e a treia exceptie, dupa imaginile Krea si vocile.
+- **Three.js intr-un script separat.** Codul jocului trebuie sa inceapa cu `'use strict'`. Pus in acelasi script, Three.js ar fi fost primul si jocul n-ar mai fi fost strict.
+- **Doar ce foloseste jocul din Three.js** (`tools/three/entry.js`). 540 KB in loc de 750 KB.
+- **Camera ortografica.** Un punct de pe pamant cade unde cade in 2D. Sagetile, baloanele, banda de sus si camera (`camTarget`) nu se schimba. Perspectiva se poate incerca la pasul 2.
+- **"Lume 3D" porneste oprita.** Pana la pasul 3 lumea 3D e doar pamant si pete. Copiii joaca in 2D.
+- **Fara margini netezite.** Fara placa video un cadru costa de doua ori mai mult. Acuarela de la pasul 5 le inmoaie.
+- **Lumina pe pamant calculata o data.** Pamantul si soarele nu se misca. Asa desenul pamantului e cel mai ieftin.

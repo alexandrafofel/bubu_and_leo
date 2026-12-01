@@ -306,3 +306,7 @@ Dupa nivelul 6 urmeaza nivelul 7, dupa nivelul 7 lupta mare, apoi finalul si ecr
 - Reglaj: `CONFIG.words.introGain`, `introGap`, `introDelay`.
 - O replica schimbata se schimba in `intro.py` si in `STR`, apoi se inregistreaza din nou (altfel vocea spune textul vechi). `tests/intro-voci.js` verifica numarul si ordinea.
 - Replica de la arena spune "de șase ori" (`CONFIG.lupta` boss `hits`); pe cartonas numarul vine din `{0}`.
+
+## Update 1 decembrie 2026: "Lume 3D" in Setari
+
+Pe pagina principala a Setarilor, dupa cei doi jucatori, e un rand nou: "Lume 3D" ("3D world"), Da / Nu. Porneste lumea desenata cu Three.js (`docs/29-plan-3d.md`). Alegerea se salveaza. E pus la sfarsit, inainte de "Înapoi", ca randurile de dinainte sa ramana la locul lor.

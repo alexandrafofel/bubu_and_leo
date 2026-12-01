@@ -291,6 +291,10 @@ Valorile asa cum sunt acum in src/01-config.js. Explicatia fiecarei valori si mo
 | `look.waves` | `true` |  |
 | `look.waveSpeedA` | `14` |  |
 | `look.waveSpeedB` | `9` |  |
+| `look.view3d` | `false` |  |
+| `look.view3dTilt` | `55` |  |
+| `look.view3dHills` | `40` |  |
+| `look.view3dAA` | `false` |  |
 | `look.preview` | `false` |  |
 | `look.frontFade` | `0.2` |  |
 | `look.frontMin` | `0.15` |  |

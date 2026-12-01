@@ -45,6 +45,17 @@ Fiecare pas se termina cu un PR si cu jocul jucabil. Proprietara aproba pasul in
 
 **Gata cand:** cu "Lume 3D" pornita se vede un pamant gol si eroii ca pete colorate care se misca odata cu jocul.
 
+**Facut pe 1 decembrie 2026.** Ce s-a facut altfel decat scria mai sus:
+
+- Three.js sta in `tools/three.iife.js`, facut de `tools/three/build-three.sh` (versiunea 0.187.0). Se impacheteaza doar ce cere `tools/three/entry.js`: 540 KB, nu 750 KB. Un nume nou din Three.js se adauga acolo si scriptul se ruleaza din nou.
+- Nu e in `FILES`. Sta intr-un `<script>` al lui, inaintea jocului (`build.sh`). Asa codul jocului ramane un singur script care incepe cu `'use strict'`.
+- Licenta MIT a Three.js e copiata la inceputul fisierului, cum cere licenta. Nicio adresa de internet.
+- Camera e ortografica, nu cu perspectiva. Priveste de sus la `CONFIG.look.view3dTilt` grade (55). E facuta asa incat un punct de pe pamant cade pe ecran exact unde cade si in 2D (`worldView`). Asa sagetile, baloanele cu cuvinte, banda de sus si `camTarget` raman corecte fara nicio schimbare. Testul verifica sub 2 unitati.
+- Pamantul are culoarea medie a fundalului pictat al nivelului si dealuri mici (`view3dHills`), doar in desen. Lumina pe el se calculeaza o data, la inceputul nivelului.
+- Si monstrii mici sunt pete (violet), nu doar eroii.
+- Fara netezirea marginilor (`view3dAA: false`): fara placa video costa mult, iar acuarela de la pasul 5 inmoaie marginile oricum.
+- Peste lumea 3D nu se pune inca hartia (`levelOverlay`). Vine la pasul 5.
+
 ### Pasul 2. Nivelul 1 in 2.5D (2 - 3 sesiuni)
 
 - **Pamantul:** fundalul pictat al nivelului (`L.bg`, deja facut o data) devine textura pe un plan 3D, cu mici dealuri.
