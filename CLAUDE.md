@@ -9,7 +9,7 @@ Un joc HTML, pentru doi copii (6 si 8 ani), cooperative, cu doua controllere Dua
 - "Cea mai grea luptă": jocul inventat de copii (Boon, Killer, George cel Rău, jungla de noapte). **Singurul joc.** Detalii in `docs/21-cea-mai-grea-lupta.md`.
 - "Bubu și Leo: Ouăle de Aur" a fost scos pe 18 noiembrie 2026 (`docs/16-decizii.md`, "Un singur joc"). **Nu se mai modifica nimic pentru el.** Codul lui (`GAME_BASE`, ramurile `!isLupta()`, `LEVEL_DEFS`, `drawBubu`, `drawLeo`...) a ramas in `src/`, nefolosit; la o curatare se poate sterge. Capitolele din `docs/` scrise despre el sunt istorice.
 
-Planul de rescriere in Unity (2.5D, apoi 3D treptat) este in `docs/29-plan-unity.md`. Nu e inceput: asteapta deciziile proprietarei din sectiunea 6.
+Planul pentru 3D (Three.js in acelasi fisier HTML: intai 2.5D, apoi modele 3D pe bucati) este in `docs/29-plan-3d.md`. Varianta Unity a fost respinsa (vocile nu ar mai iesi din controller). Nu e inceput: asteapta aprobarea proprietarei (sectiunea 3).
 
 `GAME` este mereu `'lupta'`. Ultimul update, pe puncte: `docs/22-update-14-noiembrie.md`.
 

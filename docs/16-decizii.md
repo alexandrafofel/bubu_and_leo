@@ -611,3 +611,9 @@ Hotararea de proces: `balanseaza()` sta in `tests/common.js` si cheama `giveEgg`
 - **Un singur jucator tot duce Cristalul-Soare.** Altfel nivelul nu ar mai avea nicio sarcina pentru el; piedestalul nu ii mai cere sa stea langa el.
 - **Muzica `l1`.** `l9` din specificatie nu exista.
 - **Cartonasul de inceput are text, dar inca nu are vocile eroilor.** S-a inregistrat doar Killer in romana (17 unitati Krea); restul asteapta credite. Pana atunci cartonasul e citit de vocea sistemului, ca inainte de vocile eroilor. Liniile sunt in `tools/voci/intro.py` (capitolul `cave`, in `LATER`): fiecare capitol nou are fisierele lui (`intro-raw/<erou>_<limba>_cave.mp3`), ca sa nu se schimbe clipurile vechi.
+
+## Update 1 decembrie 2026: 3D in acelasi fisier HTML, nu in Unity
+
+- **Unity respins.** Proprietara a respins planul cu Unity: vocile nu ar mai iesi din controller, iar Claude nu ar mai putea scrie si testa direct codul.
+- **Three.js.** Lumea se deseneaza in 3D cu Three.js, in acelasi fisier HTML. Regulile jocului, sunetul si controalele raman neschimbate. Planul: `docs/29-plan-3d.md`. Asteapta aprobarea pentru prima biblioteca din fisier (regula 1).
+
