@@ -60,6 +60,67 @@ const boot = require('./common.js');
   check('pe nivelul urmator vin cu eroii, fara cadouri', r.next, r);
   check('fara cadourile deschise, nu vin pe alte niveluri', r.none, r);
   check('un singur jucator: ambele animale merg dupa el', r.solo, r);
+  // ---- the filmed movement (1 December 2026): they walk, run, breathe, bark and meow from Krea clips ----
+  await page.waitForTimeout(1500);                                   // the recorded sounds are decoded in the background
+  const a = await page.evaluate(() => {
+    const G = __game, out = {}, C = G.CONFIG.pets, A = C.anim; G.Game.diff = ['normal', 'normal']; joined[0] = joined[1] = true; G.CONFIG.lupta.george.on = false;
+    // every sheet is there, has room for its frames, no frame is empty and none is cut at the edge of its cell
+    out.sheets = []; const cv = makeCanvas(400, 300), c = cv.getContext('2d', { willReadFrequently: true });
+    for (const kind of ['dog', 'lola']) {
+      const K = A[kind], moves = [['idle', K.idle], ['walk', K.walk], ['run', K.run]].concat(K.say.map((m, i) => ['say' + i, m]));
+      for (const [name, M] of moves) {
+        const n = 'anim_' + kind + '_' + name, im = ART[n]; if (!artOk(n)) { out.sheets.push(n + ' lipseste'); continue; }
+        const cols = Math.round(im.naturalWidth / K.cell[0]), rows = Math.round(im.naturalHeight / K.cell[1]);
+        if (im.naturalWidth % K.cell[0] || im.naturalHeight % K.cell[1] || cols * rows < M.n || cols * (rows - 1) >= M.n) out.sheets.push(n + ' marime ' + im.naturalWidth + 'x' + im.naturalHeight + ' n ' + M.n);
+        if (M.n < 6) out.sheets.push(n + ' prea putine cadre: ' + M.n);
+        for (let i = 0; i < M.n; i++) {
+          c.clearRect(0, 0, 400, 300); c.drawImage(im, (i % cols) * K.cell[0], Math.floor(i / cols) * K.cell[1], K.cell[0], K.cell[1], 0, 0, K.cell[0], K.cell[1]);
+          const d = c.getImageData(0, 0, K.cell[0], K.cell[1]).data, W = K.cell[0], H = K.cell[1]; let fill = 0, edge = 0, bottom = 0;
+          for (let y = 0; y < H; y += 2) for (let x = 0; x < W; x += 2) { const al = d[(y * W + x) * 4 + 3]; if (al > 128) { fill++; if (y > bottom) bottom = y; } if ((x < 2 || x > W - 4 || y < 2) && al > 60) edge++; }
+          if (fill < 1500) out.sheets.push(n + ' cadrul ' + i + ' e gol');
+          if (edge) out.sheets.push(n + ' cadrul ' + i + ' e taiat');
+          if (H - K.floor - bottom > 40 && name !== 'run') out.sheets.push(n + ' cadrul ' + i + ' pluteste: ' + (H - K.floor - bottom));       // the feet are on the ground line
+        }
+      }
+    }
+    Save.own().pets = false; go(chIdx('level', 0)); step(5); const P = G.P; for (const g of P.xmas.gifts) openGift(g); step(150);
+    for (const b of P.L.beetles) { b.state = 'dead'; b.t = 999; }
+    const dog = P.pets.find(p => p.kind === 'dog'), lola = P.pets.find(p => p.kind === 'lola'), still = { x: 0, y: 0 };
+    // standing: they breathe (the frames of 'idle' go on)
+    inp[0] = still; inp[1] = still; step(120); const fr = new Set(); let an = new Set();
+    dog.nextSay = lola.nextSay = 99;
+    for (let f = 0; f < 90; f++) { step(1); fr.add(petFrame(dog, dog.anim) + ':' + petFrame(lola, lola.anim)); an.add(dog.anim + lola.anim); }
+    out.breathe = [fr.size, [...an]];
+    // their heroes walk: they walk too, the whole way (no darting and stopping), and the feet follow the ground
+    let changes = 0, last = '', walk = 0, tot = 0; let d0 = 0, ph0 = 0;
+    for (let f = 0; f < 240; f++) { inp[0] = { x: 1, y: 0 }; inp[1] = { x: 1, y: 0 }; step(1); if (f === 59) { d0 = dog.dist; ph0 = dog.phase; } if (f < 60) continue; const k = dog.anim + '|' + lola.anim; if (k !== last) { changes++; last = k; } tot++; if (dog.anim === 'walk' && lola.anim === 'walk') walk++; }
+    out.walk = [walk, tot, changes, Math.round(dog.spd), Math.round(lola.spd)];
+    { const want = ((dog.dist - d0) / A.dog.walk.stride) % 1, got = (dog.phase - ph0 + 1) % 1, e = Math.abs(want - got); out.feet = Math.min(e, 1 - e); }      // one cycle of the legs for every stride walked
+    // their heroes run: they run
+    let run = 0; tot = 0; inp[0].runP = inp[1].runP = true;
+    for (let f = 0; f < 75; f++) { inp[0].x = inp[1].x = -1; inp[0].run = inp[1].run = true; step(1); if (f < 35) continue; tot++; if (dog.anim === 'run' && lola.anim === 'run') run++; }      // back over the ground they just walked: nothing in the way
+    out.run = [run, tot, Math.round(dog.spd), P.heroes[0].run, P.heroes[1].run]; out.keep = P.pets.every(p => dist(p.x, p.y, petOwner(p).x, petOwner(p).y) < 420);
+    // they bark and meow: the recorded sound of the move, and the move with the open mouth while they stand
+    inp[0] = still; inp[1] = still; step(120);
+    const p0 = G.Snd.petPlayed(); petSay(dog); petSay(lola); step(3);
+    out.say = [dog.anim, lola.anim, G.Snd.petCount('woof'), G.Snd.petCount('meow'), G.Snd.petPlayed() - p0, A.dog.say.length, A.lola.say.length];
+    step(Math.ceil(Math.max(dog.sayT, lola.sayT) * 60) + 20); out.sayEnd = [dog.anim, lola.anim];
+    // now and then they say something by themselves
+    dog.nextSay = 0.2; step(30); out.self = dog.sayT > 0 && dog.nextSay >= C.sayEvery[0];
+    // without the sheets (or with the Krea look off) the one picture is still drawn: nothing breaks
+    G.CONFIG.look.art = false; G.draw(); G.CONFIG.look.art = true; out.plain = true;
+    G.CONFIG.lupta.george.on = true;
+    return out;
+  });
+  check('foile de cadre: toate exista, niciun cadru gol, taiat sau in aer', a.sheets.length === 0, a.sheets.slice(0, 6));
+  check('stau si respira (cadrele merg mai departe)', a.breathe[0] >= 8 && a.breathe[1].length === 1 && a.breathe[1][0] === 'idleidle', a.breathe);
+  check('merg cand eroii merg, fara opriri', a.walk[0] >= a.walk[1] * 0.95 && a.walk[2] <= 2, a.walk);
+  check('picioarele merg dupa drumul facut', a.feet < 0.02, a.feet);
+  check('fug cand eroii fug, si tin pasul cu ei', a.run[0] >= a.run[1] * 0.9 && a.keep, [a.run, a.keep]);
+  check('latra si miauna: sunetul inregistrat si miscarea cu gura deschisa', /^say/.test(a.say[0]) && /^say/.test(a.say[1]) && a.say[2] === a.say[5] && a.say[3] === a.say[6] && a.say[4] === 2, a.say);
+  check('dupa latrat stau din nou si respira', a.sayEnd[0] === 'idle' && a.sayEnd[1] === 'idle', a.sayEnd);
+  check('din cand in cand latra singur', a.self, a);
+  check('fara stilul Krea jocul merge mai departe', a.plain);
   console.log(bad.length ? 'NEREUSIT: ' + bad.join(', ') : 'animale OK');
   await done();
 })();

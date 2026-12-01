@@ -31,7 +31,7 @@ const Snd = (() => {
     const lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 6500; lp.Q.value = 0.3;
     master = ac.createGain(); master.gain.value = 1.3;
     master.connect(lp); lp.connect(comp); toSpeaker(ac, comp);
-    loadVoices();
+    loadVoices(); loadPetSnd();
     const rev = ac.createConvolver(); rev.buffer = impulse(2.6);
     const revOut = ac.createGain(); revOut.gain.value = 0.55; rev.connect(revOut); revOut.connect(master);
     musicBus = ac.createGain(); ambBus = ac.createGain(); chrBus = ac.createGain();
@@ -387,6 +387,35 @@ const Snd = (() => {
     });
     return true;
   }
+  /* The recorded sounds of the animals (PET_SND, src/019-animale-sunet.js, tools/animale/pack-sunete.py): a few barks of Câine
+     and a few meows of Lola. play('woof') and play('meow') use them; until they are decoded (or without them) the soft made
+     sounds of fx2 are heard instead. */
+  const petSnd = {}, petLast = {}; let petPlays = 0;                  // petPlays: how many recorded sounds were played (tests)
+  function loadPetSnd() {
+    if (typeof PET_SND === 'undefined') return;
+    for (const name in PET_SND) {
+      petSnd[name] = [];
+      PET_SND[name].forEach((d, i) => {
+        try {
+          const bin = atob(d), u = new Uint8Array(bin.length); for (let j = 0; j < bin.length; j++) u[j] = bin.charCodeAt(j);
+          ac.decodeAudioData(u.buffer, b => { petSnd[name][i] = b; }, () => {});
+        } catch (e) { /* the made sound stays */ }
+      });
+    }
+  }
+  /* One of the recorded sounds (which = that very one; else any, never the same twice in a row, a little higher or lower each time). Goes where the sounds of
+     hero k go (his controller's speaker when one was chosen). pitch: 1 = as recorded. */
+  function petSample(name, pitch, k, vol, which) {
+    if (!ac || ac.state !== 'running') return false;
+    const L = which == null ? (petSnd[name] || []).filter(Boolean) : [(petSnd[name] || [])[which]].filter(Boolean); if (!L.length) return false;
+    let i = Math.random() * L.length | 0; if (L.length > 1 && L[i] === petLast[name]) i = (i + 1) % L.length;
+    petLast[name] = L[i];
+    const b = ((k === 0 || k === 1) && outs[k] && outs[k].context.state === 'running') ? outs[k] : chrBus, A = b.context, src = A.createBufferSource(), g = A.createGain();
+    src.buffer = voiceBufFor(A, L[i]); src.playbackRate.value = (pitch > 0 ? pitch : 1) * (which == null ? 0.95 + Math.random() * 0.1 : 1);      // a chosen one goes with a move: exactly as long as recorded
+    g.gain.value = (CONFIG.pets.sndGain[name] || 1) * (vol == null ? 1 : vol);
+    src.connect(g); g.connect(b); src.start(A.currentTime + 0.01 + (b.lead || 0)); petPlays++;
+    return true;
+  }
   function loadVoices() {
     const set = voiceSet(); if (!set || voice.ready || voice.loading) return;
     voice.loading = true;
@@ -577,12 +606,13 @@ const Snd = (() => {
   };
   /* Running (L3) in the first game too: the same short soft whoosh. */
   fx.dash = fx2.dash; fx.tick = fx2.tick; fx.retry = fx2.retry;
-  const CHR = { give: 1, egg: 1, star: 1, giant: 1, stomp: 1, kick: 1, bounce: 1, bonk: 1, drop: 1, squelch: 1, step: 1, swish: 1, heal: 1, grab: 1, dash: 1, bone: 1, tock: 1, gloves: 1 };
+  const CHR = { give: 1, egg: 1, star: 1, giant: 1, stomp: 1, kick: 1, bounce: 1, bonk: 1, drop: 1, squelch: 1, step: 1, swish: 1, heal: 1, grab: 1, dash: 1, bone: 1, tock: 1, gloves: 1, woof: 1, meow: 1 };
   fx.dash = fx2.dash; fx.tick = fx2.tick; fx.retry = fx2.retry; fx.click = fx2.click;
   /* play('egg', 3, k): k = the hero who made the sound. Their sounds go to their own speaker when one was chosen. */
   function play(name, arg, k, vol) {
     const f = (GAME === 'lupta' && fx2[name]) || fx[name];
     if (!ac || ac.state !== 'running' || !f) return;
+    if (petSnd[name] && petSample(name, arg, k, vol)) return;      // Câine's recorded bark, Lola's recorded meow
     let b = CHR[name] ? ((k === 0 || k === 1) && outs[k] && outs[k].context.state === 'running' ? outs[k] : chrBus) : ambBus;
     if (vol != null && vol !== 1) {      // a quieter copy of the same sound (running footsteps): a small gain in front of the bus
       const g = b.context.createGain(); g.gain.value = vol; g.connect(b); g.small = b.small; g.lead = b.lead; b = g;
@@ -625,7 +655,7 @@ const Snd = (() => {
   function swapOuts() { const t = outs[0]; outs[0] = outs[1]; outs[1] = t; }
 
   return {
-    init, play, talk, voiceInfo, introHas, introSay, introStop, introLine: () => intro.idx, sayWord: (k, id) => voiceSay(k, id), voiceReady: () => voice.ready, voiceCount: k => voice.buf[k].filter(Boolean).length, music, ambience, canSink, listOutputs, setSink, swapOuts, names: () => Object.keys(fx), names2: () => Object.keys(fx2), words: id => BABBLE[id || GAME] || BABBLE.bubu, debug: () => ({ ac, master, outs, sinks, chrBus, ambBus }),
+    init, play, talk, voiceInfo, introHas, introSay, introStop, introLine: () => intro.idx, sayWord: (k, id) => voiceSay(k, id), voiceReady: () => voice.ready, voiceCount: k => voice.buf[k].filter(Boolean).length, pet: (name, i, pitch, k) => petSample(name, pitch, k, 1, i), petCount: name => (petSnd[name] || []).filter(Boolean).length, petPlayed: () => petPlays, music, ambience, canSink, listOutputs, setSink, swapOuts, names: () => Object.keys(fx), names2: () => Object.keys(fx2), words: id => BABBLE[id || GAME] || BABBLE.bubu, debug: () => ({ ac, master, outs, sinks, chrBus, ambBus }),
     get ready() { return !!ac && ac.state === 'running'; },
     vol,
     setVol(k, v) { if (!(k in vol) || !isFinite(v)) return; vol[k] = clamp(Math.round(v * 10) / 10, 0, 1); applyVol(); },

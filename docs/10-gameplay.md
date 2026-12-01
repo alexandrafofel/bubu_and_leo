@@ -601,3 +601,19 @@ Lola este pisica lui Boon, Câine este cainele lui Killer. Codul e in `src/076-p
   - Câine fuge la monstru, face un pipi scurt (`dog.pee`), iar monstrul pierde o inima si aluneca (`knock`). Ramane o balta galbena care dispare.
 - **Pe nivelurile urmatoare.** Cand ambele cadouri au fost deschise, animalele sunt salvate (`g2.pets`, `CONFIG.pets.keep`) si vin cu eroii pe toate nivelurile (nu si in lupta mare). "Joc nou" le sterge. Pe nivelul 1 bradul cu cadourile apare de fiecare data.
 
+## Update 1 decembrie 2026: Lola si Câine se misca real
+
+Lola si Câine nu mai sunt o singura imagine care se leagana. Merg, fug, respira, latra si miauna din clipuri filmate (facute cu Krea, din imaginile lor aprobate). Vezi `docs/05-pictura.md` si `tools/animale/prompturi.md`.
+
+- **Ce miscare se vede** (`petAnimOf`, `src/076-pets.js`), dupa viteza adevarata a animalului (`p.spd`):
+  - sub `CONFIG.pets.anim.idleAt` (30): sta si respira (`idle`). Câine gafaie si da din coada; Lola isi misca coada si clipeste.
+  - pana la `runAt` (400): merge (`walk`). Un erou merge cu 330 - 350.
+  - peste `runAt`: fuge (`run`).
+  - cand sta si spune ceva: `say0`, `say1` (gura deschisa), in pas cu sunetul.
+- **Picioarele merg dupa drum.** Un ciclu al picioarelor la fiecare `stride` unitati mers (`p.phase`), deci labele nu aluneca. Niciodata mai repede de `maxHz` (3) cicluri pe secunda.
+- **Merg lin in urma eroului.** Inainte tasneau cu 560 si se opreau la cativa pasi. Acum viteza creste cu distanta pana la locul lor (`followGain`): merg cand eroul merge si se opresc moale.
+- **Tin pasul cu un erou care fuge** (L3): pana la `runSpeed` (1050). Inainte ramaneau in urma si sareau inapoi langa el.
+- **Latra si miauna** (`petSay`): cand ies din cadou, cand ataca (Lola cand arunca un pui, Câine dupa ce face pipi) si, din cand in cand, cand stau langa eroul lor (`sayEvery`, intre 14 si 30 de secunde). Sunetul e inregistrat (`docs/06-sunet.md`) si iese unde ies sunetele eroului lor (difuzorul controllerului, daca e ales).
+- O miscare trece in alta in `fade` (0,12 s).
+- Regulile nu s-au schimbat altfel: tintele, puii, pipi, saritul inapoi langa erou, G4/G5.
+- Fara stilul Krea (`CONFIG.look.art` oprit) sau fara benzi se deseneaza imaginea veche, ca inainte.

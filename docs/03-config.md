@@ -446,3 +446,16 @@ Chei noi in `CONFIG.mech`:
 | `lola` | reach 520, cool 1.5, kitSpeed 640, size 66 | Lola arunca un pui pana la `reach`, o data la `cool` secunde. |
 | `dog` | reach 110, cool 2.2, run 640, pee 0.6, slip 1.6, size 104 | Câine fuge la monstru si face pipi `pee` secunde; monstrul aluneca `slip` secunde. |
 
+## Update 1 decembrie 2026: miscarea reala a animalelor (`CONFIG.pets`)
+
+| Cheie | Valoare | Ce face |
+|---|---|---|
+| `runSpeed` | 1050 | Cand eroul lor fuge (L3), tin pasul cu el pana la viteza asta. |
+| `followGain` | 5 | Cat de tare se grabesc spre locul lor: viteza = distanta x atat, pana la `speed`. Asa merg cu un erou care merge si se opresc moale. |
+| `sndGain` | woof 0.8, meow 0.9 | Cat de tare se aud latratul si miaunatul inregistrate. |
+| `sayEvery` | [14, 30] | Secunde: din cand in cand, stand langa eroul lor, Câine latra si Lola miauna. |
+| `anim.runAt`, `anim.idleAt` | 400, 30 | Peste `runAt` unitati pe secunda fug, sub `idleAt` stau si respira, intre ele merg. |
+| `anim.fade` | 0.12 | Secunde in care o miscare trece in alta. |
+| `anim.maxHz` | 3 | Picioarele nu fac mai mult de atatea cicluri pe secunda. |
+| `anim.dog`, `anim.lola` | (liste) | `cell`: pixelii unui cadru in foaie. `stand`: cat de inalt e animalul care sta, in celula. `floor`: pixelii de sub labe. Pentru fiecare miscare: `n` = cate cadre are foaia (scris de `tools/animale/banda.py`); `stride` = cate unitati de lume face la un ciclu al picioarelor (mers, fuga); `fps` = cadre pe secunda (respira, latra). `say` e o lista: fiecare miscare cu gura deschisa merge cu sunetul cu acelasi numar. |
+| `look.view3dBox.pet` | [300, 260, 50] | Mai lata decat inainte (220): cainele care fuge e mai lung. |

@@ -647,3 +647,14 @@ Hotararea de proces: `balanseaza()` sta in `tests/common.js` si cheama `giveEgg`
 - **Umbre PCF cu raza**, nu PCFSoft: margini moi, mai ieftine.
 - **Bugetul de timp** se masoara pe munca jocului (pictura imaginilor), nu pe pixeli. Fara placa video un strat cat ecranul costa aici ~40 ms; pe Mac aproape nimic. Masurarea adevarata e pe Mac.
 - **Doar nivelul 1.** Celelalte niveluri au mecanisme (porti, plute, pestera intunecata) care cer fiecare lucrul lor in 3D: pasul 3.
+
+## Update 1 decembrie 2026: Lola si Câine se misca real
+
+- **Proprietara a cerut ca Lola si Câine sa mearga, sa fuga, sa respire, sa latre si sa miaune foarte real, cu cel mult 18 dolari.** S-au cheltuit 3043 de unitati Krea, cam 7,60 dolari.
+- **Clipuri video, nu modele 3D.** Un clip Krea porneste de la imaginea aprobata a animalului si misca blana, coada, urechile si pieptul ca un animal adevarat. Un model 3D cu oase ar fi costat mai mult si ar fi aratat mai teapan. Cadrele clipului devin o foaie de cadre.
+- **Fundal verde si "banda de alergare care nu se vede".** Asa animalul sta pe loc si se scoate usor din cadru.
+- **480p ajunge.** In joc cainele are 104 unitati inaltime; in clip are peste 400 de pixeli. 720p ar fi costat de doua ori mai mult.
+- **Sunetul vine din acelasi clip ca miscarea.** Latratul se aude exact cand se deschide gura. A patra exceptie de la regula 1: sunete inregistrate ale animalelor, in fisier, ca MP3.
+- **Picioarele merg dupa drumul facut**, nu dupa ceas. Altfel labele ar aluneca pe pamant.
+- **Animalele merg lin si tin pasul cu eroul care fuge.** Cu miscarea veche (tasnit si oprit) animatia de mers ar fi palpait intre mers si stat.
+- **Latratul iese din controllerul eroului.** Animalul e al eroului, ca vocea lui.

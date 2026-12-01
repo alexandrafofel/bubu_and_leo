@@ -1,0 +1,55 @@
+# Clipurile lui Câine si ale Lolei (Krea, Seedance 2.5, 480p, 5 s, 16:9)
+
+Fiecare clip are imaginea aprobata a animalului ca referinta (`reference_images`: `art/krea-ref/caine-3d.jpg` sau `lola-3d.jpg`) si promptul de mai jos. Clipurile nu stau in repo; raman cadrele alese (`art/krea/anim_*.png`) si sunetele (`tools/animale/sunete/*.mp3`).
+
+Partea comuna, cainele (`{DOG}`):
+
+    @Image1's dog as the subject: the very same dog, identical red-golden fur, white chest patch, dark ears, brown collar and proportions, same realistic 3D render look.
+    Scene: an empty chroma-key studio. The whole background and the floor are one flat uniform pure green, no texture, no horizon line, no props.
+
+Partea comuna, pisica (`{CAT}`):
+
+    @Image1's cat as the subject: the very same young cat, identical lilac-grey short fur with faint tabby stripes, big amber eyes, pink inner ears, long striped tail and proportions, same realistic 3D render look.
+    Scene: an empty chroma-key studio. The whole background and the floor are one flat uniform pure green, no texture, no horizon line, no props.
+
+Sfarsitul comun (`{END}`, cu "dog"/"cat"):
+
+    Camera: locked static camera at the dog's shoulder height, full shot, the whole dog with tail and paws always inside the frame with wide margin on all sides. No zoom, no pan, no cuts.
+    Light: flat even studio light, no cast shadow, no contact shadow on the floor, no motion blur.
+    Constraints: one continuous shot; same size and centered; natural realtime; the background stays pure flat green; no shadows; no text.
+
+| Clip | Actiunea (`Action:`) si sunetul (`Audio:`) |
+|---|---|
+| mers | walks at a steady natural pace toward the right, three-quarter side view facing right, as if on an invisible treadmill: a clear regular four-beat walk cycle [...]. The body stays at exactly the same spot in the center of the frame. Audio: NO MUSIC, only paw steps. |
+| fuga | runs at a fast gallop toward the right [...] as if on an invisible treadmill: a clear regular gallop cycle, body stretching out and gathering [...]. Audio: NO MUSIC, only fast paw steps. |
+| respira | stands still on all four legs and breathes: the chest and belly rise and fall clearly with every breath, tail wags (sways), blinks. All four paws stay planted. Does not walk and does not sit. Audio: NO MUSIC. |
+| latra | stands and barks three times, one bark every second: head thrusts forward and up, the mouth snaps wide open, the chest jolts. Audio: NO MUSIC, no room echo. Only three clear friendly barks of a medium-size dog, recorded close and clean. |
+| miauna | stands and meows twice, mouth wide open. Audio: NO MUSIC, no room echo. Only two clear sweet meows of a young cat, recorded close and clean. |
+
+Reguli care au mers: "as if on an invisible treadmill" si "stays at exactly the same spot" tin animalul pe loc; "pure green" + "no shadow" dau un fundal usor de scos; fara cuvintele "slow", "gentle", "soft" (dau miscare incetinita). Contul are voie la un singur clip video o data: se trimit pe rand.
+
+## Cum s-au facut benzile si sunetele (1 decembrie 2026)
+
+Clipurile au fost descarcate in `/tmp/pets/raw/` si taiate in cadre cu `cadre.py` (in `/tmp/pets/out/<clip>/`). Apoi, din radacina repo-ului:
+
+    python3 tools/animale/banda.py dog idle  OUT/dog_idle  --ref                      # masoara cainele care sta (masura.json)
+    python3 tools/animale/banda.py dog idle  OUT/dog_idle  --loop 4:100  --n 48
+    python3 tools/animale/banda.py dog walk  OUT/dog_walk  --loop 19:38  --n 19       # ciclul gasit cu --loop auto
+    python3 tools/animale/banda.py dog run   OUT/dog_run   --loop 69:82  --n 13
+    python3 tools/animale/banda.py dog say0  OUT/dog_say   --loop 48:88  --n 20       # trei latraturi
+    python3 tools/animale/banda.py dog say1  OUT/dog_say   --loop 18:34  --n 8        # un latrat
+    python3 tools/animale/banda.py lola idle OUT/lola_idle --ref
+    python3 tools/animale/banda.py lola idle OUT/lola_idle --loop 4:100  --n 48
+    python3 tools/animale/banda.py lola walk OUT/lola_walk --loop 37:60  --n 23
+    python3 tools/animale/banda.py lola run  OUT/lola_run  --loop 10:30  --n 20
+    python3 tools/animale/banda.py lola say0 OUT/lola_say  --loop 20:46  --n 13
+    python3 tools/animale/banda.py lola say1 OUT/lola_say  --loop 66:90  --n 12
+    python3 tools/animale/sunet.py RAW/dog_say.mp4  woof_0 2.0   3.667                # aceleasi secunde ca say0 (cadrul / 24)
+    python3 tools/animale/sunet.py RAW/dog_say.mp4  woof_1 0.75  1.417
+    python3 tools/animale/sunet.py RAW/lola_say.mp4 meow_0 0.833 1.917
+    python3 tools/animale/sunet.py RAW/lola_say.mp4 meow_1 2.75  3.75
+    python3 tools/animale/pack-sunete.py && python3 tools/pack-art.py && ./build.sh
+
+Numarul de cadre (`--n`) al fiecarei benzi se scrie in `CONFIG.pets.anim` (`src/01-config.js`). `tests/animale.js` pica daca nu se potrivesc.
+
+Cost: 8 clipuri x 380 de unitati Krea = 3043 de unitati (cam 7,60 dolari la pretul celui mai mic pachet).

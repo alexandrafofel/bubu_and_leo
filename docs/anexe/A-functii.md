@@ -4,7 +4,7 @@
 
 Fiecare functie, functie sageata si metoda din cod, in ordinea din fisier. Coloana "Comentariul din cod" este textul scris chiar langa functie. Explicatiile pe larg sunt in capitolele din docs/.
 
-Total: 793 intrari.
+Total: 802 intrari.
 
 ## 01-config.js
 
@@ -100,7 +100,8 @@ Nicio functie.
 | 790 | `artOn()` | functie sageata |  |
 | 791 | `artReady()` | functie sageata |  |
 | 794 | `drawArt(c, n, x, y, h, ax, flip)` | functie | A picture standing on (x, y): its bottom at y, ax = where its foot is across its width (0.5 = the middle). h = how tall it is drawn. flip = -1 mirrors it. |
-| 801 | `drawArtChar(c, n, x, y, o, h, ax)` | functie | A character as a Krea picture, with simple movement: a little hop and a sway while walking, breathing while still, squash and stretch, and a wobble when dizzy. o = the same options the painted heroes get (heroOpts). |
+| 802 | `drawArtFrame(c, name, i, cw, ch, x, y, h, stand, floor, flip, alpha)` | functie | One frame of a filmed movement (art/krea/anim_*): the picture is a sheet of cells cw x ch pixels, row after row; frame i has its ground point at (x, y). In a cell the standing animal is `stand` pixels tall and has `floor` pixels under its feet; h = how tall the standing animal is in the world. |
+| 811 | `drawArtChar(c, n, x, y, o, h, ax)` | functie | A character as a Krea picture, with simple movement: a little hop and a sway while walking, breathing while still, squash and stretch, and a wobble when dizzy. o = the same options the painted heroes get (heroOpts). |
 
 ## 03-audio.js
 
@@ -139,110 +140,112 @@ Nicio functie.
 | 365 | `introStop()` | functie |  |
 | 366 | `introSay(key)` | functie |  |
 | 372 | `next(i)` | functie sageata |  |
-| 390 | `loadVoices()` | functie |  |
-| 406 | `voiceBufFor(A, buf)` | functie |  |
-| 421 | `padVoiceIn(b)` | functie | The speech chain of a small speaker: lift 1 - 4 kHz, where a tiny speaker is loud and words are understood, and make it louder. |
-| 430 | `voiceSay(k, id, quiet)` | functie |  |
-| 439 | `talk(k, key)` | functie | Talk(k, key): hero k says a line for this moment. Routed like the hero's other sounds (own speaker when one was chosen). Returns the id of the line that was said (so the game can show the balloon and fill the dictionary), or -1. |
-| 465 | `voiceInfo(k, id)` | functie sageata |  |
-| 472 | `egg(b, t, n)` | metoda | --- the heroes' own sounds (volume "Sunete personaje"; they can play in the controller) --- |
-| 473 | `give(b, t)` | metoda | an egg leaves: two warm marimba notes, going up |
-| 474 | `star(b, t)` | metoda |  |
-| 475 | `giant(b, t)` | metoda |  |
-| 476 | `stomp(b, t)` | metoda |  |
-| 477 | `kick(b, t, p)` | metoda |  |
-| 478 | `bounce(b, t)` | metoda |  |
-| 479 | `bonk(b, t)` | metoda |  |
-| 480 | `drop(b, t)` | metoda |  |
-| 481 | `squelch(b, t)` | metoda |  |
-| 482 | `step(b, t, x)` | metoda | x = hero * 2 + (left or right foot) |
-| 488 | `wake(b, t)` | metoda | --- the world (volume "Sunete ambientale") --- |
-| 489 | `stun(b, t)` | metoda |  |
-| 490 | `pop(b, t)` | metoda |  |
-| 491 | `rustle(b, t)` | metoda |  |
-| 492 | `butterfly(b, t)` | metoda |  |
-| 493 | `wave(b, t)` | metoda |  |
-| 494 | `win(b, t)` | metoda |  |
-| 495 | `caw(b, t)` | metoda |  |
-| 496 | `whoosh(b, t)` | metoda |  |
-| 497 | `swish(b, t)` | metoda |  |
-| 498 | `lantern(b, t)` | metoda |  |
-| 499 | `firework(b, t)` | metoda |  |
-| 500 | `ui(b, t)` | metoda |  |
-| 501 | `no(b, t)` | metoda |  |
-| 502 | `ok(b, t)` | metoda |  |
-| 503 | `thud(b, t)` | metoda |  |
-| 504 | `goal(b, t)` | metoda |  |
-| 505 | `crack(b, t)` | metoda |  |
-| 506 | `splash(b, t)` | metoda |  |
-| 507 | `tonk(b, t)` | metoda | the ball bounces off a guardian that is not tired yet |
-| 508 | `warn(b, t)` | metoda | a guardian gets ready to attack |
-| 509 | `squeak(b, t, p)` | metoda | a guardian got hit |
-| 510 | `tired(b, t)` | metoda |  |
-| 511 | `duel(b, t)` | metoda |  |
-| 512 | `flee(b, t)` | metoda |  |
-| 513 | `heal(b, t)` | metoda | a friend helped a hero up |
-| 514 | `grab(b, t)` | metoda | a bird picks a hero up |
-| 515 | `poof(b, t)` | metoda | a small enemy disappears |
-| 516 | `meow(b, t, p)` | metoda | Lola, or a kitten that is thrown (Lola and Câine, 1 December 2026) |
-| 517 | `woof(b, t)` | metoda | Câine, a soft bark |
-| 518 | `psst(b, t)` | metoda | Câine's little stream |
-| 519 | `gift(b, t)` | metoda | a Christmas gift opens |
-| 520 | `bird(b, t)` | metoda | a big bird is coming |
-| 525 | `egg(b, t, n)` | metoda | a crystal rings like glass |
-| 526 | `star(b, t)` | metoda |  |
-| 527 | `giant(b, t)` | metoda |  |
-| 528 | `stomp(b, t)` | metoda | Boon's claws: three quick swishes |
-| 529 | `kick(b, t, p)` | metoda | Killer's kick: a springy "boing" |
-| 530 | `plate(b, t)` | metoda | a stone plate clicks, a little bell rings (T7.2) |
-| 531 | `bridge(b, t, n)` | metoda | a plank of light appears: one glass note of a scale (T7.4) |
-| 532 | `crank(b, t, n)` | metoda | four soft wooden clicks, a little higher each turn (T8) |
-| 533 | `raftGo(b, t)` | metoda | the raft moves: soft water |
-| 534 | `boing(b, t)` | metoda | a lily pad springs (T8) |
-| 535 | `plateOff(b, t)` | metoda | let go: the same bell, lower |
-| 536 | `cage(b, t)` | metoda | the lock clicks twice, then a happy arpeggio (T7.2) |
-| 537 | `bounce(b, t)` | metoda |  |
-| 538 | `bonk(b, t)` | metoda | a hero shrinks |
-| 539 | `heal(b, t)` | metoda | a hero grows back |
-| 540 | `drop(b, t)` | metoda |  |
-| 541 | `squelch(b, t)` | metoda |  |
-| 542 | `step(b, t, x)` | metoda |  |
-| 547 | `wake(b, t)` | metoda | a robot switches on: beep-beep |
-| 548 | `stun(b, t)` | metoda | a robot runs down |
-| 549 | `poof(b, t)` | metoda |  |
-| 550 | `caw(b, t)` | metoda | George's roar: low and warm, never harsh |
-| 551 | `pop(b, t)` | metoda |  |
-| 552 | `rustle(b, t)` | metoda |  |
-| 553 | `butterfly(b, t)` | metoda | the rocket |
-| 554 | `wave(b, t)` | metoda |  |
-| 555 | `win(b, t)` | metoda |  |
-| 556 | `lantern(b, t)` | metoda | a torch catches fire |
-| 557 | `warn(b, t)` | metoda |  |
-| 558 | `tonk(b, t)` | metoda |  |
-| 559 | `squeak(b, t, p)` | metoda | George got hit |
-| 560 | `tired(b, t)` | metoda |  |
-| 561 | `duel(b, t)` | metoda |  |
-| 562 | `flee(b, t)` | metoda |  |
-| 563 | `goal(b, t)` | metoda |  |
-| 564 | `dash(b, t)` | metoda | starting to run: a short soft "whoosh" going up |
-| 566 | `bone(b, t, v)` | metoda | Boon throws the bones: three low "fup-fup-fup" with a tremble, and the bones knocking on a wall: a warm wooden "tock" |
-| 567 | `tock(b, t)` | metoda |  |
-| 569 | `gloves(b, t)` | metoda | Killer's whirl gloves: two "fuip" going up and a soft rubbery squeak |
-| 571 | `tick(b, t, v)` | metoda | The ten seconds: a soft wooden knock every second (higher in the last three), and the three kind notes of "Încă o dată!" |
-| 573 | `click(b, t)` | metoda | a mechanism clicks before it moves (T6.9): a short soft wooden "tic" with a spark of air |
-| 575 | `gateOpen(b, t)` | metoda | a gate opens for the first time (T7.1): a warm rising marimba arpeggio of four notes, a soft breath of air and one high bell |
-| 576 | `retry(b, t)` | metoda |  |
-| 583 | `play(name, arg, k, vol)` | functie | play('egg', 3, k): k = the hero who made the sound. Their sounds go to their own speaker when one was chosen. |
-| 594 | `canSink()` | functie sageata | ---- the controller's own speaker (only when the system shows it as an audio output) ---- |
-| 596 | `listOutputs(ask)` | functie | Chrome only tells the names of the speakers after the microphone permission was given (ask = true asks for it). |
-| 605 | `setSink(k, dev)` | functie | dev = { id, label } or null for the computer's speakers |
-| 625 | `swapOuts()` | functie |  |
-| 631 | `setVol(k, v)` | metoda |  |
-| 632 | `setDuck(d)` | metoda |  |
-| 639 | `init()` | metoda |  |
-| 644 | `pick()` | metoda |  |
-| 650 | `say(txt, keep)` | metoda |  |
-| 665 | `stop()` | metoda |  |
+| 394 | `loadPetSnd()` | functie |  |
+| 408 | `petSample(name, pitch, k, vol, which)` | functie | One of the recorded sounds (which = that very one; else any, never the same twice in a row, a little higher or lower each time). Goes where the sounds of hero k go (his controller's speaker when one was chosen). pitch: 1 = as recorded. |
+| 419 | `loadVoices()` | functie |  |
+| 435 | `voiceBufFor(A, buf)` | functie |  |
+| 450 | `padVoiceIn(b)` | functie | The speech chain of a small speaker: lift 1 - 4 kHz, where a tiny speaker is loud and words are understood, and make it louder. |
+| 459 | `voiceSay(k, id, quiet)` | functie |  |
+| 468 | `talk(k, key)` | functie | Talk(k, key): hero k says a line for this moment. Routed like the hero's other sounds (own speaker when one was chosen). Returns the id of the line that was said (so the game can show the balloon and fill the dictionary), or -1. |
+| 494 | `voiceInfo(k, id)` | functie sageata |  |
+| 501 | `egg(b, t, n)` | metoda | --- the heroes' own sounds (volume "Sunete personaje"; they can play in the controller) --- |
+| 502 | `give(b, t)` | metoda | an egg leaves: two warm marimba notes, going up |
+| 503 | `star(b, t)` | metoda |  |
+| 504 | `giant(b, t)` | metoda |  |
+| 505 | `stomp(b, t)` | metoda |  |
+| 506 | `kick(b, t, p)` | metoda |  |
+| 507 | `bounce(b, t)` | metoda |  |
+| 508 | `bonk(b, t)` | metoda |  |
+| 509 | `drop(b, t)` | metoda |  |
+| 510 | `squelch(b, t)` | metoda |  |
+| 511 | `step(b, t, x)` | metoda | x = hero * 2 + (left or right foot) |
+| 517 | `wake(b, t)` | metoda | --- the world (volume "Sunete ambientale") --- |
+| 518 | `stun(b, t)` | metoda |  |
+| 519 | `pop(b, t)` | metoda |  |
+| 520 | `rustle(b, t)` | metoda |  |
+| 521 | `butterfly(b, t)` | metoda |  |
+| 522 | `wave(b, t)` | metoda |  |
+| 523 | `win(b, t)` | metoda |  |
+| 524 | `caw(b, t)` | metoda |  |
+| 525 | `whoosh(b, t)` | metoda |  |
+| 526 | `swish(b, t)` | metoda |  |
+| 527 | `lantern(b, t)` | metoda |  |
+| 528 | `firework(b, t)` | metoda |  |
+| 529 | `ui(b, t)` | metoda |  |
+| 530 | `no(b, t)` | metoda |  |
+| 531 | `ok(b, t)` | metoda |  |
+| 532 | `thud(b, t)` | metoda |  |
+| 533 | `goal(b, t)` | metoda |  |
+| 534 | `crack(b, t)` | metoda |  |
+| 535 | `splash(b, t)` | metoda |  |
+| 536 | `tonk(b, t)` | metoda | the ball bounces off a guardian that is not tired yet |
+| 537 | `warn(b, t)` | metoda | a guardian gets ready to attack |
+| 538 | `squeak(b, t, p)` | metoda | a guardian got hit |
+| 539 | `tired(b, t)` | metoda |  |
+| 540 | `duel(b, t)` | metoda |  |
+| 541 | `flee(b, t)` | metoda |  |
+| 542 | `heal(b, t)` | metoda | a friend helped a hero up |
+| 543 | `grab(b, t)` | metoda | a bird picks a hero up |
+| 544 | `poof(b, t)` | metoda | a small enemy disappears |
+| 545 | `meow(b, t, p)` | metoda | Lola, or a kitten that is thrown (Lola and Câine, 1 December 2026) |
+| 546 | `woof(b, t)` | metoda | Câine, a soft bark |
+| 547 | `psst(b, t)` | metoda | Câine's little stream |
+| 548 | `gift(b, t)` | metoda | a Christmas gift opens |
+| 549 | `bird(b, t)` | metoda | a big bird is coming |
+| 554 | `egg(b, t, n)` | metoda | a crystal rings like glass |
+| 555 | `star(b, t)` | metoda |  |
+| 556 | `giant(b, t)` | metoda |  |
+| 557 | `stomp(b, t)` | metoda | Boon's claws: three quick swishes |
+| 558 | `kick(b, t, p)` | metoda | Killer's kick: a springy "boing" |
+| 559 | `plate(b, t)` | metoda | a stone plate clicks, a little bell rings (T7.2) |
+| 560 | `bridge(b, t, n)` | metoda | a plank of light appears: one glass note of a scale (T7.4) |
+| 561 | `crank(b, t, n)` | metoda | four soft wooden clicks, a little higher each turn (T8) |
+| 562 | `raftGo(b, t)` | metoda | the raft moves: soft water |
+| 563 | `boing(b, t)` | metoda | a lily pad springs (T8) |
+| 564 | `plateOff(b, t)` | metoda | let go: the same bell, lower |
+| 565 | `cage(b, t)` | metoda | the lock clicks twice, then a happy arpeggio (T7.2) |
+| 566 | `bounce(b, t)` | metoda |  |
+| 567 | `bonk(b, t)` | metoda | a hero shrinks |
+| 568 | `heal(b, t)` | metoda | a hero grows back |
+| 569 | `drop(b, t)` | metoda |  |
+| 570 | `squelch(b, t)` | metoda |  |
+| 571 | `step(b, t, x)` | metoda |  |
+| 576 | `wake(b, t)` | metoda | a robot switches on: beep-beep |
+| 577 | `stun(b, t)` | metoda | a robot runs down |
+| 578 | `poof(b, t)` | metoda |  |
+| 579 | `caw(b, t)` | metoda | George's roar: low and warm, never harsh |
+| 580 | `pop(b, t)` | metoda |  |
+| 581 | `rustle(b, t)` | metoda |  |
+| 582 | `butterfly(b, t)` | metoda | the rocket |
+| 583 | `wave(b, t)` | metoda |  |
+| 584 | `win(b, t)` | metoda |  |
+| 585 | `lantern(b, t)` | metoda | a torch catches fire |
+| 586 | `warn(b, t)` | metoda |  |
+| 587 | `tonk(b, t)` | metoda |  |
+| 588 | `squeak(b, t, p)` | metoda | George got hit |
+| 589 | `tired(b, t)` | metoda |  |
+| 590 | `duel(b, t)` | metoda |  |
+| 591 | `flee(b, t)` | metoda |  |
+| 592 | `goal(b, t)` | metoda |  |
+| 593 | `dash(b, t)` | metoda | starting to run: a short soft "whoosh" going up |
+| 595 | `bone(b, t, v)` | metoda | Boon throws the bones: three low "fup-fup-fup" with a tremble, and the bones knocking on a wall: a warm wooden "tock" |
+| 596 | `tock(b, t)` | metoda |  |
+| 598 | `gloves(b, t)` | metoda | Killer's whirl gloves: two "fuip" going up and a soft rubbery squeak |
+| 600 | `tick(b, t, v)` | metoda | The ten seconds: a soft wooden knock every second (higher in the last three), and the three kind notes of "Încă o dată!" |
+| 602 | `click(b, t)` | metoda | a mechanism clicks before it moves (T6.9): a short soft wooden "tic" with a spark of air |
+| 604 | `gateOpen(b, t)` | metoda | a gate opens for the first time (T7.1): a warm rising marimba arpeggio of four notes, a soft breath of air and one high bell |
+| 605 | `retry(b, t)` | metoda |  |
+| 612 | `play(name, arg, k, vol)` | functie | play('egg', 3, k): k = the hero who made the sound. Their sounds go to their own speaker when one was chosen. |
+| 624 | `canSink()` | functie sageata | ---- the controller's own speaker (only when the system shows it as an audio output) ---- |
+| 626 | `listOutputs(ask)` | functie | Chrome only tells the names of the speakers after the microphone permission was given (ask = true asks for it). |
+| 635 | `setSink(k, dev)` | functie | dev = { id, label } or null for the computer's speakers |
+| 655 | `swapOuts()` | functie |  |
+| 661 | `setVol(k, v)` | metoda |  |
+| 662 | `setDuck(d)` | metoda |  |
+| 669 | `init()` | metoda |  |
+| 674 | `pick()` | metoda |  |
+| 680 | `say(txt, keep)` | metoda |  |
+| 695 | `stop()` | metoda |  |
 
 ## 04-input.js
 
@@ -656,15 +659,21 @@ Nicio functie.
 | 13 | `petsSaved()` | functie |  |
 | 14 | `petFree(L, x, y, r)` | functie |  |
 | 25 | `petsStart()` | functie | At the start of a level (and again after "Încă o dată!"). |
-| 40 | `addPet(k, x, y, pop)` | functie |  |
-| 43 | `petOwner(p)` | functie sageata |  |
-| 45 | `giftSwing(h, id)` | functie | A power close to a gift opens it (powerSweep). |
-| 49 | `openGift(g)` | functie |  |
-| 56 | `petTarget(p, h)` | functie |  |
-| 66 | `petMove(p, tx, ty, sp, dt)` | functie |  |
-| 77 | `updatePets(dt)` | functie |  |
-| 157 | `petsSort(list)` | functie | ---------- drawing ---------- |
-| 164 | `drawPetThing(c, o, t)` | functie |  |
+| 42 | `petAnimOf(p)` | functie | Which move a pet shows: running or walking by its real speed, barking or meowing while it says something and stands, else standing and breathing. |
+| 50 | `petAnimDef(kind, a)` | functie | The numbers of a move: frames, and stride or frames per second. 'say0', 'say1'... are the moves with the open mouth. |
+| 52 | `petFrame(p, a)` | functie | The frame of the move it shows now. Walking and running go with the ground covered (p.phase), so the feet do not slide. |
+| 60 | `petAnimStep(p, dt, ox, oy)` | functie |  |
+| 71 | `petSay(p, pitch)` | functie | Câine barks, Lola meows: the recorded sound (or the soft made one), and the move with the open mouth while standing. |
+| 77 | `addPet(k, x, y, pop)` | functie |  |
+| 80 | `petOwner(p)` | functie sageata |  |
+| 82 | `giftSwing(h, id)` | functie | A power close to a gift opens it (powerSweep). |
+| 86 | `openGift(g)` | functie |  |
+| 93 | `petTarget(p, h)` | functie |  |
+| 104 | `petMove(p, tx, ty, sp, dt, ease)` | functie | ease: he closes the gap softly (speed = distance x followGain, up to sp): walking behind a walking hero, not darting and stopping. |
+| 117 | `petStep(p, dt)` | functie | One pet, one frame: out of the gift, behind his hero, or after a monster. |
+| 167 | `updatePets(dt)` | functie |  |
+| 200 | `petsSort(list)` | functie | ---------- drawing ---------- |
+| 207 | `drawPetThing(c, o, t)` | functie |  |
 
 ## 085-draw3d.js
 

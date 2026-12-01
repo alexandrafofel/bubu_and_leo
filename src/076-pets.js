@@ -37,8 +37,45 @@ function petsStart() {
   }
   if (CONFIG.pets.keep && petsSaved()) for (const k of [0, 1]) { const h = P.heroes[k]; addPet(k, h.x - 70, h.y + 30, false); }
 }
+/* ---------- the filmed movement (CONFIG.pets.anim, art/krea/anim_*) ---------- */
+/* Which move a pet shows: running or walking by its real speed, barking or meowing while it says something and stands, else standing and breathing. */
+function petAnimOf(p) {
+  const A = CONFIG.pets.anim, sp = p.spd || 0;
+  if (p.state === 'pop') return 'idle';
+  if (sp > (p.anim === 'run' ? A.runAt * 0.8 : A.runAt)) return 'run';
+  if (sp > (p.anim === 'walk' || p.anim === 'run' ? A.idleAt * 0.5 : A.idleAt)) return 'walk';
+  return p.sayT > 0 ? 'say' + (p.sayV || 0) : 'idle';
+}
+/* The numbers of a move: frames, and stride or frames per second. 'say0', 'say1'... are the moves with the open mouth. */
+function petAnimDef(kind, a) { const K = CONFIG.pets.anim[kind]; return a.charCodeAt(0) === 115 && a.length > 3 ? K.say[+a.slice(3)] || K.say[0] : K[a]; }
+/* The frame of the move it shows now. Walking and running go with the ground covered (p.phase), so the feet do not slide. */
+function petFrame(p, a) {
+  const M = petAnimDef(p.kind, a), n = M.n;
+  if (M.stride) return Math.floor((p.phase || 0) * n) % n;
+  if (a !== 'idle') return Math.min(n - 1, Math.floor((p.animT || 0) * M.fps * (p.sayRate || 1)));      // barking, meowing: once, in step with the sound
+  const i = Math.floor((p.animT || 0) * M.fps);
+  if (n < 2) return 0;
+  const q = i % (2 * n - 2); return q < n ? q : 2 * n - 2 - q;        // idle: there and back, so the breathing has no jump
+}
+function petAnimStep(p, dt, ox, oy) {
+  const A = CONFIG.pets.anim, d = Math.hypot(p.x - ox, p.y - oy);
+  p.spd = d > 200 ? 0 : lerp(p.spd || 0, d / dt, Math.min(1, dt * 8));      // a hop back next to the hero is not a run
+  if (d <= 200) p.dist = (p.dist || 0) + d;
+  const a = petAnimOf(p);
+  if (a !== p.anim) { p.prev = p.anim; p.prevF = p.anim ? petFrame(p, p.anim) : 0; p.fadeT = p.anim ? A.fade : 0; p.anim = a; if (!petAnimDef(p.kind, a).stride) p.animT = 0; }
+  const M = petAnimDef(p.kind, a);
+  if (M.stride && d <= 200) p.phase = ((p.phase || 0) + Math.min(d / M.stride, A.maxHz * dt)) % 1;      // the legs go with the ground covered
+  p.animT = (p.animT || 0) + dt; p.fadeT = Math.max(0, (p.fadeT || 0) - dt);
+}
+/* Câine barks, Lola meows: the recorded sound (or the soft made one), and the move with the open mouth while standing. */
+function petSay(p, pitch) {
+  const S = CONFIG.pets.anim[p.kind].say, v = Math.random() * S.length | 0, M = S[v], name = p.kind === 'dog' ? 'woof' : 'meow', rate = pitch > 0 ? pitch : 1;
+  if (!Snd.pet(name, v, rate, p.k)) Snd.play(name, rate, p.k);      // the recorded sound of this very move; the made one until it is decoded
+  p.sayV = v; p.sayRate = rate; p.sayT = M.n / M.fps / rate; if (p.anim === 'say' + v) p.animT = 0;
+  p.nextSay = CONFIG.pets.sayEvery[0] + Math.random() * (CONFIG.pets.sayEvery[1] - CONFIG.pets.sayEvery[0]);
+}
 function addPet(k, x, y, pop) {
-  P.pets.push({ k, kind: PET_KIND[k], x, y, face: 1, walk: 0, moving: false, state: pop ? 'pop' : 'follow', t: pop ? 0.7 : 0, cool: 1, target: null, sx: x, sy: y - 40, z: 0, stuck: 0, sayT: 0 });
+  P.pets.push({ k, kind: PET_KIND[k], x, y, face: 1, walk: 0, moving: false, state: pop ? 'pop' : 'follow', t: pop ? 0.7 : 0, cool: 1, target: null, sx: x, sy: y - 40, z: 0, stuck: 0, sayT: 0, anim: '', animT: 0, dist: 0, spd: 0, fadeT: 0, nextSay: CONFIG.pets.sayEvery[0] * (0.5 + Math.random()) });
 }
 const petOwner = p => P.heroes[isJoined(p.k) ? p.k : 1 - p.k];
 /* A power close to a gift opens it (powerSweep). */
@@ -63,16 +100,69 @@ function petTarget(p, h) {
   }
   return best;
 }
-function petMove(p, tx, ty, sp, dt) {
+/* ease: he closes the gap softly (speed = distance x followGain, up to sp): walking behind a walking hero, not darting and stopping. */
+function petMove(p, tx, ty, sp, dt, ease) {
   const L = P.L, dx = tx - p.x, dy = ty - p.y, m = Math.hypot(dx, dy);
   p.moving = m > 12;
   if (!p.moving) return m;
+  if (ease) sp = Math.min(sp, Math.max(60, m * CONFIG.pets.followGain));
   const v = Math.min(m, sp * dt), ox = p.x, oy = p.y;
   p.x += dx / m * v; p.y += dy / m * v; collide(L, p, 24, false);
   if (Math.abs(dx) > 6) p.face = dx > 0 ? 1 : -1;
   p.walk += dt * 12;
   p.stuck = Math.hypot(p.x - ox, p.y - oy) < v * 0.3 ? p.stuck + dt : 0;
   return m;
+}
+/* One pet, one frame: out of the gift, behind his hero, or after a monster. */
+function petStep(p, dt) {
+  const C = CONFIG.pets, L = P.L;
+  const h = petOwner(p);
+  p.cool = Math.max(0, p.cool - dt); p.sayT = Math.max(0, p.sayT - dt);
+  if (p.state === 'pop') {                                            // out of the gift: a jump in an arc, next to the boots
+    p.t -= dt; const u = 1 - Math.max(0, p.t) / 0.7;
+    p.x = lerp(p.sx, p.sx + (p.k === 0 ? 70 : -70), u); p.y = lerp(p.sy, p.sy + 80, u); p.z = Math.sin(u * Math.PI) * 120;
+    if (p.t <= 0) { p.state = 'follow'; p.z = 0; petSay(p); }
+    return;
+  }
+  // far from his hero, or on the other side of a gate: he hops back next to him (never across a band: G4/G5)
+  if (dist(p.x, p.y, h.x, h.y) > C.far || bandSide(L, p.x, p.y) !== bandSide(L, h.x, h.y) || p.stuck > 1.5) {
+    const nx = h.x - (h.face || 1) * 60, ny = h.y + 30;
+    if (petFree(L, nx, ny, 20) && bandSide(L, nx, ny) === bandSide(L, h.x, h.y)) { p.x = nx; p.y = ny; } else { p.x = h.x; p.y = h.y + 10; }
+    p.state = 'follow'; p.target = null; p.stuck = 0; burst(p.x, p.y - 30, 6, { speed: 90, life: 0.4 });
+  }
+  const tg = p.target;
+  if (tg && (tg.state === 'dead' || tg.state === 'knock' || tg.state === 'stun' || dist(tg.x, tg.y, h.x, h.y) > C.guard * 1.4)) { p.target = null; if (p.state !== 'pee') p.state = 'follow'; }
+  if (p.state === 'follow') {
+    petMove(p, h.x - (h.face || 1) * C.follow * (p.k === 0 ? 1 : 0.8), h.y + (p.k === 0 ? 30 : -20), h.run ? Math.max(C.speed, C.runSpeed) : C.speed, dt, true);
+    if (!p.moving && (p.nextSay -= dt) <= 0) petSay(p);          // now and then, standing by his hero, he says something
+    if (p.cool <= 0) { const b = petTarget(p, h); if (b) { p.target = b; p.state = p.kind === 'dog' ? 'run' : 'aim'; } }
+  }
+  if (p.state === 'aim') {                                            // Lola: a kitten flies to the monster
+    const b = p.target; if (!b) { p.state = 'follow'; return; }
+    const d = dist(p.x, p.y, b.x, b.y);
+    if (d > C.lola.reach) { petMove(p, b.x, b.y, C.speed, dt); return; }
+    p.moving = false; p.face = b.x > p.x ? 1 : -1;
+    P.kits.push({ k: p.k, from: p, x: p.x, y: p.y - 20, sx: p.x, sy: p.y - 20, tx: b.x, ty: b.y, t: 0, dur: Math.max(0.25, d / C.lola.kitSpeed), z: 0, spin: 0, target: b, state: 'fly', look: 'pet_kit' + (Math.random() * 5 | 0) });
+    petSay(p, 1.12); p.cool = C.lola.cool; p.state = 'follow'; p.target = null;
+  }
+  if (p.state === 'run') {                                            // Câine runs to the monster
+    const b = p.target; if (!b) { p.state = 'follow'; return; }
+    const d = petMove(p, b.x - (b.x > p.x ? 50 : -50), b.y + 6, C.dog.run, dt);
+    if (d < C.dog.reach) { p.state = 'pee'; p.t = C.dog.pee; p.face = b.x > p.x ? 1 : -1; p.moving = false; Snd.play('psst', 0, p.k); }
+    else if ((p.runT = (p.runT || 0) + dt) > 4) { p.state = 'follow'; p.target = null; p.runT = 0; }
+  }
+  if (p.state === 'pee') {
+    p.t -= dt; p.moving = false;
+    if (p.t <= 0) {
+      const b = p.target; p.runT = 0;
+      if (b && b.state !== 'dead') {
+        P.puddles.push({ x: b.x, y: b.y + 8, t: 3 });
+        if (hurtSmall(b)) { b.state = 'dead'; b.t = CONFIG.smallEnemy.respawn; }
+        else { const m = Math.hypot(b.x - p.x, b.y - p.y) || 1; b.state = 'knock'; b.t = C.dog.slip; b.vx = (b.x - p.x) / m * 380; b.vy = (b.y - p.y) / m * 380; b.flash = 0.4; }
+      }
+      petSay(p); p.state = 'follow'; p.target = null; p.cool = C.dog.cool;
+    }
+  }
 }
 function updatePets(dt) {
   if (!P.pets) return;
@@ -81,54 +171,7 @@ function updatePets(dt) {
     if (g.open) { g.t += dt; continue; }
     for (const f of P.flock) if (f.state === 'fly' && isJoined(f.owner) && dist(f.x, f.y, g.x, g.y - 30) < 70) { openGift(g); break; }      // a thrown bone or ball opens it too
   }
-  for (const p of P.pets) {
-    const h = petOwner(p);
-    p.cool = Math.max(0, p.cool - dt); p.sayT = Math.max(0, p.sayT - dt);
-    if (p.state === 'pop') {                                            // out of the gift: a jump in an arc, next to the boots
-      p.t -= dt; const u = 1 - Math.max(0, p.t) / 0.7;
-      p.x = lerp(p.sx, p.sx + (p.k === 0 ? 70 : -70), u); p.y = lerp(p.sy, p.sy + 80, u); p.z = Math.sin(u * Math.PI) * 120;
-      if (p.t <= 0) { p.state = 'follow'; p.z = 0; Snd.play(p.kind === 'dog' ? 'woof' : 'meow', 1, p.k); }
-      continue;
-    }
-    // far from his hero, or on the other side of a gate: he hops back next to him (never across a band: G4/G5)
-    if (dist(p.x, p.y, h.x, h.y) > C.far || bandSide(L, p.x, p.y) !== bandSide(L, h.x, h.y) || p.stuck > 1.5) {
-      const nx = h.x - (h.face || 1) * 60, ny = h.y + 30;
-      if (petFree(L, nx, ny, 20) && bandSide(L, nx, ny) === bandSide(L, h.x, h.y)) { p.x = nx; p.y = ny; } else { p.x = h.x; p.y = h.y + 10; }
-      p.state = 'follow'; p.target = null; p.stuck = 0; burst(p.x, p.y - 30, 6, { speed: 90, life: 0.4 });
-    }
-    const tg = p.target;
-    if (tg && (tg.state === 'dead' || tg.state === 'knock' || tg.state === 'stun' || dist(tg.x, tg.y, h.x, h.y) > C.guard * 1.4)) { p.target = null; if (p.state !== 'pee') p.state = 'follow'; }
-    if (p.state === 'follow') {
-      petMove(p, h.x - (h.face || 1) * C.follow * (p.k === 0 ? 1 : 0.8), h.y + (p.k === 0 ? 30 : -20), C.speed, dt);
-      if (p.cool <= 0) { const b = petTarget(p, h); if (b) { p.target = b; p.state = p.kind === 'dog' ? 'run' : 'aim'; } }
-    }
-    if (p.state === 'aim') {                                            // Lola: a kitten flies to the monster
-      const b = p.target; if (!b) { p.state = 'follow'; continue; }
-      const d = dist(p.x, p.y, b.x, b.y);
-      if (d > C.lola.reach) { petMove(p, b.x, b.y, C.speed, dt); continue; }
-      p.moving = false; p.face = b.x > p.x ? 1 : -1;
-      P.kits.push({ k: p.k, from: p, x: p.x, y: p.y - 20, sx: p.x, sy: p.y - 20, tx: b.x, ty: b.y, t: 0, dur: Math.max(0.25, d / C.lola.kitSpeed), z: 0, spin: 0, target: b, state: 'fly', look: 'pet_kit' + (Math.random() * 5 | 0) });
-      Snd.play('meow', 1.25, p.k); p.cool = C.lola.cool; p.state = 'follow'; p.target = null;
-    }
-    if (p.state === 'run') {                                            // Câine runs to the monster
-      const b = p.target; if (!b) { p.state = 'follow'; continue; }
-      const d = petMove(p, b.x - (b.x > p.x ? 50 : -50), b.y + 6, C.dog.run, dt);
-      if (d < C.dog.reach) { p.state = 'pee'; p.t = C.dog.pee; p.face = b.x > p.x ? 1 : -1; p.moving = false; Snd.play('psst', 0, p.k); }
-      else if ((p.runT = (p.runT || 0) + dt) > 4) { p.state = 'follow'; p.target = null; p.runT = 0; }
-    }
-    if (p.state === 'pee') {
-      p.t -= dt; p.moving = false;
-      if (p.t <= 0) {
-        const b = p.target; p.runT = 0;
-        if (b && b.state !== 'dead') {
-          P.puddles.push({ x: b.x, y: b.y + 8, t: 3 });
-          if (hurtSmall(b)) { b.state = 'dead'; b.t = CONFIG.smallEnemy.respawn; }
-          else { const m = Math.hypot(b.x - p.x, b.y - p.y) || 1; b.state = 'knock'; b.t = C.dog.slip; b.vx = (b.x - p.x) / m * 380; b.vy = (b.y - p.y) / m * 380; b.flash = 0.4; }
-        }
-        Snd.play('woof', 0, p.k); p.state = 'follow'; p.target = null; p.cool = C.dog.cool;
-      }
-    }
-  }
+  for (const p of P.pets) { const ox = p.x, oy = p.y; petStep(p, dt); petAnimStep(p, dt, ox, oy); }
   for (let i = P.kits.length - 1; i >= 0; i--) {                       // Lola's kittens: fly in an arc, then run back to her
     const q = P.kits[i]; q.spin += dt * 14;
     if (q.state === 'fly') {
@@ -195,7 +238,13 @@ function drawPetThing(c, o, t) {
   if (o.what === 'pet') {
     const p = q, C = CONFIG.pets, dog = p.kind === 'dog', n = dog ? 'pet_dog' : 'pet_lola', hh = dog ? C.dog.size : C.lola.size;
     c.fillStyle = rgba(SHADOW, 0.25); c.beginPath(); c.ellipse(p.x, p.y + 4, hh * 0.55, hh * 0.14, 0, 0, TAU); c.fill();
-    if (A && artOk(n)) drawArtChar(c, n, p.x, p.y + 6, { face: p.face, moving: p.moving, walk: p.walk, t: t + p.k, z: p.z }, hh, 0.5);
+    const K = C.anim[p.kind], an = p.anim || 'idle', sn = 'anim_' + p.kind + '_' + an;
+    if (A && K && artOk(sn)) {                                          // the filmed movement: one frame of the strip of the move it shows now
+      drawArtFrame(c, sn, petFrame(p, an), K.cell[0], K.cell[1], p.x, p.y + 6 - p.z, hh, K.stand, K.floor, p.face);
+      const pn = 'anim_' + p.kind + '_' + p.prev;                       // the move before blends out over it
+      if (p.fadeT > 0 && p.prev && artOk(pn)) drawArtFrame(c, pn, p.prevF, K.cell[0], K.cell[1], p.x, p.y + 6 - p.z, hh, K.stand, K.floor, p.face, p.fadeT / C.anim.fade);
+    }
+    else if (A && artOk(n)) drawArtChar(c, n, p.x, p.y + 6, { face: p.face, moving: p.moving, walk: p.walk, t: t + p.k, z: p.z }, hh, 0.5);
     else { c.fillStyle = dog ? '#C8783A' : '#B8A0B8'; c.beginPath(); c.ellipse(p.x, p.y - hh * 0.4 - p.z, hh * 0.5, hh * 0.35, 0, 0, TAU); c.fill(); }
     if (p.state === 'pee') {                                            // a short, silly yellow stream (only from the back, at the ground)
       const u = 1 - p.t / C.dog.pee, bx = p.x - p.face * hh * 0.42, by = p.y - hh * 0.25, ex = bx - p.face * 40 + p.face * 120 * Math.min(1, u * 2), ey = p.y + 4;

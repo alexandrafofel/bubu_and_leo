@@ -337,3 +337,10 @@ Planul din fata (`paintFront`) isi ia culoarea din lumina nivelului (`levelAmbie
 
 Imaginile sunt decupate din imaginile Krea aprobate de proprietara (`art/krea-ref/caine-3d.jpg`, `lola-3d.jpg`, `pui-lola-3d.jpg`, `brad-craciun.jpg`, `cadouri-1-impachetate.jpg`, `ghetute-killer.jpg`, `ghetute-boon.jpg`): `pet_dog`, `pet_lola`, `pet_kit0` - `pet_kit4`, `xmas_tree`, `gift_k`, `gift_b`, `boots_k`, `boot_b`. Fotografiile reale ale animalelor (`art/krea-ref/caine/`, `art/krea-ref/lola/`) au fost doar referinte pentru Krea; cele cu oameni nu au fost trimise. Lola are blana liliachie-cafenie, nu gri. Desenul e in `drawPetThing` (fara gradienti), lumina cadourilor in `collectLights`.
 
+## Update 1 decembrie 2026: miscarile filmate ale Lolei si ale lui Câine (`anim_*`)
+
+- Fiecare miscare e o foaie de cadre: `art/krea/anim_<animal>_<miscare>.png` (`dog`, `lola`; `idle`, `walk`, `run`, `say0`, `say1`). Cadrele sunt celule egale, rand dupa rand (cel mult 8000 de pixeli pe rand). Celula cainelui are 340 x 236, a Lolei 300 x 200. In orice celula animalul care sta are aceeasi inaltime (`stand`: 168, 140) si are `floor` pixeli sub labe.
+- `drawArtFrame(c, nume, i, cw, ch, x, y, h, stand, floor, flip, alpha)` (`02-core.js`) deseneaza cadrul `i` cu labele in (x, y), inalt de `h` unitati pentru animalul care sta.
+- Cum s-au facut: opt clipuri Krea (Seedance 2.5, 480p, 5 secunde), cu imaginea aprobata a animalului ca referinta, pe fundal verde, animalul pe loc ("pe o banda de alergare care nu se vede"). `tools/animale/cadre.py` scoate verdele din fiecare cadru. `tools/animale/banda.py` gaseste un ciclu care se inchide (doua cadre care arata la fel), aduce toate clipurile la aceeasi scara (aceeasi arie a siluetei) si face foaia. Prompturile si comenzile sunt in `tools/animale/prompturi.md`.
+- Cainele: respira 48 de cadre (dus-intors), mers 19, fuga 13, latrat 20 si 8. Lola: 48, 23, 20, miaunat 13 si 12. In total 3,3 MB de imagini in fisier (cu tot cu celelalte).
+- Ca toate imaginile, trec prin `pack-art.py`: fara gri si fara negru (nasul cainelui e violet inchis, blana Lolei are putina culoare).
