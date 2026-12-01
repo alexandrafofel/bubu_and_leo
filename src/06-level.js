@@ -840,12 +840,19 @@ function paintDecorStill(c, L) {                          // all the decor that 
   for (const d of L.decor) if (!d.live) { c.save(); c.translate(d.x, d.y); c.rotate(d.rot); c.scale(d.s, d.s); c.drawImage(decorSprite(d.type, d.v), -48, -56, 96, 96); c.restore(); }
 }
 
+/* Which Krea picture a tree of the calm look is, and how tall. */
+function treeArt(t, P) {
+  const R = t.R, n = t.spark ? P.spark : P.tree[(t.seed | 0) % P.tree.length], im = ART[n], w = R * (t.spark ? 2.1 : 2.4);
+  return { n, h: Math.min(w * im.naturalHeight / im.naturalWidth, R * 2.5) };
+}
+/* drawArt, and the same picture noted in L.stand3d: in the 3D world it stands up (085-draw3d.js). */
+function drawArtStand(c, L, n, x, y, h) { drawArt(c, n, x, y, h, 0.5); L.stand3d.push({ n, x, y, h }); }
 function paintTree(c, t, P, ox, oy) {
   const x = t.x - (ox || 0), y = t.y - (oy || 0), R = t.R, col = P.canopy[t.ci % P.canopy.length], r = rng(t.seed * 13 + 1);
   if (P.art && artReady()) {               // the calm look: the Krea tree of the level; a glowing tree is the level's glowing plant
-    const n = t.spark ? P.spark : P.tree[(t.seed | 0) % P.tree.length], im = ART[n], w = R * (t.spark ? 2.1 : 2.4);
+    const a = treeArt(t, P);
     wash(c, x - R * 0.2, y + R * 1.1, R * 0.95, R * 0.32, SHADOW, { a: 0.3, seed: t.seed, edge: 0 });
-    drawArt(c, n, x, y + R * 1.18, Math.min(w * im.naturalHeight / im.naturalWidth, R * 2.5), 0.5);
+    drawArt(c, a.n, x, y + R * 1.18, a.h, 0.5);
     return;
   }
   wash(c, x, y + R * 0.8, R * 0.17, R * 0.42, P.trunk, { a: 1, seed: t.seed, wob: 0.14, layers: 2 });
@@ -978,6 +985,7 @@ function paintLevel(L) {
   }
   const cv = makeCanvas(L.W, L.H), c = cv.getContext('2d'), P = L.pal, r = rng(L.seed + 999), G = L.grid, top = L.top, sl = 1 + L.skyT * 0.7, N = !!L.night;
   const A = P.art && artReady();          // the calm Krea look: the things of the level are pictures, the ground has few small things
+  L.stand3d = []; L.ground3d = null;      // the 3D world (085-draw3d.js): what stands up, and the ground without it
   const typeAt = (x, y) => G[L.ci(x, y)];
   // ground: gradient, then many wet washes
   let g = c.createLinearGradient(0, top, 0, L.H); g.addColorStop(0, P.g0); g.addColorStop(1, P.g1);
@@ -1078,15 +1086,17 @@ function paintLevel(L) {
   }
   // long warm shadows, then everything solid
   paintDecorStill(c, L);
+  const g3 = A && view3dLevel(L) ? makeCanvas(L.W, L.H) : null;      // the 3D ground: the picture up to here, before the shadows and the things that stand up
+  if (g3) g3.getContext('2d').drawImage(cv, 0, 0);
   for (const s of L.solids) wash(c, s.x - s.r * 0.5 * sl, s.y + s.r * 0.42, s.r * 1.08 * sl, s.r * 0.62, SHADOW, { a: 0.3, seed: s.seed, wob: 0.18, edge: 0 });
   if (A) drawArt(c, 'nest', L.nest.x, L.nest.y + 96, 220, 0.5); else drawNest(c, L.nest.x, L.nest.y, 120, 17, 0);
   for (const s of L.solids) {
-    if (A && (s.kind === 'rock' || s.kind === 'hay')) { const n = s.kind === 'rock' ? P.rock : P.bush, im = ART[n]; drawArt(c, n, s.x, s.y + s.r * 0.75, Math.min(s.r * 2.4 * im.naturalHeight / im.naturalWidth, s.r * 2.6), 0.5); continue; }
+    if (A && (s.kind === 'rock' || s.kind === 'hay')) { const n = s.kind === 'rock' ? P.rock : P.bush, im = ART[n]; drawArtStand(c, L, n, s.x, s.y + s.r * 0.75, Math.min(s.r * 2.4 * im.naturalHeight / im.naturalWidth, s.r * 2.6)); continue; }
     if (s.kind === 'rock') (N ? paintCrystalRock : paintRock)(c, s.x, s.y, s.r, P.rock, s.seed); else if (s.kind === 'hay') (N ? paintShroom : paintHay)(c, s.x, s.y, s.r, s.seed);
   }
-  for (const l of L.lanterns) { if (L.def.dark) continue; wash(c, l.x - 16, l.y + 4, 22, 8, SHADOW, { a: 0.3, seed: 2, edge: 0 }); if (A) drawArt(c, 'torch', l.x, l.y + 8, 120, 0.5); else (N ? paintTorch : paintLantern)(c, l.x, l.y); }
+  for (const l of L.lanterns) { if (L.def.dark) continue; wash(c, l.x - 16, l.y + 4, 22, 8, SHADOW, { a: 0.3, seed: 2, edge: 0 }); if (A) drawArtStand(c, L, 'torch', l.x, l.y + 8, 120); else (N ? paintTorch : paintLantern)(c, l.x, l.y); }
   const trees = L.trees.slice().sort((a, b) => a.y - b.y);
-  for (const t of trees) if (!t.dyn) paintTree(c, t, P);
+  for (const t of trees) if (!t.dyn) { paintTree(c, t, P); if (A) { const a = treeArt(t, P); L.stand3d.push({ n: a.n, x: t.x, y: t.y + t.R * 1.18, h: a.h, tree: t }); } }
   // sprites that are drawn every frame, sorted with the heroes
   for (const t of L.dynTrees) {
     const w = Math.ceil(t.R * 2.8), h = Math.ceil(t.R * 2.7), sc = makeCanvas(w, h);
@@ -1100,7 +1110,8 @@ function paintLevel(L) {
   // top band: sky and far hills, or the cliff with the waterfall
   if (A && !L.def.cliff) {                // the calm look: no sky, the ground goes on under a thick row of the level's trees
     let g2 = c.createLinearGradient(0, 0, 0, top); g2.addColorStop(0, P.band); g2.addColorStop(1, P.g0); c.fillStyle = g2; c.fillRect(0, 0, L.W, top + 4);
-    for (let row = 0; row < 3; row++) for (let x = -60 + row * 70; x < L.W + 120; x += 150 + r() * 40) drawArt(c, P.tree[(x / 7 + row | 0) % P.tree.length], x, 140 + row * ((top - 120) / 3) + r() * 30, 190 + r() * 60, 0.5);
+    for (let row = 0; row < 3; row++) for (let x = -60 + row * 70; x < L.W + 120; x += 150 + r() * 40) drawArtStand(c, L, P.tree[(x / 7 + row | 0) % P.tree.length], x, 140 + row * ((top - 120) / 3) + r() * 30, 190 + r() * 60);
+    if (g3) { const gc = g3.getContext('2d'); gc.fillStyle = g2; gc.fillRect(0, 0, L.W, top + 4); }
   }
   else if (N) { paintNightSky(c, 0, 0, L.W, L.skyH + 40, L.seed, { sunR: L.def.cliff ? 46 : 62, clouds: 9 }); paintHills(c, 0, L.skyH + 20, L.W, L.def.cliff ? 110 : 170, 0, L.seed + 5, NIGHT_HILLS, true); }
   else { paintSky(c, 0, 0, L.W, L.skyH + 40, L.skyT, L.seed, { sunR: L.def.cliff ? 46 : 62, clouds: 9 }); paintHills(c, 0, L.skyH + 20, L.W, L.def.cliff ? 110 : 170, L.skyT, L.seed + 5); }
@@ -1140,7 +1151,7 @@ function paintLevel(L) {
   // leafy frame along the other edges. The calm look: the level's bushes and trees
   if (A) for (let i = 0; i < 70; i++) {
     const e = i % 3, x = e === 0 ? r() * L.W : e === 1 ? -20 + r() * 50 : L.W + 20 - r() * 50, y = e === 0 ? L.H + 40 - r() * 30 : top + 60 + r() * (L.H - top);
-    drawArt(c, i % 4 ? P.bush : P.tree[i % 2], x, y, 110 + r() * 70, 0.5);
+    drawArtStand(c, L, i % 4 ? P.bush : P.tree[i % 2], x, y, 110 + r() * 70);
   }
   for (let i = 0; i < (A ? 0 : 150); i++) {
     const e = i % 3, col = P.canopy[i % P.canopy.length];
@@ -1149,6 +1160,10 @@ function paintLevel(L) {
     wash(c, x + 8, y - 10, 22, 14, shade(col, 0.35), { a: 0.35, seed: i + 6, edge: 0 });
   }
   finishPaint(c, L.W, L.H, L.skyT, r, N, A);
+  if (g3) {                                // the 3D ground gets the flat things painted after the snapshot: the nest, the paper grain
+    const gc = g3.getContext('2d'); drawArt(gc, 'nest', L.nest.x, L.nest.y + 96, 220, 0.5); finishPaint(gc, L.W, L.H, L.skyT, rng(L.seed + 77), N, A);
+    L.ground3d = g3;
+  }
   L.bg = cv; L.skyTop = topColor(cv);
   L.overlay = A ? makeOverlay('#FFF4E0', 0.03, 0.28, true) : N ? makeOverlay('#C8D0FF', 0.1, 0.5, true) : makeOverlay(mix('#FFF4E0', '#FFC08C', L.skyT), 0.1 + L.skyT * 0.16, 0.42);
   return finishLook(L);

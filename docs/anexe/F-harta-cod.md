@@ -10,7 +10,7 @@ Fiecare fisier este impartit in sectiuni. O sectiune incepe la un comentariu-tit
 |---|---|
 | 1-16 | tot fisierul |
 
-## 01-config.js (387 linii)
+## 01-config.js (399 linii)
 
 | Liniile | Sectiunea |
 |---|---|
@@ -33,8 +33,8 @@ Fiecare fisier este impartit in sectiuni. O sectiune incepe la un comentariu-tit
 | 234-238 | Sound |
 | 239-258 | The voices of Boon and Killer (T13): short recorded lines of two children playing dinosaurs (docs/26-limba-personajelor.md) |
 | 259-264 | Look |
-| 265-310 | The look of levels 7 - 12 and of the heroes (docs/24-sisteme-noi.md, S7) |
-| 311-387 | The second game, "Cea mai grea luptă" (invented by the children) |
+| 265-322 | The look of levels 7 - 12 and of the heroes (docs/24-sisteme-noi.md, S7) |
+| 323-399 | The second game, "Cea mai grea luptă" (invented by the children) |
 
 ## 015-lang.js (277 linii)
 
@@ -156,7 +156,7 @@ Fiecare fisier este impartit in sectiuni. O sectiune incepe la un comentariu-tit
 | 884-896 | Boon's boomerang bone: two round ends and a shaft, cream amber, with a small crack. |
 | 897-901 | What a thrown thing looks like: Killer's and Leo's ball, or Boon's bone. |
 
-## 06-level.js (1448 linii)
+## 06-level.js (1463 linii)
 
 | Liniile | Sectiunea |
 |---|---|
@@ -184,12 +184,14 @@ Fiecare fisier este impartit in sectiuni. O sectiune incepe la un comentariu-tit
 | 665-713 | painting |
 | 714-732 | The decor of the second game: as many kinds, with the same ways of reacting, but the things of a jungle at night. |
 | 733-778 | One picture of a kind of decor, drawn once and cached. v = which of the 4 looks it has. |
-| 779-868 | The decor of the second game (the jungle at night). Glowing things get a soft halo of their own color. |
-| 869-1155 | Second game: a rock with little crystals growing on it, a big glowing mushroom, a torch, a totem with a rainbow pinwheel. |
-| 1156-1167 | A bunch of hanging vines with leaves and a few glowing flowers. sway moves the lower ends (the bunch over the door is drawn every frame). |
-| 1168-1178 | The door of the hideout: an arched wooden door with a rainbow knob. x = middle, y = the ground line. |
-| 1179-1343 | Granulation speckles, watercolor blooms and the warm afternoon light (at night: the cool light of the moon). |
-| 1344-1448 | The boss arena: one screen, the tallest tree in the valley. |
+| 779-842 | The decor of the second game (the jungle at night). Glowing things get a soft halo of their own color. |
+| 843-847 | Which Krea picture a tree of the calm look is, and how tall. |
+| 848-875 | drawArt, and the same picture noted in L.stand3d: in the 3D world it stands up (085-draw3d.js). |
+| 876-1170 | Second game: a rock with little crystals growing on it, a big glowing mushroom, a torch, a totem with a rainbow pinwheel. |
+| 1171-1182 | A bunch of hanging vines with leaves and a few glowing flowers. sway moves the lower ends (the bunch over the door is drawn every frame). |
+| 1183-1193 | The door of the hideout: an arched wooden door with a rainbow knob. x = middle, y = the ground line. |
+| 1194-1358 | Granulation speckles, watercolor blooms and the warm afternoon light (at night: the cool light of the moon). |
+| 1359-1463 | The boss arena: one screen, the tallest tree in the valley. |
 
 ## 065-mech.js (685 linii)
 
@@ -286,42 +288,51 @@ Fiecare fisier este impartit in sectiuni. O sectiune incepe la un comentariu-tit
 | 44-155 | A power close to a gift opens it (powerSweep). |
 | 156-215 | drawing |
 
-## 085-draw3d.js (116 linii)
+## 085-draw3d.js (202 linii)
 
 | Liniile | Sectiunea |
 |---|---|
-| 1-12 | THE 3D WORLD (Three.js), step 1 of docs/29-plan-3d.md |
-| 13-15 | Is the 3D world drawn this frame? Only while playing a level, with the option on and WebGL working. |
-| 16-31 | The WebGL canvas, made once, the first time it is needed. Without WebGL the game stays in 2D (ok = false). |
-| 32-38 | The 3D canvas has the same size and place as the 2D one. |
-| 39-47 | The average color of the painted ground of a level: step 1 has a plain ground in that color. |
-| 48-52 | A soft violet spot under a blob: its shadow (SHADOW, never black). |
-| 53-58 | A colored blob that stands for a hero or a monster until step 2 brings the pictures. |
-| 59-86 | A new level: a new ground (with low hills, never under the heroes' feet in the rules: only in the picture). |
-| 87-113 | Draws the 3D world for this frame. v: the 2D view of worldView (left, top, zoom). |
-| 114-116 | Hides the 3D canvas when the world is drawn in 2D (other screens, option off). |
+| 1-20 | THE 3D WORLD (Three.js), steps 1 and 2 of docs/29-plan-3d.md |
+| 21-22 | The levels drawn in 3D so far. The others stay 2D even with "Lume 3D" on, until their step (docs/29-plan-3d.md). |
+| 23-25 | Is the 3D world drawn this frame? Only while playing a 3D level, with the option on and WebGL working. |
+| 26-47 | The WebGL canvas, made once, the first time it is needed. Without WebGL the game stays in 2D (ok = false). |
+| 48-54 | The 3D canvas has the same size and place as the 2D one. |
+| 55-60 | A texture from a canvas or a picture, in the colors it was painted in. |
+| 61-62 | The shadow of an upright picture follows its shape, not its rectangle. |
+| 63-66 | An upright picture: its foot is at its origin, it is w wide and looks up + down tall on the screen ((up + down) * tan(tilt) in the world). |
+| 67-73 | One material per Krea picture, and its faded twin: a hero (or a monster, Lola, Câine) behind it is drawn over it, as in 2D. |
+| 74-81 | A full-screen layer that rides with the camera (the flat things, the paper). |
+| 82-119 | A new level: the ground, the things that stand up, empty pools for the painted ones. |
+| 120-126 | The box of a painted thing around its foot, in world units: [width, up, down]. Measured on level 1 (tests/lume-3d.js). |
+| 127-129 | Where a standing thing has its foot: where it is sorted (y), and its x. |
+| 130-143 | A painted upright picture from the pool of its size. |
+| 144-199 | Draws the 3D world for this frame. v: the view of worldView (left, top, zoom). |
+| 200-202 | Hides the 3D canvas when the world is drawn in 2D (other screens, option off, a 2D level). |
 
-## 08-draw.js (1042 linii)
+## 08-draw.js (1063 linii)
 
 | Liniile | Sectiunea |
 |---|---|
 | 2-42 | DRAWING THE GAME: world, heroes, effects, HUD |
 | 43-203 | Boon's claws while they spin: rainbow slashes that run around him, on a soft shield. |
 | 204-239 | Small enemies show how many hits they still take, once they were hit. |
-| 240-437 | What part of the world the screen shows this frame: left, top and zoom. The 2D world and the 3D world (draw3D) use the same. |
-| 438-564 | The helper arrow: a soft arrow next to a hero that shows where to go and, in a small bubble, what waits there. |
-| 565-618 | How far the level is: eggs in groups, then the guardian, then the nest. |
-| 619-630 | The round picture of a hero (the one painted after the children's drawings) in a ring of his color; r = the radius of the ring. |
-| 631-640 | A round green tick, painted: the quota is found. |
-| 641-662 | The corner badge: portrait, name, difficulty and, when the level has a quota, "found / quota" in green (done) or red (still missing). 300 x 108, inside the band (16 to 124). |
-| 663-663 | "We wait for X in the nest": it used to be written in the world, over the nest. Now it is a banner in the band. |
-| 664-678 | "Ajută-l pe Boon! ○" while a friend is down and the seconds are running. It comes before any other banner. |
-| 679-774 | The card in the middle, with what a banner says when there is one. A banner never comes down over the world. |
-| 775-983 | A little four-pointed sparkle (the rocket's shine). |
-| 984-993 | The last three seconds: the edge of the screen breathes in the fallen hero's own color. Never red-dark, never black. |
-| 994-1001 | The shelter ring around the nest. It is there on every level: lighter when a hero stands inside, stronger during a mini-fight. |
-| 1002-1017 | The moving decor on screen (snails, ladybugs), every frame. All other decor is already in the level picture. |
-| 1018-1042 | George's arena (the last level of the second game) |
+| 240-308 | What part of the world the screen shows this frame: left, top and zoom. The 2D world and the 3D world (draw3D) use the same. |
+| 309-387 | Everything that stands up, sorted by depth, into _sorted: {y, k, o}. drawStanding draws one of them. |
+| 388-433 | What flies over everything that stands: George's throws, the magic ball, the birds, the waterfall, the particles. |
+| 434-457 | Wind streaks, in screen space. |
+| 458-584 | The helper arrow: a soft arrow next to a hero that shows where to go and, in a small bubble, what waits there. |
+| 585-638 | How far the level is: eggs in groups, then the guardian, then the nest. |
+| 639-650 | The round picture of a hero (the one painted after the children's drawings) in a ring of his color; r = the radius of the ring. |
+| 651-660 | A round green tick, painted: the quota is found. |
+| 661-682 | The corner badge: portrait, name, difficulty and, when the level has a quota, "found / quota" in green (done) or red (still missing). 300 x 108, inside the band (16 to 124). |
+| 683-683 | "We wait for X in the nest": it used to be written in the world, over the nest. Now it is a banner in the band. |
+| 684-698 | "Ajută-l pe Boon! ○" while a friend is down and the seconds are running. It comes before any other banner. |
+| 699-794 | The card in the middle, with what a banner says when there is one. A banner never comes down over the world. |
+| 795-1004 | A little four-pointed sparkle (the rocket's shine). |
+| 1005-1014 | The last three seconds: the edge of the screen breathes in the fallen hero's own color. Never red-dark, never black. |
+| 1015-1022 | The shelter ring around the nest. It is there on every level: lighter when a hero stands inside, stronger during a mini-fight. |
+| 1023-1038 | The moving decor on screen (snails, ladybugs), every frame. All other decor is already in the level picture. |
+| 1039-1063 | George's arena (the last level of the second game) |
 
 ## 09-screens.js (1091 linii)
 

@@ -4,7 +4,7 @@
 
 Fiecare functie, functie sageata si metoda din cod, in ordinea din fisier. Coloana "Comentariul din cod" este textul scris chiar langa functie. Explicatiile pe larg sunt in capitolele din docs/.
 
-Total: 781 intrari.
+Total: 793 intrari.
 
 ## 01-config.js
 
@@ -410,39 +410,41 @@ Nicio functie.
 | 780 | `paintDecorL(cc, type, v, r, pick)` | functie | The decor of the second game (the jungle at night). Glowing things get a soft halo of their own color. |
 | 829 | `decorSprite(type, v)` | functie sageata |  |
 | 830 | `paintDecorStill(c, L)` | functie | all the decor that stays put goes into the level picture, once |
-| 843 | `paintTree(c, t, P, ox, oy)` | functie |  |
-| 870 | `paintCrystalRock(c, x, y, R, col, seed)` | functie | Second game: a rock with little crystals growing on it, a big glowing mushroom, a torch, a totem with a rainbow pinwheel. |
-| 875 | `paintShroom(c, x, y, R, seed)` | functie |  |
-| 884 | `paintTorch(c, x, y)` | functie |  |
-| 889 | `drawFlame(c, x, y, t, s, glow)` | functie | a torch flame that flickers (glow: 0 to 1). Not "lit": that is the painter in 02-core.js |
-| 898 | `paintTotem(c, x, y)` | functie | x,y = base center. The totem rises about 200 px; the pinwheel turns on top. |
-| 910 | `drawPinwheel(c, x, y, ang)` | functie | the rainbow pinwheel on top of a totem: it turns faster when the wind blows |
-| 916 | `paintRock(c, x, y, R, col, seed)` | functie |  |
-| 923 | `paintHay(c, x, y, R, seed)` | functie |  |
-| 935 | `paintMillTower(c, x, y)` | functie | x,y = base center. Tower rises 250 px. |
-| 937 | `body(inset, col, a)` | functie sageata |  |
-| 946 | `drawMillBlades(c, x, y, ang)` | functie |  |
-| 958 | `paintLantern(c, x, y)` | functie |  |
-| 964 | `cellBlobs(c, L, type, rad, col, alpha, seed, jit)` | functie |  |
-| 975 | `paintLevel(L)` | functie |  |
-| 981 | `typeAt(x, y)` | functie sageata |  |
-| 1122 | `room(grow, col, al)` | functie sageata | rounded cave room plus the short tunnel to the waterfall |
-| 1157 | `paintVines(c, x, y, w, len, seed, sway, P)` | functie | A bunch of hanging vines with leaves and a few glowing flowers. sway moves the lower ends (the bunch over the door is drawn every frame). |
-| 1169 | `paintDoor(c, x, y)` | functie | The door of the hideout: an arched wooden door with a rainbow knob. x = middle, y = the ground line. |
-| 1188 | `isDiorama(L)` | functie | ---------- The frame of the new levels (docs/24-sisteme-noi.md, S7.4 and S7.5) ---------- A level with look: 'diorama' (levels 7 - 12, or every level with CONFIG.look.preview) gets, once, at loading: - haze over its far part (the top of the picture): paler and bluer, like air between the eye and the far away; - the front plane (L.front): big dark blurred things at the edges of the screen; - the paper texture multiplied into the picture itself (L.paperBaked), when the light map is on: the light map then takes the place of the whole overlay (paper + night vignette). On the slow test machine every full-screen pass costs a few ms, and the light map is already one. Levels 1 - 6 stay as they are. |
-| 1189 | `levelAmbient(L)` | functie |  |
-| 1190 | `finishLook(L)` | functie |  |
-| 1214 | `paintWater(L, c)` | functie | The water of the new levels (T6.8). Once, at loading: - L.water.path: the water cells as one Path2D (a rectangle for every run of cells on a row, a little smaller than the cells, so the waves stop before the bank); every frame fills it twice with the wave pattern (drawWater); - the reflection: the bank above every column of water, upside down, faint and out of focus, painted into the picture. It is made at a quarter of the size (that is what makes it soft), faded with depth, cut with a mask of soft discs (the shore of the water is not square), then laid over the water with a low alpha; - L.water.spark: the places where it sparkles. |
-| 1251 | `frontSlots()` | functie | where the things can be: two tall corners at the top, the two sides, two places at the bottom |
-| 1259 | `paintFront(L)` | functie |  |
-| 1285 | `paintFrontThing(t, kind, at, x, y, w, h, r, base, base2)` | functie |  |
-| 1326 | `frontLeaf(t, x, y, len, ang, col)` | functie | a long pointed leaf from (x, y) in the direction ang, with a pale midrib |
-| 1332 | `finishPaint(c, w, h, skyT, r, night, calm)` | functie |  |
-| 1345 | `genBoss()` | functie | The boss arena: one screen, the tallest tree in the valley. |
-| 1387 | `genArena()` | functie | The last level of the second game: George's arena. A clearing with mountains behind it, torches of fire all around, soldiers with spears, and in the middle the stone throne on which George sits. |
-| 1424 | `slab(w, y0, h, col)` | functie sageata |  |
-| 1441 | `kidLook(was)` | functie |  |
-| 1447 | `isKidLook(l)` | functie sageata |  |
+| 844 | `treeArt(t, P)` | functie | Which Krea picture a tree of the calm look is, and how tall. |
+| 849 | `drawArtStand(c, L, n, x, y, h)` | functie | drawArt, and the same picture noted in L.stand3d: in the 3D world it stands up (085-draw3d.js). |
+| 850 | `paintTree(c, t, P, ox, oy)` | functie |  |
+| 877 | `paintCrystalRock(c, x, y, R, col, seed)` | functie | Second game: a rock with little crystals growing on it, a big glowing mushroom, a torch, a totem with a rainbow pinwheel. |
+| 882 | `paintShroom(c, x, y, R, seed)` | functie |  |
+| 891 | `paintTorch(c, x, y)` | functie |  |
+| 896 | `drawFlame(c, x, y, t, s, glow)` | functie | a torch flame that flickers (glow: 0 to 1). Not "lit": that is the painter in 02-core.js |
+| 905 | `paintTotem(c, x, y)` | functie | x,y = base center. The totem rises about 200 px; the pinwheel turns on top. |
+| 917 | `drawPinwheel(c, x, y, ang)` | functie | the rainbow pinwheel on top of a totem: it turns faster when the wind blows |
+| 923 | `paintRock(c, x, y, R, col, seed)` | functie |  |
+| 930 | `paintHay(c, x, y, R, seed)` | functie |  |
+| 942 | `paintMillTower(c, x, y)` | functie | x,y = base center. Tower rises 250 px. |
+| 944 | `body(inset, col, a)` | functie sageata |  |
+| 953 | `drawMillBlades(c, x, y, ang)` | functie |  |
+| 965 | `paintLantern(c, x, y)` | functie |  |
+| 971 | `cellBlobs(c, L, type, rad, col, alpha, seed, jit)` | functie |  |
+| 982 | `paintLevel(L)` | functie |  |
+| 989 | `typeAt(x, y)` | functie sageata |  |
+| 1133 | `room(grow, col, al)` | functie sageata | rounded cave room plus the short tunnel to the waterfall |
+| 1172 | `paintVines(c, x, y, w, len, seed, sway, P)` | functie | A bunch of hanging vines with leaves and a few glowing flowers. sway moves the lower ends (the bunch over the door is drawn every frame). |
+| 1184 | `paintDoor(c, x, y)` | functie | The door of the hideout: an arched wooden door with a rainbow knob. x = middle, y = the ground line. |
+| 1203 | `isDiorama(L)` | functie | ---------- The frame of the new levels (docs/24-sisteme-noi.md, S7.4 and S7.5) ---------- A level with look: 'diorama' (levels 7 - 12, or every level with CONFIG.look.preview) gets, once, at loading: - haze over its far part (the top of the picture): paler and bluer, like air between the eye and the far away; - the front plane (L.front): big dark blurred things at the edges of the screen; - the paper texture multiplied into the picture itself (L.paperBaked), when the light map is on: the light map then takes the place of the whole overlay (paper + night vignette). On the slow test machine every full-screen pass costs a few ms, and the light map is already one. Levels 1 - 6 stay as they are. |
+| 1204 | `levelAmbient(L)` | functie |  |
+| 1205 | `finishLook(L)` | functie |  |
+| 1229 | `paintWater(L, c)` | functie | The water of the new levels (T6.8). Once, at loading: - L.water.path: the water cells as one Path2D (a rectangle for every run of cells on a row, a little smaller than the cells, so the waves stop before the bank); every frame fills it twice with the wave pattern (drawWater); - the reflection: the bank above every column of water, upside down, faint and out of focus, painted into the picture. It is made at a quarter of the size (that is what makes it soft), faded with depth, cut with a mask of soft discs (the shore of the water is not square), then laid over the water with a low alpha; - L.water.spark: the places where it sparkles. |
+| 1266 | `frontSlots()` | functie | where the things can be: two tall corners at the top, the two sides, two places at the bottom |
+| 1274 | `paintFront(L)` | functie |  |
+| 1300 | `paintFrontThing(t, kind, at, x, y, w, h, r, base, base2)` | functie |  |
+| 1341 | `frontLeaf(t, x, y, len, ang, col)` | functie | a long pointed leaf from (x, y) in the direction ang, with a pale midrib |
+| 1347 | `finishPaint(c, w, h, skyT, r, night, calm)` | functie |  |
+| 1360 | `genBoss()` | functie | The boss arena: one screen, the tallest tree in the valley. |
+| 1402 | `genArena()` | functie | The last level of the second game: George's arena. A clearing with mountains behind it, torches of fire all around, soldiers with spears, and in the middle the stone throne on which George sits. |
+| 1439 | `slab(w, y0, h, col)` | functie sageata |  |
+| 1456 | `kidLook(was)` | functie |  |
+| 1462 | `isKidLook(l)` | functie sageata |  |
 
 ## 065-mech.js
 
@@ -668,16 +670,21 @@ Nicio functie.
 
 | Linia | Nume si parametri | Tip | Comentariul din cod |
 |---|---|---|---|
-| 10 | `SUN3D(()` | functie sageata | where the sun comes from (up-left, a little from the front) |
-| 14 | `view3dOn()` | functie | Is the 3D world drawn this frame? Only while playing a level, with the option on and WebGL working. |
-| 17 | `init3D()` | functie | The WebGL canvas, made once, the first time it is needed. Without WebGL the game stays in 2D (ok = false). |
-| 33 | `size3D()` | functie | The 3D canvas has the same size and place as the 2D one. |
-| 40 | `groundColor3D(L)` | functie | The average color of the painted ground of a level: step 1 has a plain ground in that color. |
-| 49 | `shadow3D(r)` | functie | A soft violet spot under a blob: its shadow (SHADOW, never black). |
-| 54 | `blob3D(r, col)` | functie | A colored blob that stands for a hero or a monster until step 2 brings the pictures. |
-| 60 | `build3D(L)` | functie | A new level: a new ground (with low hills, never under the heroes' feet in the rules: only in the picture). |
-| 88 | `draw3D(v)` | functie | Draws the 3D world for this frame. v: the 2D view of worldView (left, top, zoom). |
-| 115 | `hide3D()` | functie | Hides the 3D canvas when the world is drawn in 2D (other screens, option off). |
+| 22 | `view3dLevel(L)` | functie | The levels drawn in 3D so far. The others stay 2D even with "Lume 3D" on, until their step (docs/29-plan-3d.md). |
+| 24 | `view3dOn()` | functie | Is the 3D world drawn this frame? Only while playing a 3D level, with the option on and WebGL working. |
+| 27 | `init3D()` | functie | The WebGL canvas, made once, the first time it is needed. Without WebGL the game stays in 2D (ok = false). |
+| 49 | `size3D()` | functie | The 3D canvas has the same size and place as the 2D one. |
+| 56 | `tex3D(src, mips)` | functie | A texture from a canvas or a picture, in the colors it was painted in. |
+| 62 | `depth3D(map)` | functie | The shadow of an upright picture follows its shape, not its rectangle. |
+| 64 | `upright3D(w, up, down)` | functie | An upright picture: its foot is at its origin, it is w wide and looks up + down tall on the screen ((up + down) * tan(tilt) in the world). |
+| 68 | `artMat3D(n)` | functie | One material per Krea picture, and its faded twin: a hero (or a monster, Lola, Câine) behind it is drawn over it, as in 2D. |
+| 75 | `screenQuad3D(map, order, multiply)` | functie | A full-screen layer that rides with the camera (the flat things, the paper). |
+| 83 | `build3D(L)` | functie | A new level: the ground, the things that stand up, empty pools for the painted ones. |
+| 121 | `box3D(it)` | functie | The box of a painted thing around its foot, in world units: [width, up, down]. Measured on level 1 (tests/lume-3d.js). |
+| 128 | `foot3D(it)` | functie | Where a standing thing has its foot: where it is sorted (y), and its x. |
+| 131 | `paintSlot3D(b)` | functie | A painted upright picture from the pool of its size. |
+| 145 | `draw3D(v)` | functie | Draws the 3D world for this frame. v: the view of worldView (left, top, zoom). |
+| 201 | `hide3D()` | functie | Hides the 3D canvas when the world is drawn in 2D (other screens, option off, a 2D level). |
 
 ## 08-draw.js
 
@@ -700,46 +707,51 @@ Nicio functie.
 | 229 | `drawProjs(c, list)` | functie |  |
 | 241 | `worldView()` | functie | What part of the world the screen shows this frame: left, top and zoom. The 2D world and the 3D world (draw3D) use the same. |
 | 249 | `drawWorld(c)` | functie |  |
-| 429 | `hintTarget()` | functie |  |
-| 439 | `nearestEgg(h, reqOnly, maxD)` | functie | The helper arrow: a soft arrow next to a hero that shows where to go and, in a small bubble, what waits there. |
-| 444 | `guideTarget(h)` | functie |  |
-| 468 | `drawGuides(c)` | functie |  |
-| 502 | `drawMechAct(c, k, act, x, y, r, t)` | functie |  |
-| 508 | `drawHints(c, v)` | functie |  |
-| 564 | `pressLabel(k)` | functie sageata |  |
-| 566 | `levelProgress()` | functie | How far the level is: eggs in groups, then the guardian, then the nest. |
-| 581 | `seg(k)` | functie sageata |  |
-| 590 | `drawProgress(c)` | functie |  |
-| 620 | `drawPort(c, k, cx, cy, r, dizzy)` | functie | The round picture of a hero (the one painted after the children's drawings) in a ring of his color; r = the radius of the ring. |
-| 632 | `drawTick(c, x, y, r)` | functie | A round green tick, painted: the quota is found. |
-| 642 | `drawBadge(c, k, x, y)` | functie | The corner badge: portrait, name, difficulty and, when the level has a quota, "found / quota" in green (done) or red (still missing). 300 x 108, inside the band (16 to 124). |
-| 665 | `downBanner()` | functie | "Ajută-l pe Boon! ○" while a friend is down and the seconds are running. It comes before any other banner. |
-| 669 | `waitBanner()` | functie |  |
-| 680 | `drawMidCard(c, ban)` | functie | The card in the middle, with what a banner says when there is one. A banner never comes down over the world. |
-| 749 | `drawHUD(c)` | functie |  |
-| 764 | `lightSprite(col)` | functie |  |
-| 771 | `addLight(x, y, r, col, a, glow)` | functie |  |
-| 776 | `drawStarSpark(c, x, y, r, a)` | functie | A little four-pointed sparkle (the rocket's shine). |
-| 781 | `collectLights(L)` | functie |  |
-| 807 | `drawLightMap(c, v)` | functie |  |
-| 835 | `waterSpark()` | functie |  |
-| 842 | `drawWater(c, L, t, l, tp, vw, vh)` | functie |  |
-| 860 | `moteKind(L)` | functie |  |
-| 862 | `moteSprite(col)` | functie |  |
-| 868 | `moteInit(L)` | functie |  |
-| 876 | `drawMotes(c, v)` | functie |  |
-| 903 | `heroScreenBox(h, v)` | functie |  |
-| 907 | `frontOffset(L, v)` | functie |  |
-| 911 | `updateFront(L, v)` | functie | the alphas: called while drawing, from the time that passed in the game |
-| 928 | `drawFront(c, v)` | functie |  |
-| 941 | `drawWordBubbles(c, v)` | functie | The balloon with the meaning of the word a hero just said (T13): the word as he said it, and under it what it means. One balloon per hero. It sits over his head, in his color; if there is no room above (the band at the top), it goes under him. It never covers a hero and never goes over the band. |
-| 968 | `drawPlay(c)` | functie |  |
-| 985 | `drawEdgePulse(c)` | functie | The last three seconds: the edge of the screen breathes in the fallen hero's own color. Never red-dark, never black. |
-| 995 | `drawNestShelter(c)` | functie | The shelter ring around the nest. It is there on every level: lighter when a hero stands inside, stronger during a mini-fight. |
-| 1003 | `drawDecor(c, l, tp, vw, vh)` | functie | The moving decor on screen (snails, ladybugs), every frame. All other decor is already in the level picture. |
-| 1019 | `drawArenaBack(c)` | functie | the torches of fire around the arena |
-| 1023 | `drawThrone(c)` | functie |  |
-| 1030 | `drawGeorgeBoss(c, o, t)` | functie |  |
+| 264 | `drawWorldFlat(c, v)` | functie | What lies on the ground, under everything that stands: water, rings, the eggs and stars, the guides, the plates. c is already in world coordinates. The 3D world (085-draw3d.js) paints the same into a layer that lies on its ground. |
+| 310 | `collectStanding()` | functie | Everything that stands up, sorted by depth, into _sorted: {y, k, o}. drawStanding draws one of them. |
+| 324 | `drawStanding(c, it, t)` | functie |  |
+| 389 | `drawWorldTop(c, v)` | functie | What flies over everything that stands: George's throws, the magic ball, the birds, the waterfall, the particles. |
+| 435 | `drawWind(c, t)` | functie | Wind streaks, in screen space. |
+| 449 | `hintTarget()` | functie |  |
+| 459 | `nearestEgg(h, reqOnly, maxD)` | functie | The helper arrow: a soft arrow next to a hero that shows where to go and, in a small bubble, what waits there. |
+| 464 | `guideTarget(h)` | functie |  |
+| 488 | `drawGuides(c)` | functie |  |
+| 522 | `drawMechAct(c, k, act, x, y, r, t)` | functie |  |
+| 528 | `drawHints(c, v)` | functie |  |
+| 584 | `pressLabel(k)` | functie sageata |  |
+| 586 | `levelProgress()` | functie | How far the level is: eggs in groups, then the guardian, then the nest. |
+| 601 | `seg(k)` | functie sageata |  |
+| 610 | `drawProgress(c)` | functie |  |
+| 640 | `drawPort(c, k, cx, cy, r, dizzy)` | functie | The round picture of a hero (the one painted after the children's drawings) in a ring of his color; r = the radius of the ring. |
+| 652 | `drawTick(c, x, y, r)` | functie | A round green tick, painted: the quota is found. |
+| 662 | `drawBadge(c, k, x, y)` | functie | The corner badge: portrait, name, difficulty and, when the level has a quota, "found / quota" in green (done) or red (still missing). 300 x 108, inside the band (16 to 124). |
+| 685 | `downBanner()` | functie | "Ajută-l pe Boon! ○" while a friend is down and the seconds are running. It comes before any other banner. |
+| 689 | `waitBanner()` | functie |  |
+| 700 | `drawMidCard(c, ban)` | functie | The card in the middle, with what a banner says when there is one. A banner never comes down over the world. |
+| 769 | `drawHUD(c)` | functie |  |
+| 784 | `lightSprite(col)` | functie |  |
+| 791 | `addLight(x, y, r, col, a, glow)` | functie |  |
+| 796 | `drawStarSpark(c, x, y, r, a)` | functie | A little four-pointed sparkle (the rocket's shine). |
+| 801 | `collectLights(L)` | functie |  |
+| 827 | `drawLightMap(c, v)` | functie |  |
+| 855 | `waterSpark()` | functie |  |
+| 862 | `drawWater(c, L, t, l, tp, vw, vh)` | functie |  |
+| 880 | `moteKind(L)` | functie |  |
+| 882 | `moteSprite(col)` | functie |  |
+| 888 | `moteInit(L)` | functie |  |
+| 896 | `drawMotes(c, v)` | functie |  |
+| 923 | `heroScreenBox(h, v)` | functie |  |
+| 927 | `frontOffset(L, v)` | functie |  |
+| 931 | `updateFront(L, v)` | functie | the alphas: called while drawing, from the time that passed in the game |
+| 948 | `drawFront(c, v)` | functie |  |
+| 961 | `drawWordBubbles(c, v)` | functie | The balloon with the meaning of the word a hero just said (T13): the word as he said it, and under it what it means. One balloon per hero. It sits over his head, in his color; if there is no room above (the band at the top), it goes under him. It never covers a hero and never goes over the band. |
+| 988 | `drawPlay(c)` | functie |  |
+| 1006 | `drawEdgePulse(c)` | functie | The last three seconds: the edge of the screen breathes in the fallen hero's own color. Never red-dark, never black. |
+| 1016 | `drawNestShelter(c)` | functie | The shelter ring around the nest. It is there on every level: lighter when a hero stands inside, stronger during a mini-fight. |
+| 1024 | `drawDecor(c, l, tp, vw, vh)` | functie | The moving decor on screen (snails, ladybugs), every frame. All other decor is already in the level picture. |
+| 1040 | `drawArenaBack(c)` | functie | the torches of fire around the arena |
+| 1044 | `drawThrone(c)` | functie |  |
+| 1051 | `drawGeorgeBoss(c, o, t)` | functie |  |
 
 ## 09-screens.js
 

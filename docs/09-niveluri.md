@@ -272,3 +272,9 @@ Ce mai stie nivelul 7 (T7.5):
 - Steaua `islet` e pe un lac subteran (`pond: true`), steaua `nook` intr-un cerc de pietre.
 - Imaginile sunt decupate din harta aprobata (`art/krea-ref/nivel10-harta.jpg`): `cave_tree1` (cristale), `cave_tree2` (stalagmite), `cave_spark`, `cave_rock`, `cave_bush`, `cave_flowers` (ciuperci mici), `cave_shroom` (ciuperca-felinar), `cave_sun` (Cristalul-Soare), `cave_ped` (piedestalul, recolorat in violet), `cave_chime0` - `cave_chime4` (cristalele cantatoare; primele doua sunt si cristalele mici de purtat). Nu s-au facut imagini Krea noi pentru acest nivel.
 - Diferente fata de `25-niveluri-7-12.md`: umbrele nu sunt un inamic nou, sunt monstrii copiilor care se poarta ca niste umbre; Cristalul-Soare nu sta la 700 de zid, ci departe de carare, iar piedestalul lui sta la 700 de trecere; muzica e `l1`, nu `l9` (nu exista).
+
+## Update 1 decembrie 2026: ce sta in picioare in 3D (`L.stand3d`, `L.ground3d`)
+
+`paintLevel` noteaza in `L.stand3d` fiecare imagine Krea care sta in picioare: copacii (`treeArt`), pietrele si tufisurile (`L.solids`), tortele, cele trei randuri de copaci de sus si tufisurile de pe margini (`drawArtStand`). Fiecare are `{ n, x, y, h }`: numele imaginii, piciorul si inaltimea.
+
+Pe nivelurile din `CONFIG.look.view3dLevels`, `paintLevel` face si `L.ground3d`: o copie a picturii facuta dupa decor si inainte de umbrele lucrurilor solide, la care se adauga cuibul, culoarea benzii de sus si granulatia hartiei. E pamantul lumii 3D. `L.bg` ramane neschimbat: 2D-ul il foloseste ca inainte.
