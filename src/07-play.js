@@ -147,6 +147,7 @@ function startPlay(L) {
     P.boss = { phase: 0, state: 'up', t: 0, shakes: 0, throwT: 3, x: L.nest.x, y: L.nest.y, fx: 0, fy: 0, treeShake: 0, proj: [], cawT: 0, said: false, rings: [], sc: 1 };
     P.cam.x = L.W / 2; P.cam.y = L.H / 2;
   } else startWave(0);
+  petsStart();                                                             // Lola and Câine: the gifts under the tree on the first level, or with the heroes already (076-pets.js)
   // the team total is the best result of every other chapter, plus what is gathered here (so playing a chapter again cannot spoil it)
   const ci = L.ch != null ? L.ch : Game.levelIdx, base = sumResults(Game.results.filter((r, i) => i !== ci));
   P.baseEggs = base.eggs; P.baseStars = base.stars; Game.team = { eggs: base.eggs, stars: base.stars };
@@ -459,7 +460,7 @@ function powerSweep(h, id) {
   crankSwing(h, id);                                  // T8: a spin close to a crank of the raft is a turn
   targetSwing(h, id);                                 // T8: a power close to a target of this hero's color is a hit on it
   cageSwing(h, id);                                   // T7.2: a power this close to the star cage is a hit on it
-  lanternSwing(h, id); chimeSwing(h, id);             // T9: a power lights the mushroom lanterns of the cave and makes its crystals sing
+  lanternSwing(h, id); chimeSwing(h, id); giftSwing(h, id);      // ... and opens the Christmas gifts of the first level (Lola and Câine)             // T9: a power lights the mushroom lanterns of the cave and makes its crystals sing
   for (const s of P.stars) if (s.pillar && !s.got && !s.hidden && !s.pop && dist(s.x, s.y, h.x, h.y) < R + 110) collectStar(s, h.k);   // the star on the pillar: a stomp from the edge shakes it down too
   for (const b of L.beetles) if (b.state !== 'dead' && b.sweep !== id && dist(b.x, b.y, h.x, h.y) < R + b.r) {
     b.sweep = id; stunned++;
@@ -1101,6 +1102,7 @@ function updatePlay(dt) {
   for (const h of P.heroes) updateHero(h, dt);
   updateRescue(dt);
   updateBall(dt);
+  updatePets(dt);                        // Lola and Câine follow their heroes and defend them (076-pets.js)
   updateMechs(dt);                       // T7: the gates of the bands, after the heroes and the thrown things
   updateEggs(dt);
   updateGifts(dt);

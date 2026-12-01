@@ -612,6 +612,16 @@ Hotararea de proces: `balanseaza()` sta in `tests/common.js` si cheama `giveEgg`
 - **Muzica `l1`.** `l9` din specificatie nu exista.
 - **Cartonasul de inceput are text, dar inca nu are vocile eroilor.** S-a inregistrat doar Killer in romana (17 unitati Krea); restul asteapta credite. Pana atunci cartonasul e citit de vocea sistemului, ca inainte de vocile eroilor. Liniile sunt in `tools/voci/intro.py` (capitolul `cave`, in `LATER`): fiecare capitol nou are fisierele lui (`intro-raw/<erou>_<limba>_cave.mp3`), ca sa nu se schimbe clipurile vechi.
 
+## Update 1 decembrie 2026: Lola si Câine
+
+- **Doua animale care ajuta.** Proprietara a cerut ca Lola (pisica) sa fie ajutorul lui Boon si Câine (cainele) ajutorul lui Killer, facute cat mai aproape de animalele reale. Le-a aprobat in Krea, impreuna cu ghetutele, bradul si cele trei imagini cu cadourile.
+- **Apar din cadouri pe nivelul 1.** Asa a cerut proprietara: copiii deschid cadourile cu ✕ sau □, ca pe monstri.
+- **Ataca singure.** Decizia proprietarei. Nu au buton.
+- **Doar monstrii treji.** Daca ar ataca si monstrii care dorm, ar curata nivelul singure. Asa apara copiii, nu se joaca in locul lor.
+- **Pipi-ul lui Câine e scurt si caraghios.** Un jet galben si o balta mica, fara nimic dezgustator.
+- **Vin si pe nivelurile urmatoare.** Odata scoase din cadouri, raman cu eroii (salvat in `g2.pets`).
+- **Nu sunt in cartonasul de inceput si nu au replici inregistrate.** Asta ar cere voci noi (Krea).
+
 ## Update 1 decembrie 2026: 3D in acelasi fisier HTML, nu in Unity
 
 - **Unity respins.** Proprietara a respins planul cu Unity: vocile nu ar mai iesi din controller, iar Claude nu ar mai putea scrie si testa direct codul.
