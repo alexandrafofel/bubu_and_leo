@@ -66,6 +66,21 @@ Fiecare pas se termina cu un PR si cu jocul jucabil. Proprietara aproba pasul in
 
 **Gata cand:** nivelul 1 se joaca cap-coada in 3D si copiii il recunosc.
 
+**Facut pe 1 decembrie 2026.** Cum s-a facut:
+
+- **Patru straturi** (`src/085-draw3d.js`):
+  1. Pamantul: nivelul pictat fara ce sta in picioare (`L.ground3d`, o copie facuta in `paintLevel` inainte de umbre, copaci, pietre, tufisuri si torte), pe dealuri mici, luminat de soare si de cer (`MeshLambertMaterial`), cu umbre reale.
+  2. Ce sta pe jos (`drawWorldFlat`: diamantele, stelele, sagetile, inelele, apa), pictat la fiecare cadru intr-un strat cat ecranul, peste pamant si sub tot restul.
+  3. Ce sta in picioare: copacii, pietrele, tufisurile, tortele si randurile de copaci de sus (`L.stand3d`) sunt imaginile Krea ridicate in picioare. Eroii, monstrii, Lola, Câine, bradul, cadourile, mingile si George sunt pictati la fiecare cadru exact ca in 2D (`drawStanding`), fiecare intr-o imagine a lui, ridicata in picioare. Toate arunca umbre reale, dupa forma lor.
+  4. Hartia si vinieta (`L.overlay`), inmultite peste tot, ca in 2D.
+  - Canvasul 2D pastreaza ce zboara peste lume (`drawWorldTop`: particulele, fluturele, mingea magica), indiciile, baloanele si banda de sus.
+- **Pe ecran arata ca in 2D.** O inaltime ridicata in picioare se vede de `tan(unghi)` ori mai mica decat pe pamant, asa ca imaginile sunt facute de `tan(55°)` ori mai inalte. Un deal ridica pamantul pe ecran; textura lui e mutata inapoi cu tot atat, ca un loc pictat sa ramana sub picioarele celui care sta pe el. Testul compara culoarea eroilor in 2D si in 3D.
+- **Ce se vede nou:** umbrele reale ale copacilor, pietrelor, tufisurilor, bradului, eroilor si monstrilor (soarele vine din stanga-spate, umbrele cad spre dreapta si in fata), lumina pe dealuri, si ca ce sta in picioare e chiar in picioare: un erou trece prin spatele unui copac.
+- **Nimeni nu e ascuns.** Cand un erou, un monstru sau un animal e in spatele unui copac, al unei pietre sau al unui tufis, acela se estompeaza (`view3dFade`) si trece in spatele lui, ca in 2D, unde copacii sunt in fundal.
+- **Doar nivelul 1** (`CONFIG.look.view3dLevels`). Celelalte raman 2D si cu "Lume 3D" pornita, pana la pasul 3.
+- **Cat de mari sunt imaginile pictate** (`CONFIG.look.view3dBox`) e masurat pe nivelul 1, cu eroii care merg, lovesc, arunca si deschid cadourile. Testul verifica ca marginea lor ramane goala (nimic taiat).
+- **Camera ramane ortografica**, ca la pasul 1. Pe ecran adancimea se simte prin umbre si prin ce trece prin spatele cui, nu prin perspectiva. O camera cu perspectiva (lucrurile din fata mai mari) e posibila, dar cere ca sagetile, baloanele si particulele sa fie puse dupa camera 3D; ramane o decizie pentru proprietara.
+
 ### Pasul 3. Toate nivelurile in 2.5D (3 - 5 sesiuni)
 
 - Nivelurile 2 - 10 si lupta mare.

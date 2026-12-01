@@ -280,10 +280,22 @@ const CONFIG = {
     waves: true,           // the water of the new levels: two rows of waves, a reflection and sparkles. false = the old shimmer
     waveSpeedA: 14,        // units per second: the first row of waves goes right at this speed, the second goes left (waveSpeedB)
     waveSpeedB: 9,
-    view3d: false,         // the 3D world with Three.js (docs/29-plan-3d.md). Step 1: plain ground, heroes and monsters as colored blobs. Also in Settings ("Lume 3D")
+    view3d: false,         // the 3D world with Three.js (docs/29-plan-3d.md). Also in Settings ("Lume 3D"). Only on the levels of view3dLevels
+    view3dLevels: ['glade'],      // the levels made in 3D so far (step 2: level 1). The others stay 2D even with "Lume 3D" on
     view3dTilt: 55,        // degrees: how high the 3D camera looks from. 90 = straight from above. A point on the ground stays where it is in 2D
-    view3dHills: 40,       // units: how high the low hills of the 3D ground are (only in the picture, the rules do not see them)
+    view3dHills: 30,       // units: how high the low hills of the 3D ground are (only in the picture, the rules do not see them)
     view3dAA: false,       // smooth edges in 3D (antialias). Costs a lot without a graphics card; the watercolor of step 5 softens the edges anyway
+    view3dSun: [-0.6, 2.4, -0.45],   // where the sun shines from: left, up, back (toward the top of the screen). The shadows fall right and toward the front
+    view3dSunLight: 1.7,   // how strong the sun is; with view3dSky the ground in the sun has its painted colors
+    view3dSky: 1.55,       // how strong the light from the sky is: it is what the shadows still get
+    view3dShadows: true,   // real shadows of everything that stands up. false = none (a much slower computer)
+    view3dShadowMap: 2048, // pixels of the shadow picture: higher = sharper shadows, slower
+    view3dShadowStrength: 0.75,  // how dark a shadow is: 0 = none, 1 = only the sky light stays
+    view3dFade: 0.6,       // how much of a tree (rock, bush) stays when a hero stands behind it
+    view3dFlatRes: 1,      // sharpness of the layer with what lies on the ground (eggs, stars, guides), 1 = as the screen
+    // the box of each painted thing around its foot, in world units: [width, up, down]. Too small cuts the picture; too big costs time
+    view3dBox: { 0: [500, 330, 140], 1: [220, 240, 60], 2: [180, 160, 50], 4: [260, 220, 120], 5: [760, 880, 160], 6: [340, 400, 60], 7: [340, 440, 110],
+      mill: [220, 340, 60], pet: [220, 260, 50], pet_tree: [230, 370, 60], pet_gift: [220, 300, 60], pet_puddle: [260, 90, 90], pet_kit: [120, 260, 40], other: [500, 500, 140] },
     preview: false,        // true = the new frame (light map, front plane, haze) also on levels 1 - 6, to see it before 7 - 12 exist
     frontFade: 0.2,        // seconds a thing of the front plane takes to fade when a hero comes near it
     frontMin: 0.15,        // how much of it stays when it fades

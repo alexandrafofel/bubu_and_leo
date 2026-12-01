@@ -247,10 +247,22 @@ function worldView() {
   return { l, tp, z };
 }
 function drawWorld(c) {
-  const L = P.L, t = P.time, { l, tp, z } = worldView(), vw = W / z, vh = H / z;
+  const L = P.L, v = worldView(), { l, tp, z } = v, vw = W / z, vh = H / z, t = P.time;
   if (tp < 0) { c.fillStyle = L.skyTop || '#CFE4F2'; c.fillRect(0, 0, W, Math.ceil(-tp * z) + 1); }      // that strip has no painting: it is sky
   c.drawImage(L.bg, l, tp, vw, vh, 0, 0, W, H);
   c.save(); c.scale(z, z); c.translate(-l, -tp);
+  drawWorldFlat(c, v);
+  collectStanding();
+  for (const it of _sorted) drawStanding(c, it, t);
+  drawWorldTop(c, v);
+  c.restore();      // "we wait for X in the nest" used to be written here, over the nest: it is a banner now (waitBanner)
+  drawWind(c, t);
+  return v;
+}
+/* What lies on the ground, under everything that stands: water, rings, the eggs and stars, the guides, the plates.
+   c is already in world coordinates. The 3D world (085-draw3d.js) paints the same into a layer that lies on its ground. */
+function drawWorldFlat(c, v) {
+  const L = P.L, t = P.time, { l, tp, z } = v, vw = W / z, vh = H / z;
   // water: in the new levels two rows of waves and sparkles (drawWater), elsewhere the old shimmer
   if (L.water && CONFIG.look.waves) drawWater(c, L, t, l, tp, vw, vh);
   else if (L.waterCells.length) {
@@ -293,7 +305,10 @@ function drawWorld(c) {
   for (const s of P.stars) if (!s.got && !s.hidden) drawStar(c, s.x, s.y, 26, t, s.z);
   drawGuides(c);
   drawMechs(c, t);                                                   // plates and the star cage (T7.2, 055-lupta.js)
-  // everything that stands up, sorted by depth
+}
+/* Everything that stands up, sorted by depth, into _sorted: {y, k, o}. drawStanding draws one of them. */
+function collectStanding() {
+  const L = P.L;
   _sorted.length = 0;
   for (const h of P.heroes) _sorted.push({ y: h.y, k: 0, o: h });
   for (const b of L.beetles) if (b.state !== 'dead') _sorted.push({ y: b.y, k: 1, o: b });
@@ -305,70 +320,74 @@ function drawWorld(c) {
   if (P.boss) _sorted.push({ y: P.boss.state === 'up' ? 0 : P.boss.y, k: 5, o: P.boss });
   if (P.duel && !P.duel.over && P.duel.z < 70) _sorted.push({ y: P.duel.y, k: 6, o: P.duel });
   _sorted.sort((a, b) => a.y - b.y);
-  for (const it of _sorted) {
-    const o = it.o;
-    if (it.k === 0) {
-      drawHeroFull(c, o);
-      if (o.orb) drawCarriedOrb(c, o, t);          // T9: the crystal he carries, held over his head
-      if (hasAbil(o.k, 'throw') && o.homeState === 'held' && !o.down) {       // what he keeps at hand: Leo's and Killer's ball at the feet, Boon's bone on his shoulder
-        const b = o.home, look = abil(o.k, 'throw').look;
-        if (look === 'bone') drawThrown(c, b.x, b.y, 15, b.spin, 'bone');
-        else { c.fillStyle = rgba(SHADOW, 0.2); c.beginPath(); c.ellipse(b.x, b.y + 3, 13, 5, 0, 0, TAU); c.fill(); drawThrown(c, b.x, b.y - 13 - (b.z || 0), 14, b.spin, look); }
-      }
-    }
-    else if (it.k === 1) {                 // beetles (robots in the second game): they blink when hit and pop up when a new one arrives
-      if (o.flash > 0 && Math.sin(t * 45) > 0) c.globalAlpha = 0.45;
-      if (o.dance) { c.save(); const w = Math.sin(t * 9 + (o.seed || 0)); c.translate(o.x, o.y - Math.abs(w) * 10); c.rotate(w * 0.16); c.translate(-o.x, -o.y); }      // T8: the robots dance
-      if (o.born > 0) { const k = 1 - o.born / 0.5; c.save(); c.translate(o.x, o.y); c.scale(k, k); c.translate(-o.x, -o.y); drawSleeper(c, o, t); c.restore(); } else drawSleeper(c, o, t);
-      if (o.dance) c.restore();
-      c.globalAlpha = 1; if (o.state === 'stun') drawDizzyStars(c, o.x, o.y - 52, t); drawSmallHp(c, o, o.x, o.y - 78);
-    }
-    else if (it.k === 2) {                 // pinecones (sticky snails in the second game)
-      c.globalAlpha = (o.fade == null ? 1 : o.fade) * (o.flash > 0 && Math.sin(t * 45) > 0 ? 0.45 : 1);
-      drawRoller(c, o, o.x + (o.state === 'stun' ? Math.sin(t * 30) * 2 : 0), o.y, t); c.globalAlpha = 1;
-      if (o.state === 'stun') drawDizzyStars(c, o.x, o.y - 66, t); drawSmallHp(c, o, o.x, o.y - 84);
-    }
-    else if (it.k === 7) drawSoldier(c, o, t);
-    else if (it.k === 8) drawPetThing(c, o, t);
-    else if (it.k === 3) {
-      const r = o.ref;
-      // a hero standing behind a tree or a windmill stays visible
-      const hw = o.kind === 'tree' ? r.R : 70, hh = o.kind === 'tree' ? r.R * 2.3 : 270;
-      for (const h of P.heroes) if (h.y < o.y && h.y > o.y - hh - 40 && Math.abs(h.x - r.x) < hw + 30) c.globalAlpha = 0.4;
-      if (o.kind === 'tree') {
-        const sh = Math.sin(t * 34) * r.shake * 0.07, w = r.sprite.width;
-        c.save(); c.translate(r.x, r.y + r.R * 1.1); c.rotate(sh); c.drawImage(r.sprite, -w / 2, -r.R * 2.45); c.restore();
-        if (r.starTree && r.starTree.hidden) { c.globalAlpha *= 0.55 + 0.35 * Math.sin(t * 3); c.fillStyle = '#FFE9C8'; starPath(c, r.x + r.R * 0.2, r.y - r.R * 0.25, 15, t * 0.5); c.fill(); }
-      } else { c.drawImage(r.sprite, r.x - 80, r.y - 280); if (L.night) drawPinwheel(c, r.x, r.y - 206, r.ang); else drawMillBlades(c, r.x, r.y - 202, r.ang); }      // second game: a totem with a rainbow pinwheel
-      c.globalAlpha = 1;
-    }
-    else if (it.k === 4) {
-      const zk = 1 - Math.min(0.5, (o.z || 0) / 90);
-      if (o.look === 'bone' && o.trail && o.trail.length > 3) {       // the turquoise arc a bone leaves behind, like a boomerang
-        c.lineCap = 'round'; c.lineJoin = 'round';
-        for (const w of [[13, 'rgba(47,191,168,0.55)'], [5, 'rgba(214,247,240,0.55)']]) {      // a turquoise arc with a pale core, like a boomerang
-          c.strokeStyle = w[1]; c.lineWidth = w[0];
-          c.beginPath(); c.moveTo(o.trail[0], o.trail[1] - 16);
-          for (let i = 2; i < o.trail.length; i += 2) c.lineTo(o.trail[i], o.trail[i + 1] - 16);
-          c.stroke();
-        }
-      }
-      c.fillStyle = rgba(SHADOW, 0.22 * zk); c.beginPath(); c.ellipse(o.x - 3, o.y + 4, 14 * zk, 6 * zk, 0, 0, TAU); c.fill();
-      drawThrown(c, o.x, o.y - 16 - (o.z || 0), o.r, o.spin, o.look);
-    }
-    else if (it.k === 6) drawDuelBoss(c);
-    else if (it.k === 5 && L.arena) drawGeorgeBoss(c, o, t);
-    else if (it.k === 5) {
-      const mood = o.state === 'won' ? 'sorry' : (o.state === 'down' || o.state === 'falling') ? 'dizzy' : 'cheeky';
-      const fly = o.state === 'rising' || (o.state === 'won' && o.t < 1.6);
-      if (o.state !== 'up') { c.fillStyle = rgba(SHADOW, 0.2); c.beginPath(); c.ellipse(o.x, (o.state === 'down' || o.state === 'won') ? o.y + 4 : 660, 40, 14, 0, 0, TAU); c.fill(); }
-      c.save(); c.translate(o.x + (o.state === 'up' ? Math.sin(t * 38) * o.treeShake * 9 : 0), o.y + (o.state === 'up' ? -4 + Math.sin(t * 3) * 3 : 0));
-      if (o.state === 'falling') c.rotate(o.t * 9);
-      drawCiori(c, 0, o.state === 'falling' ? 30 : 0, { scale: 1.5, t: t, face: o.state === 'won' ? 1 : (P.heroes[0].x < o.x ? -1 : 1), fly, mood });
-      c.restore();
-      if (o.state === 'down') drawDizzyStars(c, o.x + 10, o.y - 128, t);
+}
+function drawStanding(c, it, t) {
+  const L = P.L, o = it.o;
+  if (it.k === 0) {
+    drawHeroFull(c, o);
+    if (o.orb) drawCarriedOrb(c, o, t);          // T9: the crystal he carries, held over his head
+    if (hasAbil(o.k, 'throw') && o.homeState === 'held' && !o.down) {       // what he keeps at hand: Leo's and Killer's ball at the feet, Boon's bone on his shoulder
+      const b = o.home, look = abil(o.k, 'throw').look;
+      if (look === 'bone') drawThrown(c, b.x, b.y, 15, b.spin, 'bone');
+      else { c.fillStyle = rgba(SHADOW, 0.2); c.beginPath(); c.ellipse(b.x, b.y + 3, 13, 5, 0, 0, TAU); c.fill(); drawThrown(c, b.x, b.y - 13 - (b.z || 0), 14, b.spin, look); }
     }
   }
+  else if (it.k === 1) {                 // beetles (robots in the second game): they blink when hit and pop up when a new one arrives
+    if (o.flash > 0 && Math.sin(t * 45) > 0) c.globalAlpha = 0.45;
+    if (o.dance) { c.save(); const w = Math.sin(t * 9 + (o.seed || 0)); c.translate(o.x, o.y - Math.abs(w) * 10); c.rotate(w * 0.16); c.translate(-o.x, -o.y); }      // T8: the robots dance
+    if (o.born > 0) { const k = 1 - o.born / 0.5; c.save(); c.translate(o.x, o.y); c.scale(k, k); c.translate(-o.x, -o.y); drawSleeper(c, o, t); c.restore(); } else drawSleeper(c, o, t);
+    if (o.dance) c.restore();
+    c.globalAlpha = 1; if (o.state === 'stun') drawDizzyStars(c, o.x, o.y - 52, t); drawSmallHp(c, o, o.x, o.y - 78);
+  }
+  else if (it.k === 2) {                 // pinecones (sticky snails in the second game)
+    c.globalAlpha = (o.fade == null ? 1 : o.fade) * (o.flash > 0 && Math.sin(t * 45) > 0 ? 0.45 : 1);
+    drawRoller(c, o, o.x + (o.state === 'stun' ? Math.sin(t * 30) * 2 : 0), o.y, t); c.globalAlpha = 1;
+    if (o.state === 'stun') drawDizzyStars(c, o.x, o.y - 66, t); drawSmallHp(c, o, o.x, o.y - 84);
+  }
+  else if (it.k === 7) drawSoldier(c, o, t);
+  else if (it.k === 8) drawPetThing(c, o, t);
+  else if (it.k === 3) {
+    const r = o.ref;
+    // a hero standing behind a tree or a windmill stays visible
+    const hw = o.kind === 'tree' ? r.R : 70, hh = o.kind === 'tree' ? r.R * 2.3 : 270;
+    for (const h of P.heroes) if (h.y < o.y && h.y > o.y - hh - 40 && Math.abs(h.x - r.x) < hw + 30) c.globalAlpha = 0.4;
+    if (o.kind === 'tree') {
+      const sh = Math.sin(t * 34) * r.shake * 0.07, w = r.sprite.width;
+      c.save(); c.translate(r.x, r.y + r.R * 1.1); c.rotate(sh); c.drawImage(r.sprite, -w / 2, -r.R * 2.45); c.restore();
+      if (r.starTree && r.starTree.hidden) { c.globalAlpha *= 0.55 + 0.35 * Math.sin(t * 3); c.fillStyle = '#FFE9C8'; starPath(c, r.x + r.R * 0.2, r.y - r.R * 0.25, 15, t * 0.5); c.fill(); }
+    } else { c.drawImage(r.sprite, r.x - 80, r.y - 280); if (L.night) drawPinwheel(c, r.x, r.y - 206, r.ang); else drawMillBlades(c, r.x, r.y - 202, r.ang); }      // second game: a totem with a rainbow pinwheel
+    c.globalAlpha = 1;
+  }
+  else if (it.k === 4) {
+    const zk = 1 - Math.min(0.5, (o.z || 0) / 90);
+    if (o.look === 'bone' && o.trail && o.trail.length > 3) {       // the turquoise arc a bone leaves behind, like a boomerang
+      c.lineCap = 'round'; c.lineJoin = 'round';
+      for (const w of [[13, 'rgba(47,191,168,0.55)'], [5, 'rgba(214,247,240,0.55)']]) {      // a turquoise arc with a pale core, like a boomerang
+        c.strokeStyle = w[1]; c.lineWidth = w[0];
+        c.beginPath(); c.moveTo(o.trail[0], o.trail[1] - 16);
+        for (let i = 2; i < o.trail.length; i += 2) c.lineTo(o.trail[i], o.trail[i + 1] - 16);
+        c.stroke();
+      }
+    }
+    c.fillStyle = rgba(SHADOW, 0.22 * zk); c.beginPath(); c.ellipse(o.x - 3, o.y + 4, 14 * zk, 6 * zk, 0, 0, TAU); c.fill();
+    drawThrown(c, o.x, o.y - 16 - (o.z || 0), o.r, o.spin, o.look);
+  }
+  else if (it.k === 6) drawDuelBoss(c);
+  else if (it.k === 5 && L.arena) drawGeorgeBoss(c, o, t);
+  else if (it.k === 5) {
+    const mood = o.state === 'won' ? 'sorry' : (o.state === 'down' || o.state === 'falling') ? 'dizzy' : 'cheeky';
+    const fly = o.state === 'rising' || (o.state === 'won' && o.t < 1.6);
+    if (o.state !== 'up') { c.fillStyle = rgba(SHADOW, 0.2); c.beginPath(); c.ellipse(o.x, (o.state === 'down' || o.state === 'won') ? o.y + 4 : 660, 40, 14, 0, 0, TAU); c.fill(); }
+    c.save(); c.translate(o.x + (o.state === 'up' ? Math.sin(t * 38) * o.treeShake * 9 : 0), o.y + (o.state === 'up' ? -4 + Math.sin(t * 3) * 3 : 0));
+    if (o.state === 'falling') c.rotate(o.t * 9);
+    drawCiori(c, 0, o.state === 'falling' ? 30 : 0, { scale: 1.5, t: t, face: o.state === 'won' ? 1 : (P.heroes[0].x < o.x ? -1 : 1), fly, mood });
+    c.restore();
+    if (o.state === 'down') drawDizzyStars(c, o.x + 10, o.y - 128, t);
+  }
+}
+/* What flies over everything that stands: George's throws, the magic ball, the birds, the waterfall, the particles. */
+function drawWorldTop(c, v) {
+  const L = P.L, t = P.time, { l, tp, z } = v, vw = W / z, vh = H / z;
   if (P.boss) drawProjs(c, P.boss.proj);
   // the magic ball on its way to a friend who waits for help
   for (const q of P.heal) {
@@ -411,7 +430,9 @@ function drawWorld(c) {
     card(c, bx - 430, by - 80, 860, 150, '#FFF6E2', 5);
     text(c, T('sorry1'), bx, by - 32, 42, '#5F4E80', { halo: 0 }); text(c, T('sorry2'), bx, by + 22, 42, '#5F4E80', { halo: 0 });
   }
-  c.restore();      // "we wait for X in the nest" used to be written here, over the nest: it is a banner now (waitBanner)
+}
+/* Wind streaks, in screen space. */
+function drawWind(c, t) {
   // wind streaks in screen space
   if (P.wind.power > 0.04) {
     c.lineCap = 'round';
@@ -423,7 +444,6 @@ function drawWorld(c) {
       c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x + len * 0.5 * P.wind.dir, y - 8, x + len * P.wind.dir, y + 3); c.stroke();
     }
   }
-  return { l, tp, z };
 }
 
 function hintTarget() {
@@ -968,6 +988,7 @@ function drawWordBubbles(c, v) {
 function drawPlay(c) {
   if (view3dOn()) {                            // the 3D world (docs/29-plan-3d.md): the 2D canvas keeps only what lies over the world
     const v = worldView(); c.clearRect(0, 0, W, H); draw3D(v);
+    c.save(); c.scale(v.z, v.z); c.translate(-v.l, -v.tp); drawWorldTop(c, v); c.restore(); drawWind(c, P.time);      // what flies over the world stays in 2D, on top
     drawHints(c, v); drawWordBubbles(c, v); drawEdgePulse(c); drawHUD(c);
     return;
   }

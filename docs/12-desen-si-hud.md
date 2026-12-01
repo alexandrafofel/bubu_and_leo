@@ -310,3 +310,17 @@ Facute in T7.3 (26 noiembrie 2026); mutate aici din `25-niveluri-7-12.md`, 3.7.
 - `draw3D`: un pamant pentru fiecare nivel (`build3D`), cate o pata pentru fiecare erou (culoarea lui, umbra violet `SHADOW`) si pentru fiecare monstru mic viu. Saritura (`h.z`) ridica pata. Un erou cazut se turteste.
 - Camera ortografica e facuta asa incat un punct de pe pamant cade pe ecran unde cade si in 2D. De aceea sagetile si baloanele nu s-au schimbat.
 - Fara WebGL (`init3D` nu reuseste) jocul ramane in 2D, fara eroare.
+
+## Update 1 decembrie 2026: `drawWorld` in patru parti (pasul 2 al lumii 3D)
+
+`drawWorld` deseneaza la fel ca inainte, dar acum din patru functii, pe care le foloseste si lumea 3D (`src/085-draw3d.js`):
+
+- `drawWorldFlat(c, v)`: ce sta pe jos, sub tot ce sta in picioare (apa, inelele, cuibul, decorul viu, adapostul, ouale si stelele, sagetile, placile). `c` e deja in coordonatele lumii.
+- `collectStanding()`: pune in `_sorted` tot ce sta in picioare (`{ y, k, o }`), sortat dupa adancime.
+- `drawStanding(c, it, t)`: deseneaza unul singur.
+- `drawWorldTop(c, v)`: ce zboara peste tot (aruncaturile lui George, mingea magica, pasarile, cascada, particulele, fluturele).
+- `drawWind(c, t)`: dungile de vant, pe ecran.
+
+Un lucru nou care sta in picioare intra in `collectStanding` si `drawStanding` (si, daca e de un fel nou, in `CONFIG.look.view3dBox`). Un lucru nou care sta pe jos intra in `drawWorldFlat`. Asa apare singur si in 3D.
+
+In 3D, `drawPlay` deseneaza pe canvasul 2D doar `drawWorldTop`, `drawWind`, indiciile, baloanele, marginea care pulseaza si banda de sus.

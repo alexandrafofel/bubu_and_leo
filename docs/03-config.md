@@ -298,9 +298,19 @@ Stilul grafic nou (`docs/24-sisteme-noi.md`, S7) are reglajele lui. Fiecare se p
 | `look.lights` | `true` | Harta de lumina care se misca (S7.5). `false` lasa vinieta de noapte de acum. Se foloseste de la T6.7. |
 | `look.front` | `true` | Planul din fata, cu lucruri mari si sterse la marginile ecranului (S7.4). Se foloseste de la T6.6. |
 | `look.lightGlow` | `0.6` | Cat de tari sunt luminile hartii peste ambianta (cu cat ambianta e mai inchisa, cu atat mai tari). T6.7. |
-| `look.view3d` | `false` | Lumea desenata in 3D cu Three.js (`docs/29-plan-3d.md`). Pasul 1: pamant simplu, eroii si monstrii ca pete colorate. E si in Setari ("Lume 3D"), unde alegerea se salveaza (`Opt.view3d`). |
+| `look.view3d` | `false` | Lumea desenata in 3D cu Three.js (`docs/29-plan-3d.md`). E si in Setari ("Lume 3D"), unde alegerea se salveaza (`Opt.view3d`). Doar pe nivelurile din `view3dLevels`. |
+| `look.view3dLevels` | `['glade']` | Nivelurile facute deja in 3D (pasul 2: nivelul 1). Celelalte raman 2D si cu "Lume 3D" pornita. |
+| `look.view3dSun` | `[-0.6, 2.4, -0.45]` | De unde vine soarele: stanga, sus, spate (spre partea de sus a ecranului). Umbrele cad spre dreapta si in fata. Cu cat al doilea numar e mai mare, cu atat umbrele sunt mai scurte. |
+| `look.view3dSunLight` | `1.7` | Cat de tare e soarele. Impreuna cu `view3dSky`, pamantul in soare are culorile pictate. |
+| `look.view3dSky` | `1.55` | Cat de tare e lumina cerului: ea ramane in umbra. |
+| `look.view3dShadows` | `true` | Umbre reale pentru tot ce sta in picioare. `false` = fara (un calculator mult mai lent). |
+| `look.view3dShadowMap` | `2048` | Pixelii imaginii umbrelor: mai mult = umbre mai clare, mai lent. |
+| `look.view3dShadowStrength` | `0.75` | Cat de inchisa e o umbra: 0 = deloc, 1 = ramane doar lumina cerului. |
+| `look.view3dFade` | `0.6` | Cat ramane dintr-un copac (piatra, tufis) cand un erou, un monstru sau un animal sta in spatele lui. |
+| `look.view3dFlatRes` | `1` | Claritatea stratului cu ce sta pe jos (diamante, stele, sageti). 1 = ca ecranul. |
+| `look.view3dBox` | (lista) | Cutia fiecarui lucru pictat in jurul piciorului, in unitati de lume: `[latime, sus, jos]`, pe feluri (`0` erou, `1` monstru, `2` melc, `4` minge, `5` Ciori, `6` George, `7` soldat, `pet_*` Lola, Câine, bradul, cadourile). Prea mica taie desenul (testul o prinde); prea mare costa timp. |
 | `look.view3dTilt` | `55` | Grade: de cat de sus priveste camera 3D. 90 = drept de sus. Un punct de pe pamant ramane unde e in 2D. |
-| `look.view3dHills` | `40` | Unitati: cat de inalte sunt dealurile mici ale pamantului 3D. Doar in desen; regulile nu le vad. |
+| `look.view3dHills` | `30` | Unitati: cat de inalte sunt dealurile mici ale pamantului 3D. Doar in desen; regulile nu le vad. |
 | `look.view3dAA` | `false` | Margini netezite in 3D. Fara placa video costa mult; acuarela de la pasul 5 le inmoaie oricum. |
 | `look.preview` | `false` | `true` = cadrul nou (harta de lumina, planul din fata, ceata de aer) si pe nivelurile 1 - 6, ca sa se vada inainte sa existe nivelurile 7 - 12. Altfel il au doar nivelurile cu `look: 'diorama'`. T6.6. |
 | `look.frontFade` | `0.2` | In cate secunde se stinge un lucru din planul din fata cand vine un erou langa el. |

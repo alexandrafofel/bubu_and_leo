@@ -636,3 +636,14 @@ Hotararea de proces: `balanseaza()` sta in `tests/common.js` si cheama `giveEgg`
 - **"Lume 3D" porneste oprita.** Pana la pasul 3 lumea 3D e doar pamant si pete. Copiii joaca in 2D.
 - **Fara margini netezite.** Fara placa video un cadru costa de doua ori mai mult. Acuarela de la pasul 5 le inmoaie.
 - **Lumina pe pamant calculata o data.** Pamantul si soarele nu se misca. Asa desenul pamantului e cel mai ieftin.
+
+## Update 1 decembrie 2026: nivelul 1 in 3D (pasul 2)
+
+- **Personajele sunt pictate ca in 2D, apoi ridicate in picioare.** Asa raman toate miscarile de acum (saritura, respiratia, lovitura, ametitul, inelele, numaratoarea, puii lui Lola) fara sa fie scrise din nou. Pasul 4 le inlocuieste, pe rand, cu modele 3D.
+- **Copacii, pietrele si tufisurile sunt imaginile Krea ridicate in picioare**, nu pictate in pamant. Doar asa pot arunca umbre si pot avea un erou in spatele lor.
+- **Ce sta pe jos e intr-un strat al lui**, sub tot ce sta in picioare, ca in 2D. Daca ar fi fost pe canvasul 2D, un diamant din spatele unui erou ar fi fost desenat peste el.
+- **Un copac in fata unui erou se estompeaza si trece in spatele lui.** In 2D copacii sunt in fundal, deci eroul se vede mereu. Copiii nu trebuie sa-si piarda eroul. Se aplica si monstrilor si animalelor.
+- **Dealurile nu misca desenul pamantului.** Doar lumina si umbrele le arata. Altfel picioarele eroilor n-ar mai fi pe locul pictat de sub ei.
+- **Umbre PCF cu raza**, nu PCFSoft: margini moi, mai ieftine.
+- **Bugetul de timp** se masoara pe munca jocului (pictura imaginilor), nu pe pixeli. Fara placa video un strat cat ecranul costa aici ~40 ms; pe Mac aproape nimic. Masurarea adevarata e pe Mac.
+- **Doar nivelul 1.** Celelalte niveluri au mecanisme (porti, plute, pestera intunecata) care cer fiecare lucrul lor in 3D: pasul 3.
