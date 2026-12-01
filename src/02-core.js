@@ -796,6 +796,16 @@ function drawArt(c, n, x, y, h, ax, flip) {
   if (flip === -1) { c.save(); c.translate(x, y); c.scale(-1, 1); c.drawImage(im, -a * w, -h, w, h); c.restore(); }
   else c.drawImage(im, x - a * w, y - h, w, h);
 }
+/* One frame of a filmed movement (art/krea/anim_*): the picture is a sheet of cells cw x ch pixels, row after row; frame i has
+   its ground point at (x, y). In a cell the standing animal is `stand` pixels tall and has `floor` pixels under its feet;
+   h = how tall the standing animal is in the world. */
+function drawArtFrame(c, name, i, cw, ch, x, y, h, stand, floor, flip, alpha) {
+  const im = ART[name], cols = Math.max(1, Math.round(im.naturalWidth / cw)), s = h / stand, w = cw * s;
+  c.save(); c.translate(x, y); if (flip === -1) c.scale(-1, 1);
+  if (alpha != null && alpha < 1) c.globalAlpha *= alpha;
+  c.drawImage(im, (i % cols) * cw, Math.floor(i / cols) * ch, cw, ch, -w / 2, -(ch - floor) * s, w, ch * s);
+  c.restore();
+}
 /* A character as a Krea picture, with simple movement: a little hop and a sway while walking, breathing while still,
    squash and stretch, and a wobble when dizzy. o = the same options the painted heroes get (heroOpts). */
 function drawArtChar(c, n, x, y, o, h, ax) {

@@ -145,6 +145,23 @@ const CONFIG = {
     giftLevel: 'glade',        // on this level a Christmas tree waits near the start, with a gift in each hero's boots. ✕ or □ on a gift opens it
     keep: true,                // once out, they come with the heroes on every level after (saved: g2.pets)
     follow: 120,               // they walk this close behind their hero
+    runSpeed: 1050,            // when their hero runs (L3) they keep up with him, up to this fast, instead of falling behind and hopping back
+    followGain: 5,             // how eagerly they close the gap to their place: speed = distance x this, up to `speed`. So they walk with a walking hero and stop softly, instead of darting and stopping
+    sndGain: { woof: 0.8, meow: 0.9 },   // how loud the recorded bark and meow are (src/019-animale-sunet.js). They go where their hero's sounds go
+    sayEvery: [14, 30],        // seconds: now and then, standing by their hero, Câine barks and Lola meows (a random time between the two)
+    // The filmed movement (1 December 2026): each move is a strip of frames, art/krea/anim_<animal>_<move>.png, made from a Krea clip
+    // (tools/animale/). n = frames in the strip (printed by tools/animale/banda.py). stride = world units covered in one cycle of
+    // the legs: the feet follow the ground. fps = frames per second of the moves that do not travel. idle plays there and back.
+    anim: {
+      runAt: 400,              // faster than this (units per second) they run, slower they walk (a hero walks at 330 - 350)
+      idleAt: 30,              // slower than this they stand and breathe
+      fade: 0.12,              // seconds one move blends into the next
+      maxHz: 3,                // the legs never go faster than this many cycles a second (at a full run the stride just gets longer)
+      // cell = the pixels of one frame in the sheet, stand = how tall the standing animal is in a cell, floor = pixels under its feet (CELL in tools/animale/banda.py)
+      // say = the moves with the open mouth (anim_<animal>_say0, say1...); each goes with the recorded sound of the same number (woof_0, meow_1...), cut from the same seconds of the same clip
+      dog: { cell: [340, 236], stand: 168, floor: 10, idle: { n: 48, fps: 12 }, walk: { n: 19, stride: 150 }, run: { n: 13, stride: 270 }, say: [{ n: 20, fps: 12 }, { n: 8, fps: 12 }] },
+      lola: { cell: [300, 200], stand: 140, floor: 8, idle: { n: 48, fps: 12 }, walk: { n: 23, stride: 120 }, run: { n: 20, stride: 200 }, say: [{ n: 13, fps: 12 }, { n: 12, fps: 12 }] }
+    },
     speed: 560,                // ... at most this fast (a hero runs about 420)
     far: 900,                  // further than this from their hero (or on the other side of a gate) they hop back next to him
     guard: 520,                // they defend: an awake monster this close to their hero is a target
@@ -295,7 +312,7 @@ const CONFIG = {
     view3dFlatRes: 1,      // sharpness of the layer with what lies on the ground (eggs, stars, guides), 1 = as the screen
     // the box of each painted thing around its foot, in world units: [width, up, down]. Too small cuts the picture; too big costs time
     view3dBox: { 0: [500, 330, 140], 1: [220, 240, 60], 2: [180, 160, 50], 4: [260, 220, 120], 5: [760, 880, 160], 6: [340, 400, 60], 7: [340, 440, 110],
-      mill: [220, 340, 60], pet: [220, 260, 50], pet_tree: [230, 370, 60], pet_gift: [220, 300, 60], pet_puddle: [260, 90, 90], pet_kit: [120, 260, 40], other: [500, 500, 140] },
+      mill: [220, 340, 60], pet: [300, 260, 50], pet_tree: [230, 370, 60], pet_gift: [220, 300, 60], pet_puddle: [260, 90, 90], pet_kit: [120, 260, 40], other: [500, 500, 140] },
     preview: false,        // true = the new frame (light map, front plane, haze) also on levels 1 - 6, to see it before 7 - 12 exist
     frontFade: 0.2,        // seconds a thing of the front plane takes to fade when a hero comes near it
     frontMin: 0.15,        // how much of it stays when it fades

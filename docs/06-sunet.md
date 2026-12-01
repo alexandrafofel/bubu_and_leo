@@ -353,3 +353,11 @@ Boon si Killer vorbesc cu clipuri inregistrate (`src/017-voci-data.js`, 44 pe er
 - Un clip se canta dintr-o copie facuta la rata iesirii (`voiceBufFor`, `OfflineAudioContext`). Controllerul DualShock 4 merge la 32 kHz, iar clipurile sunt decodate la rata calculatorului.
 - `tests/sunete-controller-32k.js` repeta `sunete-controller.js` cu iesirile la 32 kHz.
 - Ce nu s-a putut verifica: un controller adevarat pe Mac. In teste vocile ajung in iesirea aleasa si inainte, si dupa schimbare.
+
+## Update 1 decembrie 2026: latratul si miaunatul inregistrate (`PET_SND`)
+
+- `src/019-animale-sunet.js` (facut de `tools/animale/pack-sunete.py`, nu se editeaza) are doua latraturi ale lui Câine (`woof`) si doua miaunaturi ale Lolei (`meow`): clipuri MP3 scurte (0,7 - 1,7 s, 46 KB in total), taiate din sunetul clipurilor Krea in care animalul latra sau miauna (`tools/animale/sunet.py`).
+- Fiecare sunet are aceleasi secunde ca miscarea cu acelasi numar (`woof_0` cu `anim_dog_say0`): gura si sunetul merg impreuna. `Snd.pet(nume, i, pitch, k)` canta sunetul `i`; `petSay` (`076-pets.js`) il cheama.
+- `Snd.play('woof')` si `Snd.play('meow')` canta unul din sunetele inregistrate (niciodata acelasi de doua ori la rand, putin mai sus sau mai jos). Pana sunt decodate, sau fara ele, se aud sunetele moi facute cu Web Audio, ca inainte.
+- Ies unde ies sunetele eroului lor (`woof` si `meow` sunt acum sunete de personaj, `CHR`): in difuzorul controllerului lui, daca e ales, altfel in boxe, cu volumul "Sunete personaje". Volumul lor: `CONFIG.pets.sndGain`.
+- Sunt trecute printr-un filtru trece-jos la 7 kHz si aduse la acelasi varf, ca sa nu fie aspre (regula 5).

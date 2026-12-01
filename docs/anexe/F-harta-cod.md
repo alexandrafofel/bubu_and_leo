@@ -10,7 +10,7 @@ Fiecare fisier este impartit in sectiuni. O sectiune incepe la un comentariu-tit
 |---|---|
 | 1-16 | tot fisierul |
 
-## 01-config.js (399 linii)
+## 01-config.js (416 linii)
 
 | Liniile | Sectiunea |
 |---|---|
@@ -23,18 +23,18 @@ Fiecare fisier este impartit in sectiuni. O sectiune incepe la un comentariu-tit
 | 77-86 | Rescue: a hero who was hit cannot walk until the friend comes and presses □ (both games) |
 | 87-132 | Co-op mechanisms of levels 7 - 12 (T7): bands cut the map, each crossing opens only when both heroes do their part. |
 | 133-141 | The ten seconds: a hit hero waits for his friend, and if nobody comes the level starts again |
-| 142-167 | Small enemies: beetles and pinecones (robots, snails and birds in the second game) |
-| 168-176 | Obstacles |
-| 177-183 | Helpers |
-| 184-191 | Boss |
-| 192-210 | Two mini-fights per level: one in the middle of the path, one at the nest |
-| 211-219 | Controls (keys and controller/keyboard are chosen in Setări). |
-| 220-233 | Run: press the left stick (L3) |
-| 234-238 | Sound |
-| 239-258 | The voices of Boon and Killer (T13): short recorded lines of two children playing dinosaurs (docs/26-limba-personajelor.md) |
-| 259-264 | Look |
-| 265-322 | The look of levels 7 - 12 and of the heroes (docs/24-sisteme-noi.md, S7) |
-| 323-399 | The second game, "Cea mai grea luptă" (invented by the children) |
+| 142-184 | Small enemies: beetles and pinecones (robots, snails and birds in the second game) |
+| 185-193 | Obstacles |
+| 194-200 | Helpers |
+| 201-208 | Boss |
+| 209-227 | Two mini-fights per level: one in the middle of the path, one at the nest |
+| 228-236 | Controls (keys and controller/keyboard are chosen in Setări). |
+| 237-250 | Run: press the left stick (L3) |
+| 251-255 | Sound |
+| 256-275 | The voices of Boon and Killer (T13): short recorded lines of two children playing dinosaurs (docs/26-limba-personajelor.md) |
+| 276-281 | Look |
+| 282-339 | The look of levels 7 - 12 and of the heroes (docs/24-sisteme-noi.md, S7) |
+| 340-416 | The second game, "Cea mai grea luptă" (invented by the children) |
 
 ## 015-lang.js (277 linii)
 
@@ -47,7 +47,7 @@ Fiecare fisier este impartit in sectiuni. O sectiune incepe la un comentariu-tit
 | 266-268 | The start card as a talk between the heroes (tools/voci/intro.py): [{ w: 0 Boon / 1 Killer, text }], or null for a chapter without one. |
 | 269-277 | Readable name of a keyboard key, for the "choose the keys" screen. |
 
-## 02-core.js (812 linii)
+## 02-core.js (822 linii)
 
 | Liniile | Sectiunea |
 |---|---|
@@ -73,9 +73,9 @@ Fiecare fisier este impartit in sectiuni. O sectiune incepe la un comentariu-tit
 | 710-722 | L3: the cap of the left stick with the letter L and a little arrow pressing it down. |
 | 723-746 | The four button signs that can stand inside a text: ✕ □ ○ and ◉ (= L3, pressing the left stick). |
 | 747-748 | A painted card (panel) used by menus and story screens. |
-| 749-812 | Things that never change are painted once and then stamped: much faster per frame. |
+| 749-822 | Things that never change are painted once and then stamped: much faster per frame. |
 
-## 03-audio.js (667 linii)
+## 03-audio.js (697 linii)
 
 | Liniile | Sectiunea |
 |---|---|
@@ -86,18 +86,18 @@ Fiecare fisier este impartit in sectiuni. O sectiune incepe la un comentariu-tit
 | 118-130 | A soft roar or growl: a low triangle that slides down, with a quick tremble (the "rrr"). Warm, never harsh. |
 | 131-145 | instruments |
 | 146-239 | music: calm pentatonic patterns, a different one per level |
-| 240-401 | the heroes' own language: 33 invented words each |
-| 402-419 | A line of the voice. quiet = 0..1 (a hum or a puff is quieter). Returns the id of the line, or -1. |
-| 420-466 | The speech chain of a small speaker: lift 1 - 4 kHz, where a tiny speaker is loud and words are understood, and make it louder. |
-| 467-468 | sound effects |
-| 469-470 | Every effect gets: b = the bus to play on, t = the time now on that bus, x = an optional value. |
-| 471-486 | the heroes' own sounds (volume "Sunete personaje"; they can play in the controller) |
-| 487-577 | the world (volume "Sunete ambientale") |
-| 578-581 | Running (L3) in the first game too: the same short soft whoosh. |
-| 582-592 | play('egg', 3, k): k = the hero who made the sound. Their sounds go to their own speaker when one was chosen. |
-| 593-594 | the controller's own speaker (only when the system shows it as an audio output) |
-| 595-635 | Chrome only tells the names of the speakers after the microphone permission was given (ask = true asks for it). |
-| 636-667 | Voice-over with a system voice in the chosen language, when one is installed. |
+| 240-430 | the heroes' own language: 33 invented words each |
+| 431-448 | A line of the voice. quiet = 0..1 (a hum or a puff is quieter). Returns the id of the line, or -1. |
+| 449-495 | The speech chain of a small speaker: lift 1 - 4 kHz, where a tiny speaker is loud and words are understood, and make it louder. |
+| 496-497 | sound effects |
+| 498-499 | Every effect gets: b = the bus to play on, t = the time now on that bus, x = an optional value. |
+| 500-515 | the heroes' own sounds (volume "Sunete personaje"; they can play in the controller) |
+| 516-606 | the world (volume "Sunete ambientale") |
+| 607-610 | Running (L3) in the first game too: the same short soft whoosh. |
+| 611-622 | play('egg', 3, k): k = the hero who made the sound. Their sounds go to their own speaker when one was chosen. |
+| 623-624 | the controller's own speaker (only when the system shows it as an audio output) |
+| 625-665 | Chrome only tells the names of the speakers after the microphone permission was given (ask = true asks for it). |
+| 666-697 | Voice-over with a system voice in the chosen language, when one is installed. |
 
 ## 04-input.js (166 linii)
 
@@ -280,13 +280,20 @@ Fiecare fisier este impartit in sectiuni. O sectiune incepe la un comentariu-tit
 | 405-418 | Things on the ground during a mini-fight: where the next attack will land, shadows. (The shelter ring is in drawNestShelter.) |
 | 419-442 | Things above everything: flying guardians, thrown pinecones, leaves, hearts. |
 
-## 076-pets.js (215 linii)
+## 076-pets.js (264 linii)
 
 | Liniile | Sectiunea |
 |---|---|
-| 24-43 | At the start of a level (and again after "Încă o dată!"). |
-| 44-155 | A power close to a gift opens it (powerSweep). |
-| 156-215 | drawing |
+| 24-39 | At the start of a level (and again after "Încă o dată!"). |
+| 40-40 | the filmed movement (CONFIG.pets.anim, art/krea/anim_*) |
+| 41-48 | Which move a pet shows: running or walking by its real speed, barking or meowing while it says something and stands, else standing and breathing. |
+| 49-50 | The numbers of a move: frames, and stride or frames per second. 'say0', 'say1'... are the moves with the open mouth. |
+| 51-69 | The frame of the move it shows now. Walking and running go with the ground covered (p.phase), so the feet do not slide. |
+| 70-80 | Câine barks, Lola meows: the recorded sound (or the soft made one), and the move with the open mouth while standing. |
+| 81-102 | A power close to a gift opens it (powerSweep). |
+| 103-115 | ease: he closes the gap softly (speed = distance x followGain, up to sp): walking behind a walking hero, not darting and stopping. |
+| 116-198 | One pet, one frame: out of the gift, behind his hero, or after a monster. |
+| 199-264 | drawing |
 
 ## 085-draw3d.js (202 linii)
 

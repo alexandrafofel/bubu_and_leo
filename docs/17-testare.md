@@ -768,3 +768,7 @@ Testul verifica acum nivelul 1 in 2.5D: pamantul e pictat fara copaci (`L.ground
 Timpul: munca jocului pe un cadru 3D (`View3D.paintMs`) trebuie sa fie sub dublul cadrului 2D (+3 ms). Timpul cu tot cu pixeli e doar afisat: aici WebGL e desenat de procesor.
 
 In test, baloanele cu cuvinte sunt oprite si eroii nu mai clipesc (`inv = 0`): altfel culorile comparate sunt ale balonului sau ale clipitului.
+
+## Update 1 decembrie 2026: `tests/animale.js`, miscarea reala
+
+Noua verificari noi: toate foile de cadre exista, au loc pentru cadrele din `CONFIG.pets.anim`, niciun cadru nu e gol, taiat la marginea celulei sau in aer; cand stau, cadrele de respirat merg mai departe; cand eroii merg, amandoua merg tot drumul (fara opriri: cel mult doua schimbari de miscare); un ciclu al picioarelor la fiecare `stride` mers; cand eroii fug, fug si ele si raman aproape; `petSay` canta sunetul inregistrat si arata miscarea cu gura deschisa, apoi animalul respira din nou; din cand in cand latra singur; fara stilul Krea jocul merge mai departe. Testul asteapta 1,5 secunde reale ca sunetele sa fie decodate.
