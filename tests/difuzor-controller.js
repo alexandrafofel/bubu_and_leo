@@ -16,13 +16,19 @@ async function open(browser, perm, hid) {
     const md = navigator.mediaDevices, gum = md.getUserMedia.bind(md), en = md.enumerateDevices.bind(md);
     // __locked: like a real Chrome before the microphone permission (the fake UI here shows the names at once): no speaker names
     window.__gum = 0; window.__ren = {}; window.__hide = {}; window.__locked = false;
-    md.getUserMedia = c => { window.__gum++; window.__locked = false; return gum(c); };
+    // __liveOnly: like Chrome on a page opened from a file: the names show only while a microphone stream is open
+    window.__live = 0; window.__liveOnly = false; window.__sinkLive = [];
+    md.getUserMedia = async c => { window.__gum++; window.__locked = false; const st = await gum(c);
+      window.__live++; let on = true; for (const t of st.getTracks()) { const stop = t.stop.bind(t); t.stop = () => { if (on) { on = false; window.__live--; } stop(); }; } return st; };
+    const ss = AudioContext.prototype.setSinkId;
+    AudioContext.prototype.setSinkId = function (id) { window.__sinkLive.push(window.__live); return ss.call(this, id); };
     md.enumerateDevices = async () => {
       const ds = await en(), out = [];
       for (const d of ds) {
         if (d.kind !== 'audiooutput') { out.push(d); continue; }
         if (window.__hide[d.deviceId]) continue;
-        out.push({ kind: d.kind, deviceId: d.deviceId, groupId: d.groupId, label: d.label && !window.__locked ? (window.__ren[d.deviceId] || d.label) : '' });
+        const hidden = window.__locked || (window.__liveOnly && window.__live <= 0);
+        out.push({ kind: d.kind, deviceId: hidden ? '' : d.deviceId, groupId: d.groupId, label: d.label && !hidden ? (window.__ren[d.deviceId] || d.label) : '' });
       }
       return out;
     };
@@ -121,7 +127,8 @@ const find = async (page, k) => { await page.evaluate(k => { const G = __game; G
   check('6b. fereastra Chrome cere doar DualShock 4 (Sony 054C)', h.req && h.req.every(f => f.vendorId === 0x054c) && h.req.some(f => f.productId === 0x09cc), h.req);
   check('6c. raportul 0x05: 31 de octeti, 0x80 / volum 0x4F / 0x85', r5 && r5[1] === 5 && r5[2].length === 31 && r5[2][0] === 0x80 && r5[2][21] === 0x4F && r5[2][22] === 0x85 && r5[2].filter(v => v).length === 3, r5);
   check('6d. raportul 0xE0: 00 03 (canalul drept in difuzor), dupa 0x05', fe && fe[1] === 0xE0 && fe[2].join(',') === '0,3' && h.log.indexOf(r5) < h.log.indexOf(fe), fe);
-  check('6e. mesajul spune sa alegi controllerul ca difuzor', h.msg === (await page.evaluate(() => __game.T('spk.hidSink', __game.CONFIG.heroes[0].name))), h.msg);
+  const list6 = await page.evaluate(() => __game.UI.set.spk.list);
+  check('6e. dupa comanda, jocul cauta singur difuzorul controllerului', Array.isArray(list6) && list6.length > 0, h.msg);
   await page.evaluate(() => { window.__hidLog = []; navigator.hid.dispatchEvent(Object.assign(new Event('connect'), { device: window.__hidDev })); }); await page.waitForTimeout(400);
   h = await H();
   check('6f. controllerul bagat din nou: comanda pleaca singura', h.log.filter(x => x[0] === 'out').length === 1 && h.log.filter(x => x[0] === 'feat').length === 1, h.log.length);
@@ -134,6 +141,22 @@ const find = async (page, k) => { await page.evaluate(k => { const G = __game; G
   await page.evaluate(() => { window.__hidLog = []; window.__hidMode = 'gesture'; padSpeakerOn(0); }); await page.waitForTimeout(500);
   h = await H();
   check('6i. fara clic sau tasta: mesajul spune mouse sau Enter', !h.log.length && h.msg === (await page.evaluate(() => __game.T('spk.hid.gesture'))), h.msg);
+  errs.push(...e1); await ctx.close();
+
+  // 7. a page opened from a file (as on the owner's Mac): the speakers show only while the microphone stream is open.
+  //    The game keeps it open while it lists and chooses, then closes it by itself.
+  ({ page, ctx, errs: e1 } = await open(browser, false));
+  const ids7 = await page.evaluate(async () => (await navigator.mediaDevices.enumerateDevices()).filter(d => d.kind === 'audiooutput' && d.deviceId !== 'default' && d.deviceId !== 'communications').map(d => d.deviceId));
+  await page.evaluate(id => { window.__liveOnly = true; window.__ren[id] = 'Wireless Controller'; __game.CONFIG.padSpeaker.hold = 2; }, ids7[1]);
+  const noNames = await page.evaluate(async () => (await navigator.mediaDevices.enumerateDevices()).filter(d => d.kind === 'audiooutput').every(d => !d.label && !d.deviceId));
+  check('7a. fara flux de microfon: Chrome nu da nici nume, nici id (ca in consola de pe Mac)', noNames);
+  s = await find(page, 0);
+  const sl7 = await page.evaluate(() => ({ sinkLive: window.__sinkLive.slice(), live: window.__live, held: __game.Snd.held() }));
+  check('7b. difuzoarele se vad si controllerul e ales', s.gum === 1 && s.list && s.list.includes('Wireless Controller') && s.sink[0] === 'Wireless Controller' && s.outs[0], s);
+  check('7c. setSinkId e chemat cat fluxul e deschis', sl7.sinkLive.length > 0 && sl7.sinkLive.every(n => n > 0), sl7);
+  await page.waitForTimeout(2600);
+  const after7 = await page.evaluate(() => ({ live: window.__live, held: __game.Snd.held(), out: __game.Snd.debug().outs[0] ? __game.Snd.debug().outs[0].context.state : null }));
+  check('7d. dupa cateva secunde fluxul se inchide singur, iar controllerul ramane difuzorul eroului', after7.live === 0 && !after7.held && after7.out === 'running', after7);
   errs.push(...e1); await ctx.close();
 
   console.log(bad ? 'NEREUSIT' : 'difuzor-controller OK');

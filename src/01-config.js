@@ -258,7 +258,8 @@ const CONFIG = {
   padSpeaker: {
     on: true,
     volume: 0x4F,               // the speaker volume, 0x00 - 0x4F (0x4F = all)
-    route: 3                    // 0 = both channels to the headphones, 2 = left to the headphones and right to the speaker, 3 = right channel to the speaker
+    route: 3,                   // 0 = both channels to the headphones, 2 = left to the headphones and right to the speaker, 3 = right channel to the speaker
+    hold: 20                    // seconds the microphone stream stays open after the speakers were listed or one was chosen (a page opened from a file loses them when it stops)
   },
   // ---- The voices of Boon and Killer (T13): short recorded lines of two children playing dinosaurs (docs/26-limba-personajelor.md)
   words: {

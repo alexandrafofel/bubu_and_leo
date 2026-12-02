@@ -713,3 +713,9 @@ Hotararea de proces: `balanseaza()` sta in `tests/common.js` si cheama `giveEgg`
 | Decizia | Motivul |
 |---|---|
 | Jocul trimite controllerului, prin WebHID, comanda care ii porneste difuzorul (raportul 0x05 cu volumul, raportul 0xE0 cu ruta). Proprietara alege o data controllerul in fereastra Chrome; apoi comanda pleaca singura. | Pe cablu, macOS trimite sunetul doar spre mufa de casti a controllerului: difuzorul tacea si in joc, si in macOS. Proprietara a cerut incercarea ("hai sa incercam cu WebHID"). Comanda vine dintr-un raport public, nu a fost verificata aici pe un controller adevarat; `CONFIG.padSpeaker.on` o opreste. |
+
+## Fluxul de microfon ramane deschis 20 de secunde (2 decembrie 2026)
+
+| Decizia | Motivul |
+|---|---|
+| Cat se aleg difuzoarele, fluxul de microfon ramane deschis (cel mult 20 s dupa ultima alegere, `CONFIG.padSpeaker.hold`). | Pe o pagina deschisa din fisier, Chrome ascunde difuzoarele si refuza `setSinkId` imediat ce fluxul se opreste. Asa nu se gasea niciun difuzor pe Mac-ul proprietarei. |

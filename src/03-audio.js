@@ -631,6 +631,13 @@ const Snd = (() => {
     try { ds = await navigator.mediaDevices.enumerateDevices(); } catch (e) { ds = []; }
     return ds.filter(d => d.kind === 'audiooutput' && d.deviceId && d.deviceId !== 'default' && d.deviceId !== 'communications' && d.label).map(d => ({ id: d.deviceId, label: d.label }));
   }
+  /* A page opened from a file (file://) keeps the microphone permission only while a microphone stream is open: the moment it
+     stops, Chrome hides the speakers again (no name, no id) and refuses setSinkId. Seen on the owner's Mac (2 December 2026):
+     "Allow", then no speaker at all. So the stream stays open while the speakers are listed and chosen, and stops by itself
+     CONFIG.padSpeaker.hold seconds after the last use (each setSink extends it). Nothing is recorded: nobody reads the stream. */
+  let held = null, heldT = 0;
+  function release() { clearTimeout(heldT); heldT = 0; if (held) { held.getTracks().forEach(tr => tr.stop()); held = null; } }
+  function keepHeld() { if (!held) return; clearTimeout(heldT); heldT = setTimeout(release, (CONFIG.padSpeaker.hold || 20) * 1000); }
   async function listOutputs(ask, onAsk) {
     if (!canSink()) return null;
     let list = await readOutputs(), denied = false, picked = null;
@@ -642,8 +649,9 @@ const Snd = (() => {
         if (picked && !list.some(d => d.id === picked.id)) list.push(picked);
       }
       if (!list.length) {
-        try { const st = await navigator.mediaDevices.getUserMedia({ audio: true }); st.getTracks().forEach(tr => tr.stop()); } catch (e) { denied = true; }
+        try { const st = await navigator.mediaDevices.getUserMedia({ audio: true }); release(); held = st; keepHeld(); } catch (e) { denied = true; }
         list = await readOutputs();
+        if (!list.length) release();
       }
     }
     // a speaker that is gone (the cable was pulled): its output is closed, its hero's sounds go to the computer. Plugged in again, it gets a new output.
@@ -656,6 +664,7 @@ const Snd = (() => {
   }
   async function setSink(k, dev) {     // dev = { id, label } or null for the computer's speakers
     if (!dev) { outs[k] = null; return true; }
+    keepHeld();
     try {
       let s = sinks[dev.id];
       if (!s) {
@@ -677,6 +686,7 @@ const Snd = (() => {
   function swapOuts() { const t = outs[0]; outs[0] = outs[1]; outs[1] = t; }
 
   return {
+    release, held: () => !!held,
     init, play, talk, voiceInfo, introHas, introSay, introStop, introLine: () => intro.idx, sayWord: (k, id) => voiceSay(k, id), voiceReady: () => voice.ready, voiceCount: k => voice.buf[k].filter(Boolean).length, pet: (name, i, pitch, k) => petSample(name, pitch, k, 1, i), petCount: name => (petSnd[name] || []).filter(Boolean).length, petPlayed: () => petPlays, music, ambience, canSink, listOutputs, setSink, swapOuts, names: () => Object.keys(fx), names2: () => Object.keys(fx2), words: id => BABBLE[id || GAME] || BABBLE.bubu, debug: () => ({ ac, master, outs, sinks, chrBus, ambBus }),
     get ready() { return !!ac && ac.state === 'running'; },
     vol,

@@ -4,7 +4,7 @@
 
 Fiecare functie, functie sageata si metoda din cod, in ordinea din fisier. Coloana "Comentariul din cod" este textul scris chiar langa functie. Explicatiile pe larg sunt in capitolele din docs/.
 
-Total: 826 intrari.
+Total: 828 intrari.
 
 ## 01-config.js
 
@@ -18,11 +18,11 @@ Nicio functie.
 | 12 | `applyGameConfig()` | functie | Puts the chosen game's own heroes, villain and boss values into CONFIG. |
 | 15 | `TG(id, k, ...a)` | functie | A text of one of the two games, whichever game is being played (for the screen where the game is chosen). |
 | 28 | `playerOf(k)` | functie sageata | which player (0 or 1) plays hero k |
-| 273 | `T(k, a, b)` | functie | T('key') gives the text in the chosen language. {0} and {1} are filled in from the extra arguments. In the second game a text with the key 'L:key' takes the place of 'key' (its own title, its own words for crystals...). |
-| 281 | `lvlName(def)` | functie sageata |  |
-| 283 | `lvlTalk(def)` | functie sageata | {0} = how many goals the boss needs |
-| 284 | `eggWord(n)` | functie sageata |  |
-| 286 | `keyName(code)` | functie | Readable name of a keyboard key, for the "choose the keys" screen. |
+| 271 | `T(k, a, b)` | functie | T('key') gives the text in the chosen language. {0} and {1} are filled in from the extra arguments. In the second game a text with the key 'L:key' takes the place of 'key' (its own title, its own words for crystals...). |
+| 279 | `lvlName(def)` | functie sageata |  |
+| 281 | `lvlTalk(def)` | functie sageata | {0} = how many goals the boss needs |
+| 282 | `eggWord(n)` | functie sageata |  |
+| 284 | `keyName(code)` | functie | Readable name of a keyboard key, for the "choose the keys" screen. |
 
 ## 02-core.js
 
@@ -238,23 +238,25 @@ Nicio functie.
 | 612 | `play(name, arg, k, vol)` | functie | play('egg', 3, k): k = the hero who made the sound. Their sounds go to their own speaker when one was chosen. |
 | 624 | `canSink()` | functie sageata | ---- the controller's own speaker (only when the system shows it as an audio output) ---- |
 | 629 | `readOutputs()` | functie | Chrome only tells the names of the speakers after a permission (ask = true asks for it). onAsk() runs just before a question appears, so the screen can say why. (2 December 2026) Nothing is asked when the names are already visible. A browser with a speaker chooser (selectAudioOutput) asks about speakers; otherwise Chrome asks about the microphone: any microphone is fine, the stream is stopped at once and nothing is recorded. picked = the speaker chosen in the chooser. |
-| 634 | `listOutputs(ask, onAsk)` | functie |  |
-| 657 | `setSink(k, dev)` | functie | dev = { id, label } or null for the computer's speakers |
-| 677 | `swapOuts()` | functie |  |
-| 683 | `setVol(k, v)` | metoda |  |
-| 684 | `setDuck(d)` | metoda |  |
-| 694 | `PadHid(()` | functie sageata | The DualShock 4 speaker (2 December 2026). On a Mac a DualShock 4 on a USB cable is a sound card, but what it gets goes to its headphone jack: its speaker stays silent (macOS itself cannot play anything in it). Over WebHID the game sends it what the console sends: the speaker volume (output report 0x05: flag 0x80 in byte 1, the volume in byte 22) and the route (feature report 0xE0: 00 03 = the right channel to the speaker). Found by a PadForge user on a wired second-model DS4 (054C:09CC); not tried here on real hardware. Chrome shows its controller chooser once (ask, after a click or a key); afterwards every time the controller comes back the command is sent again by itself (wakeAll, the 'connect' event). Over Bluetooth it does nothing: there the speaker cannot be reached. |
-| 696 | `can()` | functie sageata |  |
-| 697 | `isDs4(d)` | functie sageata |  |
-| 698 | `onCable(d)` | functie sageata | over Bluetooth the output report has another number |
-| 699 | `wake(d)` | functie |  |
-| 711 | `wakeAll()` | functie |  |
-| 718 | `ask()` | functie | Chrome's chooser of controllers. It opens only right after a click or a key (not a controller button). |
-| 729 | `hook()` | functie |  |
-| 739 | `init()` | metoda |  |
-| 744 | `pick()` | metoda |  |
-| 750 | `say(txt, keep)` | metoda |  |
-| 765 | `stop()` | metoda |  |
+| 639 | `release()` | functie |  |
+| 640 | `keepHeld()` | functie |  |
+| 641 | `listOutputs(ask, onAsk)` | functie |  |
+| 665 | `setSink(k, dev)` | functie | dev = { id, label } or null for the computer's speakers |
+| 686 | `swapOuts()` | functie |  |
+| 693 | `setVol(k, v)` | metoda |  |
+| 694 | `setDuck(d)` | metoda |  |
+| 704 | `PadHid(()` | functie sageata | The DualShock 4 speaker (2 December 2026). On a Mac a DualShock 4 on a USB cable is a sound card, but what it gets goes to its headphone jack: its speaker stays silent (macOS itself cannot play anything in it). Over WebHID the game sends it what the console sends: the speaker volume (output report 0x05: flag 0x80 in byte 1, the volume in byte 22) and the route (feature report 0xE0: 00 03 = the right channel to the speaker). Found by a PadForge user on a wired second-model DS4 (054C:09CC); not tried here on real hardware. Chrome shows its controller chooser once (ask, after a click or a key); afterwards every time the controller comes back the command is sent again by itself (wakeAll, the 'connect' event). Over Bluetooth it does nothing: there the speaker cannot be reached. |
+| 706 | `can()` | functie sageata |  |
+| 707 | `isDs4(d)` | functie sageata |  |
+| 708 | `onCable(d)` | functie sageata | over Bluetooth the output report has another number |
+| 709 | `wake(d)` | functie |  |
+| 721 | `wakeAll()` | functie |  |
+| 728 | `ask()` | functie | Chrome's chooser of controllers. It opens only right after a click or a key (not a controller button). |
+| 739 | `hook()` | functie |  |
+| 749 | `init()` | metoda |  |
+| 754 | `pick()` | metoda |  |
+| 760 | `say(txt, keep)` | metoda |  |
+| 775 | `stop()` | metoda |  |
 
 ## 04-input.js
 

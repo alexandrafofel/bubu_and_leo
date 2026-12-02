@@ -720,7 +720,7 @@ function padSpeakerOn(k) {
     UI.set.spk.hidBusy = false;
     if (r.err) { setMsg(T('spk.hid.' + r.err)); return; }
     if (isPadSpeaker(Opt.sink[k])) { setMsg(T('spk.hidOk')); Snd.talk(k, 'ready'); Snd.play('egg', 3, k); }
-    else setMsg(T('spk.hidSink', CONFIG.heroes[k].name));
+    else findSpeakers(k);      // the speaker is on: now the hero's sounds must go to the controller (it is chosen by itself when found)
   }).catch(() => { if (UI.set) { UI.set.spk.hidBusy = false; setMsg(T('spk.hid.fail')); } });
 }
 /* A controller plugged in (or out) while the game is open: the Settings list is read again, and a hero whose speaker comes back gets it again. */

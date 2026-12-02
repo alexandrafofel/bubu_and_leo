@@ -5,23 +5,23 @@
 | Ce | Cate |
 |---|---|
 | Fisiere sursa | 17 |
-| Linii de cod | 10439 |
-| Functii si metode | 826 |
+| Linii de cod | 10448 |
+| Functii si metode | 828 |
 | Culori hex diferite | 823 |
-| Texte (romana) | 259 |
-| Texte (engleza) | 258 |
+| Texte (romana) | 258 |
+| Texte (engleza) | 257 |
 | Efecte sonore | 44 |
-| Valori in CONFIG | 453 |
+| Valori in CONFIG | 454 |
 
 ## Linii pe fisier
 
 | Fisier | Linii |
 |---|---|
 | 00-head.html | 16 |
-| 01-config.js | 434 |
-| 015-lang.js | 293 |
+| 01-config.js | 435 |
+| 015-lang.js | 291 |
 | 02-core.js | 822 |
-| 03-audio.js | 767 |
+| 03-audio.js | 777 |
 | 04-input.js | 166 |
 | 05-chars.js | 360 |
 | 055-lupta.js | 901 |

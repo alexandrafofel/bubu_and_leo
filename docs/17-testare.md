@@ -804,3 +804,7 @@ Difuzoare false (`--use-fake-device-for-media-stream`), cu o "zavorare" care imi
 ## Update 2 decembrie 2026: `difuzor-controller.js`, partea a sasea (WebHID)
 
 Cu un `navigator.hid` fals (un DualShock 4 al doilea model, pe cablu sau pe Bluetooth): randul nou din pagina controllerului; fereastra cere doar controllere Sony; raportul 0x05 are 31 de octeti cu 0x80, 0x4F, 0x85 si nimic altceva; raportul 0xE0 e `00 03`, dupa 0x05; comanda pleaca singura la `connect` si la pornire; pe Bluetooth nu pleaca nimic; fara clic sau tasta, mesajul cere mouse sau Enter.
+
+## Update 2 decembrie 2026: `difuzor-controller.js`, partea a saptea
+
+Imita Chrome pe o pagina deschisa din fisier: numele si id-urile difuzoarelor se vad doar cat un flux de microfon e deschis. Verifica: fara flux nu se vede nimic; jocul gaseste si alege controllerul; `setSinkId` e chemat cat fluxul e deschis; fluxul se inchide singur dupa `hold` secunde, iar controllerul ramane difuzorul eroului. Codul de dinainte pica exact cu mesajul vazut pe Mac ("Chrome nu a găsit alt difuzor").
