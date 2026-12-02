@@ -470,6 +470,8 @@ Chei noi in `CONFIG.mech`:
 | `follow`, `speed`, `far` | 120, 560, 900 | Cat de aproape merg in urma eroului, cat de repede, si de la ce distanta sar inapoi langa el. |
 | `guard` | 520 | Un monstru treaz atat de aproape de erou e tinta. |
 | `lola` | reach 520, cool 1.5, kitSpeed 640, size 66 | Lola arunca un pui pana la `reach`, o data la `cool` secunde. |
+| `lola.kitBall`, `lola.kitLeap` | 46, 50 | Cat de inalt e puiul in lume: strans ghem si intins in salt (2 decembrie 2026). |
+| `lola.uncurl` | [0.3, 0.45] | Partea din zbor (0 = pleaca, 1 = la monstru) in care puiul se deschide din ghem in salt. Inainte e ghem, dupa e intins. |
 | `dog` | reach 110, cool 2.2, run 640, pee 0.6, slip 1.6, size 104 | Câine fuge la monstru si face pipi `pee` secunde; monstrul aluneca `slip` secunde. |
 
 ## Update 1 decembrie 2026: miscarea reala a animalelor (`CONFIG.pets`)

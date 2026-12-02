@@ -6,7 +6,7 @@
    - Câine runs to an awake monster close to Killer and makes a short pee on it: the monster is hurt and slips away.
    Once out, they come with the heroes on every next level (CONFIG.pets.keep, saved as g2.pets).
    The pictures come from the approved Krea pictures (art/krea-ref/caine-3d.jpg, lola-3d.jpg, pui-lola-3d.jpg,
-   brad-craciun.jpg, cadouri-*.jpg): pet_dog, pet_lola, pet_kit0 - 4, xmas_tree, gift_k, gift_b, boots_k, boot_b. */
+   brad-craciun.jpg, cadouri-*.jpg): pet_dog, pet_lola, pet_kitball0 - 4 and pet_kitleap0 - 4 (2 December 2026, tools/animale/pui.py), xmas_tree, gift_k, gift_b, boots_k, boot_b. */
 
 const PET_KIND = ['lola', 'dog'];                 // by hero: Boon (0) gets Lola, Killer (1) gets Câine
 function petsOn() { return isLupta() && CONFIG.pets && CONFIG.pets.on; }
@@ -142,7 +142,7 @@ function petStep(p, dt) {
     const d = dist(p.x, p.y, b.x, b.y);
     if (d > C.lola.reach) { petMove(p, b.x, b.y, C.speed, dt); return; }
     p.moving = false; p.face = b.x > p.x ? 1 : -1;
-    P.kits.push({ k: p.k, from: p, x: p.x, y: p.y - 20, sx: p.x, sy: p.y - 20, tx: b.x, ty: b.y, t: 0, dur: Math.max(0.25, d / C.lola.kitSpeed), z: 0, spin: 0, target: b, state: 'fly', look: 'pet_kit' + (Math.random() * 5 | 0) });
+    P.kits.push({ k: p.k, from: p, x: p.x, y: p.y - 20, sx: p.x, sy: p.y - 20, tx: b.x, ty: b.y, t: 0, dur: Math.max(0.25, d / C.lola.kitSpeed), z: 0, spin: 0, target: b, state: 'fly', n: Math.random() * 5 | 0, open: 0 });     // n = which of the five kittens (pet_kitball<n>, pet_kitleap<n>)
     petSay(p, 1.12); p.cool = C.lola.cool; p.state = 'follow'; p.target = null;
   }
   if (p.state === 'run') {                                            // Câine runs to the monster
@@ -178,6 +178,8 @@ function updatePets(dt) {
       q.t += dt; const u = Math.min(1, q.t / q.dur);
       if (q.target && q.target.state !== 'dead') { q.tx = q.target.x; q.ty = q.target.y; }
       q.x = lerp(q.sx, q.tx, u); q.y = lerp(q.sy, q.ty - 20, u); q.z = Math.sin(u * Math.PI) * Math.min(160, q.dur * 260);
+      const U = CONFIG.pets.lola.uncurl; q.open = clamp((u - U[0]) / (U[1] - U[0]), 0, 1);       // curled ball at the start, stretched out near the monster
+      q.slope = Math.cos(u * Math.PI) * Math.min(160, q.dur * 260) * Math.PI / Math.max(1, Math.hypot(q.tx - q.sx, q.ty - q.sy));   // how steep the arc is now
       if (u >= 1) {
         const b = q.target;
         if (b && b.state !== 'dead' && dist(b.x, b.y, q.x, q.y) < 90) {
@@ -185,12 +187,13 @@ function updatePets(dt) {
           else { const m = Math.hypot(q.tx - q.sx, q.ty - q.sy) || 1; b.state = 'knock'; b.t = 0.55; b.vx = (q.tx - q.sx) / m * 380; b.vy = (q.ty - q.sy) / m * 380; Snd.play('stun'); }
           burst(q.x, q.y - 20, 8, { speed: 150, life: 0.5, cols: ['#FFF3E0', '#E8D8F0'] });
         }
-        q.state = 'back'; q.z = 0;
+        q.state = 'back'; q.z = 0; q.open = 0;                       // curls up again and rolls back to Lola
       }
     } else {
       const to = q.from, dx = to.x - q.x, dy = to.y - q.y, m = Math.hypot(dx, dy);
       if (m < 30 || !P.pets.includes(to)) { P.kits.splice(i, 1); continue; }
       const v = Math.min(m, 520 * dt); q.x += dx / m * v; q.y += dy / m * v; q.z = Math.abs(Math.sin(q.spin * 0.6)) * 10;
+      q.roll = (q.roll || 0) + (dx > 0 ? 1 : -1) * v / (CONFIG.pets.lola.kitBall * 0.5);         // a ball that rolls: turns as far as it goes
     }
   }
   for (let i = P.puddles.length - 1; i >= 0; i--) { P.puddles[i].t -= dt; if (P.puddles[i].t <= 0) P.puddles.splice(i, 1); }
@@ -255,8 +258,18 @@ function drawPetThing(c, o, t) {
   }
   if (o.what === 'kit') {
     c.fillStyle = rgba(SHADOW, 0.2); c.beginPath(); c.ellipse(q.x, q.y + 4, 18, 6, 0, 0, TAU); c.fill();
-    c.save(); c.translate(q.x, q.y - 22 - q.z); c.rotate(q.state === 'fly' ? q.spin : Math.sin(q.spin) * 0.2);
-    if (A && artOk(q.look)) drawArt(c, q.look, 0, 22, 44, 0.5); else { c.fillStyle = '#B89A88'; c.beginPath(); c.arc(0, 0, 18, 0, TAU); c.fill(); }
+    const K = CONFIG.pets.lola, ball = 'pet_kitball' + q.n, leap = 'pet_kitleap' + q.n, o2 = q.open || 0, fx = q.tx >= q.sx ? 1 : -1;
+    c.save(); c.translate(q.x, q.y - 22 - q.z);
+    if (A && artOk(ball) && artOk(leap)) {
+      if (o2 < 1) {                                                   // the ball: rolls while it flies (and on the way back), shrinks a little as it opens
+        c.save(); c.rotate(q.state === 'fly' ? q.spin * fx : q.roll || 0); const s = 1 - 0.25 * o2; c.globalAlpha *= 1 - o2;
+        drawArt(c, ball, 0, K.kitBall * 0.5 * s, K.kitBall * s, 0.5); c.restore();
+      }
+      if (o2 > 0) {                                                   // the leap: grows long from the ball, nose to the monster, tilted along the arc
+        c.save(); c.rotate(fx * Math.atan(-(q.slope || 0)) * 0.6); c.scale(fx * (0.55 + 0.45 * o2), 0.8 + 0.2 * o2); c.globalAlpha *= o2;
+        drawArt(c, leap, 0, K.kitLeap * 0.5, K.kitLeap, 0.5); c.restore();
+      }
+    } else { c.fillStyle = '#B89A88'; c.beginPath(); c.ellipse(0, 0, 18 + 14 * o2, 18 - 4 * o2, 0, 0, TAU); c.fill(); }
     c.restore();
     if (q.state === 'fly' && Math.random() < 0.5) part(q.x, q.y - 22 - q.z, { life: 0.4, max: 0.4, size: 6, col: RAINBOW[Math.random() * 7 | 0], kind: 'spark' });
   }

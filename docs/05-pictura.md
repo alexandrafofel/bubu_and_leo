@@ -335,7 +335,7 @@ Planul din fata (`paintFront`) isi ia culoarea din lumina nivelului (`levelAmbie
 
 ## Update 1 decembrie 2026: Lola, Câine, bradul si cadourile
 
-Imaginile sunt decupate din imaginile Krea aprobate de proprietara (`art/krea-ref/caine-3d.jpg`, `lola-3d.jpg`, `pui-lola-3d.jpg`, `brad-craciun.jpg`, `cadouri-1-impachetate.jpg`, `ghetute-killer.jpg`, `ghetute-boon.jpg`): `pet_dog`, `pet_lola`, `pet_kit0` - `pet_kit4`, `xmas_tree`, `gift_k`, `gift_b`, `boots_k`, `boot_b`. Fotografiile reale ale animalelor (`art/krea-ref/caine/`, `art/krea-ref/lola/`) au fost doar referinte pentru Krea; cele cu oameni nu au fost trimise. Lola are blana liliachie-cafenie, nu gri. Desenul e in `drawPetThing` (fara gradienti), lumina cadourilor in `collectLights`.
+Imaginile sunt decupate din imaginile Krea aprobate de proprietara (`art/krea-ref/caine-3d.jpg`, `lola-3d.jpg`, `pui-lola-3d.jpg`, `brad-craciun.jpg`, `cadouri-1-impachetate.jpg`, `ghetute-killer.jpg`, `ghetute-boon.jpg`): `pet_dog`, `pet_lola`, `xmas_tree`, `gift_k`, `gift_b`, `boots_k`, `boot_b`. Fotografiile reale ale animalelor (`art/krea-ref/caine/`, `art/krea-ref/lola/`) au fost doar referinte pentru Krea; cele cu oameni nu au fost trimise. Lola are blana liliachie-cafenie, nu gri. Desenul e in `drawPetThing` (fara gradienti), lumina cadourilor in `collectLights`.
 
 ## Update 1 decembrie 2026: miscarile filmate ale Lolei si ale lui Câine (`anim_*`)
 
@@ -344,3 +344,9 @@ Imaginile sunt decupate din imaginile Krea aprobate de proprietara (`art/krea-re
 - Cum s-au facut: opt clipuri Krea (Seedance 2.5, 480p, 5 secunde), cu imaginea aprobata a animalului ca referinta, pe fundal verde, animalul pe loc ("pe o banda de alergare care nu se vede"). `tools/animale/cadre.py` scoate verdele din fiecare cadru. `tools/animale/banda.py` gaseste un ciclu care se inchide (doua cadre care arata la fel), aduce toate clipurile la aceeasi scara (aceeasi arie a siluetei) si face foaia. Prompturile si comenzile sunt in `tools/animale/prompturi.md`.
 - Cainele: respira 48 de cadre (dus-intors), mers 19, fuga 13, latrat 20 si 8. Lola: 48, 23, 20, miaunat 13 si 12. In total 3,3 MB de imagini in fisier (cu tot cu celelalte).
 - Ca toate imaginile, trec prin `pack-art.py`: fara gri si fara negru (nasul cainelui e violet inchis, blana Lolei are putina culoare).
+
+## Puii Lolei: ghem si salt (2 decembrie 2026)
+
+Puii vechi (`pet_kit0` - `pet_kit4`, care stateau in fund) au fost inlocuiti. Fiecare din cei cinci pui are acum doua imagini: `pet_kitball<n>` (strans ghem) si `pet_kitleap<n>` (intins in salt, spre dreapta). Doua foi Krea (`google/nano-banana-2.1`, cu `art/krea-ref/pui-lola-3d.jpg` ca referinta), fundalul scos cu Krea (Photoroom), puii decupati cu `tools/animale/pui.py`. Foile sunt in `art/krea-ref/pui-lola-ghem.jpg` si `pui-lola-salt.jpg`; prompturile in `tools/animale/prompturi.md`.
+
+In zbor, ghemul se stinge si saltul creste din el (`drawPetThing`, `q.open`). Saltul e oglindit cand monstrul e la stanga.

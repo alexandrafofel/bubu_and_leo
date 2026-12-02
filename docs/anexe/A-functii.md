@@ -680,8 +680,8 @@ Nicio functie.
 | 104 | `petMove(p, tx, ty, sp, dt, ease)` | functie | ease: he closes the gap softly (speed = distance x followGain, up to sp): walking behind a walking hero, not darting and stopping. |
 | 117 | `petStep(p, dt)` | functie | One pet, one frame: out of the gift, behind his hero, or after a monster. |
 | 167 | `updatePets(dt)` | functie |  |
-| 200 | `petsSort(list)` | functie | ---------- drawing ---------- |
-| 207 | `drawPetThing(c, o, t)` | functie |  |
+| 203 | `petsSort(list)` | functie | ---------- drawing ---------- |
+| 210 | `drawPetThing(c, o, t)` | functie |  |
 
 ## 085-draw3d.js
 

@@ -184,6 +184,9 @@ Valorile asa cum sunt acum in src/01-config.js. Explicatia fiecarei valori si mo
 | `pets.lola.cool` | `1.5` |  |
 | `pets.lola.kitSpeed` | `640` |  |
 | `pets.lola.size` | `66` |  |
+| `pets.lola.kitBall` | `46` |  |
+| `pets.lola.kitLeap` | `50` |  |
+| `pets.lola.uncurl` | `[0.3,0.45]` |  |
 | `pets.dog.reach` | `110` |  |
 | `pets.dog.cool` | `2.2` |  |
 | `pets.dog.run` | `640` |  |

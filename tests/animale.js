@@ -121,6 +121,37 @@ const boot = require('./common.js');
   check('dupa latrat stau din nou si respira', a.sayEnd[0] === 'idle' && a.sayEnd[1] === 'idle', a.sayEnd);
   check('din cand in cand latra singur', a.self, a);
   check('fara stilul Krea jocul merge mai departe', a.plain);
+  // ---- Lola's kittens (2 December 2026): they leave curled up in a ball and stretch out in a leap on the way to the monster ----
+  const kitStage = (want) => page.evaluate((want) => {
+    const G = __game, P = G.P;
+    if (want === 0) {
+      G.Game.diff = ['normal', 'normal']; joined[0] = joined[1] = true; G.CONFIG.lupta.george.on = false;
+      Save.own().pets = false; go(chIdx('level', 0)); step(5); for (const g of G.P.xmas.gifts) openGift(g); step(150);
+      const Q = G.P, L = Q.L, h = Q.heroes[0], lola = Q.pets.find(p => p.kind === 'lola'); h.inv = 99; Q.heroes[1].inv = 99;
+      for (const b of L.beetles) { b.state = 'dead'; b.t = 999; }
+      const m = L.beetles.find(b => !b.thrown) || L.beetles[0]; let x = lola.x + 420, y = lola.y;
+      outer: for (const dx of [420, 380, 340, -420, -380]) for (const dy of [0, 60, -60]) if (L.grid[L.ci(lola.x + dx, lola.y + dy)] === 0) { x = lola.x + dx; y = lola.y + dy; break outer; }
+      Object.assign(m, { x, y, state: 'chase', t: 30, hp: 9, maxHp: 9, vx: 0, vy: 0 }); m.speed = 0; window.__kitM = m;
+      lola.cool = 0; for (let f = 0; f < 120 && !Q.kits.length; f++) step(1);
+      const files = ['ball', 'leap'].every(k => [0, 1, 2, 3, 4].every(i => artOk('pet_kit' + k + i)));
+      return { files, kits: Q.kits.length };
+    }
+    const q = P.kits[0]; if (!q) return { gone: true };
+    for (let f = 0; f < 240 && q.state === 'fly' && q.t / q.dur < want; f++) step(1);
+    const m = window.__kitM; if (m) { m.x = q.tx; m.y = q.ty; }
+    G.draw(); const v = worldView(); return { u: q.t / q.dur, open: q.open, state: q.state, z: q.z, sx: (q.x - v.l) * v.z, sy: (q.y - 22 - q.z - v.tp) * v.z };
+  }, want);
+  const k0 = await kitStage(0);
+  const clip = (k) => ({ x: Math.max(0, Math.min(1920 - 520, k.sx - 200)), y: Math.max(0, Math.min(1080 - 360, k.sy - 140)), width: 520, height: 360 });     // close up, around the kitten
+  const k1 = await kitStage(0.06); await page.screenshot({ path: 'animale_pui_ghem.png', clip: clip(k1) });
+  const k2 = await kitStage(0.55); await page.screenshot({ path: 'animale_pui_deschide.png', clip: clip(k2) });
+  const k2b = await kitStage(0.85); await page.screenshot({ path: 'animale_pui_salt.png', clip: clip(k2b) });
+  const k3 = await page.evaluate(() => { const P = __game.P, q = P.kits[0]; for (let f = 0; f < 120 && q && q.state === 'fly'; f++) step(1); __game.CONFIG.lupta.george.on = true; return q ? { state: q.state, open: q.open } : { gone: true }; });
+  console.log(JSON.stringify({ k0, k1, k2, k2b, k3 }));
+  check('puii: cele zece imagini (ghem si salt) exista', k0.files, k0);
+  check('Lola arunca puiul strans ghem', k0.kits === 1 && k1.state === 'fly' && k1.open === 0, k1);
+  check('pe drum se deschide, langa monstru e intins in salt', k2.open > 0 && k2b.state === 'fly' && k2b.open === 1, [k2, k2b]);
+  check('dupa lovitura se strange iar ghem si se rostogoleste inapoi', k3.gone || (k3.state === 'back' && k3.open === 0), k3);
   console.log(bad.length ? 'NEREUSIT: ' + bad.join(', ') : 'animale OK');
   await done();
 })();
