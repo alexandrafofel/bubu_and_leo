@@ -205,7 +205,7 @@ bands: [{ at: 0.335, kind: 'chasm', w: 200, mech: 'plates1' }, { at: 0.665, kind
 - `genLevel` taie benzile imediat dupa drum. Fiecare banda are o singura trecere, unde o taie drumul: 3 randuri inalte, lata cat banda plus 60 de fiecare parte. Celulele trecerii au steagurile 1, 2, 8 si 32: acolo nu se pun copaci, oua, inamici sau decor.
 - Verificarea ca totul se poate atinge (`reach`) se face cu trecerile deschise. Abia dupa ea `placeMechInputs` pune intrarile (placile) dupa reteta. Daca o intrare nu are loc bun, `genLevel` incearca urmatoarea samanta.
 - O placa pentru oricine (`any`, poarta A a nivelului 7) sta pe drum, la cel putin `CONFIG.mech.plateGap` (700) de trecere. Placile cu `dy` stau langa banda, deasupra sau dedesubtul trecerii.
-- `startPlay` inchide toate portile (`closeGates`): celulele trecerii primesc codul benzii. La "Încă o dată!" nivelul se face din nou, deci portile sunt iar inchise.
+- `startPlay` inchide toate portile (`closeGates`): celulele trecerii primesc codul benzii. Cand nivelul se face din nou (din pauza, "Reia nivelul"), portile sunt iar inchise. Dupa un ajutor nivelul nu se mai face din nou (din 2 decembrie 2026).
 - Fiecare poarta e in `L.gates`, fiecare intrare in `L.inputs`. Campurile: `docs/25-niveluri-7-12.md`, 3.2.
 
 Harta aleasa pentru nivelul 7 e `art/krea-ref/nivel7-harta.jpg` (varianta 1, 26 noiembrie 2026). E doar o referinta: nu intra in joc. Din ea se fac piesele nivelului in T7.4.

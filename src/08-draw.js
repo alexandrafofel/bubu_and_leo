@@ -137,7 +137,6 @@ function drawHeroFull(c, h) {
   castShadow(c, h.x, h.y + 2, 70 * h.small, 50 * h.small, 11 + h.k, clamp(1 - h.z / 300, 0.35, 1));   // the cast shadow of S7.1 (smaller and paler in the air)
   if (h.down) {                            // hit: waits for the friend. A ring in the friend's color pulses around the hero.
     const pu = 0.5 + 0.5 * Math.sin(t * 6);
-    if (fr.k === 0) { c.fillStyle = rgba(fcfg.color, 0.1 + pu * 0.06); c.beginPath(); c.ellipse(h.x, h.y, CONFIG.rescue.reachNear, CONFIG.rescue.reachNear * 0.6, 0, 0, TAU); c.fill(); }   // the first hero must step into this circle
     c.strokeStyle = rgba(fcfg.color, 0.55 + pu * 0.4); c.lineWidth = 7; c.setLineDash([14, 10]); c.lineDashOffset = -t * 30;
     c.beginPath(); c.ellipse(h.x, h.y + 2, 64 + pu * 8, 27 + pu * 3, 0, 0, TAU); c.stroke(); c.setLineDash([]);
   }
@@ -164,9 +163,8 @@ function drawHeroFull(c, h) {
     if (h.downLeft > 0) drawDownRing(c, h, by);        // the ten seconds: the beads and the number
     iconO(c, h.x + (h.downLeft > 0 ? 44 : 0), by, 28, Math.sin(t * 6));
     c.fillStyle = fcfg.color; c.beginPath(); c.arc(h.x + (h.downLeft > 0 ? 74 : 30), by - 24, 12, 0, TAU); c.fill(); c.strokeStyle = '#FFF8E8'; c.lineWidth = 3.5; c.stroke();
-  } else if (fr.down && Input.slots[h.k].joined && h.dizzy <= 0) {    // the helper: close enough = a big ○ over the head
-    const reach = h.k === 0 ? CONFIG.rescue.reachNear : CONFIG.rescue.reachFar;
-    if (dist(h.x, h.y, fr.x, fr.y) <= reach) iconO(c, h.x, h.y - top - 44 + Math.sin(t * 7) * 6, 34, Math.sin(t * 9) * 1.5);
+  } else if (fr.down && Input.slots[h.k].joined && h.dizzy <= 0) {    // the helper: from anywhere, a big ○ over the head
+    iconO(c, h.x, h.y - top - 44 + Math.sin(t * 7) * 6, 34, Math.sin(t * 9) * 1.5);
   }
   if (hasAbil(h.k, 'throw') && throwReady(h) && h.dizzy <= 0) {       // aim arrow, grows while charging
     const pw = h.charging ? h.charge : 0, len = 62 + pw * 70;
@@ -389,10 +387,15 @@ function drawStanding(c, it, t) {
 function drawWorldTop(c, v) {
   const L = P.L, t = P.time, { l, tp, z } = v, vw = W / z, vh = H / z;
   if (P.boss) drawProjs(c, P.boss.proj);
-  // the magic ball on its way to a friend who waits for help
+  // the bone (Boon) or the ball (Killer) on its way to a friend who waits for help: from anywhere on the level
   for (const q of P.heal) {
     const g = c.createRadialGradient(q.x, q.y, 3, q.x, q.y, 46); g.addColorStop(0, 'rgba(255,240,190,0.9)'); g.addColorStop(1, 'rgba(255,220,150,0)'); c.fillStyle = g; c.beginPath(); c.arc(q.x, q.y, 46, 0, TAU); c.fill();
-    drawBall(c, q.x, q.y, 14, q.spin); heartPath(c, q.x, q.y - 26, 8); c.fillStyle = '#F29C9C'; c.fill();
+    drawThrown(c, q.x, q.y, 16, q.spin, q.look || 'ball'); heartPath(c, q.x, q.y - 30, 8); c.fillStyle = '#F29C9C'; c.fill();
+  }
+  // "both press ○ together": written under the hero who waits, kept inside the screen (never under the band, never off the edge)
+  for (const h of P.heroes) if (h.together && h.down) {
+    const hx = clamp(h.x, l + 260, l + vw - 260), hy = clamp(h.y + 84, tp + HUD_TOP + 60, tp + vh - 40);
+    text(c, T('together.help'), hx, hy, 34, CONFIG.heroes[h.k].color, { title: true, halo: 0.2, haloCol: 'rgba(255,248,232,0.95)' });
   }
   // big birds (second game): the shadow on the ground is where they can grab
   if (L.birds) for (const bd of L.birds) if (bd.state === 'fly') {
@@ -488,12 +491,12 @@ function guideTarget(h) {
 function drawGuides(c) {
   const t = P.time;
   for (const h of P.heroes) {
-    const fr = P.heroes[1 - h.k], help = fr.down && !h.down && Input.slots[h.k].joined;      // a friend who waits for help: the arrow shows the way to them, for every player
-    const mg = !help && Input.slots[h.k].joined ? mechGuide(h) : null, force = !!(mg && mg.hint);      // G8: stuck at a gate, the arrow shows even when it is turned off
-    if (!help && !force && (!Opt.guide[h.k] || !Input.slots[h.k].joined || h.dizzy > 0 || h.carried)) continue;
+    // (2 December 2026: a friend who waits for help is reached from anywhere, so there is no arrow to him any more)
+    const mg = Input.slots[h.k].joined ? mechGuide(h) : null, force = !!(mg && mg.hint);      // G8: stuck at a gate, the arrow shows even when it is turned off
+    if (!force && (!Opt.guide[h.k] || !Input.slots[h.k].joined || h.dizzy > 0 || h.carried)) continue;
     if (force && (h.dizzy > 0 || h.carried)) continue;
-    const g = help ? { x: fr.x, y: fr.y, kind: 'help' } : guideTarget(h); if (!g) continue;
-    const dx = g.x - h.x, dy = g.y - h.y, m = Math.hypot(dx, dy); if (m < (help ? (h.k === 0 ? CONFIG.rescue.reachNear : CONFIG.rescue.reachFar) : 130)) continue;
+    const g = guideTarget(h); if (!g) continue;
+    const dx = g.x - h.x, dy = g.y - h.y, m = Math.hypot(dx, dy); if (m < 130) continue;
     const ux = dx / m, uy = dy / m, ang = Math.atan2(uy, ux), col = CONFIG.heroes[h.k].color, fade = clamp((m - 130) / 90, 0, 1);
     for (let i = 0; i < 3; i++) {                        // three chevrons run toward the goal
       const u = (t * 1.1 + i / 3) % 1, r = 64 + u * 62;
@@ -507,7 +510,6 @@ function drawGuides(c) {
       if (g.kind === 'egg') drawEgg(c, ix, iy + 14, 12, 0, 1, 0, 4);
       else if (g.kind === 'nest') c.drawImage(sprite('gNest', 56, 44, cc => drawNest(cc, 28, 22, 21, 3, 0)), ix - 28, iy - 22, 56, 44);
       else if (g.kind === 'x') iconX(c, ix, iy, 16, 0);
-      else if (g.kind === 'help') iconO(c, ix, iy, 18, Math.sin(t * 8));
       else if (g.kind === 'give') iconL1(c, ix, iy, 18, Math.sin(t * 8));
       else if (g.kind === 'ball') drawBall(c, ix, iy, 14, t * 2);
       else if (MECH_ACTS[g.kind]) drawMechAct(c, h.k, g.kind, ix, iy, 16, t);

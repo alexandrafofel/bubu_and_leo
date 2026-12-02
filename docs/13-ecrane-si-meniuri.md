@@ -273,6 +273,8 @@ In testerul de controller din Setari, capul stick-ului stang se face mai inchis 
 
 ## Update 19 noiembrie 2026 (T4): ecranul "Încă o dată!"
 
+> Scos 2 decembrie 2026: nu mai exista ecranul "Încă o dată!" nici starea `retry`. Dupa zece secunde, amandoi eroii apasa ○ impreuna (vezi `10-gameplay.md`, ultima sectiune).
+
 Stare noua: `Game.state = 'retry'`, intre `play` si `loading`. Tine `CONFIG.rescue.retryScreen` (2.2) secunde si nu are butoane: nu e nimic de ales, nivelul se reia singur.
 
 `drawRetry(c, t)`:

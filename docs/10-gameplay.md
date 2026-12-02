@@ -117,7 +117,7 @@ Fiecare minge se misca in pasi mici (maximum 11 unitati pe pas) ca sa nu treaca 
 - **Ajutorul automat: `updateAutoGive(dt)` (T14.6).** Cat timp amandoi sunt in cuib si cota unuia lipseste, `P.needT` creste. Dupa `CONFIG.quota.autoGive` secunde (120, iar 0 opreste ajutorul) jocul muta singur, din `autoEvery` in `autoEvery` secunde (2), cate un ou de la cel care are **peste** cota lui la cel care lipseste, cu acelasi zbor ca la L1. Bannerul `quota.auto` ("{0} îți trimite un ou."). Nu se ia niciodata din ce are nevoie cel care da, deci nimeni nu pierde cota pe care si-a gasit-o. Niciun copil nu poate rama blocat in fata unui nivel pe care nu-l poate termina (regula 6 din `CLAUDE.md`).
 - **Al doilea jucator intra in mijlocul nivelului: `updateJoinQuota()` (C14).** `P.wasJoined` tine minte cine juca. Cand cineva intra, ce are prietenul peste `cap` zboara la el, pana la limita lui. Acelasi lucru se intampla cand un controller se deconecteaza si revine: cota celui plecat se socoteste indeplinita (`quotaOk` cere `isJoined`), `P.found` al lui nu se pierde, iar la revenire surplusul se muta.
 - **`sendEgg(from, to, auto)`** e locul prin care trece orice ou mutat intre eroi: scade la unul, il pune in `P.gifts`, sunetul `give`, vibratie. `giveEgg` (L1) si ajutorul automat il folosesc amandoua.
-- Reincepere dupa cele 10 secunde: `P` se reface, deci `P.found` revine la 0. Oul uriaș, luptele mari si bonusul curcubeului nu intra in cota si nu s-au schimbat.
+- Fara reincepere dupa cele 10 secunde (din 2 decembrie 2026): `P` nu se mai refac in timpul nivelului, deci `P.found` ramane cat e. Oul uriaș, luptele mari si bonusul curcubeului nu intra in cota si nu s-au schimbat.
 - Nu e facut inca: insigna cu numaratoare (T14.7), bannerele "Ai gasit toate" (T14.8).
 
 `checkWave()`: cand nu mai e niciun ou de val si niciun copac care sclipeste:
@@ -248,6 +248,8 @@ Proprietara a cerut ca eroii sa fie cu 15% mai mari si sa aiba mereu aceeasi mar
 ## Update 14 noiembrie 2026
 
 ### Ajutorul: `hitHero`, `tryRescue`, `getUp`, `updateRescue`
+
+> Actualizat 2 decembrie 2026: `tryRescue` e acum `pressHelp`, ajutorul vine de oriunde (fara `reachNear` / `reachFar`). Vezi ultima sectiune.
 
 Starea eroului lovit:
 
@@ -388,6 +390,8 @@ Ce e altfel fata de gheare: amandoua bratele se intind de 2.4 ori, cu manusi ros
 
 ## Update 19 noiembrie 2026 (T4): cele 10 secunde
 
+> Din 2 decembrie 2026 nu mai exista reluarea nivelului: partea "Reincepere", "Plasa de siguranta" si "Amandoi jos" de mai jos e inlocuita de ultima sectiune (`goTogether`, `togetherPress`). Numaratoarea si ce se vede raman.
+
 Cererea: "cand un personaj este lovit - la ambii jucatori le vibreaza controllerul si au 10 secunde sa se ajute, daca nu se ajuta reincep level-ul de la inceput".
 
 ### Numaratoarea
@@ -459,7 +463,7 @@ In luptele cu George (cea din mijloc, cea de la cuib si arena, `ringFight()`) in
 
 - Fiecare lovitura, de la George sau de la ce arunca el, face o bucata rosie (`h.ringHits`). Bucatile se inrosesc din fata, de sub picioare, spre spate.
 - O astfel de lovitura il impinge putin si il apara `CONFIG.ring.inv` secunde. Nu cade si nu pierde diamante.
-- Cand tot inelul e rosu, inelul pulseaza. Urmatoarea lovitura e cea veche: eroul ameteste, scapa un diamant si asteapta prietenul. Merg si cele 10 secunde si "Încă o dată!".
+- Cand tot inelul e rosu, inelul pulseaza. Urmatoarea lovitura e cea veche: eroul ameteste, scapa un diamant si asteapta prietenul. Merg si cele 10 secunde si apasarea impreuna (din 2 decembrie 2026, fara reluare).
 - Cand prietenul il ajuta (`getUp`), inelul e intreg din nou. Un copil care joaca singur se ridica singur si inelul se goleste.
 - Fiecare lupta cu George incepe cu inelul intreg (`startDuel`). In afara luptelor, o lovitura il pune jos ca inainte.
 
@@ -629,3 +633,37 @@ Lola si Câine nu mai sunt o singura imagine care se leagana. Merg, fug, respira
 - O miscare trece in alta in `fade` (0,12 s).
 - Regulile nu s-au schimbat altfel: tintele, puii, pipi, saritul inapoi langa erou, G4/G5.
 - Fara stilul Krea (`CONFIG.look.art` oprit) sau fara benzi se deseneaza imaginea veche, ca inainte.
+
+## Update 2 decembrie 2026: ajutorul de oriunde, apasarea impreuna, fara reluare
+
+Cererea: cand un erou e lovit, celalalt il poate ajuta de la distanta. Boon trimite un os, Killer o minge. Nu mai reincepe nivelul daca nu se ajuta la timp (asta a creat multa frustrare): dupa 10 secunde, amandoi apasa ○ impreuna, cu un interval generos, pana reusesc. La fel cand amandoi sunt loviti in acelasi timp.
+
+### Ajutorul de oriunde
+
+- ○ (`s.hP`) al eroului in picioare, cand prietenul e jos: `pressHelp(h)` pune in `P.heal` o minghe (`{ x, y, to, by, spin, look }`). `look` e `'bone'` pentru Boon si `'ball'` pentru Killer (aceeasi forma ca aruncarile lor). Zboara spre prieten cu `CONFIG.rescue.ballSpeed` (900), de oriunde de pe nivel.
+- Cand ajunge (`updateRescue`), `getUp(prieten, by)`: se ridica, cu inimioare si `thanks` la cel care a trimis.
+- Scos: cercul de apropiere (`reachNear` 180, `reachFar` 620), `notYet`, semnul "vino mai aproape", sageata catre prieten, si eroul 0 care il ridica pe loc cu bratele (`hugT` nu mai e pus de ajutor).
+- Desenul: `drawWorldTop` deseneaza mingea sau osul cu `drawThrown` (aceleasi forme ca in lupte), cu inimioara deasupra.
+
+### Dupa 10 secunde: impreuna
+
+- `countDown` la zero apeleaza `goTogether(h)`: `h.together = true`, `h.downLeft = 0`. Nu se intampla nimic altceva: nimeni nu pleaca de pe loc, nivelul merge mai departe.
+- Cat timp cineva din echipa e `together` (`teamTogether()`), fiecare apasare de ○, a oricui, e o `togetherPress(h)`. Prima apasare se tine in `h.pressT`. A doua, de oricare erou, la cel mult `CONFIG.rescue.together` (1.2 s) dupa prima, ridica amandoi eroii care sunt jos (`getUp`). Daca nu vine la timp, apasarea asteapta urmatoarea. Nu exista limita de timp.
+- Textul "Apăsați amândoi ○ deodată!" (`together.help`, in ambele limbi) sta sub eroul care asteapta.
+
+### Amandoi loviti in acelasi timp
+
+- `updateRescue`: daca ambii sunt jos, `goTogether` pentru amandoi, pe loc. Fara cele 10 secunde, fara `bothDown`, fara ridicare singura.
+
+### Ce s-a scos
+
+- `Game.failLevel()`, starea `retry`, `drawRetry` (ecranul "Încă o dată!"), `UI.retryT`, `UI.retryMercy`, `UI.skipIntro`.
+- `Game.tries` (numaratoarea reluarilor) si `tries` din rezultate: nu mai exista reluari.
+- `CONFIG.rescue`: `reachNear`, `reachFar`, `bothDown`, `bothDownRestart`, `restart`, `limitMercy`, `retryMercy`, `retryScreen`.
+- Textele `retry.title`, `retry.sub`, `retry.mercy`. Raman `retry.help` si `retry.helpKey`, pentru bannerul "Ajută-l pe X!" din banda de sus.
+
+### Ce ramane
+
+- Numaratoarea de 10 secunde (`drawDownRing`, cifra, vibratiile pe amandoua, `tick`, "hurry" in ultimele 3), pauza care o opreste, `autoAfter` (0 = niciodata), un singur jucator (nu asteapta pe nimeni).
+- Bannerul "Ajută-l pe X!" din banda de sus, cand prietenul e jos.
+- Boturile (`joc-complet-bot.js`, `nivele-bot-mers.js`, `mini-lupte-bot.js`): ○ de oriunde, iar cand ambii sunt jos, ambii apasa in acelasi cadru.

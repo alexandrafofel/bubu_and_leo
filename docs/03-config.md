@@ -176,11 +176,11 @@ Toate sunt comune celor doua jocuri, in afara de blocul `lupta`.
 | Cheie | Valoare | Ce face | De ce |
 |---|---|---|---|
 | `enabled` | `true` | Un erou lovit asteapta pana il ajuta prietenul cu □. `false` = regula veche: se ridica singur dupa `dizzyTime`. | Cerut. |
-| `reachNear` | 180 | Cat de aproape trebuie sa vina primul erou (Bubu, Boon) ca sa ajute. | Cerut: "tb sa vina aproape si îl vindeca cu mâinile". 180 = cam trei latimi de erou. La 130 botii nimereau greu locul langa un perete. |
-| `reachFar` | 620 | De la ce distanta poate ajuta al doilea erou (Leo, Killer). | Cerut: "poate sta mai departe si ii da o minge magică". 620 = cam o treime din latimea ecranului. |
+| `reachNear` | (scos 2 decembrie 2026) | Cat de aproape trebuia sa vina primul erou (Bubu, Boon) ca sa ajute. Acum ajutorul vine de oriunde. | Cerut: "tb sa vina aproape si îl vindeca cu mâinile". 180 = cam trei latimi de erou. La 130 botii nimereau greu locul langa un perete. |
+| `reachFar` | (scos 2 decembrie 2026) | De la ce distanta putea ajuta al doilea erou (Leo, Killer). Acum ajutorul vine de oriunde. | Cerut: "poate sta mai departe si ii da o minge magică". 620 = cam o treime din latimea ecranului. |
 | `ballSpeed` | 900 | Viteza mingii magice. | Ajunge in mai putin de o secunda. |
 | `safeAfter` | 2.6 | Secunde in care nimic nu il atinge pe eroul abia ridicat. | Cu 1.6 era lovit din nou inainte sa plece de langa inamic. |
-| `bothDown` | 3 | Amandoi loviti: dupa atatea secunde se ridica singuri. | Altfel jocul s-ar opri. |
+| `bothDown` | (scos 2 decembrie 2026) | Amandoi loviti: se ridicau singuri dupa atatea secunde. Acum amandoi apasa ○ impreuna. | Cererea proprietarei: nu se mai reincepe si nimeni nu se ridica singur cand se poate ajuta. |
 | `autoAfter` | 0 | Dupa cate secunde se ridica singur un erou. 0 = niciodata. | Cererea spune "pana când celălalt jucător nu vine". Reglajul exista daca asteptarea e prea lunga pentru cel mic. |
 | `callEvery` | 5 | Secunde intre doua strigate dupa ajutor. | |
 
@@ -264,7 +264,19 @@ Fiecare erou spune ce abilitate are pe fiecare buton:
 
 Un erou fara bloc propriu foloseste numele vechi de pe el (`stompRadius`, `kickSpeed`...), prin `abil(k, kind)`. `power2: null` inseamna ca □ nu face nimic.
 
+## Update 2 decembrie 2026: `CONFIG.rescue` (ajutorul de oriunde, apasarea impreuna)
+
+| Cheie | Valoare | Ce face | De ce |
+|---|---|---|---|
+| `ballSpeed` | 900 | Viteza osului (Boon) sau a mingii (Killer) pe drumul spre prietenul lovit. | Ajunge in mai putin de o secunda, de oriunde pe nivel. |
+| `limit` | 10 | Secundele in care prietenul il ajuta de oriunde. Dupa ele, amandoi apasa ○ impreuna. | Cererea: 10 secunde, apoi amandoi apasa impreuna. |
+| `together` | 1.2 | Cat de departe pot fi cele doua apasari "impreuna" una de alta (secunde). | "Un delta destul de generos sa nu creeze frustrare." |
+
+Scos: `reachNear`, `reachFar`, `bothDown`, `bothDownRestart`, `restart`, `limitMercy`, `retryMercy`, `retryScreen`. `limit: 0` nu mai inseamna "fara numaratoare".
+
 ## Update 19 noiembrie 2026 (T4): `CONFIG.rescue`, cele 10 secunde
+
+> Din 2 decembrie 2026 cheile `limitMercy`, `retryMercy`, `bothDownRestart`, `restart` si `retryScreen` s-au scos (vezi sectiunea de sus). `limit` ramane 10.
 
 | Cheie | Valoare | Ce face |
 |---|---|---|

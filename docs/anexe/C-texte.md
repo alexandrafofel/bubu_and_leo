@@ -4,7 +4,7 @@
 
 Textele sunt in `STR` din src/015-lang.js. Cheia este numele folosit in cod: `T('cheie')`. `{0}` si `{1}` sunt locuri completate de cod (un nume, un numar).
 
-Total: 250 texte in romana si 249 in engleza.
+Total: 248 texte in romana si 247 in engleza.
 
 | Cheie | Linia (ro) | Romana | Engleza |
 |---|---|---|---|
@@ -79,9 +79,7 @@ Total: 250 texte in romana si 249 in engleza.
 | `t.pressKey` | 46 | Apasă {0} | Press {0} |
 | `t.keyReady` | 46 | {0} = Gata | {0} = Ready |
 | `loading` | 47 | Se pictează... | Painting... |
-| `retry.title` | 48 | Încă o dată! | Once more! |
-| `retry.sub` | 48 | Ajutați-vă repede: aveți {0} secunde. | Help each other quickly: you have {0} seconds. |
-| `retry.mercy` | 48 | Acum aveți {0} secunde. | Now you have {0} seconds. |
+| `together.help` | 48 | Apăsați amândoi ○ deodată! | Both press ○ together! |
 | `retry.help` | 49 | Ajută-l pe {0}! | Help {0}! |
 | `retry.helpKey` | 49 | Ajută-l pe {0}! ({1}) | Help {0}! ({1}) |
 | `end.bravo` | 50 | Bravo! | Well done! |

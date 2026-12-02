@@ -28,8 +28,8 @@ const boot = require('./common.js');
         const rx = b.x - l.x, ry = b.y - l.y, rm = Math.hypot(rx, ry) || 1, RS = G.CONFIG.rescue;
         if (l.down && !b.down) log.downs = (log.downs || 0) + (l.wasDown ? 0 : 1); if (b.down && !l.down) log.downs = (log.downs || 0) + (b.wasDown ? 0 : 1); l.wasDown = l.down; b.wasDown = b.down;
         // a helper who walks straight into a tree for 2 seconds goes around it (the bot jumps next to the friend, a child walks around)
-        if ((l.down && !b.down) || (b.down && !l.down)) { const hp = l.down ? b : l, tgt = l.down ? l : b, far = l.down ? RS.reachNear - 40 : RS.reachFar - 60; if (rm > far && Math.hypot(hp.x - (hp.bx || 0), hp.y - (hp.by || 0)) < 30) { hp.stuckT = (hp.stuckT || 0) + 1; if (hp.stuckT > 120) { const cs = L.reachCells(tgt.x, tgt.y, 40, 130, 0); let c0 = null, bd = 1e9; for (const c of cs) { const q = Math.hypot(c.x - hp.x, c.y - hp.y); if (q < bd) { bd = q; c0 = c; } } if (c0) { hp.x = c0.x; hp.y = c0.y; } else { hp.x = tgt.x + (hp.x < tgt.x ? -70 : 70); hp.y = tgt.y; } hp.stuckT = 0; log.around = (log.around || 0) + 1; } } else if (f % 30 === 0) { hp.bx = hp.x; hp.by = hp.y; hp.stuckT = 0; } }
-        if (mode !== 'soloB' && b.down && !l.down) inp[1] = rm > RS.reachFar - 60 ? { x: rx / rm, y: ry / rm } : { x: 0, y: 0, bP: f % 10 === 0 };      // the friend waits for help: send the magic ball
+        if ((l.down && !b.down) || (b.down && !l.down)) { const hp = l.down ? b : l, tgt = l.down ? l : b, far = 60; if (rm > far && Math.hypot(hp.x - (hp.bx || 0), hp.y - (hp.by || 0)) < 30) { hp.stuckT = (hp.stuckT || 0) + 1; if (hp.stuckT > 120) { const cs = L.reachCells(tgt.x, tgt.y, 40, 130, 0); let c0 = null, bd = 1e9; for (const c of cs) { const q = Math.hypot(c.x - hp.x, c.y - hp.y); if (q < bd) { bd = q; c0 = c; } } if (c0) { hp.x = c0.x; hp.y = c0.y; } else { hp.x = tgt.x + (hp.x < tgt.x ? -70 : 70); hp.y = tgt.y; } hp.stuckT = 0; log.around = (log.around || 0) + 1; } } else if (f % 30 === 0) { hp.bx = hp.x; hp.by = hp.y; hp.stuckT = 0; } }
+        if (mode !== 'soloB' && b.down && !l.down) inp[1] = { x: 0, y: 0, bP: f % 10 === 0 };      // the friend waits for help: the ball comes from anywhere, no walking
         else if (mode !== 'soloB') {
           if (mode === 'lazy') { inp[1] = { x: 0, y: 0 }; if (kickCd <= 0) { l.ax = dx / m; l.ay = dy / m; inp[1].aP = true; inp[1].aR = true; kickCd = 50; } }
           else if (l.safe && d.target < 0) inp[1] = { x: dx / m, y: dy / m };       // everyone is hidden in the nest: step out
@@ -51,12 +51,13 @@ const boot = require('./common.js');
           const bx = d.x - b.x, by = d.y - b.y, bm = Math.hypot(bx, by) || 1;
           if (b.safe && d.target < 0) inp[0] = { x: bx / bm, y: by / bm };          // hidden in the nest nothing happens: step out, like a child would
           else if (bm > 200) inp[0] = { x: bx / bm, y: by / bm }; else { inp[0] = { x: 0, y: 0 }; if (f % 30 === 0) inp[0].aP = true; }
-        } else if (l.down && !b.down) inp[0] = rm > RS.reachNear - 40 ? { x: -rx / rm, y: -ry / rm } : { x: 0, y: 0, bP: f % 10 === 0 };      // go to the friend and help
+        } else if (l.down && !b.down) inp[0] = { x: 0, y: 0, bP: f % 10 === 0 };      // the bone comes from anywhere: press ○ here
         else {
           let e = null, bd = 1e9; for (const g of P.eggs) { const q = Math.hypot(g.x - b.x, g.y - b.y); if (q < bd) { bd = q; e = g; } }
           const tx = e ? e.x : L.nest.x, ty = e ? e.y : L.nest.y, ex = tx - b.x, ey = ty - b.y, em = Math.hypot(ex, ey) || 1;
           inp[0] = em > 30 ? { x: ex / em, y: ey / em } : { x: 0, y: 0 };
         }
+        if (l.down && b.down) { inp[0] = { x: 0, y: 0, bP: f % 10 === 0 }; inp[1] = { x: 0, y: 0, bP: f % 10 === 0 }; }      // both fell: both press ○ together (CONFIG.rescue.together)
         tick(); f++;
       }
       log.t = +(f / 60).toFixed(1); log.won = d.over; log.rescues = P.rescues; log.kind = kind; log.hits = P.hits; log.hp = d.hp; log.eggs = G.Game.team.eggs - log.eggs0; log.left = P.eggs.length;

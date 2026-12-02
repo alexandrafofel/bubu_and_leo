@@ -71,6 +71,8 @@ Daca adaugi o functie pe care vrei sa o folosesti intr-un test, o adaugi aici.
 
 ## Update 19 noiembrie 2026 (T4): starea `retry`
 
+> Scoasa 2 decembrie 2026: `Game.failLevel` si starea `retry` nu mai exista. Dupa zece secunde, `goTogether` (in `07-play.js`) da eroului `together`, si jocul merge mai departe.
+
 | Stare | Ce face |
 |---|---|
 | `retry` | `UI.retryT` creste; particulele merg mai departe. Dupa `CONFIG.rescue.retryScreen` secunde: `UI.skipIntro = true` si `Game.goLevel(Game.levelIdx)`. Deseneaza `drawRetry`. |
