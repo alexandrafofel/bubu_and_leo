@@ -468,11 +468,12 @@ Chei noi in `CONFIG.mech`:
 | `giftLevel` | `'glade'` | Nivelul cu bradul si cadourile (nivelul 1). |
 | `keep` | true | Odata scoase, vin pe toate nivelurile urmatoare. |
 | `follow`, `speed`, `far` | 120, 560, 900 | Cat de aproape merg in urma eroului, cat de repede, si de la ce distanta sar inapoi langa el. |
-| `guard` | 520 | Un monstru treaz atat de aproape de erou e tinta. |
-| `lola` | reach 520, cool 1.5, kitSpeed 640, size 66 | Lola arunca un pui pana la `reach`, o data la `cool` secunde. |
+| `guard` | 650 | Cercul pazit in jurul eroului (din 2 decembrie 2026). Tot ce e periculos in el moare dintr-o lovitura: monstri treji sau adormiti, melci, conuri, pasari. |
+| `quiet` | 2.5 | Secunde: dupa un miorlait sau un latrat ataca in liniste atata timp, ca sa nu miaune la fiecare pui. |
+| `lola` | reach 800, cool 0.3, kitSpeed 1000, kits 3, size 66 | Lola arunca un pui pana la `reach`, o data la `cool` secunde, cel mult `kits` pui in aer deodata. |
 | `lola.kitBall`, `lola.kitLeap` | 46, 50 | Cat de inalt e puiul in lume: strans ghem si intins in salt (2 decembrie 2026). |
 | `lola.uncurl` | [0.3, 0.45] | Partea din zbor (0 = pleaca, 1 = la monstru) in care puiul se deschide din ghem in salt. Inainte e ghem, dupa e intins. |
-| `dog` | reach 110, cool 2.2, run 640, pee 0.6, slip 1.6, size 104 | Câine fuge la monstru si face pipi `pee` secunde; monstrul aluneca `slip` secunde. |
+| `dog` | reach 110, cool 0.25, run 950, pee 0.3, giveUp 3, size 104 | Câine fuge la tinta, o tine pe loc cu un pipi de `pee` secunde si tinta dispare. Dupa `giveUp` secunde de alergat o lasa. `slip` a fost scos. |
 
 ## Update 1 decembrie 2026: miscarea reala a animalelor (`CONFIG.pets`)
 

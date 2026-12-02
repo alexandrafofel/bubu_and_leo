@@ -788,3 +788,7 @@ Camera fixa (`CONFIG.camera`): zoom-ul e 1.15 si nu scade niciodata cat eroii me
 ## Update 2 decembrie 2026: puii Lolei
 
 - `animale.js`: cele zece imagini ale puilor exista; puiul pleaca ghem (`open` 0), langa monstru e intins (`open` 1), dupa lovitura e iar ghem si se intoarce. Capturile `animale_pui_ghem.png`, `animale_pui_deschide.png`, `animale_pui_salt.png`.
+
+## Update 2 decembrie 2026: paza animalelor
+
+- `animale.js`: un monstru adormit langa erou e omorat (inainte: lasat in pace). Testul nou de paza, pe primul nivel cu conuri si pasari: un monstru treaz cu 5 inimi, unul adormit, un melc, un con si o pasare, toate in cerc, mor in mai putin de 5 s; un monstru la 950 e lasat in pace; diamantele raman pe jos (`P.found` neschimbat). Scenele de mers si cea cu puiul opresc si conurile si pasarile, ca animalele sa nu plece dupa ele.

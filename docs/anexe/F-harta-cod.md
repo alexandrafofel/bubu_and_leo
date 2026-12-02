@@ -10,7 +10,7 @@ Fiecare fisier este impartit in sectiuni. O sectiune incepe la un comentariu-tit
 |---|---|
 | 1-16 | tot fisierul |
 
-## 01-config.js (426 linii)
+## 01-config.js (427 linii)
 
 | Liniile | Sectiunea |
 |---|---|
@@ -24,18 +24,18 @@ Fiecare fisier este impartit in sectiuni. O sectiune incepe la un comentariu-tit
 | 87-125 | Co-op mechanisms of levels 7 - 12 (T7): bands cut the map, each crossing opens only when both heroes do their part. |
 | 126-130 | The help comes from ANYWHERE on the level (2 December 2026): Boon sends a bone, Killer sends a ball. Nobody has to come close. |
 | 131-136 | The ten seconds, then "together": nobody leaves the spot and there is no restart. After the ten seconds, or when both |
-| 137-183 | Small enemies: beetles and pinecones (robots, snails and birds in the second game) |
-| 184-192 | Obstacles |
-| 193-199 | Helpers |
-| 200-207 | Boss |
-| 208-226 | Two mini-fights per level: one in the middle of the path, one at the nest |
-| 227-235 | Controls (keys and controller/keyboard are chosen in Setări). |
-| 236-249 | Run: press the left stick (L3) |
-| 250-254 | Sound |
-| 255-274 | The voices of Boon and Killer (T13): short recorded lines of two children playing dinosaurs (docs/26-limba-personajelor.md) |
-| 275-280 | Look |
-| 281-349 | The look of levels 7 - 12 and of the heroes (docs/24-sisteme-noi.md, S7) |
-| 350-426 | The second game, "Cea mai grea luptă" (invented by the children) |
+| 137-184 | Small enemies: beetles and pinecones (robots, snails and birds in the second game) |
+| 185-193 | Obstacles |
+| 194-200 | Helpers |
+| 201-208 | Boss |
+| 209-227 | Two mini-fights per level: one in the middle of the path, one at the nest |
+| 228-236 | Controls (keys and controller/keyboard are chosen in Setări). |
+| 237-250 | Run: press the left stick (L3) |
+| 251-255 | Sound |
+| 256-275 | The voices of Boon and Killer (T13): short recorded lines of two children playing dinosaurs (docs/26-limba-personajelor.md) |
+| 276-281 | Look |
+| 282-350 | The look of levels 7 - 12 and of the heroes (docs/24-sisteme-noi.md, S7) |
+| 351-427 | The second game, "Cea mai grea luptă" (invented by the children) |
 
 ## 015-lang.js (277 linii)
 
@@ -284,7 +284,7 @@ Fiecare fisier este impartit in sectiuni. O sectiune incepe la un comentariu-tit
 | 405-418 | Things on the ground during a mini-fight: where the next attack will land, shadows. (The shelter ring is in drawNestShelter.) |
 | 419-442 | Things above everything: flying guardians, thrown pinecones, leaves, hearts. |
 
-## 076-pets.js (277 linii)
+## 076-pets.js (304 linii)
 
 | Liniile | Sectiunea |
 |---|---|
@@ -294,10 +294,13 @@ Fiecare fisier este impartit in sectiuni. O sectiune incepe la un comentariu-tit
 | 49-50 | The numbers of a move: frames, and stride or frames per second. 'say0', 'say1'... are the moves with the open mouth. |
 | 51-69 | The frame of the move it shows now. Walking and running go with the ground covered (p.phase), so the feet do not slide. |
 | 70-80 | Câine barks, Lola meows: the recorded sound (or the soft made one), and the move with the open mouth while standing. |
-| 81-102 | A power close to a gift opens it (powerSweep). |
-| 103-115 | ease: he closes the gap softly (speed = distance x followGain, up to sp): walking behind a walking hero, not darting and stopping. |
-| 116-201 | One pet, one frame: out of the gift, behind his hero, or after a monster. |
-| 202-277 | drawing |
+| 81-108 | A power close to a gift opens it (powerSweep). |
+| 109-121 | Already taken: another pet runs to it, or a kitten is on its way to it. |
+| 122-130 | One hit and it is gone: it leaves its diamonds (hurtSmall), for Boon and Killer to pick up. A bird lets go of a hero first. |
+| 131-132 | They do not meow or bark at every hit: at most once every quiet seconds. |
+| 133-145 | ease: he closes the gap softly (speed = distance x followGain, up to sp): walking behind a walking hero, not darting and stopping. |
+| 146-228 | One pet, one frame: out of the gift, behind his hero, or after a monster. |
+| 229-304 | drawing |
 
 ## 085-draw3d.js (202 linii)
 

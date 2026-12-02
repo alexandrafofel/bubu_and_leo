@@ -2,8 +2,8 @@
    Lola is Boon's cat, Câine is Killer's dog. On the first level a Christmas tree waits near the start, with a pair of
    boots of each hero under it and a glowing gift in each pair. A power (✕ or □, as for the monsters) opens a gift:
    the animal jumps out, walks after its hero and defends him on its own:
-   - Lola throws one of her kittens at an awake monster close to Boon; the kitten runs back to her.
-   - Câine runs to an awake monster close to Killer and makes a short pee on it: the monster is hurt and slips away.
+   - (2 December 2026) both guard a circle around their hero (guard) and kill in one hit everything dangerous in it (petFoes):
+     Lola throws kittens (a few at once), Câine runs and pees on it. The diamonds stay for the heroes. The kitten runs back to Lola.
    Once out, they come with the heroes on every next level (CONFIG.pets.keep, saved as g2.pets).
    The pictures come from the approved Krea pictures (art/krea-ref/caine-3d.jpg, lola-3d.jpg, pui-lola-3d.jpg,
    brad-craciun.jpg, cadouri-*.jpg): pet_dog, pet_lola, pet_kitball0 - 4 and pet_kitleap0 - 4 (2 December 2026, tools/animale/pui.py), xmas_tree, gift_k, gift_b, boots_k, boot_b. */
@@ -90,16 +90,46 @@ function openGift(g) {
   addPet(g.k, g.x, g.y + 10, true);
   if (CONFIG.pets.keep && P.xmas.gifts.every(q => q.open)) { const sl = Save.own(); if (!sl.pets) { sl.pets = true; Save.write(); } }
 }
+/* Everything that can hurt a hero on a level (2 December 2026): every small enemy (robots, snails, the children's monsters,
+   George's thrown ones, Little George), asleep or awake, the rolling pinecones and the big birds. George himself is not one:
+   he is the heroes' fight. */
+function petAlive(e) {
+  const L = P.L; if (!e) return false;
+  if (L.cones.includes(e)) return e.state === 'roll' || e.state === 'stun';
+  if (L.birds && L.birds.includes(e)) return e.state === 'fly';
+  return e.state !== 'dead' && L.beetles.includes(e);
+}
+function petFoes() {
+  const L = P.L, out = [];
+  for (const b of L.beetles) if (b.state !== 'dead') out.push(b);
+  for (const c of L.cones) if (c.state === 'roll' || c.state === 'stun') out.push(c);
+  if (L.birds) for (const bd of L.birds) if (bd.state === 'fly') out.push(bd);
+  return out;
+}
+/* Already taken: another pet runs to it, or a kitten is on its way to it. */
+const petClaimed = (e, p) => P.pets.some(o => o !== p && o.target === e) || P.kits.some(q => q.state === 'fly' && q.target === e);
+/* The closest foe inside the circle around the hero (guard), on the hero's side of every band (G4/G5). Lola picks the one closest
+   to her hero (the first danger); Câine the one closest to himself (the shortest run). The diamonds stay on the ground. */
 function petTarget(p, h) {
-  let best = null, bd = 1e9;
-  for (const b of P.L.beetles) {
-    if (b.state !== 'chase' && b.state !== 'wake') continue;          // they defend: only a monster that is awake and coming
-    if (dist(b.x, b.y, h.x, h.y) > CONFIG.pets.guard) continue;
-    if (bandSide(P.L, b.x, b.y) !== bandSide(P.L, p.x, p.y)) continue;
-    const d = dist(b.x, b.y, p.x, p.y); if (d < bd) { bd = d; best = b; }
+  const L = P.L, R = CONFIG.pets.guard, side = bandSide(L, h.x, h.y); let best = null, bd = 1e9;
+  for (const e of petFoes()) {
+    const dh = dist(e.x, e.y, h.x, h.y); if (dh > R) continue;
+    if (bandSide(L, e.x, e.y) !== side || petClaimed(e, p)) continue;
+    const d = p.kind === 'dog' ? dist(e.x, e.y, p.x, p.y) : dh; if (d < bd) { bd = d; best = e; }
   }
   return best;
 }
+/* One hit and it is gone: it leaves its diamonds (hurtSmall), for Boon and Killer to pick up. A bird lets go of a hero first. */
+function petKill(e) {
+  const L = P.L; if (!petAlive(e)) return false;
+  if (L.cones.includes(e)) { rocketKill(e); e.state = 'gone'; e.t = CONFIG.smallEnemy.respawn; }
+  else if (L.birds && L.birds.includes(e)) { if (e.grab) dropHero(e); rocketKill(e); e.state = 'gone'; e.t = CONFIG.smallEnemy.respawn; }
+  else { rocketKill(e); e.state = 'dead'; e.t = CONFIG.smallEnemy.respawn; }
+  burst(e.x, e.y - 30, 10, { speed: 180, life: 0.5, cols: ['#FFF3E0', '#E8D8F0', '#FFE28C'] });
+  return true;
+}
+/* They do not meow or bark at every hit: at most once every quiet seconds. */
+function petSayCalm(p, pitch) { if ((p.quiet || 0) <= 0) { petSay(p, pitch); p.quiet = CONFIG.pets.quiet; } }
 /* ease: he closes the gap softly (speed = distance x followGain, up to sp): walking behind a walking hero, not darting and stopping. */
 function petMove(p, tx, ty, sp, dt, ease) {
   const L = P.L, dx = tx - p.x, dy = ty - p.y, m = Math.hypot(dx, dy);
@@ -117,7 +147,7 @@ function petMove(p, tx, ty, sp, dt, ease) {
 function petStep(p, dt) {
   const C = CONFIG.pets, L = P.L;
   const h = petOwner(p);
-  p.cool = Math.max(0, p.cool - dt); p.sayT = Math.max(0, p.sayT - dt);
+  p.cool = Math.max(0, p.cool - dt); p.sayT = Math.max(0, p.sayT - dt); p.quiet = Math.max(0, (p.quiet || 0) - dt);
   if (p.state === 'pop') {                                            // out of the gift: a jump in an arc, next to the boots
     p.t -= dt; const u = 1 - Math.max(0, p.t) / 0.7;
     p.x = lerp(p.sx, p.sx + (p.k === 0 ? 70 : -70), u); p.y = lerp(p.sy, p.sy + 80, u); p.z = Math.sin(u * Math.PI) * 120;
@@ -131,36 +161,37 @@ function petStep(p, dt) {
     p.state = 'follow'; p.target = null; p.stuck = 0; burst(p.x, p.y - 30, 6, { speed: 90, life: 0.4 });
   }
   const tg = p.target;
-  if (tg && (tg.state === 'dead' || tg.state === 'knock' || tg.state === 'stun' || dist(tg.x, tg.y, h.x, h.y) > C.guard * 1.4)) { p.target = null; if (p.state !== 'pee') p.state = 'follow'; }
+  if (tg && (!petAlive(tg) || dist(tg.x, tg.y, h.x, h.y) > C.guard * 1.4)) { p.target = null; p.state = 'follow'; }
   if (p.state === 'follow') {
     petMove(p, h.x - (h.face || 1) * C.follow * (p.k === 0 ? 1 : 0.8), h.y + (p.k === 0 ? 30 : -20), h.run ? Math.max(C.speed, C.runSpeed) : C.speed, dt, true);
     if (!p.moving && (p.nextSay -= dt) <= 0) petSay(p);          // now and then, standing by his hero, he says something
-    if (p.cool <= 0) { const b = petTarget(p, h); if (b) { p.target = b; p.state = p.kind === 'dog' ? 'run' : 'aim'; } }
+    const busy = p.kind === 'lola' && P.kits.filter(q => q.from === p && q.state === 'fly').length >= C.lola.kits;     // Lola: a few kittens in the air at once
+    if (p.cool <= 0 && !busy) { const b = petTarget(p, h); if (b) { p.target = b; p.state = p.kind === 'dog' ? 'run' : 'aim'; } }
   }
   if (p.state === 'aim') {                                            // Lola: a kitten flies to the monster
     const b = p.target; if (!b) { p.state = 'follow'; return; }
     const d = dist(p.x, p.y, b.x, b.y);
     if (d > C.lola.reach) { petMove(p, b.x, b.y, C.speed, dt); return; }
     p.moving = false; p.face = b.x > p.x ? 1 : -1;
-    P.kits.push({ k: p.k, from: p, x: p.x, y: p.y - 20, sx: p.x, sy: p.y - 20, tx: b.x, ty: b.y, t: 0, dur: Math.max(0.25, d / C.lola.kitSpeed), z: 0, spin: 0, target: b, state: 'fly', n: Math.random() * 5 | 0, open: 0 });     // n = which of the five kittens (pet_kitball<n>, pet_kitleap<n>)
-    petSay(p, 1.12); p.cool = C.lola.cool; p.state = 'follow'; p.target = null;
+    P.kits.push({ k: p.k, from: p, x: p.x, y: p.y - 20, sx: p.x, sy: p.y - 20, tx: b.x, ty: b.y, t: 0, dur: Math.max(0.2, d / C.lola.kitSpeed), z: 0, spin: 0, target: b, state: 'fly', n: Math.random() * 5 | 0, open: 0 });     // n = which of the five kittens (pet_kitball<n>, pet_kitleap<n>)
+    petSayCalm(p, 1.12); p.cool = C.lola.cool; p.state = 'follow'; p.target = null;
   }
   if (p.state === 'run') {                                            // Câine runs to the monster
     const b = p.target; if (!b) { p.state = 'follow'; return; }
     const d = petMove(p, b.x - (b.x > p.x ? 50 : -50), b.y + 6, C.dog.run, dt);
-    if (d < C.dog.reach) { p.state = 'pee'; p.t = C.dog.pee; p.face = b.x > p.x ? 1 : -1; p.moving = false; Snd.play('psst', 0, p.k); }
-    else if ((p.runT = (p.runT || 0) + dt) > 4) { p.state = 'follow'; p.target = null; p.runT = 0; }
+    if (d < C.dog.reach) {
+      p.state = 'pee'; p.t = C.dog.pee; p.face = b.x > p.x ? 1 : -1; p.moving = false; Snd.play('psst', 0, p.k);
+      if (P.L.birds && P.L.birds.includes(b)) { petKill(b); p.t = 0.05; }                 // a bird: he jumps at it, no time to pee
+      else { b.state = 'stun'; b.t = C.dog.pee + 0.2; }                                    // the monster (or the pinecone) stops while he pees on it
+    }
+    else if ((p.runT = (p.runT || 0) + dt) > C.dog.giveUp) { p.state = 'follow'; p.target = null; p.runT = 0; }
   }
   if (p.state === 'pee') {
     p.t -= dt; p.moving = false;
     if (p.t <= 0) {
       const b = p.target; p.runT = 0;
-      if (b && b.state !== 'dead') {
-        P.puddles.push({ x: b.x, y: b.y + 8, t: 3 });
-        if (hurtSmall(b)) { b.state = 'dead'; b.t = CONFIG.smallEnemy.respawn; }
-        else { const m = Math.hypot(b.x - p.x, b.y - p.y) || 1; b.state = 'knock'; b.t = C.dog.slip; b.vx = (b.x - p.x) / m * 380; b.vy = (b.y - p.y) / m * 380; b.flash = 0.4; }
-      }
-      petSay(p); p.state = 'follow'; p.target = null; p.cool = C.dog.cool;
+      if (petAlive(b)) { P.puddles.push({ x: b.x, y: b.y + 8, t: 3 }); petKill(b); }
+      petSayCalm(p); p.state = 'follow'; p.target = null; p.cool = C.dog.cool;
     }
   }
 }
@@ -176,17 +207,13 @@ function updatePets(dt) {
     const q = P.kits[i]; q.spin += dt * 14;
     if (q.state === 'fly') {
       q.t += dt; const u = Math.min(1, q.t / q.dur);
-      if (q.target && q.target.state !== 'dead') { q.tx = q.target.x; q.ty = q.target.y; }
+      if (petAlive(q.target)) { q.tx = q.target.x; q.ty = q.target.y; }
       q.x = lerp(q.sx, q.tx, u); q.y = lerp(q.sy, q.ty - 20, u); q.z = Math.sin(u * Math.PI) * Math.min(160, q.dur * 260);
       const U = CONFIG.pets.lola.uncurl; q.open = clamp((u - U[0]) / (U[1] - U[0]), 0, 1);       // curled ball at the start, stretched out near the monster
       q.slope = Math.cos(u * Math.PI) * Math.min(160, q.dur * 260) * Math.PI / Math.max(1, Math.hypot(q.tx - q.sx, q.ty - q.sy));   // how steep the arc is now
       if (u >= 1) {
         const b = q.target;
-        if (b && b.state !== 'dead' && dist(b.x, b.y, q.x, q.y) < 90) {
-          if (hurtSmall(b)) { b.state = 'dead'; b.t = CONFIG.smallEnemy.respawn; }
-          else { const m = Math.hypot(q.tx - q.sx, q.ty - q.sy) || 1; b.state = 'knock'; b.t = 0.55; b.vx = (q.tx - q.sx) / m * 380; b.vy = (q.ty - q.sy) / m * 380; Snd.play('stun'); }
-          burst(q.x, q.y - 20, 8, { speed: 150, life: 0.5, cols: ['#FFF3E0', '#E8D8F0'] });
-        }
+        if (petAlive(b) && dist(b.x, b.y, q.x, q.y) < 90) petKill(b);
         q.state = 'back'; q.z = 0; q.open = 0;                       // curls up again and rolls back to Lola
       }
     } else {

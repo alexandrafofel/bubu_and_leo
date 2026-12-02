@@ -159,13 +159,14 @@ const CONFIG = {
     },
     speed: 560,                // ... at most this fast (a hero runs about 420)
     far: 900,                  // further than this from their hero (or on the other side of a gate) they hop back next to him
-    guard: 520,                // they defend: an awake monster this close to their hero is a target
-    lola: { reach: 520, cool: 1.5, kitSpeed: 640, size: 66,      // Lola throws one of her kittens at a monster this far, every cool seconds. The kitten runs back to her
+    guard: 650,                // they guard a circle this big around their hero: everything dangerous in it (asleep or awake, pinecones, birds) is killed in one hit (2 December 2026)
+    quiet: 2.5,                // seconds: after a meow or a bark they attack in silence for this long (so they do not meow at every kitten)
+    lola: { reach: 800, cool: 0.3, kitSpeed: 1000, kits: 3, size: 66,   // Lola throws a kitten at a foe this far, every cool seconds, at most kits in the air at once. The kitten runs back to her
             // The kitten (2 December 2026, art/krea/pet_kitball*, pet_kitleap*): it leaves curled up in a ball, rolling, and stretches out in a leap
             // on its way to the monster. ball / leap = how tall it is in the world, curled and stretched. uncurl = the part of the flight
             // (0 = start, 1 = monster) in which it opens: before the first number it is a ball, after the second it is all stretched.
             kitBall: 46, kitLeap: 50, uncurl: [0.3, 0.45] },
-    dog:  { reach: 110, cool: 2.2, run: 640, pee: 0.6, slip: 1.6, size: 104 }   // Câine runs to a monster, makes a short pee on it (pee s): it is hurt and slips away (slip s)
+    dog:  { reach: 110, cool: 0.25, run: 950, pee: 0.3, giveUp: 3, size: 104 }   // Câine runs to a foe, holds it with a short pee (pee s) and it is gone. giveUp = seconds he chases before he lets it go
   },
   kids: {                      // the enemies drawn by the children (27 - 28 November 2026, art/krea-ref/*desen*.jpg)
     on: true,
