@@ -2,10 +2,11 @@
 // intreaba de microfon; un difuzor care se numeste controller e ales singur; fara controller, ecranul spune ce a gasit si ca trebuie
 // cablu USB; un controller bagat sau scos in timpul jocului e gasit singur (fara nicio intrebare). Unde exista alegatorul de difuzoare
 // (selectAudioOutput), el e folosit in locul microfonului. Iesirile audio sunt false (--use-fake-device-for-media-stream).
+// Partea a sasea: comanda WebHID care porneste difuzorul DualShock 4 (cu un navigator.hid fals).
 const { chromium } = require('./pw.js');
 let bad = 0;
 const check = (name, ok, data) => { console.log((ok ? 'ok     ' : 'NEREUSIT ') + name + (data !== undefined ? '  ' + JSON.stringify(data) : '')); if (!ok) bad++; };
-async function open(browser, perm) {
+async function open(browser, perm, hid) {
   const ctx = await browser.newContext({ viewport: { width: 1920, height: 1080 }, permissions: perm ? ['microphone'] : [] });
   const page = await ctx.newPage(), errs = [];
   page.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
@@ -25,6 +26,22 @@ async function open(browser, perm) {
       }
       return out;
     };
+  });
+  // a fake WebHID with one DualShock 4 (second model): on a cable it has output report 5, over Bluetooth it has not
+  if (hid) await page.addInitScript(() => {
+    const hidT = new EventTarget(); window.__hidLog = []; window.__hidMode = 'usb'; window.__hidGranted = [];
+    const mk = usb => ({ vendorId: 0x054c, productId: 0x09cc, productName: 'Wireless Controller', opened: false,
+      collections: [{ usagePage: 1, usage: 5, outputReports: usb ? [{ reportId: 5 }] : [{ reportId: 17 }] }],
+      async open() { this.opened = true; },
+      async sendReport(id, data) { window.__hidLog.push(['out', id, Array.from(data)]); },
+      async sendFeatureReport(id, data) { window.__hidLog.push(['feat', id, Array.from(data)]); } });
+    hidT.getDevices = async () => window.__hidGranted.slice();
+    hidT.requestDevice = async o => {
+      window.__hidReq = o.filters;
+      if (window.__hidMode === 'gesture') throw new DOMException('Must be handling a user gesture to show a permission request.', 'SecurityError');
+      const d = mk(window.__hidMode === 'usb'); window.__hidDev = d; window.__hidGranted = [d]; return [d];
+    };
+    Object.defineProperty(navigator, 'hid', { value: hidT, configurable: true });
   });
   await page.goto(require('./pw.js').url);
   await page.waitForTimeout(800);
@@ -90,6 +107,33 @@ const find = async (page, k) => { await page.evaluate(k => { const G = __game; G
   s = await find(page, 0);
   const sel = await page.evaluate(() => window.__sel);
   check('5. alegatorul de difuzoare in loc de microfon; difuzorul ales merge la erou', sel === 1 && s.gum === 0 && s.sink[0] === 'DUALSHOCK 4' && s.outs[0], { sel, s });
+  errs.push(...e1); await ctx.close();
+
+  // 6. WebHID: "Pornește difuzorul din controller" sends the DualShock 4 the speaker volume (report 0x05) and the route (feature 0xE0 00 03)
+  ({ page, ctx, errs: e1 } = await open(browser, true, true));
+  const H = () => page.evaluate(() => ({ log: window.__hidLog, req: window.__hidReq, msg: __game.UI.set ? __game.UI.set.msg : null }));
+  const rowHas = await page.evaluate(() => { const G = __game, sl = G.Input.slots[0], was = sl.pad; G.openSettings(); G.UI.set.page = 'pad'; G.UI.set.p = 0; sl.pad = 0;
+    const r = G.settingsRows().map(x => x.label); sl.pad = was; return r.includes(G.T('spk.hid')); });
+  check('6a. pagina controllerului are "Pornește difuzorul din controller"', rowHas);
+  await page.evaluate(() => { window.__hidLog = []; window.__hidMode = 'usb'; padSpeakerOn(0); }); await page.waitForTimeout(600);
+  let h = await H();
+  const r5 = h.log.find(x => x[0] === 'out'), fe = h.log.find(x => x[0] === 'feat');
+  check('6b. fereastra Chrome cere doar DualShock 4 (Sony 054C)', h.req && h.req.every(f => f.vendorId === 0x054c) && h.req.some(f => f.productId === 0x09cc), h.req);
+  check('6c. raportul 0x05: 31 de octeti, 0x80 / volum 0x4F / 0x85', r5 && r5[1] === 5 && r5[2].length === 31 && r5[2][0] === 0x80 && r5[2][21] === 0x4F && r5[2][22] === 0x85 && r5[2].filter(v => v).length === 3, r5);
+  check('6d. raportul 0xE0: 00 03 (canalul drept in difuzor), dupa 0x05', fe && fe[1] === 0xE0 && fe[2].join(',') === '0,3' && h.log.indexOf(r5) < h.log.indexOf(fe), fe);
+  check('6e. mesajul spune sa alegi controllerul ca difuzor', h.msg === (await page.evaluate(() => __game.T('spk.hidSink', __game.CONFIG.heroes[0].name))), h.msg);
+  await page.evaluate(() => { window.__hidLog = []; navigator.hid.dispatchEvent(Object.assign(new Event('connect'), { device: window.__hidDev })); }); await page.waitForTimeout(400);
+  h = await H();
+  check('6f. controllerul bagat din nou: comanda pleaca singura', h.log.filter(x => x[0] === 'out').length === 1 && h.log.filter(x => x[0] === 'feat').length === 1, h.log.length);
+  await page.evaluate(() => { window.__hidLog = []; __game.restoreSpeakers(); }); await page.waitForTimeout(400);
+  h = await H();
+  check('6g. la pornirea jocului: comanda pleaca singura (controller deja permis)', h.log.some(x => x[0] === 'feat'), h.log.length);
+  await page.evaluate(() => { window.__hidLog = []; window.__hidMode = 'bt'; padSpeakerOn(0); }); await page.waitForTimeout(500);
+  h = await H();
+  check('6h. pe Bluetooth: nimic trimis, mesajul spune cablu USB', !h.log.length && h.msg === (await page.evaluate(() => __game.T('spk.hid.bt'))), h);
+  await page.evaluate(() => { window.__hidLog = []; window.__hidMode = 'gesture'; padSpeakerOn(0); }); await page.waitForTimeout(500);
+  h = await H();
+  check('6i. fara clic sau tasta: mesajul spune mouse sau Enter', !h.log.length && h.msg === (await page.evaluate(() => __game.T('spk.hid.gesture'))), h.msg);
   errs.push(...e1); await ctx.close();
 
   console.log(bad ? 'NEREUSIT' : 'difuzor-controller OK');

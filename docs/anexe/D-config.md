@@ -287,6 +287,9 @@ Valorile asa cum sunt acum in src/01-config.js. Explicatia fiecarei valori si mo
 | `volume.characters` | `0.8` |  |
 | `footsteps` | `true` |  |
 | `babble` | `true` |  |
+| `padSpeaker.on` | `true` |  |
+| `padSpeaker.volume` | `79` |  |
+| `padSpeaker.route` | `3` |  |
 | `words.on` | `true` |  |
 | `words.gain` | `[1,1]` |  |
 | `words.introGain` | `1.2` |  |

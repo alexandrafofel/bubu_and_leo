@@ -4,7 +4,7 @@
 
 Textele sunt in `STR` din src/015-lang.js. Cheia este numele folosit in cod: `T('cheie')`. `{0}` si `{1}` sunt locuri completate de cod (un nume, un numar).
 
-Total: 250 texte in romana si 249 in engleza.
+Total: 259 texte in romana si 258 in engleza.
 
 | Cheie | Linia (ro) | Romana | Engleza |
 |---|---|---|---|
@@ -204,28 +204,37 @@ Total: 250 texte in romana si 249 in engleza.
 | `spk.none` | 96 | Chrome nu a găsit alt difuzor. Leagă controllerul cu cablu USB: pe Bluetooth Mac-ul nu vede difuzorul lui. | Chrome found no other speaker. Connect the controller with a USB cable: over Bluetooth the Mac cannot see its speaker. |
 | `spk.ask` | 97 | Chrome te întreabă de microfon doar ca să vadă difuzoarele. Orice microfon e bun: apasă „Permite”. | Chrome asks about the microphone only to see the speakers. Any microphone is fine: press "Allow". |
 | `spk.noPad` | 98 | Am găsit: {0}. Niciun controller: leagă-l cu cablu USB și îl găsesc singur. | Found: {0}. No controller: connect it with a USB cable and I will find it. |
-| `spk.denied` | 99 | Fără „Permite” la microfon, Chrome nu arată difuzoarele. Încearcă din nou și apasă „Permite”. | Without "Allow" for the microphone, Chrome hides the speakers. Try again and press "Allow". |
-| `spk.unsup` | 100 | Acest browser nu poate trimite sunetul în controller. | This browser cannot send sound to the controller. |
-| `spk.wait` | 100 | Caut difuzoare... | Looking for speakers... |
-| `spk.pick` | 101 | Schimbă cu stânga / dreapta până auzi sunetul în controller. | Change with left / right until you hear the sound in the controller. |
-| `spk.test` | 102 | Încearcă sunetul | Try the sound |
-| `spk.lost` | 102 | Difuzorul ales pentru {0} nu a fost găsit. Sunetele lui se aud în calculator. | The speaker chosen for {0} was not found. Their sounds play on the computer. |
-| `L:title` | 104 | Cea mai grea luptă | The Hardest Fight |
-| `L:subtitle` | 104 | Cristalele Curcubeu | The Rainbow Crystals |
-| `L:egg1` | 105 | cristal | crystal |
-| `L:eggN` | 105 | cristale | crystals |
-| `L:med.sun` | 105 | Înainte de răsărit | Before sunrise |
-| `L:ban.giant` | 105 | Steaua secretă! | The secret star! |
-| `L:sorry1` | 106 | George cel Rău a fugit! | George the Bad ran away! |
-| `L:sorry2` | 106 | Cristalele sunt ale voastre. | The crystals are yours. |
-| `L:sorryVoice` | 106 | George cel Rău a fugit! Cristalele sunt ale voastre. | George the Bad ran away! The crystals are yours. |
-| `L:fest` | 107 | Petrecerea Curcubeu | The Rainbow Party |
-| `L:fest.v1` | 107 | Petrecerea Curcubeu a început! Cristalele sunt cel mai frumos cadou. | The Rainbow Party has begun! The crystals are the best present of all. |
-| `L:fest.v2` | 108 | Medalii pentru eroi! Steluțele îi îmbrățișează pe {0} și pe {1}. Bravo! | Medals for the heroes! The little stars hug {0} and {1}. Well done! |
-| `duel.george` | 109 | George cel Rău | George the Bad |
-| `lvl.glade.name` | 110 | Poiana Licuricilor | Firefly Glade |
-| `lvl.glade.intro` | 111 | Salut! Eu sunt Boon. George cel Rău a ascuns cristalele curcubeu prin junglă! Și eu sunt Killer! Cristalele le au monștrii lui George. Hai să-i prindem! Cu ✕ îmi rotesc ghearele. Killer aruncă mingi. Dacă unul cade, celălalt vine repede și apasă ○! Apasă stick-ul ca să fugi. Rrrr, hai! | Hi! I'm Boon. George the Bad hid the rainbow crystals all over the jungle! And I'm Killer! George's monsters have the crystals. Let's catch them! With ✕ I spin my claws. Killer throws balls. If one of us falls, the other runs over and presses ○! Press the stick to run. Rrrr, come on! |
-| `lvl.glade.talk` | 112 | B: Salut! Eu sunt Boon. George cel Rău a ascuns cristalele curcubeu prin junglă!
+| `spk.hid` | 99 | Pornește difuzorul din controller | Turn on the controller speaker |
+| `spk.hidAsk` | 99 | Chrome îți arată controllerele: alege „Wireless Controller” și apasă „Connect”. | Chrome shows the controllers: pick "Wireless Controller" and press "Connect". |
+| `spk.hidOk` | 100 | Difuzorul din controller e pornit. Ascultă: se aude din controller? | The controller speaker is on. Listen: does the sound come from the controller? |
+| `spk.hidSink` | 101 | Difuzorul e pornit. Acum alege controllerul la „Sunetele lui {0} se aud în”. | The speaker is on. Now choose the controller at "{0}'s sounds play on". |
+| `spk.hid.unsup` | 102 | Acest browser nu poate vorbi direct cu controllerul. | This browser cannot talk to the controller directly. |
+| `spk.hid.none` | 102 | Nu ai ales niciun controller. | No controller was chosen. |
+| `spk.hid.gesture` | 103 | Apasă cu mouse-ul sau cu Enter: Chrome nu deschide fereastra de la un buton de controller. | Use the mouse or Enter: Chrome does not open the window from a controller button. |
+| `spk.hid.bt` | 104 | Controllerul e pe Bluetooth: difuzorul lui merge doar cu cablu USB. | The controller is on Bluetooth: its speaker only works over a USB cable. |
+| `spk.hid.fail` | 104 | Nu am putut porni difuzorul acestui controller. | That controller speaker could not be turned on. |
+| `spk.denied` | 105 | Fără „Permite” la microfon, Chrome nu arată difuzoarele. Încearcă din nou și apasă „Permite”. | Without "Allow" for the microphone, Chrome hides the speakers. Try again and press "Allow". |
+| `spk.unsup` | 106 | Acest browser nu poate trimite sunetul în controller. | This browser cannot send sound to the controller. |
+| `spk.wait` | 106 | Caut difuzoare... | Looking for speakers... |
+| `spk.pick` | 107 | Schimbă cu stânga / dreapta până auzi sunetul în controller. | Change with left / right until you hear the sound in the controller. |
+| `spk.test` | 108 | Încearcă sunetul | Try the sound |
+| `spk.lost` | 108 | Difuzorul ales pentru {0} nu a fost găsit. Sunetele lui se aud în calculator. | The speaker chosen for {0} was not found. Their sounds play on the computer. |
+| `L:title` | 110 | Cea mai grea luptă | The Hardest Fight |
+| `L:subtitle` | 110 | Cristalele Curcubeu | The Rainbow Crystals |
+| `L:egg1` | 111 | cristal | crystal |
+| `L:eggN` | 111 | cristale | crystals |
+| `L:med.sun` | 111 | Înainte de răsărit | Before sunrise |
+| `L:ban.giant` | 111 | Steaua secretă! | The secret star! |
+| `L:sorry1` | 112 | George cel Rău a fugit! | George the Bad ran away! |
+| `L:sorry2` | 112 | Cristalele sunt ale voastre. | The crystals are yours. |
+| `L:sorryVoice` | 112 | George cel Rău a fugit! Cristalele sunt ale voastre. | George the Bad ran away! The crystals are yours. |
+| `L:fest` | 113 | Petrecerea Curcubeu | The Rainbow Party |
+| `L:fest.v1` | 113 | Petrecerea Curcubeu a început! Cristalele sunt cel mai frumos cadou. | The Rainbow Party has begun! The crystals are the best present of all. |
+| `L:fest.v2` | 114 | Medalii pentru eroi! Steluțele îi îmbrățișează pe {0} și pe {1}. Bravo! | Medals for the heroes! The little stars hug {0} and {1}. Well done! |
+| `duel.george` | 115 | George cel Rău | George the Bad |
+| `lvl.glade.name` | 116 | Poiana Licuricilor | Firefly Glade |
+| `lvl.glade.intro` | 117 | Salut! Eu sunt Boon. George cel Rău a ascuns cristalele curcubeu prin junglă! Și eu sunt Killer! Cristalele le au monștrii lui George. Hai să-i prindem! Cu ✕ îmi rotesc ghearele. Killer aruncă mingi. Dacă unul cade, celălalt vine repede și apasă ○! Apasă stick-ul ca să fugi. Rrrr, hai! | Hi! I'm Boon. George the Bad hid the rainbow crystals all over the jungle! And I'm Killer! George's monsters have the crystals. Let's catch them! With ✕ I spin my claws. Killer throws balls. If one of us falls, the other runs over and presses ○! Press the stick to run. Rrrr, come on! |
+| `lvl.glade.talk` | 118 | B: Salut! Eu sunt Boon. George cel Rău a ascuns cristalele curcubeu prin junglă!
 K: Și eu sunt Killer! Cristalele le au monștrii lui George. Hai să-i prindem!
 B: Cu ✕ îmi rotesc ghearele. Killer aruncă mingi.
 K: Dacă unul cade, celălalt vine repede și apasă ○!
@@ -234,45 +243,45 @@ K: And I'm Killer! George's monsters have the crystals. Let's catch them!
 B: With ✕ I spin my claws. Killer throws balls.
 K: If one of us falls, the other runs over and presses ○!
 B: Press the stick to run. Rrrr, come on! |
-| `lvl.robots.name` | 113 | Jungla Monștrilor | The Monster Jungle |
-| `lvl.robots.intro` | 114 | Șșt! Aici dorm monștrii lui George. Trecem încet pe lângă ei. Dacă se trezesc, îi lovim de două ori. Florile mari care sclipesc ascund cristale. Lovește-le! Fiecare trebuie să găsească cincisprezece cristale. | Shh! George's monsters sleep here. We tiptoe past them. If they wake up, we hit them twice. The big sparkly flowers hide crystals. Hit them! Each of us has to find fifteen crystals. |
-| `lvl.robots.talk` | 115 | K: Șșt! Aici dorm monștrii lui George.
+| `lvl.robots.name` | 119 | Jungla Monștrilor | The Monster Jungle |
+| `lvl.robots.intro` | 120 | Șșt! Aici dorm monștrii lui George. Trecem încet pe lângă ei. Dacă se trezesc, îi lovim de două ori. Florile mari care sclipesc ascund cristale. Lovește-le! Fiecare trebuie să găsească cincisprezece cristale. | Shh! George's monsters sleep here. We tiptoe past them. If they wake up, we hit them twice. The big sparkly flowers hide crystals. Hit them! Each of us has to find fifteen crystals. |
+| `lvl.robots.talk` | 121 | K: Șșt! Aici dorm monștrii lui George.
 B: Trecem încet pe lângă ei. Dacă se trezesc, îi lovim de două ori.
 K: Florile mari care sclipesc ascund cristale. Lovește-le!
 B: Fiecare trebuie să găsească cincisprezece cristale. | K: Shh! George's monsters sleep here.
 B: We tiptoe past them. If they wake up, we hit them twice.
 K: The big sparkly flowers hide crystals. Hit them!
 B: Each of us has to find fifteen crystals. |
-| `lvl.snails.name` | 116 | Râul Lipicios | Sticky River |
-| `lvl.snails.intro` | 117 | Uite râul! Pe mal sunt urme lipicioase. Prin ele mergem încet. Trecem apa pe pod sau sărim pe pietre. Ai prea multe cristale? Dă-mi unul cu L1! Și atenție: când avem jumătate din cristale, vine George! | Look, the river! There are sticky trails on the bank. We walk slowly in them. We cross the water on the bridge or jump on the stones. Too many crystals? Give me one with L1! And watch out: when we have half of the crystals, George comes! |
-| `lvl.snails.talk` | 118 | B: Uite râul! Pe mal sunt urme lipicioase. Prin ele mergem încet.
+| `lvl.snails.name` | 122 | Râul Lipicios | Sticky River |
+| `lvl.snails.intro` | 123 | Uite râul! Pe mal sunt urme lipicioase. Prin ele mergem încet. Trecem apa pe pod sau sărim pe pietre. Ai prea multe cristale? Dă-mi unul cu L1! Și atenție: când avem jumătate din cristale, vine George! | Look, the river! There are sticky trails on the bank. We walk slowly in them. We cross the water on the bridge or jump on the stones. Too many crystals? Give me one with L1! And watch out: when we have half of the crystals, George comes! |
+| `lvl.snails.talk` | 124 | B: Uite râul! Pe mal sunt urme lipicioase. Prin ele mergem încet.
 K: Trecem apa pe pod sau sărim pe pietre.
 B: Ai prea multe cristale? Dă-mi unul cu L1!
 K: Și atenție: când avem jumătate din cristale, vine George! | B: Look, the river! There are sticky trails on the bank. We walk slowly in them.
 K: We cross the water on the bridge or jump on the stones.
 B: Too many crystals? Give me one with L1!
 K: And watch out: when we have half of the crystals, George comes! |
-| `lvl.ridge.name` | 119 | Culmea Vântului | Windy Ridge |
-| `lvl.ridge.intro` | 120 | Ce vânt bate pe culme! Păsările mari ne pot ridica în aer. Fugi de umbra lor! Sau le speriem cu ghearele și cu mingea. Atenție la nisipul mișcător. Stăm aproape unul de altul! | So windy on the ridge! The big birds can lift us up in the air. Run away from their shadow! Or we scare them with the claws and the ball. Watch out for the quicksand. We stay close together! |
-| `lvl.ridge.talk` | 121 | K: Ce vânt bate pe culme!
+| `lvl.ridge.name` | 125 | Culmea Vântului | Windy Ridge |
+| `lvl.ridge.intro` | 126 | Ce vânt bate pe culme! Păsările mari ne pot ridica în aer. Fugi de umbra lor! Sau le speriem cu ghearele și cu mingea. Atenție la nisipul mișcător. Stăm aproape unul de altul! | So windy on the ridge! The big birds can lift us up in the air. Run away from their shadow! Or we scare them with the claws and the ball. Watch out for the quicksand. We stay close together! |
+| `lvl.ridge.talk` | 127 | K: Ce vânt bate pe culme!
 B: Păsările mari ne pot ridica în aer. Fugi de umbra lor!
 K: Sau le speriem cu ghearele și cu mingea.
 B: Atenție la nisipul mișcător. Stăm aproape unul de altul! | K: So windy on the ridge!
 B: The big birds can lift us up in the air. Run away from their shadow!
 K: Or we scare them with the claws and the ball.
 B: Watch out for the quicksand. We stay close together! |
-| `lvl.vines.name` | 122 | Stânca Lianelor | Vine Cliff |
-| `lvl.vines.intro` | 123 | Lianele atârnă pe stâncă. Se zice că în spatele lor e o ușă secretă. Și acolo e o stea pe care puțini au găsit-o! Căutăm cu atenție peste tot. La sfârșit intrăm amândoi în cuib! | Vines hang down the cliff. They say there is a secret door behind them. And there is a star that only a few have ever found! We look carefully everywhere. At the end we both go into the nest! |
-| `lvl.vines.talk` | 124 | B: Lianele atârnă pe stâncă. Se zice că în spatele lor e o ușă secretă.
+| `lvl.vines.name` | 128 | Stânca Lianelor | Vine Cliff |
+| `lvl.vines.intro` | 129 | Lianele atârnă pe stâncă. Se zice că în spatele lor e o ușă secretă. Și acolo e o stea pe care puțini au găsit-o! Căutăm cu atenție peste tot. La sfârșit intrăm amândoi în cuib! | Vines hang down the cliff. They say there is a secret door behind them. And there is a star that only a few have ever found! We look carefully everywhere. At the end we both go into the nest! |
+| `lvl.vines.talk` | 130 | B: Lianele atârnă pe stâncă. Se zice că în spatele lor e o ușă secretă.
 K: Și acolo e o stea pe care puțini au găsit-o!
 B: Căutăm cu atenție peste tot.
 K: La sfârșit intrăm amândoi în cuib! | B: Vines hang down the cliff. They say there is a secret door behind them.
 K: And there is a star that only a few have ever found!
 B: We look carefully everywhere.
 K: At the end we both go into the nest! |
-| `lvl.canyon.name` | 125 | Canionul Podurilor de Lumină | The Canyon of Light Bridges |
-| `lvl.canyon.intro` | 126 | George s-a întors și a furat steluțele! Avem puteri noi! Apasă □: eu îmi învârt mănușile. Și eu arunc oase-bumerang! Podul de lumină apare dacă stăm amândoi pe plăcile care sclipesc. Dacă unul cade, celălalt are zece secunde să-l ajute cu ○! | George came back and stole the little stars! We have new powers! Press □: I spin my gloves. And I throw boomerang bones! The light bridge appears when we both stand on the shiny plates. If one of us falls, the other has ten seconds to help with ○! |
-| `lvl.canyon.talk` | 127 | B: George s-a întors și a furat steluțele!
+| `lvl.canyon.name` | 131 | Canionul Podurilor de Lumină | The Canyon of Light Bridges |
+| `lvl.canyon.intro` | 132 | George s-a întors și a furat steluțele! Avem puteri noi! Apasă □: eu îmi învârt mănușile. Și eu arunc oase-bumerang! Podul de lumină apare dacă stăm amândoi pe plăcile care sclipesc. Dacă unul cade, celălalt are zece secunde să-l ajute cu ○! | George came back and stole the little stars! We have new powers! Press □: I spin my gloves. And I throw boomerang bones! The light bridge appears when we both stand on the shiny plates. If one of us falls, the other has ten seconds to help with ○! |
+| `lvl.canyon.talk` | 133 | B: George s-a întors și a furat steluțele!
 K: Avem puteri noi! Apasă □: eu îmi învârt mănușile.
 B: Și eu arunc oase-bumerang!
 K: Podul de lumină apare dacă stăm amândoi pe plăcile care sclipesc.
@@ -281,20 +290,20 @@ K: We have new powers! Press □: I spin my gloves.
 B: And I throw boomerang bones!
 K: The light bridge appears when we both stand on the shiny plates.
 B: If one of us falls, the other has ten seconds to help with ○! |
-| `lvl.lake.name` | 128 | Lacul Nuferilor Uriași | The Lake of Giant Lilies |
-| `lvl.lake.intro` | 129 | Lacul e prea adânc ca să trecem înot. Unul urcă pe plută. Celălalt învârte manivela de pe mal. Manivela o învârt cu ✕. Killer o învârte cu □. Apoi facem schimb! Pe a doua apă curentul trage pluta înapoi: învârte repede! | The lake is too deep to swim across. One of us climbs on the raft. The other turns the crank on the bank. I turn the crank with ✕. Killer turns it with □. Then we swap! On the second water the current pulls the raft back: turn fast! |
-| `lvl.lake.talk` | 130 | B: Lacul e prea adânc ca să trecem înot.
+| `lvl.lake.name` | 134 | Lacul Nuferilor Uriași | The Lake of Giant Lilies |
+| `lvl.lake.intro` | 135 | Lacul e prea adânc ca să trecem înot. Unul urcă pe plută. Celălalt învârte manivela de pe mal. Manivela o învârt cu ✕. Killer o învârte cu □. Apoi facem schimb! Pe a doua apă curentul trage pluta înapoi: învârte repede! | The lake is too deep to swim across. One of us climbs on the raft. The other turns the crank on the bank. I turn the crank with ✕. Killer turns it with □. Then we swap! On the second water the current pulls the raft back: turn fast! |
+| `lvl.lake.talk` | 136 | B: Lacul e prea adânc ca să trecem înot.
 K: Unul urcă pe plută. Celălalt învârte manivela de pe mal.
 B: Manivela o învârt cu ✕. Killer o învârte cu □.
 K: Apoi facem schimb! Pe a doua apă curentul trage pluta înapoi: învârte repede! | B: The lake is too deep to swim across.
 K: One of us climbs on the raft. The other turns the crank on the bank.
 B: I turn the crank with ✕. Killer turns it with □.
 K: Then we swap! On the second water the current pulls the raft back: turn fast! |
-| `lvl.cave.name` | 131 | Peștera Ecoului | The Echo Cave |
-| `pet.lola` | 132 | Lola | Lola |
-| `pet.dog` | 132 | Câine | Dog |
-| `lvl.cave.intro` | 133 | Ce întuneric e în peștera asta! Monștrii de aici sunt umbre. Nu intră în lumină. Lovește ciupercile mari și se aprind. Lumina lor ne apără. Cine duce Cristalul-Soare nu are puteri. Celălalt îl apără! Pune cristalul pe piedestal și stai lângă el. Așa se deschide ușa pentru prieten. La a doua ușă, fiecare își duce cristalul lui: Boon pe cel turcoaz, eu pe cel albastru. | It's so dark in this cave! The monsters here are shadows. They can't go into the light. Hit the big mushrooms and they light up. Their light keeps us safe. Whoever carries the Sun Crystal has no powers. The other one protects them! Put the crystal on its stand and stay next to it. That opens the door for your friend. At the second door, each of us carries our own crystal: Boon the turquoise one, me the blue one. |
-| `lvl.cave.talk` | 134 | K: Ce întuneric e în peștera asta! Monștrii de aici sunt umbre. Nu intră în lumină.
+| `lvl.cave.name` | 137 | Peștera Ecoului | The Echo Cave |
+| `pet.lola` | 138 | Lola | Lola |
+| `pet.dog` | 138 | Câine | Dog |
+| `lvl.cave.intro` | 139 | Ce întuneric e în peștera asta! Monștrii de aici sunt umbre. Nu intră în lumină. Lovește ciupercile mari și se aprind. Lumina lor ne apără. Cine duce Cristalul-Soare nu are puteri. Celălalt îl apără! Pune cristalul pe piedestal și stai lângă el. Așa se deschide ușa pentru prieten. La a doua ușă, fiecare își duce cristalul lui: Boon pe cel turcoaz, eu pe cel albastru. | It's so dark in this cave! The monsters here are shadows. They can't go into the light. Hit the big mushrooms and they light up. Their light keeps us safe. Whoever carries the Sun Crystal has no powers. The other one protects them! Put the crystal on its stand and stay next to it. That opens the door for your friend. At the second door, each of us carries our own crystal: Boon the turquoise one, me the blue one. |
+| `lvl.cave.talk` | 140 | K: Ce întuneric e în peștera asta! Monștrii de aici sunt umbre. Nu intră în lumină.
 B: Lovește ciupercile mari și se aprind. Lumina lor ne apără.
 K: Cine duce Cristalul-Soare nu are puteri. Celălalt îl apără!
 B: Pune cristalul pe piedestal și stai lângă el. Așa se deschide ușa pentru prieten.
@@ -303,9 +312,9 @@ B: Hit the big mushrooms and they light up. Their light keeps us safe.
 K: Whoever carries the Sun Crystal has no powers. The other one protects them!
 B: Put the crystal on its stand and stay next to it. That opens the door for your friend.
 K: At the second door, each of us carries our own crystal: Boon the turquoise one, me the blue one. |
-| `lvl.works.name` | 135 | Atelierul lui George | George's Workshop |
-| `lvl.works.intro` | 136 | Aici își face George monștrii! Zidurile se deschid doar dacă lovim țintele. Țintele albastre sunt ale mele. Cele turcoaz sunt ale lui Boon. La al doilea zid le lovim pe rând. Și ferește-te de benzile care te duc! Butonul roșu îi face pe monștri să danseze! | This is where George makes his monsters! The walls only open if we hit the targets. The blue targets are mine. The turquoise ones are Boon's. At the second wall we hit them in order. And watch out for the moving belts! The red button makes the monsters dance! |
-| `lvl.works.talk` | 137 | K: Aici își face George monștrii!
+| `lvl.works.name` | 141 | Atelierul lui George | George's Workshop |
+| `lvl.works.intro` | 142 | Aici își face George monștrii! Zidurile se deschid doar dacă lovim țintele. Țintele albastre sunt ale mele. Cele turcoaz sunt ale lui Boon. La al doilea zid le lovim pe rând. Și ferește-te de benzile care te duc! Butonul roșu îi face pe monștri să danseze! | This is where George makes his monsters! The walls only open if we hit the targets. The blue targets are mine. The turquoise ones are Boon's. At the second wall we hit them in order. And watch out for the moving belts! The red button makes the monsters dance! |
+| `lvl.works.talk` | 143 | K: Aici își face George monștrii!
 B: Zidurile se deschid doar dacă lovim țintele.
 K: Țintele albastre sunt ale mele. Cele turcoaz sunt ale lui Boon.
 B: La al doilea zid le lovim pe rând. Și ferește-te de benzile care te duc!
@@ -314,18 +323,18 @@ B: The walls only open if we hit the targets.
 K: The blue targets are mine. The turquoise ones are Boon's.
 B: At the second wall we hit them in order. And watch out for the moving belts!
 K: The red button makes the monsters dance! |
-| `lvl.road.name` | 138 | Drumul Torțelor | Torch Road |
-| `lvl.road.intro` | 139 | Torțele se aprind când trecem pe lângă ele. E ultimul drum până la arena lui George. Gropi, monștri și vânt... Nu ne despărțim! Împreună suntem cei mai tari. Rrrr! | The torches light up when we walk past them. It's the last road to George's arena. Pits, monsters and wind... We don't split up! Together we're the strongest. Rrrr! |
-| `lvl.road.talk` | 140 | K: Torțele se aprind când trecem pe lângă ele.
+| `lvl.road.name` | 144 | Drumul Torțelor | Torch Road |
+| `lvl.road.intro` | 145 | Torțele se aprind când trecem pe lângă ele. E ultimul drum până la arena lui George. Gropi, monștri și vânt... Nu ne despărțim! Împreună suntem cei mai tari. Rrrr! | The torches light up when we walk past them. It's the last road to George's arena. Pits, monsters and wind... We don't split up! Together we're the strongest. Rrrr! |
+| `lvl.road.talk` | 146 | K: Torțele se aprind când trecem pe lângă ele.
 B: E ultimul drum până la arena lui George.
 K: Gropi, monștri și vânt... Nu ne despărțim!
 B: Împreună suntem cei mai tari. Rrrr! | K: The torches light up when we walk past them.
 B: It's the last road to George's arena.
 K: Pits, monsters and wind... We don't split up!
 B: Together we're the strongest. Rrrr! |
-| `lvl.arena.name` | 141 | Arena lui George | George's Arena |
-| `lvl.arena.intro` | 142 | Asta e arena lui George! Stă pe tronul lui de piatră. Eu zgârii tronul cu ghearele, ca să cadă George! Și când George cade, eu îl lovesc cu mingea! De {0} ori! Împreună putem! | This is George's arena! He sits on his stone throne. I scratch the throne with my claws, so George falls down! And when George falls, I hit him with the ball! {0} times! Together we can do it! |
-| `lvl.arena.talk` | 143 | K: Asta e arena lui George! Stă pe tronul lui de piatră.
+| `lvl.arena.name` | 147 | Arena lui George | George's Arena |
+| `lvl.arena.intro` | 148 | Asta e arena lui George! Stă pe tronul lui de piatră. Eu zgârii tronul cu ghearele, ca să cadă George! Și când George cade, eu îl lovesc cu mingea! De {0} ori! Împreună putem! | This is George's arena! He sits on his stone throne. I scratch the throne with my claws, so George falls down! And when George falls, I hit him with the ball! {0} times! Together we can do it! |
+| `lvl.arena.talk` | 149 | K: Asta e arena lui George! Stă pe tronul lui de piatră.
 B: Eu zgârii tronul cu ghearele, ca să cadă George!
 K: Și când George cade, eu îl lovesc cu mingea!
 B: De {0} ori! Împreună putem! | K: This is George's arena! He sits on his stone throne.

@@ -376,3 +376,20 @@ Ce s-a schimbat (`listOutputs`, `findSpeakers`, `speakersFound`, `hookSpeakerCha
 - Fara controller in lista, ecranul scrie ce difuzoare a gasit si ca trebuie cablu USB ("Am găsit: ... Niciun controller: leagă-l cu cablu USB și îl găsesc singur.").
 - Un controller bagat sau scos cat jocul e deschis e gasit singur, fara nicio intrebare: in Setari e ales pe loc, iar in joc sunetele eroului se intorc in el. Scos, sunetele lui merg in calculator.
 - Un difuzor care se numeste "DS4" e recunoscut si el ca al unui controller (`isPadSpeaker`).
+
+## Update 2 decembrie 2026 (a doua parte): difuzorul DualShock 4 pornit prin WebHID
+
+Ce s-a vazut pe Mac-ul proprietarei: controllerul pe cablu USB apare ca "Wireless Controller" si jocul il alege, dar nu se aude nimic. Nici macOS singur (Sound › Output › Wireless Controller) nu scoate sunet din el. Pe PlayStation difuzorul merge.
+
+Motivul: pe cablu, sunetul primit de DualShock 4 merge spre mufa de casti. Difuzorul porneste doar cu o comanda pe care consola o trimite, iar macOS nu.
+
+Comanda (`PadHid`, `03-audio.js`), dupa un raport public pentru un DualShock 4 al doilea model pe cablu (054C:09CC, PadForge, issue 546):
+
+- raportul de iesire 0x05: octetul 1 = 0x80 (volumul difuzorului), octetul 22 = volumul (0x00 - 0x4F), octetul 23 = 0x85;
+- raportul feature 0xE0: `00 03` = canalul drept in difuzor (`00 00` = inapoi in casti, `00 02` = stanga in casti si dreapta in difuzor).
+
+Valorile sunt in `CONFIG.padSpeaker` (`on`, `volume`, `route`). Sunetele jocului sunt la fel pe ambele canale, deci canalul drept le are pe toate.
+
+In joc: Setari › Conectează controllerul › "Pornește difuzorul din controller". Chrome arata o fereastra cu controllerele (doar DualShock 4); se alege "Wireless Controller" si "Connect". Fereastra se deschide doar dupa un clic sau o tasta, nu dupa un buton de controller. Dupa aceea comanda pleaca singura: la pornirea jocului (`restoreSpeakers`), cand controllerul e bagat din nou (`connect`), cand se schimba difuzoarele si cand controllerul e ales ca difuzor (`pickSpeaker`). Pe Bluetooth nu se trimite nimic.
+
+Neverificat pe un controller adevarat: daca nu merge, `CONFIG.padSpeaker.on = false` opreste tot.

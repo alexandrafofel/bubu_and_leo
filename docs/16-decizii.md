@@ -707,3 +707,9 @@ Hotararea de proces: `balanseaza()` sta in `tests/common.js` si cheama `giveEgg`
 |---|---|
 | Jocul intreaba de microfon doar cand Chrome nu stie numele difuzoarelor, spune intai de ce, si foloseste alegatorul de difuzoare unde exista. | Proprietara: "cand dau pe cauta difuzoarele nu imi gaseste difuzorul controllerului, ci imi deschide microfonul". Fereastra de microfon fara explicatie parea o greseala. |
 | Fara controller in lista, ecranul spune ce a gasit si ca trebuie cablu USB; controllerul bagat dupa aceea e gasit singur. | Pe Mac difuzorul DualShock 4 exista doar pe cablu USB. Pe Bluetooth nu se poate canta in el din Chrome. |
+
+## Difuzorul DualShock 4 pornit prin WebHID (2 decembrie 2026)
+
+| Decizia | Motivul |
+|---|---|
+| Jocul trimite controllerului, prin WebHID, comanda care ii porneste difuzorul (raportul 0x05 cu volumul, raportul 0xE0 cu ruta). Proprietara alege o data controllerul in fereastra Chrome; apoi comanda pleaca singura. | Pe cablu, macOS trimite sunetul doar spre mufa de casti a controllerului: difuzorul tacea si in joc, si in macOS. Proprietara a cerut incercarea ("hai sa incercam cu WebHID"). Comanda vine dintr-un raport public, nu a fost verificata aici pe un controller adevarat; `CONFIG.padSpeaker.on` o opreste. |

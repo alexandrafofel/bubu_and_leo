@@ -800,3 +800,7 @@ Camera fixa (`CONFIG.camera`): zoom-ul e 1.15 si nu scade niciodata cat eroii me
 ## Update 2 decembrie 2026: `difuzor-controller.js`
 
 Difuzoare false (`--use-fake-device-for-media-stream`), cu o "zavorare" care imita Chrome fara voie la microfon (fara nume). Verifica: nicio intrebare cand numele se vad; mesajul cu ce a gasit si cablul USB; un controller bagat in timpul Setarilor, ales singur, fara intrebare; scos (sunetele in calculator) si bagat din nou (sunetele inapoi); fara voie, mesajul de dinainte de intrebare si o singura intrebare; alegatorul de difuzoare (`selectAudioOutput`, imitat) folosit in locul microfonului. E in `tests/toate.sh`.
+
+## Update 2 decembrie 2026: `difuzor-controller.js`, partea a sasea (WebHID)
+
+Cu un `navigator.hid` fals (un DualShock 4 al doilea model, pe cablu sau pe Bluetooth): randul nou din pagina controllerului; fereastra cere doar controllere Sony; raportul 0x05 are 31 de octeti cu 0x80, 0x4F, 0x85 si nimic altceva; raportul 0xE0 e `00 03`, dupa 0x05; comanda pleaca singura la `connect` si la pornire; pe Bluetooth nu pleaca nimic; fara clic sau tasta, mesajul cere mouse sau Enter.

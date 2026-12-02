@@ -10,7 +10,7 @@ Fiecare fisier este impartit in sectiuni. O sectiune incepe la un comentariu-tit
 |---|---|
 | 1-16 | tot fisierul |
 
-## 01-config.js (427 linii)
+## 01-config.js (434 linii)
 
 | Liniile | Sectiunea |
 |---|---|
@@ -32,21 +32,22 @@ Fiecare fisier este impartit in sectiuni. O sectiune incepe la un comentariu-tit
 | 228-236 | Controls (keys and controller/keyboard are chosen in Setări). |
 | 237-250 | Run: press the left stick (L3) |
 | 251-255 | Sound |
-| 256-275 | The voices of Boon and Killer (T13): short recorded lines of two children playing dinosaurs (docs/26-limba-personajelor.md) |
-| 276-281 | Look |
-| 282-350 | The look of levels 7 - 12 and of the heroes (docs/24-sisteme-noi.md, S7) |
-| 351-427 | The second game, "Cea mai grea luptă" (invented by the children) |
+| 256-262 | The DualShock 4 speaker over a USB cable (2 December 2026, docs/06-sunet.md). On a Mac the controller's sound goes to its headphone |
+| 263-282 | The voices of Boon and Killer (T13): short recorded lines of two children playing dinosaurs (docs/26-limba-personajelor.md) |
+| 283-288 | Look |
+| 289-357 | The look of levels 7 - 12 and of the heroes (docs/24-sisteme-noi.md, S7) |
+| 358-434 | The second game, "Cea mai grea luptă" (invented by the children) |
 
-## 015-lang.js (281 linii)
+## 015-lang.js (293 linii)
 
 | Liniile | Sectiunea |
 |---|---|
 | 2-10 | SETTINGS chosen in the game's "Setări" menu (saved on this computer) and |
 | 11-13 | Puts the chosen game's own heroes, villain and boss values into CONFIG. |
-| 14-102 | A text of one of the two games, whichever game is being played (for the screen where the game is chosen). |
-| 103-269 | the second game, "Cea mai grea luptă". A key that starts with L: takes the place of the same key without it. |
-| 270-272 | The start card as a talk between the heroes (tools/voci/intro.py): [{ w: 0 Boon / 1 Killer, text }], or null for a chapter without one. |
-| 273-281 | Readable name of a keyboard key, for the "choose the keys" screen. |
+| 14-108 | A text of one of the two games, whichever game is being played (for the screen where the game is chosen). |
+| 109-281 | the second game, "Cea mai grea luptă". A key that starts with L: takes the place of the same key without it. |
+| 282-284 | The start card as a talk between the heroes (tools/voci/intro.py): [{ w: 0 Boon / 1 Killer, text }], or null for a chapter without one. |
+| 285-293 | Readable name of a keyboard key, for the "choose the keys" screen. |
 
 ## 02-core.js (822 linii)
 
@@ -76,7 +77,7 @@ Fiecare fisier este impartit in sectiuni. O sectiune incepe la un comentariu-tit
 | 747-748 | A painted card (panel) used by menus and story screens. |
 | 749-822 | Things that never change are painted once and then stamped: much faster per frame. |
 
-## 03-audio.js (719 linii)
+## 03-audio.js (767 linii)
 
 | Liniile | Sectiunea |
 |---|---|
@@ -96,8 +97,9 @@ Fiecare fisier este impartit in sectiuni. O sectiune incepe la un comentariu-tit
 | 516-606 | the world (volume "Sunete ambientale") |
 | 607-610 | Running (L3) in the first game too: the same short soft whoosh. |
 | 611-622 | play('egg', 3, k): k = the hero who made the sound. Their sounds go to their own speaker when one was chosen. |
-| 623-687 | the controller's own speaker (only when the system shows it as an audio output) |
-| 688-719 | Voice-over with a system voice in the chosen language, when one is installed. |
+| 623-716 | the controller's own speaker (only when the system shows it as an audio output) |
+| 717-735 | Chrome's chooser of controllers. It opens only right after a click or a key (not a controller button). |
+| 736-767 | Voice-over with a system voice in the chosen language, when one is installed. |
 
 ## 04-input.js (166 linii)
 
@@ -347,7 +349,7 @@ Fiecare fisier este impartit in sectiuni. O sectiune incepe la un comentariu-tit
 | 1025-1040 | The moving decor on screen (snails, ladybugs), every frame. All other decor is already in the level picture. |
 | 1041-1065 | George's arena (the last level of the second game) |
 
-## 09-screens.js (1098 linii)
+## 09-screens.js (1113 linii)
 
 | Liniile | Sectiunea |
 |---|---|
@@ -374,11 +376,11 @@ Fiecare fisier este impartit in sectiuni. O sectiune incepe la un comentariu-tit
 | 527-527 | level end |
 | 528-637 | Three little medals give the bigger player something extra to aim for. |
 | 638-662 | pause |
-| 663-712 | settings |
-| 713-864 | A controller plugged in (or out) while the game is open: the Settings list is read again, and a hero whose speaker comes back gets it again. |
-| 865-885 | After a restart: send each hero's sounds to the speaker chosen last time, if Chrome still shows it. |
-| 886-1029 | the Sunset Festival |
-| 1030-1098 | the dictionary (T13, docs/26-limba-personajelor.md) |
+| 663-725 | settings |
+| 726-879 | A controller plugged in (or out) while the game is open: the Settings list is read again, and a hero whose speaker comes back gets it again. |
+| 880-900 | After a restart: send each hero's sounds to the speaker chosen last time, if Chrome still shows it. |
+| 901-1044 | the Sunset Festival |
+| 1045-1113 | the dictionary (T13, docs/26-limba-personajelor.md) |
 
 ## 10-main.js (138 linii)
 
