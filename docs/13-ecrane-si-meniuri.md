@@ -65,6 +65,8 @@ Orice element pe care se poate da clic se inregistreaza cand e desenat: `hitAdd(
 
 Cum se porneste: fiecare jucator conectat apasa ✕ inca o data ("Gata!"). Cand toti cei conectati sunt gata, dupa 0.9 s se face ce spune butonul ales (`titleGo()`). ○ anuleaza "Gata!". Stanga si dreapta schimba dificultatea. Sus si jos aleg butonul (sau mouse-ul). △ schimba personajele.
 
+Un clic cu mouse-ul direct pe butonul "Capitole" face o exceptie (din 2 decembrie 2026): deschide lista pe loc, fara sa astepte ca vreun erou sa fie activat si gata. Celelalte butoane ("Continuă", "Joc nou") merg mai departe prin `titleGo()`, ca inainte.
+
 "Joc nou", cand exista ceva de pierdut, intreaba intai (`askYesNo`): "Începi de la capăt? Se șterge tot ce ați adunat în acest joc." Randurile sunt "Da, de la capăt" si "Nu". **"Nu" e ales din start**, iar ✕ alege randul aratat: un copil care apasa ✕ de mai multe ori nu poate sterge nimic din greseala. Sus si jos schimba randul. ○ sau Backspace inseamna "Nu".
 
 Un singur jucator poate porni singur. Celalalt erou il va urma.
@@ -312,3 +314,11 @@ Dupa nivelul 6 urmeaza nivelul 7, dupa nivelul 7 lupta mare, apoi finalul si ecr
 ## Update 1 decembrie 2026: "Lume 3D" in Setari
 
 Pe pagina principala a Setarilor, dupa cei doi jucatori, e un rand nou: "Lume 3D" ("3D world"), Da / Nu. Porneste lumea desenata cu Three.js (`docs/29-plan-3d.md`). Alegerea se salveaza. E pus la sfarsit, inainte de "Înapoi", ca randurile de dinainte sa ramana la locul lor.
+
+## Update 2 decembrie 2026: clic direct pe "Capitole"
+
+Cererea: un clic pe "Capitole" sa deschida lista, chiar daca niciun jucator nu a activat inca Boon sau Killer.
+
+Inainte, clicul pe un buton din `titleMenu()` doar il alegea (`UI.menuSel`); butonul pornea abia dupa ce jucatorii activau eroii si apasau "Gata!" (`titleGo()`, dupa 0.9 s). Pentru "Capitole" asta nu are rost: lista nu are nevoie de eroi activati.
+
+`updateTitle` verifica acum, la clic pe `tmenu`, daca butonul ales e `'chap'`; daca da, cheama direct `Game.toChapters()`, fara sa astepte `titleGo()`. Navigarea cu tastatura sau controller (sageti + ✕, prin "Gata!") merge mai departe ca inainte, pentru toate butoanele.

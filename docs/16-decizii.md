@@ -694,3 +694,9 @@ Hotararea de proces: `balanseaza()` sta in `tests/common.js` si cheama `giveEgg`
 | Se renunta la regula de pe 1 decembrie: "monstrii care dorm sunt lasati in pace". | Aceeasi cerere: tot ce e inamic. |
 | Diamantele raman pe jos; le iau doar Boon si Killer. | Cererea: "fara sa ia diamantele, asta tb sa faca Boon si Killer". |
 | George nu e tinta. | Nivelul se termina doar cand eroii il inving (regula 10). |
+
+## Clic pe "Capitole" deschide lista direct (2 decembrie 2026)
+
+| Decizia | Motivul |
+|---|---|
+| Un clic cu mouse-ul pe butonul "Capitole", de pe ecranul de start, deschide lista pe loc, fara sa fie nevoie sa activez mai intai Boon sau Killer. | Cererea proprietarei: "acum se deschide doar dupa ce activez personajele (Boon/Killer)". Navigarea cu tastatura sau controller (prin "Gata!") ramane la fel. |

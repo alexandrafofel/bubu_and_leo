@@ -819,65 +819,65 @@ Nicio functie.
 | 229 | `updateAsk()` | functie |  |
 | 230 | `drawAsk(c, t)` | functie |  |
 | 231 | `updateTitle(dt)` | functie |  |
-| 254 | `drawGear(c, x, y, r, col, t)` | functie |  |
-| 261 | `drawTitle(c, t)` | functie |  |
-| 325 | `chapterLayout()` | functie |  |
-| 335 | `Game.toChapters()` | functie |  |
-| 342 | `updateChapters(dt)` | functie |  |
-| 347 | `move(row, col)` | functie sageata |  |
-| 360 | `chapterPic(i, ch)` | functie | the little picture at the top of a card: the level's sky and ground and the three pictures of its story card. Painted once. |
-| 373 | `drawCrownIcon(c, x, y, s)` | functie |  |
-| 382 | `drawPadlock(c, x, y, s)` | functie |  |
-| 391 | `drawChapterCard(c, i, ch, p, t, open)` | functie |  |
-| 421 | `drawChapters(c, t)` | functie |  |
-| 433 | `drawIntroIcon(c, kind, x, y, t, Lx)` | functie | ---------- level story card ---------- |
-| 454 | `drawIntroIconL(c, kind, x, y, t, Lx)` | functie | The pictures on the story card of the second game. Returns false for a picture that is the same in both games. |
-| 483 | `drawDim(c, a)` | functie |  |
-| 484 | `drawIntro(c, t)` | functie |  |
-| 501 | `drawIntroTalk(c, talk, def, x, y, cw, t)` | functie | The start card as a talk: the three pictures, smaller, then the heroes' lines, each with the hero's name in his color. The line the heroes are saying now (Snd.introLine) is full; the others are a little paler. |
-| 518 | `drawLoading(c, t)` | functie |  |
-| 525 | `levelMedals()` | functie | Three little medals give the bigger player something extra to aim for. |
-| 526 | `drawMedal(c, i, x, y, got, t)` | functie |  |
-| 541 | `drawLevelEnd(c, t)` | functie |  |
-| 580 | `menuNav(o, key, rows)` | functie | ---------- menus: pause and settings ---------- A menu is a list of rows. A row is one of: go { label, ok() } a button opt { label, value, chg(dir) } a choice, changed with left / right (or OK) slide { label, v, chg(dir), set(v) } a volume slider, 0 to 1 text { label } a line of text, cannot be chosen |
-| 595 | `drawMenu(c, t, title, rows, sel, o)` | functie |  |
-| 635 | `pauseRows()` | functie | ---------- pause ---------- |
-| 636 | `leave(go)` | functie sageata |  |
-| 646 | `resumeGame()` | functie |  |
-| 647 | `updatePause()` | functie |  |
-| 653 | `drawPause(c, t)` | functie |  |
-| 660 | `openSettings()` | functie | ---------- settings ---------- |
-| 664 | `closeSettings()` | functie |  |
-| 668 | `setMsg(m)` | functie |  |
-| 669 | `setPage(page, p)` | functie |  |
-| 670 | `settingsBack()` | functie |  |
-| 674 | `toggleFullscreen()` | functie |  |
-| 682 | `findSpeakers(k)` | functie |  |
-| 699 | `pickSpeaker(k, d)` | functie |  |
-| 711 | `captureKey(k, f)` | functie |  |
-| 724 | `settingsRows()` | functie |  |
-| 726 | `vol(label, id, test)` | functie sageata |  |
-| 768 | `updateSettings(dt)` | functie |  |
-| 781 | `drawPadTester(c, x, y, g, t)` | functie |  |
-| 783 | `b(n)` | functie sageata |  |
-| 811 | `drawPadBody(c, x, y, cw, k, t)` | functie |  |
-| 813 | `step(n, yy, done, label, w)` | functie sageata |  |
-| 818 | `small(str, yy, col)` | functie sageata |  |
-| 831 | `drawSettings(c, t)` | functie |  |
-| 844 | `restoreSpeakers(ask)` | functie | Chrome only tells the names of the speakers while it has the microphone permission, and for a page opened from a file it forgets that permission when the page is closed. So when the saved speaker is not in the list, the question is asked again (ask = true). If the speaker is still not there, the start screen says so: the sounds are then on the computer. |
-| 856 | `startEnding()` | functie | ---------- the Sunset Festival ---------- |
-| 885 | `updateEnding(dt)` | functie |  |
-| 904 | `drawEndingL(c, t)` | functie | The end of the second game: the Rainbow Party. The crystals are the present, the heroes get medals, and little stars fly in and hug them. |
-| 909 | `bob(k)` | functie sageata |  |
-| 963 | `drawEnding(c, t)` | functie |  |
-| 969 | `bob(k)` | functie sageata |  |
-| 1003 | `dictList(k)` | functie |  |
-| 1004 | `openDict()` | functie |  |
-| 1008 | `closeDict()` | functie |  |
-| 1009 | `dictSay(k, i)` | functie |  |
-| 1013 | `updateDict(dt)` | functie |  |
-| 1017 | `setK(k)` | functie sageata |  |
-| 1033 | `drawDict(c, t)` | functie |  |
+| 258 | `drawGear(c, x, y, r, col, t)` | functie |  |
+| 265 | `drawTitle(c, t)` | functie |  |
+| 329 | `chapterLayout()` | functie |  |
+| 339 | `Game.toChapters()` | functie |  |
+| 346 | `updateChapters(dt)` | functie |  |
+| 351 | `move(row, col)` | functie sageata |  |
+| 364 | `chapterPic(i, ch)` | functie | the little picture at the top of a card: the level's sky and ground and the three pictures of its story card. Painted once. |
+| 377 | `drawCrownIcon(c, x, y, s)` | functie |  |
+| 386 | `drawPadlock(c, x, y, s)` | functie |  |
+| 395 | `drawChapterCard(c, i, ch, p, t, open)` | functie |  |
+| 425 | `drawChapters(c, t)` | functie |  |
+| 437 | `drawIntroIcon(c, kind, x, y, t, Lx)` | functie | ---------- level story card ---------- |
+| 458 | `drawIntroIconL(c, kind, x, y, t, Lx)` | functie | The pictures on the story card of the second game. Returns false for a picture that is the same in both games. |
+| 487 | `drawDim(c, a)` | functie |  |
+| 488 | `drawIntro(c, t)` | functie |  |
+| 505 | `drawIntroTalk(c, talk, def, x, y, cw, t)` | functie | The start card as a talk: the three pictures, smaller, then the heroes' lines, each with the hero's name in his color. The line the heroes are saying now (Snd.introLine) is full; the others are a little paler. |
+| 522 | `drawLoading(c, t)` | functie |  |
+| 529 | `levelMedals()` | functie | Three little medals give the bigger player something extra to aim for. |
+| 530 | `drawMedal(c, i, x, y, got, t)` | functie |  |
+| 545 | `drawLevelEnd(c, t)` | functie |  |
+| 584 | `menuNav(o, key, rows)` | functie | ---------- menus: pause and settings ---------- A menu is a list of rows. A row is one of: go { label, ok() } a button opt { label, value, chg(dir) } a choice, changed with left / right (or OK) slide { label, v, chg(dir), set(v) } a volume slider, 0 to 1 text { label } a line of text, cannot be chosen |
+| 599 | `drawMenu(c, t, title, rows, sel, o)` | functie |  |
+| 639 | `pauseRows()` | functie | ---------- pause ---------- |
+| 640 | `leave(go)` | functie sageata |  |
+| 650 | `resumeGame()` | functie |  |
+| 651 | `updatePause()` | functie |  |
+| 657 | `drawPause(c, t)` | functie |  |
+| 664 | `openSettings()` | functie | ---------- settings ---------- |
+| 668 | `closeSettings()` | functie |  |
+| 672 | `setMsg(m)` | functie |  |
+| 673 | `setPage(page, p)` | functie |  |
+| 674 | `settingsBack()` | functie |  |
+| 678 | `toggleFullscreen()` | functie |  |
+| 686 | `findSpeakers(k)` | functie |  |
+| 703 | `pickSpeaker(k, d)` | functie |  |
+| 715 | `captureKey(k, f)` | functie |  |
+| 728 | `settingsRows()` | functie |  |
+| 730 | `vol(label, id, test)` | functie sageata |  |
+| 772 | `updateSettings(dt)` | functie |  |
+| 785 | `drawPadTester(c, x, y, g, t)` | functie |  |
+| 787 | `b(n)` | functie sageata |  |
+| 815 | `drawPadBody(c, x, y, cw, k, t)` | functie |  |
+| 817 | `step(n, yy, done, label, w)` | functie sageata |  |
+| 822 | `small(str, yy, col)` | functie sageata |  |
+| 835 | `drawSettings(c, t)` | functie |  |
+| 848 | `restoreSpeakers(ask)` | functie | Chrome only tells the names of the speakers while it has the microphone permission, and for a page opened from a file it forgets that permission when the page is closed. So when the saved speaker is not in the list, the question is asked again (ask = true). If the speaker is still not there, the start screen says so: the sounds are then on the computer. |
+| 860 | `startEnding()` | functie | ---------- the Sunset Festival ---------- |
+| 889 | `updateEnding(dt)` | functie |  |
+| 908 | `drawEndingL(c, t)` | functie | The end of the second game: the Rainbow Party. The crystals are the present, the heroes get medals, and little stars fly in and hug them. |
+| 913 | `bob(k)` | functie sageata |  |
+| 967 | `drawEnding(c, t)` | functie |  |
+| 973 | `bob(k)` | functie sageata |  |
+| 1007 | `dictList(k)` | functie |  |
+| 1008 | `openDict()` | functie |  |
+| 1012 | `closeDict()` | functie |  |
+| 1013 | `dictSay(k, i)` | functie |  |
+| 1017 | `updateDict(dt)` | functie |  |
+| 1021 | `setK(k)` | functie sageata |  |
+| 1037 | `drawDict(c, t)` | functie |  |
 
 ## 10-main.js
 

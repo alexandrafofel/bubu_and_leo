@@ -348,7 +348,7 @@ Fiecare fisier este impartit in sectiuni. O sectiune incepe la un comentariu-tit
 | 1025-1040 | The moving decor on screen (snails, ladybugs), every frame. All other decor is already in the level picture. |
 | 1041-1065 | George's arena (the last level of the second game) |
 
-## 09-screens.js (1067 linii)
+## 09-screens.js (1071 linii)
 
 | Liniile | Sectiunea |
 |---|---|
@@ -368,17 +368,17 @@ Fiecare fisier este impartit in sectiuni. O sectiune incepe la un comentariu-tit
 | 183-197 | Sets up the game (the second game is the only one now): its heroes, villain and boss values, its texts, pictures, music and progress. |
 | 198-206 | boot + title |
 | 207-215 | The buttons under the heroes: "Continue: ...", "Chapters", "New game". At the very first start only one, and it says "Start!". |
-| 216-358 | What the chosen button does, once every player who joined is "Ready!". |
-| 359-431 | the little picture at the top of a card: the level's sky and ground and the three pictures of its story card. Painted once. |
-| 432-452 | level story card |
-| 453-522 | The pictures on the story card of the second game. Returns false for a picture that is the same in both games. |
-| 523-523 | level end |
-| 524-633 | Three little medals give the bigger player something extra to aim for. |
-| 634-658 | pause |
-| 659-839 | settings |
-| 840-854 | After a restart: send each hero's sounds to the speaker chosen last time, if Chrome still shows it. |
-| 855-998 | the Sunset Festival |
-| 999-1067 | the dictionary (T13, docs/26-limba-personajelor.md) |
+| 216-362 | What the chosen button does, once every player who joined is "Ready!". |
+| 363-435 | the little picture at the top of a card: the level's sky and ground and the three pictures of its story card. Painted once. |
+| 436-456 | level story card |
+| 457-526 | The pictures on the story card of the second game. Returns false for a picture that is the same in both games. |
+| 527-527 | level end |
+| 528-637 | Three little medals give the bigger player something extra to aim for. |
+| 638-662 | pause |
+| 663-843 | settings |
+| 844-858 | After a restart: send each hero's sounds to the speaker chosen last time, if Chrome still shows it. |
+| 859-1002 | the Sunset Festival |
+| 1003-1071 | the dictionary (T13, docs/26-limba-personajelor.md) |
 
 ## 10-main.js (138 linii)
 
