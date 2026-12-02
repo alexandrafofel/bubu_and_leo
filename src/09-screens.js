@@ -687,18 +687,39 @@ function findSpeakers(k) {
   const s = UI.set, sp = s.spk;
   if (!Snd.canSink()) { setMsg(T('spk.unsup')); return; }
   if (sp.busy) return;
-  sp.busy = true; setMsg(T('spk.wait'));
-  Snd.listOutputs(true).then(res => {
+  sp.busy = true; setMsg(T('spk.wait')); hookSpeakerChanges();
+  Snd.listOutputs(true, () => setMsg(T('spk.ask'))).then(res => {
     sp.busy = false; if (!UI.set) return;
     sp.list = res ? res.list : [];
-    setMsg(!res ? T('spk.unsup') : res.denied ? T('spk.denied') : sp.list.length ? T('spk.pick') : T('spk.none'));
-    // a speaker that calls itself a controller is chosen at once: the first one for the first hero, the second one for the second hero.
-    // Left / right still changes it (two controllers have the same name: only the ear can tell which is which).
-    if (sp.list.length && !Opt.sink[k]) {
-      const pads = []; sp.list.forEach((dv, i) => { if (/controller|dualshock|dualsense|gamepad/i.test(dv.label)) pads.push(i); });
-      if (pads.length) { sp.i[k] = pads[Math.min(k, pads.length - 1)] - 1; pickSpeaker(k, 1); }
-    }
+    if (!res) { setMsg(T('spk.unsup')); return; }
+    if (res.denied) { setMsg(T('spk.denied')); return; }
+    if (!sp.list.length) { setMsg(T('spk.none')); return; }
+    if (res.picked) { const i = sp.list.findIndex(d => d.id === res.picked.id); if (i >= 0) { sp.i[k] = i - 1; pickSpeaker(k, 1); return; } }
+    speakersFound(k);
   }).catch(() => { sp.busy = false; setMsg(T('spk.none')); });
+}
+/* The list of speakers is known. A speaker that calls itself a controller is chosen at once (unless the hero's speaker is already one
+   in the list): the first one for the first hero, the second one for the second hero. Left / right still changes it (two controllers
+   have the same name: only the ear can tell which is which). No controller: the screen says what was found, and that the controller
+   speaker needs a USB cable (over Bluetooth the Mac does not show it). */
+const isPadSpeaker = label => /controller|dualshock|dualsense|gamepad|ds4/i.test(label || '');
+function speakersFound(k) {
+  const sp = UI.set.spk, cur = sp.list.findIndex(d => d.label === Opt.sink[k]);
+  sp.i[k] = cur;
+  const pads = []; sp.list.forEach((dv, i) => { if (isPadSpeaker(dv.label)) pads.push(i); });
+  if (pads.length && !(cur >= 0 && isPadSpeaker(sp.list[cur].label))) { sp.i[k] = pads[Math.min(k, pads.length - 1)] - 1; pickSpeaker(k, 1); return; }
+  setMsg(pads.length ? T('spk.pick') : T('spk.noPad', sp.list.map(d => d.label).join(', ')));
+}
+/* A controller plugged in (or out) while the game is open: the Settings list is read again, and a hero whose speaker comes back gets it again. */
+let speakerHook = false;
+function hookSpeakerChanges() {
+  if (speakerHook || !Snd.canSink() || !navigator.mediaDevices.addEventListener) return;
+  speakerHook = true;
+  navigator.mediaDevices.addEventListener('devicechange', () => {
+    restoreSpeakers(false, true);
+    const s = UI.set; if (!s || !s.spk || !s.spk.list || s.spk.busy || s.page !== 'pad') return;
+    Snd.listOutputs(false).then(res => { if (!res || !UI.set || UI.set.page !== 'pad') return; UI.set.spk.list = res.list; if (res.list.length) speakersFound(heroOf(UI.set.p)); });
+  });
 }
 function pickSpeaker(k, d) {
   const sp = UI.set.spk, name = CONFIG.heroes[k].name;
@@ -845,12 +866,18 @@ function drawSettings(c, t) {
 /* Chrome only tells the names of the speakers while it has the microphone permission, and for a page opened from a file it
    forgets that permission when the page is closed. So when the saved speaker is not in the list, the question is asked again
    (ask = true). If the speaker is still not there, the start screen says so: the sounds are then on the computer. */
-function restoreSpeakers(ask) {
+function restoreSpeakers(ask, quiet) {      // quiet: a controller was plugged in or out. Nothing is asked: a lost speaker sends its sounds to the computer until it is back
+  hookSpeakerChanges();
   if (!(Opt.sink[0] || Opt.sink[1]) || !Snd.canSink()) return;
   Snd.listOutputs(!!ask).then(res => {
     if (!res) return;
     let missing = -1;
-    for (let k = 0; k < 2; k++) { if (!Opt.sink[k]) continue; const dev = res.list.find(d => d.label === Opt.sink[k]); if (dev) Snd.setSink(k, dev); else missing = k; }
+    for (let k = 0; k < 2; k++) {
+      if (!Opt.sink[k]) continue;
+      const dev = res.list.find(d => d.label === Opt.sink[k]);
+      if (dev) Snd.setSink(k, dev); else { missing = k; if (quiet) Snd.setSink(k, null); }
+    }
+    if (quiet) return;
     if (missing >= 0 && !ask) restoreSpeakers(true);
     else if (missing >= 0) { UI.spkLost = missing; UI.spkLostT = 14; }
   }).catch(() => {});

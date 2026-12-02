@@ -796,3 +796,7 @@ Camera fixa (`CONFIG.camera`): zoom-ul e 1.15 si nu scade niciodata cat eroii me
 ## Update 2 decembrie 2026: clic direct pe "Capitole"
 
 - `capitole.js`, pasul 10: cu niciun erou activat (`Input.slots[k].joined = false`), un clic cu mouse-ul pe pozitia butonului "Capitole" deschide lista imediat (`Game.state === 'chapters'`), fara sa activeze vreun erou.
+
+## Update 2 decembrie 2026: `difuzor-controller.js`
+
+Difuzoare false (`--use-fake-device-for-media-stream`), cu o "zavorare" care imita Chrome fara voie la microfon (fara nume). Verifica: nicio intrebare cand numele se vad; mesajul cu ce a gasit si cablul USB; un controller bagat in timpul Setarilor, ales singur, fara intrebare; scos (sunetele in calculator) si bagat din nou (sunetele inapoi); fara voie, mesajul de dinainte de intrebare si o singura intrebare; alegatorul de difuzoare (`selectAudioOutput`, imitat) folosit in locul microfonului. E in `tests/toate.sh`.
