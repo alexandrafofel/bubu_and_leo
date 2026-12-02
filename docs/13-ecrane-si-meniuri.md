@@ -322,3 +322,14 @@ Cererea: un clic pe "Capitole" sa deschida lista, chiar daca niciun jucator nu a
 Inainte, clicul pe un buton din `titleMenu()` doar il alegea (`UI.menuSel`); butonul pornea abia dupa ce jucatorii activau eroii si apasau "Gata!" (`titleGo()`, dupa 0.9 s). Pentru "Capitole" asta nu are rost: lista nu are nevoie de eroi activati.
 
 `updateTitle` verifica acum, la clic pe `tmenu`, daca butonul ales e `'chap'`; daca da, cheama direct `Game.toChapters()`, fara sa astepte `titleGo()`. Navigarea cu tastatura sau controller (sageti + ✕, prin "Gata!") merge mai departe ca inainte, pentru toate butoanele.
+
+## Pornirea de pe localhost (fisierul pornește-jocul.command)
+
+Din cauza lui Chrome, lista de difuzoare (si sunetul controllerului) apare doar cand jocul e deschis de pe `http://localhost`, nu direct din fisier. Pentru asta exista `game/pornește-jocul.command`:
+
+- dublu-clic pe fisier: porneste un server simplu (`python3 -m http.server 8765`) din folderul `game/` si deschide jocul in Google Chrome pe `http://localhost:8765/bubu-si-leo-ouale-de-aur.html`;
+- fereastra Terminal ramane deschisa cat se joaca; cand o inchizi, jocul de pe localhost se opreste;
+- daca serverul ruleaza deja, fisierul doar deschide jocul;
+- la prima pornire macOS poate cere confirmare: click dreapta pe fisier, apoi „Deschide”.
+
+Progresul si setarile de pe localhost sunt separate de cele ale fisierului deschis direct. Fisierul nu e generat de `build.sh`, deci nu se sterge la build.
