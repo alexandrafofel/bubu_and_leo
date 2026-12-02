@@ -110,7 +110,7 @@ const boot = require('./common.js');
     const P = G.P, L = P.L, [A, B] = L.gates, a = P.heroes[0], b = P.heroes[1];
     L.beetles.length = 0; L.cones.length = 0; if (L.birds) L.birds.length = 0; G.CONFIG.lupta.george.on = false;
     const pl = L.inputs;
-    out.gap = A.inputs.map(i => Math.round(dist(pl[i].x, pl[i].y, A.x, A.y)));
+    out.gap = A.inputs.map(i => Math.round(dist(pl[i].x, pl[i].y, A.x, A.y))); out.plateGap = G.CONFIG.mech.plateGap;
     // 1. cine trece nu poate fi cel care deschide: un erou pe trecere nu apasa o placa pusa sub el
     const p0 = pl[A.inputs[0]], keep = { x: p0.x, y: p0.y };
     a.x = A.x; a.y = A.y; p0.x = a.x; p0.y = a.y; step(2); out.crosserPress = p0.on; p0.x = keep.x; p0.y = keep.y;
@@ -151,7 +151,7 @@ const boot = require('./common.js');
     return out;
   });
   console.log(JSON.stringify(s));
-  check('placile de la poarta A stau la cel putin 700 de trecere', s.gap.every(d => d >= 700), s.gap);
+  check('placile de la poarta A stau la cel putin CONFIG.mech.plateGap de trecere (pe drum)', s.gap.every(d => d >= s.plateGap * 0.8), [s.gap, s.plateGap]);      // the gap is along the path; straight it may be a little shorter
   check('un erou de pe trecere nu apasa placa', !s.crosserPress);
   check('singur la poarta A: nu trece, nici fugind (60 s)', !s.soloA.passed && s.soloA.tries >= 4, s.soloA);
   check('singur la poarta B: nu trece', !s.soloB.passed, s.soloB);
@@ -359,7 +359,7 @@ const boot = require('./common.js');
     // 2. un singur erou isi face partea: A (oricine) se deschide, dar el nu poate trece (se inchide cand pleaca); B ramane inchisa
     Z = fresh(); { const { L, A, B, a, b } = Z, q = L.inputs[A.inputs[0]];
       put(a, q.x, q.y); sec(0.8); const opened = A.state === 'open';
-      put(a, q.x + 250, q.y); step(6); out.A.alone = { opened, closedWhenLeft: solid(A) };
+      put(a, q.x + Math.sign(A.x - q.x) * Math.min(250, Math.abs(A.x - q.x) - A.w / 2 - G.CONFIG.mech.nearGate - 60), q.y); step(6); out.A.alone = { opened, closedWhenLeft: solid(A) };      // toward the gate, but not close to it
       A.state = 'fixed'; sec(0.6);
       const q0 = L.inputs[B.inputs.find(i => L.inputs[i].who === 0)]; put(a, q0.x, q0.y); put(b, B.x - 900, B.y); sec(2); out.B.alone = solid(B) && B.state === 'closed'; }
     // 3. amandoi: A, unul pe placa si celalalt trece; B, fiecare pe placa lui

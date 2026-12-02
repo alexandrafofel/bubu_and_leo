@@ -116,7 +116,7 @@ const CONFIG = {
     beltPush: 140,             // the conveyor belts of level 8 push a hero this many units per second (T8)
     plateDown: 6,              // a plate that is stepped on sinks this many units; the ring of light rises from it (T7.2)
     openTime: 0.5,             // seconds a gate takes to open or close all the way
-    plateGap: 700,             // a plate that opens a gate for anyone ('any') stays at least this far from the crossing: nobody can step off and run over alone
+    plateGap: 560,             // (700 until 2 December 2026: the two plates of a gate must fit on the fixed camera screen, CONFIG.camera) a plate that opens a gate for anyone ('any') stays at least this far from the crossing: nobody can step off and run over alone
     nearGate: 150,             // 'any': the gate stays open after the plate is left only while a hero is on the crossing or this close to it
     orbSlow: 0.7, orbPass: 420, orbLight: 360,               // T9
     boulderSpeed: 85, boulderBack: 120                       // T9
@@ -281,6 +281,17 @@ const CONFIG = {
 
   // ---- The look of levels 7 - 12 and of the heroes (docs/24-sisteme-noi.md, S7) ----
   // Every switch here can be turned off on its own, so an older Mac can still play well.
+  // The camera (2 December 2026): always the same size, the heroes never get smaller. It follows the two heroes together, and
+  // they cannot walk apart past the edges of the screen (the leash). docs/10-gameplay.md, "Camera fixa".
+  camera: {
+    zoom: 1.15,            // how big everything is on the screen: 1 = as the old camera when the heroes were close, 1.15 = 15% bigger
+    leash: true,           // two players: a hero stops at the edge of the screen instead of walking away from his friend. false = the old camera that zooms out
+    edgeX: 90,             // world units always kept between a hero and the left or right edge of the screen
+    edgeTop: 16,           // world units between the top of a hero's name and the band at the top
+    edgeBottom: 46,        // world units between a hero's feet and the bottom of the screen
+    tow: 3,                // seconds: a player who has not touched his stick while the friend pushes at the edge this long is gently walked after him (nobody stays stuck)
+    towKeep: 140           // ...unless he stands on a plate, a pedestal or a crank (units): his friend needs him there
+  },
   look: {
     lights: true,          // the moving light map (S7.5). false = the old night vignette
     front: true,           // big blurred things at the edges of the screen (S7.4)

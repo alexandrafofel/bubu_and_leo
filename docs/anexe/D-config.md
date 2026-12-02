@@ -125,7 +125,7 @@ Valorile asa cum sunt acum in src/01-config.js. Explicatia fiecarei valori si mo
 | `mech.beltPush` | `140` |  |
 | `mech.plateDown` | `6` |  |
 | `mech.openTime` | `0.5` |  |
-| `mech.plateGap` | `700` |  |
+| `mech.plateGap` | `560` |  |
 | `mech.nearGate` | `150` |  |
 | `mech.orbSlow` | `0.7` |  |
 | `mech.orbPass` | `420` |  |
@@ -311,6 +311,13 @@ Valorile asa cum sunt acum in src/01-config.js. Explicatia fiecarei valori si mo
 | `fontUI` | `"\"Avenir Next\", \"Trebuchet MS\", \"Helvetica Neue\", Arial, sans-serif"` |  |
 | `maxRenderWidth` | `1920` |  |
 | `saveKey` | `"bubu-leo-oua-de-aur-v1"` |  |
+| `camera.zoom` | `1.15` |  |
+| `camera.leash` | `true` |  |
+| `camera.edgeX` | `90` |  |
+| `camera.edgeTop` | `16` |  |
+| `camera.edgeBottom` | `46` |  |
+| `camera.tow` | `3` |  |
+| `camera.towKeep` | `140` |  |
 | `look.lights` | `true` |  |
 | `look.front` | `true` |  |
 | `look.motes` | `40` |  |

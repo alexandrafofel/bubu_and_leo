@@ -622,6 +622,18 @@ function updateHero(h, dt) {
     const dx = tx - h.x, dy = ty - h.y, m = Math.hypot(dx, dy);
     if (m > 60) { const f = Math.min(1, (m - 40) / 120); ix = dx / m * f; iy = dy / m * f; } else { ix = iy = 0; }
   }
+  else {
+    // nobody stays stuck: the friend has been pushing at the edge of the screen for CONFIG.camera.tow seconds and this player
+    // is not touching his stick: he walks after him, as long as the friend keeps going (and never off a plate, a pedestal, a crank)
+    const o = P.heroes[1 - h.k], idle = Math.hypot(ix, iy) < 0.25, os = Input.slots[o.k];
+    if (!leashOn() || !idle || h.down || h.orb || onMechInput(h)) h.towed = false;
+    else if (o.leashT > CONFIG.camera.tow) h.towed = true;
+    else if (h.towed && Math.hypot(os.x, os.y) < 0.25) h.towed = false;            // the friend stopped: so does he
+    if (h.towed) {
+      const dx = o.x - h.x, dy = o.y - h.y, m = Math.hypot(dx, dy);
+      if (m > 220) { ix = dx / m * 0.75; iy = dy / m * 0.75; }
+    }
+  }
   if (P.done || (P.boss && P.boss.state === 'won')) { ix = iy = 0; aP = aR = aH = false; }
   const carry = !!h.orb;                  // T9: whoever carries a crystal has no powers: the friend protects him
   if (carry) aP = aR = aH = false;
@@ -657,12 +669,15 @@ function updateHero(h, dt) {
   {
     const v0 = Math.hypot(h.vx, h.vy), n = Math.max(1, Math.ceil(v0 * dt / CONFIG.sprint.step)), sdt = dt / n;
     const wind = P.wind.power > 0.02 && !h.safe && !h.down ? P.wind.power * CONFIG.windForce * d.wind : 0;
+    const leash = leashOn() && !h.riding && !h.carried;
     for (let i = 0; i < n; i++) {
       h.px = h.x; h.py = h.y;
       h.x += h.vx * sdt; h.y += h.vy * sdt;
       if (wind) { h.x += P.wind.dir * wind * sdt; h.y += wind * 0.12 * sdt; }
       if (!h.riding) collide(L, h, HERO_R, false);
+      if (leash) leashStep(h, L);                                // the leash: he stays on the screen with his friend
     }
+    h.leashT = leash && leashPush(h, ix, iy) ? (h.leashT || 0) + dt : 0;      // how long he has been pushing at the edge
   }
   if (h.run && h.moving) {               // the trail of three ghosts, and a little dust at every step
     h.ghostT -= dt;
@@ -1182,8 +1197,8 @@ function updatePlay(dt) {
   // particles and rings
   stepParts(dt);
   for (let i = P.rings.length - 1; i >= 0; i--) { P.rings[i].t += dt; if (P.rings[i].t > 0.55) P.rings.splice(i, 1); }
-  // camera: keep both heroes on screen, under the band at the top, and zoom out when they are far apart
-  const a = P.heroes[0], b2 = P.heroes[1], cam = P.cam, tgt = camTarget(L, a, b2);
+  // camera: always the same size (CONFIG.camera.zoom). It follows both heroes (alone: the one who plays); the leash keeps them on screen
+  const solo = soloK(), a = P.heroes[solo >= 0 ? solo : 0], b2 = P.heroes[solo >= 0 ? solo : 1], cam = P.cam, tgt = camTarget(L, a, b2);
   const fast = a.run || b2.run;                                       // while anyone runs the camera keeps up, or the hero reaches the edge first
   cam.zoom += (tgt.zoom - cam.zoom) * Math.min(1, dt * (fast ? 5 : 2.5));
   const vw = W / cam.zoom, vh = H / cam.zoom, lo = vh / 2 - (HUD_TOP + 20) / cam.zoom;
@@ -1191,11 +1206,41 @@ function updatePlay(dt) {
   cam.x += (tgt.x - cam.x) * cf; cam.y += (tgt.y - cam.y) * cf;
   cam.x = clamp(cam.x, vw / 2, L.W - vw / 2); cam.y = clamp(cam.y, lo, Math.max(lo, L.H - vh / 2));
 }
+/* The leash (CONFIG.camera): how far apart two heroes may be, in world units, so both always fit on the screen of the fixed camera. */
+function leashBox() {
+  const C = CONFIG.camera, z = C.zoom;
+  return { dx: W / z - 2 * C.edgeX, dy: (H - HUD_TOP - 20) / z - HERO_BOX - C.edgeTop - C.edgeBottom };
+}
+function leashOn() { return !!CONFIG.camera.leash && bothJoined() && !P.done; }
+/* One small step of hero h: if it took him farther from his friend than the leash, that part of the step is taken back,
+   as at a wall (only back to where he just was: never through a wall or across a band). */
+function leashStep(h, L) {
+  const o = P.heroes[1 - h.k], B = leashBox(); let held = false;
+  if (Math.abs(h.x - o.x) > B.dx && Math.abs(h.x - o.x) > Math.abs(h.px - o.x)) { h.x = h.px; h.vx = 0; held = true; }
+  if (Math.abs(h.y - o.y) > B.dy && Math.abs(h.y - o.y) > Math.abs(h.py - o.y)) { h.y = h.py; h.vy = 0; held = true; }
+  if (held) collide(L, h, HERO_R, false);
+  return held;
+}
+/* Is hero h at the edge of the leash, with his stick pointing away from his friend? */
+function leashPush(h, ix, iy) {
+  const o = P.heroes[1 - h.k], B = leashBox(), dx = h.x - o.x, dy = h.y - o.y;
+  return (Math.abs(dx) > B.dx - 30 && ix * Math.sign(dx) > 0.3) || (Math.abs(dy) > B.dy - 30 && iy * Math.sign(dy) > 0.3);
+}
+/* Is hero h standing where his friend needs him (a plate, a pedestal, a crank)? Then he is never walked away from it. */
+function onMechInput(h) {
+  const L = P.L; if (!L.inputs) return false;
+  for (const inp of L.inputs) if (inp.kind !== 'target' && dist(h.x, h.y, inp.x, inp.y) < CONFIG.camera.towKeep) return true;
+  return false;
+}
 /* Where the camera wants to be for two heroes: no side effects, so a test can ask the game itself.
    Rules: both heroes on screen; nothing of a hero (name included) above the band at the top (HUD_TOP, 08-draw.js);
    the camera may look up to HUD_TOP + 20 screen pixels above the top edge of the world, and that strip is painted sky. */
 function camTarget(L, a, b) {
-  const safe = HUD_TOP + 20, z = clamp(Math.min(1, W / (Math.abs(a.x - b.x) + 760), (H - safe) / (Math.abs(a.y - b.y) + 560)), L.minZoom, 1);
+  // the fixed size; smaller only if something put the heroes farther apart than the leash (a bird, a raft, a jump back to the start)
+  const C = CONFIG.camera, safe = HUD_TOP + 20, Z = C.leash ? C.zoom : 1;
+  const fit = C.leash ? Math.min(W / (Math.abs(a.x - b.x) + 2 * C.edgeX), (H - safe) / (Math.abs(a.y - b.y) + HERO_BOX + C.edgeTop + C.edgeBottom))
+    : Math.min(1, W / (Math.abs(a.x - b.x) + 760), (H - safe) / (Math.abs(a.y - b.y) + 560));
+  const z = clamp(Math.min(Z, fit), Math.min(L.minZoom, Z), Z);
   const vw = W / z, vh = H / z;
   const cap = Math.min(a.y, b.y) - HERO_BOX + (H / 2 - HUD_TOP - 4) / z;        // the highest the camera may look: the top hero stays under the band
   const hi = Math.min(L.H - vh / 2, cap);                                       // never look below the bottom edge of the world

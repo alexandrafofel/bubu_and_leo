@@ -434,6 +434,20 @@ Chei noi in `CONFIG.mech`:
 | `shadeSpeed` | 90 | Viteza monstrilor-umbra din pestera. |
 | `chimeReach` | 190 | O putere atat de aproape de un cristal cantator il face sa cante. |
 
+## Update 2 decembrie 2026: `CONFIG.camera` (camera fixa)
+
+| Cheie | Valoare | Ce face |
+|---|---|---|
+| `zoom` | 1.15 | Cat de mare e totul pe ecran. 1 = ca vechea camera cand eroii erau aproape; 1.15 = cu 15% mai mare. |
+| `leash` | true | Cu doi jucatori, un erou se opreste la marginea ecranului in loc sa plece de langa prieten. `false` = camera veche, care se departeaza. |
+| `edgeX` | 90 | Unitati de lume pastrate mereu intre un erou si marginea din stanga sau din dreapta. |
+| `edgeTop` | 16 | Unitati intre varful numelui unui erou si banda de sus. |
+| `edgeBottom` | 46 | Unitati intre picioarele unui erou si marginea de jos. |
+| `tow` | 3 | Secunde: un jucator care nu si-a atins stick-ul cat prietenul a impins la margine atat timp e dus dupa el. |
+| `towKeep` | 140 | ...dar nu daca sta la mai putin de atat de o placa, un piedestal sau o manivela. |
+
+`CONFIG.mech.plateGap` e acum 560 (era 700).
+
 ## Update 1 decembrie 2026: `CONFIG.pets`
 
 | Cheie | Valoare | Ce face |

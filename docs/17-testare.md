@@ -772,3 +772,9 @@ In test, baloanele cu cuvinte sunt oprite si eroii nu mai clipesc (`inv = 0`): a
 ## Update 1 decembrie 2026: `tests/animale.js`, miscarea reala
 
 Noua verificari noi: toate foile de cadre exista, au loc pentru cadrele din `CONFIG.pets.anim`, niciun cadru nu e gol, taiat la marginea celulei sau in aer; cand stau, cadrele de respirat merg mai departe; cand eroii merg, amandoua merg tot drumul (fara opriri: cel mult doua schimbari de miscare); un ciclu al picioarelor la fiecare `stride` mers; cand eroii fug, fug si ele si raman aproape; `petSay` canta sunetul inregistrat si arata miscarea cu gura deschisa, apoi animalul respira din nou; din cand in cand latra singur; fara stilul Krea jocul merge mai departe. Testul asteapta 1,5 secunde reale ca sunetele sa fie decodate.
+
+## Update 2 decembrie 2026: `tests/camera-fixa.js`
+
+Camera fixa (`CONFIG.camera`): zoom-ul e 1.15 si nu scade niciodata cat eroii merg; un erou se opreste la marginea ecranului (stanga - dreapta, mergand si fugind, si sus - jos); amandoi eroii sunt mereu pe ecran, sub banda de sus; prietenul care nu se misca e dus dupa cel care impinge la margine, dar nu de pe o placa; cele doua placi ale fiecarei porti de pe nivelul 7 incap pe ecran; lesa nu pune pe nimeni in zid; singur, camera fixa merge dupa el, fara lesa; cu `leash: false` se intoarce camera veche. Intra in `tests/toate.sh`.
+
+`tests/mecanisme.js` citeste acum distanta placilor din `CONFIG.mech.plateGap` (masurata pe drum; in linie dreapta poate fi putin mai mica) in loc de 700.

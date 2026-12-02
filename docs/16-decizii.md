@@ -658,3 +658,13 @@ Hotararea de proces: `balanseaza()` sta in `tests/common.js` si cheama `giveEgg`
 - **Picioarele merg dupa drumul facut**, nu dupa ceas. Altfel labele ar aluneca pe pamant.
 - **Animalele merg lin si tin pasul cu eroul care fuge.** Cu miscarea veche (tasnit si oprit) animatia de mers ar fi palpait intre mers si stat.
 - **Latratul iese din controllerul eroului.** Animalul e al eroului, ca vocea lui.
+
+## Update 2 decembrie 2026: camera fixa
+
+- **Proprietara a cerut eroi cu 15% mai mari, mereu de aceeasi marime.** Camera nu se mai departeaza cand eroii se departeaza (`CONFIG.camera.zoom` 1.15).
+- **In loc de zoom: lesa.** Altfel un erou ar iesi de pe ecran. Cum fac jocurile cooperative pe un singur ecran: eroul se opreste la marginea ecranului, harta merge cand merg impreuna.
+- **Lesa ia inapoi doar partea de pas care il duce mai departe.** Nu muta eroul nicaieri unde n-a fost: nu intra in ziduri, nu trece benzile (G4/G5).
+- **Un prieten care nu se misca e dus dupa celalalt** dupa 3 secunde de impins la margine. Regula "nimeni nu ramane blocat": un copil care a lasat controllerul nu il opreste pe celalalt. Nu de pe placi, piedestale sau manivele: acolo statul pe loc e chiar treaba lui.
+- **Placile nivelului 7 mai aproape** (`plates2` +-230, `plateGap` 560). Cu placile la +-520 cele doua placi nu incapeau pe ecran, deci poarta nu s-ar mai fi putut deschide. Testul ca un erou singur nu trece ramane si trece.
+- **Zoom-ul vechi ramane ca plasa de siguranta**: daca o pasare sau o pluta duce un erou mai departe decat lesa, camera se micsoreaza cat trebuie, ca nimeni sa nu dispara de pe ecran.
+- **Singur, camera merge dupa cel care joaca**, nu dupa mijlocul dintre eroi: eroul care urmeaza poate ramane in urma fara sa traga camera.

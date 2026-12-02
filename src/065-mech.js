@@ -17,7 +17,7 @@
    dy: the input lies on its bank, next to the band, this far above (-) or below (+) the crossing. */
 const MECH_RECIPES = {
   plates1: { rule: 'any', stay: 1.5, inputs: [{ kind: 'plate', who: -1, side: 'near', along: true }, { kind: 'plate', who: -1, side: 'far', along: true }] },
-  plates2: { rule: 'all', stay: 5, inputs: [{ kind: 'plate', who: 0, side: 'near', dy: -520 }, { kind: 'plate', who: 1, side: 'near', dy: 520 }] },
+  plates2: { rule: 'all', stay: 5, inputs: [{ kind: 'plate', who: 0, side: 'near', dy: -230 }, { kind: 'plate', who: 1, side: 'near', dy: 230 }] },      // 2 December 2026: was 520; both plates must fit on the fixed camera's screen (CONFIG.camera)
   // Level 8 (T8): targets on the face of the wall, each for one hero only (who 0 = turquoise = Boon, who 1 = blue = Killer).
   // face: the target sits against the wall, on the near bank, this far from it (not 150 away like the plates).
   targets1: { rule: 'allWithin', stay: 5, window: 4, inputs: [{ kind: 'target', who: 0, side: 'near', dy: -300, face: true }, { kind: 'target', who: 1, side: 'near', dy: 300, face: true }] },
