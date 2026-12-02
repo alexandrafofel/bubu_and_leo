@@ -785,3 +785,6 @@ Camera fixa (`CONFIG.camera`): zoom-ul e 1.15 si nu scade niciodata cat eroii me
 - `salvare-prieten.js`: ajutorul de la 800 (Killer, minge) si de la 700 (Boon, os), ajungerea lor, o singura apasare nu ajunge, apasarea dupa mai mult de 1.2 s nu conteaza, doua apasari la o jumatate de secunda ridica amandoi, amandoi loviti apasa impreuna de la inceput, paznicul din lupta.
 - Botii (`joc-complet-bot.js`, `nivele-bot-mers.js`, `mini-lupte-bot.js`): ○ de oriunde, fara mers spre prieten; cand ambii sunt jos, ambii apasa in acelasi cadru (altfel nivelul s-ar bloca).
 
+## Update 2 decembrie 2026: puii Lolei
+
+- `animale.js`: cele zece imagini ale puilor exista; puiul pleaca ghem (`open` 0), langa monstru e intins (`open` 1), dupa lovitura e iar ghem si se intoarce. Capturile `animale_pui_ghem.png`, `animale_pui_deschide.png`, `animale_pui_salt.png`.

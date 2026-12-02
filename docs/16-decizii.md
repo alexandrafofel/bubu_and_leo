@@ -679,3 +679,9 @@ Hotararea de proces: `balanseaza()` sta in `tests/common.js` si cheama `giveEgg`
 | Fereastra "impreuna" e 1.2 s (`CONFIG.rescue.together`). | "Un delta destul de generos sa nu creeze frustrare". Doi copii de 6 si 8 ani nu apasa exact in acelasi cadru. |
 | Scoase: `Game.failLevel`, starea `retry`, ecranul "Încă o dată!", `Game.tries`, `limitMercy`, `retryMercy`, `bothDown`. | Regula 6: jocul nu reincepe. Nimic din ele nu mai are rost. |
 
+## Puii Lolei: ghem, apoi salt (2 decembrie 2026)
+
+| Decizia | Motivul |
+|---|---|
+| Puiul pleaca strans ghem si se intinde in salt pe drum spre monstru. Dupa lovitura se strange iar ghem si se rostogoleste inapoi. | Cererea proprietarei: "sa fie initial ghemuita si cand se duce catre inamic sa se intinda". |
+| Doua imagini Krea pe pui (`pet_kitball`, `pet_kitleap`), aceiasi cinci pui ca in imaginea aprobata. Puii vechi care stateau in fund au fost scosi. | Pastreaza puii pe care copiii ii stiu; fisierul nu duce imagini nefolosite. |

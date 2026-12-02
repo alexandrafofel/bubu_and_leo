@@ -53,3 +53,21 @@ Clipurile au fost descarcate in `/tmp/pets/raw/` si taiate in cadre cu `cadre.py
 Numarul de cadre (`--n`) al fiecarei benzi se scrie in `CONFIG.pets.anim` (`src/01-config.js`). `tests/animale.js` pica daca nu se potrivesc.
 
 Cost: 8 clipuri x 380 de unitati Krea = 3043 de unitati (cam 7,60 dolari la pretul celui mai mic pachet).
+
+## Puii Lolei: ghem si salt (2 decembrie 2026)
+
+Model `google/nano-banana-2.1`, 21:9, 2K, referinta `art/krea-ref/pui-lola-3d.jpg`. Fundalul scos cu Krea `remove_background` (Photoroom). Apoi:
+
+    python3 tools/animale/pui.py GHEM_FARA_FUNDAL.png ghem     # art/krea/pet_kitball0..4.png
+    python3 tools/animale/pui.py SALT_FARA_FUNDAL.png salt     # art/krea/pet_kitleap0..4.png
+    python3 tools/pack-art.py && ./build.sh
+
+Ghem:
+
+    The same five kittens from the reference image, in the same order left to right (striped orange tabby, beige, beige, lilac-grey with white chest and white paws, striped orange tabby), identical fur colors, faces, eyes and the same realistic soft 3D render look. Each kitten is now curled up into a tight round fluffy ball, lying on its side: head tucked in against its chest, paws folded in, the long tail wrapped all the way around the body, big eyes open and happy. Each kitten is a compact almost perfect sphere. The five kitten balls stand in one straight row, evenly spaced, with wide empty space between them, all the same size, each fully inside the frame. Background: one flat plain uniform cream color (#F4EEE2), no floor line, no shadows, no sparkles, no props, no text.
+
+Salt:
+
+    The same five kittens from the reference image, in the same order left to right (...), identical fur colors, faces, eyes and the same realistic soft 3D render look. Each kitten is now caught mid-air in a big joyful flying leap toward the right, seen exactly from the side, facing right: body fully stretched out long and horizontal, both front legs reaching far forward with paws open, both hind legs stretched straight back, the tail stretched straight out behind, ears forward, mouth open in a happy little cry, eyes looking right. Like a superhero flying pose. The five leaping kittens are placed in one straight row, evenly spaced, not touching, all the same size, each fully inside the frame with margin. Background: one flat plain uniform cream color (#F4EEE2), no floor, no shadows, no motion lines, no sparkles, no props, no text.
+
+In foaia cu salturi labele unui pui si coada urmatorului se suprapun pe orizontala: de aceea `pui.py` cauta bucatile care nu se ating, nu coloanele goale.
