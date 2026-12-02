@@ -154,6 +154,14 @@ const other = game === 'lupta' ? 'bubu' : 'lupta';
   check('9b. dupa final: inapoi la start, progresul nu e sters, toate capitolele deschise', s.st === 'title' && s.level === bossIdx && s.open === bossIdx && s.res.length === nCh, { st: s.st, level: s.level, open: s.open, n: s.res && s.res.length, nCh });
   check('9c. "Continuă" duce la lupta mare', s.menu[0] === 'Continuă: ' + (await ev(c => __game.chapterLabel(c), bossIdx)), s.menu);
   await page.screenshot({ path: 'cap_' + game + '_dupa_final.png' });
+
+  // 10. click pe "Capitole", inainte sa activez vreun erou (Boon/Killer): lista se deschide direct (2 decembrie 2026)
+  await ev(() => { const G = __game; G.Input.slots[0].joined = false; G.Input.slots[1].joined = false; G.UI.seen = [false, false]; G.UI.ready = [false, false]; G.UI.menuSel = 0; });
+  const chapY = await ev(() => { const G = __game, items = G.titleMenu(), n = items.length, i = items.findIndex(m => m.id === 'chap');
+    const stp = n > 3 ? 48 : 54, y1 = n > 3 ? 1018 : 1010; return y1 - (n - 1 - i) * stp; });
+  await page.mouse.click(960, chapY); await wait(200); s = await st();
+  check('10. click pe "Capitole" fara sa fie activat niciun erou: lista se deschide direct', s.st === 'chapters' && s.joined[0] === false && s.joined[1] === false, { st: s.st, joined: s.joined });
+
   await page.close();
 
   // ---------- partea 2: doar controllere (navigatorul vede doua controllere false) ----------

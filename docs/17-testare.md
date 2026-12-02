@@ -792,3 +792,7 @@ Camera fixa (`CONFIG.camera`): zoom-ul e 1.15 si nu scade niciodata cat eroii me
 ## Update 2 decembrie 2026: paza animalelor
 
 - `animale.js`: un monstru adormit langa erou e omorat (inainte: lasat in pace). Testul nou de paza, pe primul nivel cu conuri si pasari: un monstru treaz cu 5 inimi, unul adormit, un melc, un con si o pasare, toate in cerc, mor in mai putin de 5 s; un monstru la 950 e lasat in pace; diamantele raman pe jos (`P.found` neschimbat). Scenele de mers si cea cu puiul opresc si conurile si pasarile, ca animalele sa nu plece dupa ele.
+
+## Update 2 decembrie 2026: clic direct pe "Capitole"
+
+- `capitole.js`, pasul 10: cu niciun erou activat (`Input.slots[k].joined = false`), un clic cu mouse-ul pe pozitia butonului "Capitole" deschide lista imediat (`Game.state === 'chapters'`), fara sa activeze vreun erou.

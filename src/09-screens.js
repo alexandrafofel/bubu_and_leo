@@ -229,10 +229,14 @@ function askRows() { const a = UI.ask; return [{ kind: 'go', label: a.yes, ok: (
 function updateAsk() { if (Input.menu.back) { UI.ask = null; Snd.play('ui'); return; } menuNav(UI.ask, 'sel', askRows()); }
 function drawAsk(c, t) { drawDim(c, 0.5); drawMenu(c, t, UI.ask.title, askRows(), UI.ask.sel, { w: 1100, rh: 86, sub: UI.ask.sub }); }
 function updateTitle(dt) {
-  const S = Input.slots, ck = hitFind(UI.click), nm = titleMenu().length;
+  const S = Input.slots, ck = hitFind(UI.click), items = titleMenu(), nm = items.length;
   if (UI.ask) { updateAsk(); return; }
   if (Input.pause || (ck && ck.id === 'settings')) { openSettings(); return; }
-  if (ck && ck.id === 'tmenu') { UI.menuSel = ck.v; Snd.play('ui'); }
+  if (ck && ck.id === 'tmenu') {
+    UI.menuSel = ck.v; Snd.play('ui');
+    // A click on "Capitole" opens it right away: no need to activate Boon or Killer first (2 December 2026).
+    if (items[ck.v].id === 'chap') { Game.toChapters(); return; }
+  }
   UI.menuSel = clamp(UI.menuSel | 0, 0, nm - 1);
   for (let k = 0; k < 2; k++) {
     const s = S[k];

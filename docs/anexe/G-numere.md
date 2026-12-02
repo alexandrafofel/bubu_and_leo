@@ -5,7 +5,7 @@
 | Ce | Cate |
 |---|---|
 | Fisiere sursa | 17 |
-| Linii de cod | 10300 |
+| Linii de cod | 10304 |
 | Functii si metode | 813 |
 | Culori hex diferite | 823 |
 | Texte (romana) | 248 |
@@ -32,5 +32,5 @@
 | 076-pets.js | 304 |
 | 085-draw3d.js | 202 |
 | 08-draw.js | 1065 |
-| 09-screens.js | 1067 |
+| 09-screens.js | 1071 |
 | 10-main.js | 138 |
