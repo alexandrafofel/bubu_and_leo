@@ -10,7 +10,7 @@ Fiecare fisier este impartit in sectiuni. O sectiune incepe la un comentariu-tit
 |---|---|
 | 1-16 | tot fisierul |
 
-## 01-config.js (427 linii)
+## 01-config.js (422 linii)
 
 | Liniile | Sectiunea |
 |---|---|
@@ -21,20 +21,21 @@ Fiecare fisier este impartit in sectiuni. O sectiune incepe la un comentariu-tit
 | 63-71 | Difficulty, chosen per player on the start screen |
 | 72-76 | Nest: a hero in it is hidden on every level, the wind does not move it, nothing can hit it |
 | 77-86 | Rescue: a hero who was hit cannot walk until the friend comes and presses □ (both games) |
-| 87-132 | Co-op mechanisms of levels 7 - 12 (T7): bands cut the map, each crossing opens only when both heroes do their part. |
-| 133-141 | The ten seconds: a hit hero waits for his friend, and if nobody comes the level starts again |
-| 142-184 | Small enemies: beetles and pinecones (robots, snails and birds in the second game) |
-| 185-193 | Obstacles |
-| 194-200 | Helpers |
-| 201-208 | Boss |
-| 209-227 | Two mini-fights per level: one in the middle of the path, one at the nest |
-| 228-236 | Controls (keys and controller/keyboard are chosen in Setări). |
-| 237-250 | Run: press the left stick (L3) |
-| 251-255 | Sound |
-| 256-275 | The voices of Boon and Killer (T13): short recorded lines of two children playing dinosaurs (docs/26-limba-personajelor.md) |
-| 276-281 | Look |
-| 282-350 | The look of levels 7 - 12 and of the heroes (docs/24-sisteme-noi.md, S7) |
-| 351-427 | The second game, "Cea mai grea luptă" (invented by the children) |
+| 87-125 | Co-op mechanisms of levels 7 - 12 (T7): bands cut the map, each crossing opens only when both heroes do their part. |
+| 126-130 | The help comes from ANYWHERE on the level (2 December 2026): Boon sends a bone, Killer sends a ball. Nobody has to come close. |
+| 131-136 | The ten seconds, then "together": nobody leaves the spot and there is no restart. After the ten seconds, or when both |
+| 137-179 | Small enemies: beetles and pinecones (robots, snails and birds in the second game) |
+| 180-188 | Obstacles |
+| 189-195 | Helpers |
+| 196-203 | Boss |
+| 204-222 | Two mini-fights per level: one in the middle of the path, one at the nest |
+| 223-231 | Controls (keys and controller/keyboard are chosen in Setări). |
+| 232-245 | Run: press the left stick (L3) |
+| 246-250 | Sound |
+| 251-270 | The voices of Boon and Killer (T13): short recorded lines of two children playing dinosaurs (docs/26-limba-personajelor.md) |
+| 271-276 | Look |
+| 277-345 | The look of levels 7 - 12 and of the heroes (docs/24-sisteme-noi.md, S7) |
+| 346-422 | The second game, "Cea mai grea luptă" (invented by the children) |
 
 ## 015-lang.js (277 linii)
 
@@ -220,7 +221,7 @@ Fiecare fisier este impartit in sectiuni. O sectiune incepe la un comentariu-tit
 | 616-642 | A power of hero h (spin or stomp; powerSweep calls this once per power id, and the spin every frame). |
 | 643-685 | Every frame: the wobble runs down, and a ball thrown by a hero counts once when it passes the cage. |
 
-## 07-play.js (1251 linii)
+## 07-play.js (1268 linii)
 
 | Liniile | Sectiunea |
 |---|---|
@@ -241,26 +242,26 @@ Fiecare fisier este impartit in sectiuni. O sectiune incepe la un comentariu-tit
 | 299-306 | George comes when the team has half of what it needs (the middle fight) and again when it has all of it (the nest fight). |
 | 307-315 | A defeated small enemy leaves diamonds: the only place they come from. Thrown enemies too; nothing else. |
 | 316-336 | A snail crawls out of a glowing tree. It is a small enemy like the robots: it chases, it can be beaten, it comes back after a while. |
-| 337-359 | How many seconds the friend has. After a few restarts of the same chapter the children get more time (the safety net). |
-| 360-402 | Is this a fight with George (the middle one, the one at the nest, or the arena)? Then the ring around each hero counts the hits. |
-| 403-419 | rescue: the friend helps a hero who was hit |
-| 420-443 | □ pressed. The first hero must stand close (a hug, healing hands). The second one may stand far: he sends a magic ball. |
-| 444-452 | A small enemy loses one of its hits. true = that was the last one: it disappears, another one comes later. |
-| 453-500 | powers |
-| 501-502 | The gloves shake the controller in three short beats (0, 0.28 and 0.56 s), so they feel different in the hand. |
-| 503-518 | A stomp (or the claws) next to the big tree, or next to George's throne, shakes it. |
-| 519-542 | This hero can throw again: everything of his is home, or his cooldown is over. |
-| 543-709 | A second press while his things are still out (inside the cooldown) calls back everything of HIS. The friend's stay out. |
-| 710-730 | The spin (claws, gloves, or Bubu's stomp) of one hero, on its own button. |
-| 731-759 | The throw (balls or bones) of one hero, on its own button. |
-| 760-907 | One ball in the air. Returns false when the ball has come home to Leo and can go. |
-| 908-908 | boss: Ciori in the tallest tree (first game), George on his stone throne (second game) |
-| 909-980 | Where the ball must land. Ciori: the nest in the tree. George: George himself, while he lies dizzy on the ground. |
-| 981-1043 | second game: big birds that pick a hero up and carry him a little way (it does not hurt) |
-| 1044-1208 | Thrown things (pinecones, mud balls) fly in an arc and land on a marked spot. |
-| 1209-1223 | The leash (CONFIG.camera): how far apart two heroes may be, in world units, so both always fit on the screen of the fixed camera. |
-| 1224-1228 | Is hero h at the edge of the leash, with his stick pointing away from his friend? |
-| 1229-1251 | Is hero h standing where his friend needs him (a plate, a pedestal, a crank)? Then he is never walked away from it. |
+| 337-361 | How many seconds the friend has to help from anywhere (CONFIG.rescue.limit). |
+| 362-363 | Someone in the team is down and waits for the two presses together. |
+| 364-406 | Is this a fight with George (the middle one, the one at the nest, or the arena)? Then the ring around each hero counts the hits. |
+| 407-460 | rescue: the friend helps a hero who was hit |
+| 461-469 | A small enemy loses one of its hits. true = that was the last one: it disappears, another one comes later. |
+| 470-517 | powers |
+| 518-519 | The gloves shake the controller in three short beats (0, 0.28 and 0.56 s), so they feel different in the hand. |
+| 520-535 | A stomp (or the claws) next to the big tree, or next to George's throne, shakes it. |
+| 536-559 | This hero can throw again: everything of his is home, or his cooldown is over. |
+| 560-726 | A second press while his things are still out (inside the cooldown) calls back everything of HIS. The friend's stay out. |
+| 727-747 | The spin (claws, gloves, or Bubu's stomp) of one hero, on its own button. |
+| 748-776 | The throw (balls or bones) of one hero, on its own button. |
+| 777-924 | One ball in the air. Returns false when the ball has come home to Leo and can go. |
+| 925-925 | boss: Ciori in the tallest tree (first game), George on his stone throne (second game) |
+| 926-997 | Where the ball must land. Ciori: the nest in the tree. George: George himself, while he lies dizzy on the ground. |
+| 998-1060 | second game: big birds that pick a hero up and carry him a little way (it does not hurt) |
+| 1061-1225 | Thrown things (pinecones, mud balls) fly in an arc and land on a marked spot. |
+| 1226-1240 | The leash (CONFIG.camera): how far apart two heroes may be, in world units, so both always fit on the screen of the fixed camera. |
+| 1241-1245 | Is hero h at the edge of the leash, with his stick pointing away from his friend? |
+| 1246-1268 | Is hero h standing where his friend needs him (a plate, a pedestal, a crank)? Then he is never walked away from it. |
 
 ## 075-duel.js (442 linii)
 
@@ -319,68 +320,68 @@ Fiecare fisier este impartit in sectiuni. O sectiune incepe la un comentariu-tit
 | 144-199 | Draws the 3D world for this frame. v: the view of worldView (left, top, zoom). |
 | 200-202 | Hides the 3D canvas when the world is drawn in 2D (other screens, option off, a 2D level). |
 
-## 08-draw.js (1063 linii)
+## 08-draw.js (1065 linii)
 
 | Liniile | Sectiunea |
 |---|---|
 | 2-42 | DRAWING THE GAME: world, heroes, effects, HUD |
-| 43-203 | Boon's claws while they spin: rainbow slashes that run around him, on a soft shield. |
-| 204-239 | Small enemies show how many hits they still take, once they were hit. |
-| 240-308 | What part of the world the screen shows this frame: left, top and zoom. The 2D world and the 3D world (draw3D) use the same. |
-| 309-387 | Everything that stands up, sorted by depth, into _sorted: {y, k, o}. drawStanding draws one of them. |
-| 388-433 | What flies over everything that stands: George's throws, the magic ball, the birds, the waterfall, the particles. |
-| 434-457 | Wind streaks, in screen space. |
-| 458-584 | The helper arrow: a soft arrow next to a hero that shows where to go and, in a small bubble, what waits there. |
-| 585-638 | How far the level is: eggs in groups, then the guardian, then the nest. |
-| 639-650 | The round picture of a hero (the one painted after the children's drawings) in a ring of his color; r = the radius of the ring. |
-| 651-660 | A round green tick, painted: the quota is found. |
-| 661-682 | The corner badge: portrait, name, difficulty and, when the level has a quota, "found / quota" in green (done) or red (still missing). 300 x 108, inside the band (16 to 124). |
-| 683-683 | "We wait for X in the nest": it used to be written in the world, over the nest. Now it is a banner in the band. |
-| 684-698 | "Ajută-l pe Boon! ○" while a friend is down and the seconds are running. It comes before any other banner. |
-| 699-794 | The card in the middle, with what a banner says when there is one. A banner never comes down over the world. |
-| 795-1004 | A little four-pointed sparkle (the rocket's shine). |
-| 1005-1014 | The last three seconds: the edge of the screen breathes in the fallen hero's own color. Never red-dark, never black. |
-| 1015-1022 | The shelter ring around the nest. It is there on every level: lighter when a hero stands inside, stronger during a mini-fight. |
-| 1023-1038 | The moving decor on screen (snails, ladybugs), every frame. All other decor is already in the level picture. |
-| 1039-1063 | George's arena (the last level of the second game) |
+| 43-201 | Boon's claws while they spin: rainbow slashes that run around him, on a soft shield. |
+| 202-237 | Small enemies show how many hits they still take, once they were hit. |
+| 238-306 | What part of the world the screen shows this frame: left, top and zoom. The 2D world and the 3D world (draw3D) use the same. |
+| 307-385 | Everything that stands up, sorted by depth, into _sorted: {y, k, o}. drawStanding draws one of them. |
+| 386-436 | What flies over everything that stands: George's throws, the magic ball, the birds, the waterfall, the particles. |
+| 437-460 | Wind streaks, in screen space. |
+| 461-586 | The helper arrow: a soft arrow next to a hero that shows where to go and, in a small bubble, what waits there. |
+| 587-640 | How far the level is: eggs in groups, then the guardian, then the nest. |
+| 641-652 | The round picture of a hero (the one painted after the children's drawings) in a ring of his color; r = the radius of the ring. |
+| 653-662 | A round green tick, painted: the quota is found. |
+| 663-684 | The corner badge: portrait, name, difficulty and, when the level has a quota, "found / quota" in green (done) or red (still missing). 300 x 108, inside the band (16 to 124). |
+| 685-685 | "We wait for X in the nest": it used to be written in the world, over the nest. Now it is a banner in the band. |
+| 686-700 | "Ajută-l pe Boon! ○" while a friend is down and the seconds are running. It comes before any other banner. |
+| 701-796 | The card in the middle, with what a banner says when there is one. A banner never comes down over the world. |
+| 797-1006 | A little four-pointed sparkle (the rocket's shine). |
+| 1007-1016 | The last three seconds: the edge of the screen breathes in the fallen hero's own color. Never red-dark, never black. |
+| 1017-1024 | The shelter ring around the nest. It is there on every level: lighter when a hero stands inside, stronger during a mini-fight. |
+| 1025-1040 | The moving decor on screen (snails, ladybugs), every frame. All other decor is already in the level picture. |
+| 1041-1065 | George's arena (the last level of the second game) |
 
-## 09-screens.js (1091 linii)
+## 09-screens.js (1067 linii)
 
 | Liniile | Sectiunea |
 |---|---|
-| 2-22 | SCREENS: start, level story card, level end, pause, settings, festival ending. |
-| 23-53 | A save from before chapters (version 3 or older) becomes version 4. It changes only what is missing, so it can run again. |
-| 54-55 | the progress of the chosen game, made if it is not there yet |
-| 56-59 | The dictionary (T13): the words each hero has said, by id. Lives in the slot of the game, in the field lex: { '0': [ids], '1': [ids] }. A save without it has no words yet. |
-| 60-81 | "New game": the progress of the chosen game is erased. The other game and the settings stay. |
-| 82-103 | Puts the saved settings back: language, volumes, difficulty, keys, who plays whom. |
-| 104-108 | the furthest chapter open on the Chapters screen (-1: no chapter was ever finished, the button is not shown) |
-| 109-115 | Mouse: every clickable thing adds a rectangle while it is drawn. |
-| 116-117 | Any "go on" press: ✕ on any controller, Enter, Space, a player's power key or a mouse click. |
-| 118-129 | What to press to go on: ✕ when a controller plays, otherwise the power key of a keyboard player. |
-| 130-160 | The two players trade heroes. Controllers, keys, difficulty and the helper arrow stay with the players. |
-| 161-178 | The backdrop of the second game: the jungle at night, under the moon and the northern lights. |
-| 179-183 | The start-screen backdrop of each game is painted once, the first time it is needed. |
-| 184-198 | Sets up the game (the second game is the only one now): its heroes, villain and boss values, its texts, pictures, music and progress. |
-| 199-207 | boot + title |
-| 208-216 | The buttons under the heroes: "Continue: ...", "Chapters", "New game". At the very first start only one, and it says "Start!". |
-| 217-359 | What the chosen button does, once every player who joined is "Ready!". |
-| 360-432 | the little picture at the top of a card: the level's sky and ground and the three pictures of its story card. Painted once. |
-| 433-453 | level story card |
-| 454-523 | The pictures on the story card of the second game. Returns false for a picture that is the same in both games. |
-| 524-524 | level end |
-| 525-657 | Three little medals give the bigger player something extra to aim for. |
-| 658-682 | pause |
-| 683-863 | settings |
-| 864-878 | After a restart: send each hero's sounds to the speaker chosen last time, if Chrome still shows it. |
-| 879-1022 | the Sunset Festival |
-| 1023-1091 | the dictionary (T13, docs/26-limba-personajelor.md) |
+| 2-21 | SCREENS: start, level story card, level end, pause, settings, festival ending. |
+| 22-52 | A save from before chapters (version 3 or older) becomes version 4. It changes only what is missing, so it can run again. |
+| 53-54 | the progress of the chosen game, made if it is not there yet |
+| 55-58 | The dictionary (T13): the words each hero has said, by id. Lives in the slot of the game, in the field lex: { '0': [ids], '1': [ids] }. A save without it has no words yet. |
+| 59-80 | "New game": the progress of the chosen game is erased. The other game and the settings stay. |
+| 81-102 | Puts the saved settings back: language, volumes, difficulty, keys, who plays whom. |
+| 103-107 | the furthest chapter open on the Chapters screen (-1: no chapter was ever finished, the button is not shown) |
+| 108-114 | Mouse: every clickable thing adds a rectangle while it is drawn. |
+| 115-116 | Any "go on" press: ✕ on any controller, Enter, Space, a player's power key or a mouse click. |
+| 117-128 | What to press to go on: ✕ when a controller plays, otherwise the power key of a keyboard player. |
+| 129-159 | The two players trade heroes. Controllers, keys, difficulty and the helper arrow stay with the players. |
+| 160-177 | The backdrop of the second game: the jungle at night, under the moon and the northern lights. |
+| 178-182 | The start-screen backdrop of each game is painted once, the first time it is needed. |
+| 183-197 | Sets up the game (the second game is the only one now): its heroes, villain and boss values, its texts, pictures, music and progress. |
+| 198-206 | boot + title |
+| 207-215 | The buttons under the heroes: "Continue: ...", "Chapters", "New game". At the very first start only one, and it says "Start!". |
+| 216-358 | What the chosen button does, once every player who joined is "Ready!". |
+| 359-431 | the little picture at the top of a card: the level's sky and ground and the three pictures of its story card. Painted once. |
+| 432-452 | level story card |
+| 453-522 | The pictures on the story card of the second game. Returns false for a picture that is the same in both games. |
+| 523-523 | level end |
+| 524-633 | Three little medals give the bigger player something extra to aim for. |
+| 634-658 | pause |
+| 659-839 | settings |
+| 840-854 | After a restart: send each hero's sounds to the speaker chosen last time, if Chrome still shows it. |
+| 855-998 | the Sunset Festival |
+| 999-1067 | the dictionary (T13, docs/26-limba-personajelor.md) |
 
-## 10-main.js (154 linii)
+## 10-main.js (138 linii)
 
 | Liniile | Sectiunea |
 |---|---|
 | 2-34 | MAIN: canvas, game states, main loop |
 | 35-40 | cont: from the chapter "Continue" points at. Otherwise a new game from the first chapter (the progress of this game is erased). |
-| 41-58 | One chapter chosen on the Chapters screen. Nothing is erased. |
-| 59-154 | The chapter that is being played is over: its best result is kept and the team total becomes the sum of all results. |
+| 41-49 | One chapter chosen on the Chapters screen. Nothing is erased. |
+| 50-138 | The chapter that is being played is over: its best result is kept and the team total becomes the sum of all results. |

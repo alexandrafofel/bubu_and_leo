@@ -124,7 +124,7 @@ De ce: vibratia mica la oua confirma ca s-a luat ceva, fara sa obosesca. Cea mar
 
 ## Update 14 noiembrie 2026
 
-- `Input.slots[k].bP`: adevarat in cadrul in care eroul `k` a apasat □ (sau tasta lui `b`). Citit de `tryRescue` in `07-play.js`.
+- `Input.slots[k].bP`: adevarat in cadrul in care eroul `k` a apasat □ (sau tasta lui `b`). Citit de `pressHelp` in `07-play.js` (si de `togetherPress` cand cineva asteapta apasarea impreuna).
 - `Input.muteHeld()`: tastele si butoanele tinute acum sunt ignorate pana sunt eliberate. Folosit cand se trece de pe "Alege jocul" pe ecranul de start, ca apasarea care a ales jocul sa nu insemne si "intru in joc".
 - `Input.kbJoin` este `false` pe ecranul "Alege jocul" si `true` pe ecranul de start. Motivul: parintele alege jocul cu Enter. Daca Enter l-ar fi si bagat in joc pe al doilea erou, cu tastatura, al doilea controller n-ar mai fi avut loc.
 - Controllerele intra in joc ca inainte, de pe orice ecran: primul care apasa ✕ e jucatorul 1.

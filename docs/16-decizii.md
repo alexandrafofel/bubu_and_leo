@@ -668,3 +668,14 @@ Hotararea de proces: `balanseaza()` sta in `tests/common.js` si cheama `giveEgg`
 - **Placile nivelului 7 mai aproape** (`plates2` +-230, `plateGap` 560). Cu placile la +-520 cele doua placi nu incapeau pe ecran, deci poarta nu s-ar mai fi putut deschide. Testul ca un erou singur nu trece ramane si trece.
 - **Zoom-ul vechi ramane ca plasa de siguranta**: daca o pasare sau o pluta duce un erou mai departe decat lesa, camera se micsoreaza cat trebuie, ca nimeni sa nu dispara de pe ecran.
 - **Singur, camera merge dupa cel care joaca**, nu dupa mijlocul dintre eroi: eroul care urmeaza poate ramane in urma fara sa traga camera.
+
+## Ajutorul de oriunde si fara reluare (2 decembrie 2026)
+
+| Decizia | Motivul |
+|---|---|
+| Ajutorul vine de oriunde de pe nivel. Boon trimite un os, Killer o minge (`P.heal`, cu `look`). Nu mai exista distanta de ajutor. | Cererea proprietarei. Cercurile de apropiere si "vino mai aproape" erau frustrante, iar copiii nu aveau cum sa stie unde sa stea. |
+| Dupa 10 secunde nivelul NU mai reincepe. Amandoi apasa ○ impreuna, in cel mult 1.2 s unul de altul, pana reusesc. | Reluarea nivelului a creat multa frustrare. Cererea: "le dam timp pana se ajuta reciproc, 10 secunde, inclusiv de la distanta, si dupa sa apese amandoi pe O". |
+| Amandoi loviti in acelasi timp: apasa impreuna de la inceput, fara cele 10 secunde. | Cererea: "la fel si daca sunt loviti amandoi o data - tb sa apese amandoi pe O". Nu are rost sa astepte 10 secunde cand nimeni nu mai poate ajuta. |
+| Fereastra "impreuna" e 1.2 s (`CONFIG.rescue.together`). | "Un delta destul de generos sa nu creeze frustrare". Doi copii de 6 si 8 ani nu apasa exact in acelasi cadru. |
+| Scoase: `Game.failLevel`, starea `retry`, ecranul "Încă o dată!", `Game.tries`, `limitMercy`, `retryMercy`, `bothDown`. | Regula 6: jocul nu reincepe. Nimic din ele nu mai are rost. |
+

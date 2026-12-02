@@ -4,7 +4,7 @@
 
 Fiecare functie, functie sageata si metoda din cod, in ordinea din fisier. Coloana "Comentariul din cod" este textul scris chiar langa functie. Explicatiile pe larg sunt in capitolele din docs/.
 
-Total: 807 intrari.
+Total: 808 intrari.
 
 ## 01-config.js
 
@@ -565,53 +565,56 @@ Nicio functie.
 | 308 | `dropGems(e)` | functie | A defeated small enemy leaves diamonds: the only place they come from. Thrown enemies too; nothing else. |
 | 317 | `addSnail(x, y, i)` | functie | A snail crawls out of a glowing tree. It is a small enemy like the robots: it chases, it can be beaten, it comes back after a while. |
 | 320 | `shakeTree(t, power, byStomp)` | functie |  |
-| 338 | `rescueLimit()` | functie | How many seconds the friend has. After a few restarts of the same chapter the children get more time (the safety net). |
-| 346 | `countDown(h, dt)` | functie | The ten seconds of a hero who is down: a wooden tick and a short shake on BOTH controllers every second, twice a second and stronger in the last three. At zero the chapter starts again. |
-| 361 | `ringFight()` | functie | Is this a fight with George (the middle one, the one at the nest, or the arena)? Then the ring around each hero counts the hits. |
-| 366 | `hitHero(h, sx, sy)` | functie |  |
-| 405 | `getUp(h, by)` | functie |  |
-| 421 | `tryRescue(h)` | functie | □ pressed. The first hero must stand close (a hug, healing hands). The second one may stand far: he sends a magic ball. |
-| 430 | `updateRescue(dt)` | functie |  |
-| 445 | `hurtSmall(e)` | functie | A small enemy loses one of its hits. true = that was the last one: it disappears, another one comes later. |
-| 456 | `powerSweep(h, id)` | functie | What the first hero's power does to everything around him. id = this stomp (or this spin of the claws): every enemy, tree and guardian feels it once per id. |
-| 480 | `doStomp(h)` | functie |  |
-| 490 | `startSpin(h)` | functie | A hero starts his spin: Bubu jumps and stomps; Boon's claws and Killer's gloves grow and spin around him (a shield that also gathers crystals). Nothing starts while the other power of the same hero is running. |
-| 502 | `spinBeat(h)` | functie | The gloves shake the controller in three short beats (0, 0.28 and 0.56 s), so they feel different in the hand. |
-| 504 | `bossShake(h)` | functie | A stomp (or the claws) next to the big tree, or next to George's throne, shakes it. |
-| 516 | `newBall(x, y, vx, vy, power, life, kick, size, hop, owner, look)` | functie |  |
-| 520 | `throwReady(h)` | functie sageata | This hero can throw again: everything of his is home, or his cooldown is over. |
-| 523 | `throwRing(h, power, ax, ay)` | functie | One throw sends n things out in a circle, so the power goes in every direction. Stick direction = the first one. Killer and Leo throw balls, Boon throws boomerang bones: the same rules, their own numbers and their own look. |
-| 544 | `recallBalls(k)` | functie | A second press while his things are still out (inside the cooldown) calls back everything of HIS. The friend's stay out. |
-| 554 | `heroMotion(h, v, dt)` | functie | The weight of a hero (docs/24-sisteme-noi.md, S7.3, second part): a squash or a stretch when he starts, stops and lands, and the tail that lifts with the speed and comes after the body with a lag. Only numbers here: the painters read them (heroOpts). |
-| 562 | `canRun(h)` | functie |  |
-| 567 | `startRun(h)` | functie |  |
-| 576 | `stopRun(h)` | functie |  |
-| 577 | `updateRun(h, s, ix, iy, dt)` | functie |  |
-| 594 | `updateHero(h, dt)` | functie |  |
-| 711 | `updateSpin(h, dt, pressed)` | functie | The spin (claws, gloves, or Bubu's stomp) of one hero, on its own button. |
-| 732 | `updateThrow(h, dt, pressed, released, held)` | functie | The throw (balls or bones) of one hero, on its own button. |
-| 746 | `updateBall(dt)` | functie |  |
-| 761 | `stepFlyBall(b, dt)` | functie | One ball in the air. Returns false when the ball has come home to Leo and can go. |
-| 811 | `updateEggs(dt)` | functie |  |
-| 839 | `enemyMul(x, y)` | functie | enemies slow down near a player on "Ușor" |
-| 844 | `updateEnemies(dt)` | functie |  |
-| 910 | `bossGoal()` | functie | Where the ball must land. Ciori: the nest in the tree. George: George himself, while he lies dizzy on the ground. |
-| 914 | `bossBall(b)` | functie |  |
-| 929 | `updateBoss(dt)` | functie |  |
-| 984 | `rocketKill(e)` | functie | The rocket (butterflyTime seconds, both heroes): a hero who touches a small enemy turns it into a diamond on the spot, and a hero who touches George takes one heart from him (once in CONFIG.rocketGeorgeCd seconds). |
-| 985 | `updateRocketTouch(dt)` | functie |  |
-| 1000 | `hitBird(bd)` | functie |  |
-| 1005 | `dropHero(bd)` | functie |  |
-| 1021 | `updateBirds(dt)` | functie |  |
-| 1045 | `stepProj(list, dt, spare)` | functie | Thrown things (pinecones, mud balls) fly in an arc and land on a marked spot. |
-| 1061 | `updateDecor(dt)` | functie | The reacting decor. Grass, clover, daisies, reeds, dandelions and leaves send up a little puff of leaves, petals or seeds and rustle when a hero walks past (a stomp makes the dandelions and leaves jump). Snails pull in and a ladybug flies off and comes back. Only what is near a hero or a ball reacts. |
-| 1088 | `updatePlay(dt)` | functie |  |
-| 1210 | `leashBox()` | functie | The leash (CONFIG.camera): how far apart two heroes may be, in world units, so both always fit on the screen of the fixed camera. |
-| 1214 | `leashOn()` | functie |  |
-| 1217 | `leashStep(h, L)` | functie | One small step of hero h: if it took him farther from his friend than the leash, that part of the step is taken back, as at a wall (only back to where he just was: never through a wall or across a band). |
-| 1225 | `leashPush(h, ix, iy)` | functie | Is hero h at the edge of the leash, with his stick pointing away from his friend? |
-| 1230 | `onMechInput(h)` | functie | Is hero h standing where his friend needs him (a plate, a pedestal, a crank)? Then he is never walked away from it. |
-| 1238 | `camTarget(L, a, b)` | functie | Where the camera wants to be for two heroes: no side effects, so a test can ask the game itself. Rules: both heroes on screen; nothing of a hero (name included) above the band at the top (HUD_TOP, 08-draw.js); the camera may look up to HUD_TOP + 20 screen pixels above the top edge of the world, and that strip is painted sky. |
+| 338 | `rescueLimit()` | functie | How many seconds the friend has to help from anywhere (CONFIG.rescue.limit). |
+| 341 | `countDown(h, dt)` | functie | The ten seconds of a hero who is down: a wooden tick and a short shake on BOTH controllers every second, twice a second and stronger in the last three. At zero nobody leaves the spot: the two press ○ together (goTogether). |
+| 357 | `goTogether(h)` | functie | The ten seconds are over, or both heroes were hit at once: nobody can be helped from afar any more. The two press ○ together, as many times as it takes (CONFIG.rescue.together). No restart, no "Game Over". |
+| 363 | `teamTogether()` | functie | Someone in the team is down and waits for the two presses together. |
+| 365 | `ringFight()` | functie | Is this a fight with George (the middle one, the one at the nest, or the arena)? Then the ring around each hero counts the hits. |
+| 370 | `hitHero(h, sx, sy)` | functie |  |
+| 409 | `getUp(h, by)` | functie |  |
+| 426 | `pressHelp(h)` | functie | ○ pressed. While the friend waits, the ten seconds are on: Boon sends a bone, Killer sends a ball, from ANYWHERE on the level (CONFIG.rescue.ballSpeed). Once the "together" rule is on (goTogether), ○ is only a press that must meet the other one's press. |
+| 438 | `togetherPress(h)` | functie | Both presses of "together": the second press must come within CONFIG.rescue.together seconds of the first one. Then both get up. Until then the press is kept: nobody can lose it, and nothing restarts. |
+| 450 | `updateRescue(dt)` | functie |  |
+| 462 | `hurtSmall(e)` | functie | A small enemy loses one of its hits. true = that was the last one: it disappears, another one comes later. |
+| 473 | `powerSweep(h, id)` | functie | What the first hero's power does to everything around him. id = this stomp (or this spin of the claws): every enemy, tree and guardian feels it once per id. |
+| 497 | `doStomp(h)` | functie |  |
+| 507 | `startSpin(h)` | functie | A hero starts his spin: Bubu jumps and stomps; Boon's claws and Killer's gloves grow and spin around him (a shield that also gathers crystals). Nothing starts while the other power of the same hero is running. |
+| 519 | `spinBeat(h)` | functie | The gloves shake the controller in three short beats (0, 0.28 and 0.56 s), so they feel different in the hand. |
+| 521 | `bossShake(h)` | functie | A stomp (or the claws) next to the big tree, or next to George's throne, shakes it. |
+| 533 | `newBall(x, y, vx, vy, power, life, kick, size, hop, owner, look)` | functie |  |
+| 537 | `throwReady(h)` | functie sageata | This hero can throw again: everything of his is home, or his cooldown is over. |
+| 540 | `throwRing(h, power, ax, ay)` | functie | One throw sends n things out in a circle, so the power goes in every direction. Stick direction = the first one. Killer and Leo throw balls, Boon throws boomerang bones: the same rules, their own numbers and their own look. |
+| 561 | `recallBalls(k)` | functie | A second press while his things are still out (inside the cooldown) calls back everything of HIS. The friend's stay out. |
+| 571 | `heroMotion(h, v, dt)` | functie | The weight of a hero (docs/24-sisteme-noi.md, S7.3, second part): a squash or a stretch when he starts, stops and lands, and the tail that lifts with the speed and comes after the body with a lag. Only numbers here: the painters read them (heroOpts). |
+| 579 | `canRun(h)` | functie |  |
+| 584 | `startRun(h)` | functie |  |
+| 593 | `stopRun(h)` | functie |  |
+| 594 | `updateRun(h, s, ix, iy, dt)` | functie |  |
+| 611 | `updateHero(h, dt)` | functie |  |
+| 728 | `updateSpin(h, dt, pressed)` | functie | The spin (claws, gloves, or Bubu's stomp) of one hero, on its own button. |
+| 749 | `updateThrow(h, dt, pressed, released, held)` | functie | The throw (balls or bones) of one hero, on its own button. |
+| 763 | `updateBall(dt)` | functie |  |
+| 778 | `stepFlyBall(b, dt)` | functie | One ball in the air. Returns false when the ball has come home to Leo and can go. |
+| 828 | `updateEggs(dt)` | functie |  |
+| 856 | `enemyMul(x, y)` | functie | enemies slow down near a player on "Ușor" |
+| 861 | `updateEnemies(dt)` | functie |  |
+| 927 | `bossGoal()` | functie | Where the ball must land. Ciori: the nest in the tree. George: George himself, while he lies dizzy on the ground. |
+| 931 | `bossBall(b)` | functie |  |
+| 946 | `updateBoss(dt)` | functie |  |
+| 1001 | `rocketKill(e)` | functie | The rocket (butterflyTime seconds, both heroes): a hero who touches a small enemy turns it into a diamond on the spot, and a hero who touches George takes one heart from him (once in CONFIG.rocketGeorgeCd seconds). |
+| 1002 | `updateRocketTouch(dt)` | functie |  |
+| 1017 | `hitBird(bd)` | functie |  |
+| 1022 | `dropHero(bd)` | functie |  |
+| 1038 | `updateBirds(dt)` | functie |  |
+| 1062 | `stepProj(list, dt, spare)` | functie | Thrown things (pinecones, mud balls) fly in an arc and land on a marked spot. |
+| 1078 | `updateDecor(dt)` | functie | The reacting decor. Grass, clover, daisies, reeds, dandelions and leaves send up a little puff of leaves, petals or seeds and rustle when a hero walks past (a stomp makes the dandelions and leaves jump). Snails pull in and a ladybug flies off and comes back. Only what is near a hero or a ball reacts. |
+| 1105 | `updatePlay(dt)` | functie |  |
+| 1227 | `leashBox()` | functie | The leash (CONFIG.camera): how far apart two heroes may be, in world units, so both always fit on the screen of the fixed camera. |
+| 1231 | `leashOn()` | functie |  |
+| 1234 | `leashStep(h, L)` | functie | One small step of hero h: if it took him farther from his friend than the leash, that part of the step is taken back, as at a wall (only back to where he just was: never through a wall or across a band). |
+| 1242 | `leashPush(h, ix, iy)` | functie | Is hero h at the edge of the leash, with his stick pointing away from his friend? |
+| 1247 | `onMechInput(h)` | functie | Is hero h standing where his friend needs him (a plate, a pedestal, a crank)? Then he is never walked away from it. |
+| 1255 | `camTarget(L, a, b)` | functie | Where the camera wants to be for two heroes: no side effects, so a test can ask the game itself. Rules: both heroes on screen; nothing of a hero (name included) above the band at the top (HUD_TOP, 08-draw.js); the camera may look up to HUD_TOP + 20 screen pixels above the top edge of the world, and that strip is painted sky. |
 
 ## 075-duel.js
 
@@ -714,163 +717,162 @@ Nicio functie.
 | 96 | `ghostCanvas(h, g)` | functie |  |
 | 103 | `drawRunTrail(c, h)` | functie |  |
 | 125 | `drawHeroFull(c, h)` | functie |  |
-| 187 | `drawHeroRing(c, h, cfg)` | functie | The ring under a hero (the new look): a disc in his color, a ring around it, then a cream edge and a violet one. In a fight with George (ringFight) the ring is cut in CONFIG.ring.hits pieces and every hit makes one red (h.ringHits). When they are all red it pulses: the next hit makes him dizzy. A short red flash shows the piece that just turned. |
-| 205 | `drawSmallHp(c, e, x, y)` | functie | Small enemies show how many hits they still take, once they were hit. |
-| 209 | `drawBossTargets(c)` | functie |  |
-| 222 | `drawProjWarn(c, list)` | functie | the spot where a thrown pinecone will land |
-| 229 | `drawProjs(c, list)` | functie |  |
-| 241 | `worldView()` | functie | What part of the world the screen shows this frame: left, top and zoom. The 2D world and the 3D world (draw3D) use the same. |
-| 249 | `drawWorld(c)` | functie |  |
-| 264 | `drawWorldFlat(c, v)` | functie | What lies on the ground, under everything that stands: water, rings, the eggs and stars, the guides, the plates. c is already in world coordinates. The 3D world (085-draw3d.js) paints the same into a layer that lies on its ground. |
-| 310 | `collectStanding()` | functie | Everything that stands up, sorted by depth, into _sorted: {y, k, o}. drawStanding draws one of them. |
-| 324 | `drawStanding(c, it, t)` | functie |  |
-| 389 | `drawWorldTop(c, v)` | functie | What flies over everything that stands: George's throws, the magic ball, the birds, the waterfall, the particles. |
-| 435 | `drawWind(c, t)` | functie | Wind streaks, in screen space. |
-| 449 | `hintTarget()` | functie |  |
-| 459 | `nearestEgg(h, reqOnly, maxD)` | functie | The helper arrow: a soft arrow next to a hero that shows where to go and, in a small bubble, what waits there. |
-| 464 | `guideTarget(h)` | functie |  |
-| 488 | `drawGuides(c)` | functie |  |
-| 522 | `drawMechAct(c, k, act, x, y, r, t)` | functie |  |
-| 528 | `drawHints(c, v)` | functie |  |
-| 584 | `pressLabel(k)` | functie sageata |  |
-| 586 | `levelProgress()` | functie | How far the level is: eggs in groups, then the guardian, then the nest. |
-| 601 | `seg(k)` | functie sageata |  |
-| 610 | `drawProgress(c)` | functie |  |
-| 640 | `drawPort(c, k, cx, cy, r, dizzy)` | functie | The round picture of a hero (the one painted after the children's drawings) in a ring of his color; r = the radius of the ring. |
-| 652 | `drawTick(c, x, y, r)` | functie | A round green tick, painted: the quota is found. |
-| 662 | `drawBadge(c, k, x, y)` | functie | The corner badge: portrait, name, difficulty and, when the level has a quota, "found / quota" in green (done) or red (still missing). 300 x 108, inside the band (16 to 124). |
-| 685 | `downBanner()` | functie | "Ajută-l pe Boon! ○" while a friend is down and the seconds are running. It comes before any other banner. |
-| 689 | `waitBanner()` | functie |  |
-| 700 | `drawMidCard(c, ban)` | functie | The card in the middle, with what a banner says when there is one. A banner never comes down over the world. |
-| 769 | `drawHUD(c)` | functie |  |
-| 784 | `lightSprite(col)` | functie |  |
-| 791 | `addLight(x, y, r, col, a, glow)` | functie |  |
-| 796 | `drawStarSpark(c, x, y, r, a)` | functie | A little four-pointed sparkle (the rocket's shine). |
-| 801 | `collectLights(L)` | functie |  |
-| 827 | `drawLightMap(c, v)` | functie |  |
-| 855 | `waterSpark()` | functie |  |
-| 862 | `drawWater(c, L, t, l, tp, vw, vh)` | functie |  |
-| 880 | `moteKind(L)` | functie |  |
-| 882 | `moteSprite(col)` | functie |  |
-| 888 | `moteInit(L)` | functie |  |
-| 896 | `drawMotes(c, v)` | functie |  |
-| 923 | `heroScreenBox(h, v)` | functie |  |
-| 927 | `frontOffset(L, v)` | functie |  |
-| 931 | `updateFront(L, v)` | functie | the alphas: called while drawing, from the time that passed in the game |
-| 948 | `drawFront(c, v)` | functie |  |
-| 961 | `drawWordBubbles(c, v)` | functie | The balloon with the meaning of the word a hero just said (T13): the word as he said it, and under it what it means. One balloon per hero. It sits over his head, in his color; if there is no room above (the band at the top), it goes under him. It never covers a hero and never goes over the band. |
-| 988 | `drawPlay(c)` | functie |  |
-| 1006 | `drawEdgePulse(c)` | functie | The last three seconds: the edge of the screen breathes in the fallen hero's own color. Never red-dark, never black. |
-| 1016 | `drawNestShelter(c)` | functie | The shelter ring around the nest. It is there on every level: lighter when a hero stands inside, stronger during a mini-fight. |
-| 1024 | `drawDecor(c, l, tp, vw, vh)` | functie | The moving decor on screen (snails, ladybugs), every frame. All other decor is already in the level picture. |
-| 1040 | `drawArenaBack(c)` | functie | the torches of fire around the arena |
-| 1044 | `drawThrone(c)` | functie |  |
-| 1051 | `drawGeorgeBoss(c, o, t)` | functie |  |
+| 185 | `drawHeroRing(c, h, cfg)` | functie | The ring under a hero (the new look): a disc in his color, a ring around it, then a cream edge and a violet one. In a fight with George (ringFight) the ring is cut in CONFIG.ring.hits pieces and every hit makes one red (h.ringHits). When they are all red it pulses: the next hit makes him dizzy. A short red flash shows the piece that just turned. |
+| 203 | `drawSmallHp(c, e, x, y)` | functie | Small enemies show how many hits they still take, once they were hit. |
+| 207 | `drawBossTargets(c)` | functie |  |
+| 220 | `drawProjWarn(c, list)` | functie | the spot where a thrown pinecone will land |
+| 227 | `drawProjs(c, list)` | functie |  |
+| 239 | `worldView()` | functie | What part of the world the screen shows this frame: left, top and zoom. The 2D world and the 3D world (draw3D) use the same. |
+| 247 | `drawWorld(c)` | functie |  |
+| 262 | `drawWorldFlat(c, v)` | functie | What lies on the ground, under everything that stands: water, rings, the eggs and stars, the guides, the plates. c is already in world coordinates. The 3D world (085-draw3d.js) paints the same into a layer that lies on its ground. |
+| 308 | `collectStanding()` | functie | Everything that stands up, sorted by depth, into _sorted: {y, k, o}. drawStanding draws one of them. |
+| 322 | `drawStanding(c, it, t)` | functie |  |
+| 387 | `drawWorldTop(c, v)` | functie | What flies over everything that stands: George's throws, the magic ball, the birds, the waterfall, the particles. |
+| 438 | `drawWind(c, t)` | functie | Wind streaks, in screen space. |
+| 452 | `hintTarget()` | functie |  |
+| 462 | `nearestEgg(h, reqOnly, maxD)` | functie | The helper arrow: a soft arrow next to a hero that shows where to go and, in a small bubble, what waits there. |
+| 467 | `guideTarget(h)` | functie |  |
+| 491 | `drawGuides(c)` | functie |  |
+| 524 | `drawMechAct(c, k, act, x, y, r, t)` | functie |  |
+| 530 | `drawHints(c, v)` | functie |  |
+| 586 | `pressLabel(k)` | functie sageata |  |
+| 588 | `levelProgress()` | functie | How far the level is: eggs in groups, then the guardian, then the nest. |
+| 603 | `seg(k)` | functie sageata |  |
+| 612 | `drawProgress(c)` | functie |  |
+| 642 | `drawPort(c, k, cx, cy, r, dizzy)` | functie | The round picture of a hero (the one painted after the children's drawings) in a ring of his color; r = the radius of the ring. |
+| 654 | `drawTick(c, x, y, r)` | functie | A round green tick, painted: the quota is found. |
+| 664 | `drawBadge(c, k, x, y)` | functie | The corner badge: portrait, name, difficulty and, when the level has a quota, "found / quota" in green (done) or red (still missing). 300 x 108, inside the band (16 to 124). |
+| 687 | `downBanner()` | functie | "Ajută-l pe Boon! ○" while a friend is down and the seconds are running. It comes before any other banner. |
+| 691 | `waitBanner()` | functie |  |
+| 702 | `drawMidCard(c, ban)` | functie | The card in the middle, with what a banner says when there is one. A banner never comes down over the world. |
+| 771 | `drawHUD(c)` | functie |  |
+| 786 | `lightSprite(col)` | functie |  |
+| 793 | `addLight(x, y, r, col, a, glow)` | functie |  |
+| 798 | `drawStarSpark(c, x, y, r, a)` | functie | A little four-pointed sparkle (the rocket's shine). |
+| 803 | `collectLights(L)` | functie |  |
+| 829 | `drawLightMap(c, v)` | functie |  |
+| 857 | `waterSpark()` | functie |  |
+| 864 | `drawWater(c, L, t, l, tp, vw, vh)` | functie |  |
+| 882 | `moteKind(L)` | functie |  |
+| 884 | `moteSprite(col)` | functie |  |
+| 890 | `moteInit(L)` | functie |  |
+| 898 | `drawMotes(c, v)` | functie |  |
+| 925 | `heroScreenBox(h, v)` | functie |  |
+| 929 | `frontOffset(L, v)` | functie |  |
+| 933 | `updateFront(L, v)` | functie | the alphas: called while drawing, from the time that passed in the game |
+| 950 | `drawFront(c, v)` | functie |  |
+| 963 | `drawWordBubbles(c, v)` | functie | The balloon with the meaning of the word a hero just said (T13): the word as he said it, and under it what it means. One balloon per hero. It sits over his head, in his color; if there is no room above (the band at the top), it goes under him. It never covers a hero and never goes over the band. |
+| 990 | `drawPlay(c)` | functie |  |
+| 1008 | `drawEdgePulse(c)` | functie | The last three seconds: the edge of the screen breathes in the fallen hero's own color. Never red-dark, never black. |
+| 1018 | `drawNestShelter(c)` | functie | The shelter ring around the nest. It is there on every level: lighter when a hero stands inside, stronger during a mini-fight. |
+| 1026 | `drawDecor(c, l, tp, vw, vh)` | functie | The moving decor on screen (snails, ladybugs), every frame. All other decor is already in the level picture. |
+| 1042 | `drawArenaBack(c)` | functie | the torches of fire around the arena |
+| 1046 | `drawThrone(c)` | functie |  |
+| 1053 | `drawGeorgeBoss(c, o, t)` | functie |  |
 
 ## 09-screens.js
 
 | Linia | Nume si parametri | Tip | Comentariul din cod |
 |---|---|---|---|
-| 12 | `heroOf(p)` | functie sageata | which hero (0 Bubu, 1 Leo) player p plays |
-| 21 | `emptyResult()` | functie sageata | One save for everything. The settings are shared by the two games. Each game keeps its own progress: the first game at the top of the save (as before), the second one in g2. Progress of a game (a "slot"): level the chapter "Continue" starts (see chapters() in 06-level.js) max how far the players have ever got: chapters 0 .. max are open on the Chapters screen results the best result of every chapter played: { eggs, stars, med: [3 medals] } eggs, stars the team total = the sum of results. Still written, so that an older version of the game can read the file. |
-| 22 | `sumResults(res)` | functie |  |
-| 24 | `migrateSave(d)` | functie | A save from before chapters (version 3 or older) becomes version 4. It changes only what is missing, so it can run again. |
-| 39 | `remapSave(sl)` | functie | The chapters of the second game in the order of the save (sl.order, or the old order when there is none) are put in today's order: each result goes with its chapter, "Continue" points at the first chapter not finished yet, and nothing that was open closes. |
-| 52 | `load()` | metoda |  |
-| 53 | `slot(id)` | metoda | the progress of one game |
-| 55 | `own()` | metoda | the progress of the chosen game, made if it is not there yet |
-| 57 | `lexOf(k)` | metoda | The dictionary (T13): the words each hero has said, by id. Lives in the slot of the game, in the field lex: { '0': [ids], '1': [ids] }. A save without it has no words yet. |
-| 58 | `lexCount()` | metoda |  |
-| 59 | `lexAdd(k, id)` | metoda |  |
-| 61 | `newGame()` | metoda | "New game": the progress of the chosen game is erased. The other game and the settings stay. |
-| 64 | `finish(i, r)` | metoda | Chapter i is over with result r. The chapter keeps its best result, "Continue" moves on only if this was the chapter it pointed at, and the chapters up to the next one open. |
-| 75 | `write()` | metoda |  |
-| 83 | `apply()` | metoda | Puts the saved settings back: language, volumes, difficulty, keys, who plays whom. |
-| 103 | `hasProgress(id)` | metoda |  |
-| 105 | `maxOpen(id)` | metoda | the furthest chapter open on the Chapters screen (-1: no chapter was ever finished, the button is not shown) |
-| 110 | `hitAdd(x, y, w, h, id, v, act, val)` | functie | Mouse: every clickable thing adds a rectangle while it is drawn. |
-| 111 | `hitFind(p)` | functie |  |
-| 117 | `pressedGo()` | functie sageata | Any "go on" press: ✕ on any controller, Enter, Space, a player's power key or a mouse click. |
-| 119 | `pressText()` | functie | What to press to go on: ✕ when a controller plays, otherwise the power key of a keyboard player. |
-| 125 | `fitText(c, str, x, y, size, maxW, col, o)` | functie |  |
-| 131 | `swapHeroes()` | functie | The two players trade heroes. Controllers, keys, difficulty and the helper arrow stay with the players. |
-| 136 | `cycleDiff(k, d)` | functie |  |
-| 137 | `setLanguage(l)` | functie |  |
-| 143 | `paintMeadowScene(skyT, horizon, seed)` | functie |  |
-| 162 | `paintJungleScene(horizon, seed)` | functie | The backdrop of the second game: the jungle at night, under the moon and the northern lights. |
-| 180 | `titleBackdrop(id)` | functie | The start-screen backdrop of each game is painted once, the first time it is needed. |
-| 185 | `setGame(id)` | functie | Sets up the game (the second game is the only one now): its heroes, villain and boss values, its texts, pictures, music and progress. |
-| 192 | `initScreens()` | functie |  |
-| 195 | `drawBackdrop(c, cv)` | functie |  |
-| 196 | `prompt(c, str, x, y, size, t)` | functie |  |
-| 200 | `drawBoot(c, t)` | functie | ---------- boot + title ---------- |
-| 209 | `titleMenu()` | functie | The buttons under the heroes: "Continue: ...", "Chapters", "New game". At the very first start only one, and it says "Start!". |
-| 218 | `titleGo()` | functie | What the chosen button does, once every player who joined is "Ready!". |
-| 228 | `askYesNo(title, sub, yes, ok)` | functie | A small yes / no question over the start screen or the pause. "No" is the one shown first, so a child who keeps pressing ✕ cannot erase anything by chance. ○ or Backspace also say no. |
-| 229 | `askRows()` | functie |  |
-| 230 | `updateAsk()` | functie |  |
-| 231 | `drawAsk(c, t)` | functie |  |
-| 232 | `updateTitle(dt)` | functie |  |
-| 255 | `drawGear(c, x, y, r, col, t)` | functie |  |
-| 262 | `drawTitle(c, t)` | functie |  |
-| 326 | `chapterLayout()` | functie |  |
-| 336 | `Game.toChapters()` | functie |  |
-| 343 | `updateChapters(dt)` | functie |  |
-| 348 | `move(row, col)` | functie sageata |  |
-| 361 | `chapterPic(i, ch)` | functie | the little picture at the top of a card: the level's sky and ground and the three pictures of its story card. Painted once. |
-| 374 | `drawCrownIcon(c, x, y, s)` | functie |  |
-| 383 | `drawPadlock(c, x, y, s)` | functie |  |
-| 392 | `drawChapterCard(c, i, ch, p, t, open)` | functie |  |
-| 422 | `drawChapters(c, t)` | functie |  |
-| 434 | `drawIntroIcon(c, kind, x, y, t, Lx)` | functie | ---------- level story card ---------- |
-| 455 | `drawIntroIconL(c, kind, x, y, t, Lx)` | functie | The pictures on the story card of the second game. Returns false for a picture that is the same in both games. |
-| 484 | `drawDim(c, a)` | functie |  |
-| 485 | `drawIntro(c, t)` | functie |  |
-| 502 | `drawIntroTalk(c, talk, def, x, y, cw, t)` | functie | The start card as a talk: the three pictures, smaller, then the heroes' lines, each with the hero's name in his color. The line the heroes are saying now (Snd.introLine) is full; the others are a little paler. |
-| 519 | `drawLoading(c, t)` | functie |  |
-| 526 | `levelMedals()` | functie | Three little medals give the bigger player something extra to aim for. |
-| 527 | `drawMedal(c, i, x, y, got, t)` | functie |  |
-| 544 | `drawRetry(c, t)` | functie | "Încă o dată!": the only screen the children see when nobody came in time. No "Game Over", no red, no dark: the two heroes hold hands, the level starts again right after. |
-| 565 | `drawLevelEnd(c, t)` | functie |  |
-| 604 | `menuNav(o, key, rows)` | functie | ---------- menus: pause and settings ---------- A menu is a list of rows. A row is one of: go { label, ok() } a button opt { label, value, chg(dir) } a choice, changed with left / right (or OK) slide { label, v, chg(dir), set(v) } a volume slider, 0 to 1 text { label } a line of text, cannot be chosen |
-| 619 | `drawMenu(c, t, title, rows, sel, o)` | functie |  |
-| 659 | `pauseRows()` | functie | ---------- pause ---------- |
-| 660 | `leave(go)` | functie sageata |  |
-| 670 | `resumeGame()` | functie |  |
-| 671 | `updatePause()` | functie |  |
-| 677 | `drawPause(c, t)` | functie |  |
-| 684 | `openSettings()` | functie | ---------- settings ---------- |
-| 688 | `closeSettings()` | functie |  |
-| 692 | `setMsg(m)` | functie |  |
-| 693 | `setPage(page, p)` | functie |  |
-| 694 | `settingsBack()` | functie |  |
-| 698 | `toggleFullscreen()` | functie |  |
-| 706 | `findSpeakers(k)` | functie |  |
-| 723 | `pickSpeaker(k, d)` | functie |  |
-| 735 | `captureKey(k, f)` | functie |  |
-| 748 | `settingsRows()` | functie |  |
-| 750 | `vol(label, id, test)` | functie sageata |  |
-| 792 | `updateSettings(dt)` | functie |  |
-| 805 | `drawPadTester(c, x, y, g, t)` | functie |  |
-| 807 | `b(n)` | functie sageata |  |
-| 835 | `drawPadBody(c, x, y, cw, k, t)` | functie |  |
-| 837 | `step(n, yy, done, label, w)` | functie sageata |  |
-| 842 | `small(str, yy, col)` | functie sageata |  |
-| 855 | `drawSettings(c, t)` | functie |  |
-| 868 | `restoreSpeakers(ask)` | functie | Chrome only tells the names of the speakers while it has the microphone permission, and for a page opened from a file it forgets that permission when the page is closed. So when the saved speaker is not in the list, the question is asked again (ask = true). If the speaker is still not there, the start screen says so: the sounds are then on the computer. |
-| 880 | `startEnding()` | functie | ---------- the Sunset Festival ---------- |
-| 909 | `updateEnding(dt)` | functie |  |
-| 928 | `drawEndingL(c, t)` | functie | The end of the second game: the Rainbow Party. The crystals are the present, the heroes get medals, and little stars fly in and hug them. |
-| 933 | `bob(k)` | functie sageata |  |
-| 987 | `drawEnding(c, t)` | functie |  |
-| 993 | `bob(k)` | functie sageata |  |
-| 1027 | `dictList(k)` | functie |  |
-| 1028 | `openDict()` | functie |  |
-| 1032 | `closeDict()` | functie |  |
-| 1033 | `dictSay(k, i)` | functie |  |
-| 1037 | `updateDict(dt)` | functie |  |
-| 1041 | `setK(k)` | functie sageata |  |
-| 1057 | `drawDict(c, t)` | functie |  |
+| 11 | `heroOf(p)` | functie sageata | which hero (0 Bubu, 1 Leo) player p plays |
+| 20 | `emptyResult()` | functie sageata | One save for everything. The settings are shared by the two games. Each game keeps its own progress: the first game at the top of the save (as before), the second one in g2. Progress of a game (a "slot"): level the chapter "Continue" starts (see chapters() in 06-level.js) max how far the players have ever got: chapters 0 .. max are open on the Chapters screen results the best result of every chapter played: { eggs, stars, med: [3 medals] } eggs, stars the team total = the sum of results. Still written, so that an older version of the game can read the file. |
+| 21 | `sumResults(res)` | functie |  |
+| 23 | `migrateSave(d)` | functie | A save from before chapters (version 3 or older) becomes version 4. It changes only what is missing, so it can run again. |
+| 38 | `remapSave(sl)` | functie | The chapters of the second game in the order of the save (sl.order, or the old order when there is none) are put in today's order: each result goes with its chapter, "Continue" points at the first chapter not finished yet, and nothing that was open closes. |
+| 51 | `load()` | metoda |  |
+| 52 | `slot(id)` | metoda | the progress of one game |
+| 54 | `own()` | metoda | the progress of the chosen game, made if it is not there yet |
+| 56 | `lexOf(k)` | metoda | The dictionary (T13): the words each hero has said, by id. Lives in the slot of the game, in the field lex: { '0': [ids], '1': [ids] }. A save without it has no words yet. |
+| 57 | `lexCount()` | metoda |  |
+| 58 | `lexAdd(k, id)` | metoda |  |
+| 60 | `newGame()` | metoda | "New game": the progress of the chosen game is erased. The other game and the settings stay. |
+| 63 | `finish(i, r)` | metoda | Chapter i is over with result r. The chapter keeps its best result, "Continue" moves on only if this was the chapter it pointed at, and the chapters up to the next one open. |
+| 74 | `write()` | metoda |  |
+| 82 | `apply()` | metoda | Puts the saved settings back: language, volumes, difficulty, keys, who plays whom. |
+| 102 | `hasProgress(id)` | metoda |  |
+| 104 | `maxOpen(id)` | metoda | the furthest chapter open on the Chapters screen (-1: no chapter was ever finished, the button is not shown) |
+| 109 | `hitAdd(x, y, w, h, id, v, act, val)` | functie | Mouse: every clickable thing adds a rectangle while it is drawn. |
+| 110 | `hitFind(p)` | functie |  |
+| 116 | `pressedGo()` | functie sageata | Any "go on" press: ✕ on any controller, Enter, Space, a player's power key or a mouse click. |
+| 118 | `pressText()` | functie | What to press to go on: ✕ when a controller plays, otherwise the power key of a keyboard player. |
+| 124 | `fitText(c, str, x, y, size, maxW, col, o)` | functie |  |
+| 130 | `swapHeroes()` | functie | The two players trade heroes. Controllers, keys, difficulty and the helper arrow stay with the players. |
+| 135 | `cycleDiff(k, d)` | functie |  |
+| 136 | `setLanguage(l)` | functie |  |
+| 142 | `paintMeadowScene(skyT, horizon, seed)` | functie |  |
+| 161 | `paintJungleScene(horizon, seed)` | functie | The backdrop of the second game: the jungle at night, under the moon and the northern lights. |
+| 179 | `titleBackdrop(id)` | functie | The start-screen backdrop of each game is painted once, the first time it is needed. |
+| 184 | `setGame(id)` | functie | Sets up the game (the second game is the only one now): its heroes, villain and boss values, its texts, pictures, music and progress. |
+| 191 | `initScreens()` | functie |  |
+| 194 | `drawBackdrop(c, cv)` | functie |  |
+| 195 | `prompt(c, str, x, y, size, t)` | functie |  |
+| 199 | `drawBoot(c, t)` | functie | ---------- boot + title ---------- |
+| 208 | `titleMenu()` | functie | The buttons under the heroes: "Continue: ...", "Chapters", "New game". At the very first start only one, and it says "Start!". |
+| 217 | `titleGo()` | functie | What the chosen button does, once every player who joined is "Ready!". |
+| 227 | `askYesNo(title, sub, yes, ok)` | functie | A small yes / no question over the start screen or the pause. "No" is the one shown first, so a child who keeps pressing ✕ cannot erase anything by chance. ○ or Backspace also say no. |
+| 228 | `askRows()` | functie |  |
+| 229 | `updateAsk()` | functie |  |
+| 230 | `drawAsk(c, t)` | functie |  |
+| 231 | `updateTitle(dt)` | functie |  |
+| 254 | `drawGear(c, x, y, r, col, t)` | functie |  |
+| 261 | `drawTitle(c, t)` | functie |  |
+| 325 | `chapterLayout()` | functie |  |
+| 335 | `Game.toChapters()` | functie |  |
+| 342 | `updateChapters(dt)` | functie |  |
+| 347 | `move(row, col)` | functie sageata |  |
+| 360 | `chapterPic(i, ch)` | functie | the little picture at the top of a card: the level's sky and ground and the three pictures of its story card. Painted once. |
+| 373 | `drawCrownIcon(c, x, y, s)` | functie |  |
+| 382 | `drawPadlock(c, x, y, s)` | functie |  |
+| 391 | `drawChapterCard(c, i, ch, p, t, open)` | functie |  |
+| 421 | `drawChapters(c, t)` | functie |  |
+| 433 | `drawIntroIcon(c, kind, x, y, t, Lx)` | functie | ---------- level story card ---------- |
+| 454 | `drawIntroIconL(c, kind, x, y, t, Lx)` | functie | The pictures on the story card of the second game. Returns false for a picture that is the same in both games. |
+| 483 | `drawDim(c, a)` | functie |  |
+| 484 | `drawIntro(c, t)` | functie |  |
+| 501 | `drawIntroTalk(c, talk, def, x, y, cw, t)` | functie | The start card as a talk: the three pictures, smaller, then the heroes' lines, each with the hero's name in his color. The line the heroes are saying now (Snd.introLine) is full; the others are a little paler. |
+| 518 | `drawLoading(c, t)` | functie |  |
+| 525 | `levelMedals()` | functie | Three little medals give the bigger player something extra to aim for. |
+| 526 | `drawMedal(c, i, x, y, got, t)` | functie |  |
+| 541 | `drawLevelEnd(c, t)` | functie |  |
+| 580 | `menuNav(o, key, rows)` | functie | ---------- menus: pause and settings ---------- A menu is a list of rows. A row is one of: go { label, ok() } a button opt { label, value, chg(dir) } a choice, changed with left / right (or OK) slide { label, v, chg(dir), set(v) } a volume slider, 0 to 1 text { label } a line of text, cannot be chosen |
+| 595 | `drawMenu(c, t, title, rows, sel, o)` | functie |  |
+| 635 | `pauseRows()` | functie | ---------- pause ---------- |
+| 636 | `leave(go)` | functie sageata |  |
+| 646 | `resumeGame()` | functie |  |
+| 647 | `updatePause()` | functie |  |
+| 653 | `drawPause(c, t)` | functie |  |
+| 660 | `openSettings()` | functie | ---------- settings ---------- |
+| 664 | `closeSettings()` | functie |  |
+| 668 | `setMsg(m)` | functie |  |
+| 669 | `setPage(page, p)` | functie |  |
+| 670 | `settingsBack()` | functie |  |
+| 674 | `toggleFullscreen()` | functie |  |
+| 682 | `findSpeakers(k)` | functie |  |
+| 699 | `pickSpeaker(k, d)` | functie |  |
+| 711 | `captureKey(k, f)` | functie |  |
+| 724 | `settingsRows()` | functie |  |
+| 726 | `vol(label, id, test)` | functie sageata |  |
+| 768 | `updateSettings(dt)` | functie |  |
+| 781 | `drawPadTester(c, x, y, g, t)` | functie |  |
+| 783 | `b(n)` | functie sageata |  |
+| 811 | `drawPadBody(c, x, y, cw, k, t)` | functie |  |
+| 813 | `step(n, yy, done, label, w)` | functie sageata |  |
+| 818 | `small(str, yy, col)` | functie sageata |  |
+| 831 | `drawSettings(c, t)` | functie |  |
+| 844 | `restoreSpeakers(ask)` | functie | Chrome only tells the names of the speakers while it has the microphone permission, and for a page opened from a file it forgets that permission when the page is closed. So when the saved speaker is not in the list, the question is asked again (ask = true). If the speaker is still not there, the start screen says so: the sounds are then on the computer. |
+| 856 | `startEnding()` | functie | ---------- the Sunset Festival ---------- |
+| 885 | `updateEnding(dt)` | functie |  |
+| 904 | `drawEndingL(c, t)` | functie | The end of the second game: the Rainbow Party. The crystals are the present, the heroes get medals, and little stars fly in and hug them. |
+| 909 | `bob(k)` | functie sageata |  |
+| 963 | `drawEnding(c, t)` | functie |  |
+| 969 | `bob(k)` | functie sageata |  |
+| 1003 | `dictList(k)` | functie |  |
+| 1004 | `openDict()` | functie |  |
+| 1008 | `closeDict()` | functie |  |
+| 1009 | `dictSay(k, i)` | functie |  |
+| 1013 | `updateDict(dt)` | functie |  |
+| 1017 | `setK(k)` | functie sageata |  |
+| 1033 | `drawDict(c, t)` | functie |  |
 
 ## 10-main.js
 
@@ -883,11 +885,10 @@ Nicio functie.
 | 36 | `Game.startGame(cont)` | functie | cont: from the chapter "Continue" points at. Otherwise a new game from the first chapter (the progress of this game is erased). |
 | 42 | `Game.startChapter(i)` | functie | One chapter chosen on the Chapters screen. Nothing is erased. |
 | 49 | `Game.goLevel(idx)` | functie | A player joins with the keyboard only on the start screen. In a level, Enter or Space in the pause menu must not make the second hero join (a child playing alone would suddenly have a friend nobody plays). Controllers can still join any time. |
-| 52 | `Game.failLevel()` | functie | Nobody came in time: the chapter starts again from its beginning. Never "Game Over": "Încă o dată!". Game.tries counts the restarts of each chapter, so after a few of them the children get more seconds (CONFIG.rescue). |
-| 60 | `finishChapter()` | functie | The chapter that is being played is over: its best result is kept and the team total becomes the sum of all results. |
-| 65 | `Game.levelEnd()` | functie |  |
-| 66 | `Game.toEnding()` | functie |  |
-| 68 | `update(dt)` | functie |  |
-| 115 | `levelOverlay(L)` | functie | the 3D world has no paper yet (step 5 of docs/29-plan-3d.md) |
-| 117 | `draw()` | functie |  |
-| 140 | `frame(ts)` | functie |  |
+| 51 | `finishChapter()` | functie | The chapter that is being played is over: its best result is kept and the team total becomes the sum of all results. |
+| 56 | `Game.levelEnd()` | functie |  |
+| 57 | `Game.toEnding()` | functie |  |
+| 59 | `update(dt)` | functie |  |
+| 100 | `levelOverlay(L)` | functie | the 3D world has no paper yet (step 5 of docs/29-plan-3d.md) |
+| 102 | `draw()` | functie |  |
+| 124 | `frame(ts)` | functie |  |

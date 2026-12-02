@@ -29,15 +29,10 @@ const { BALANSEAZA } = require('./common.js');
         if (P.boss.state === 'up') { h.x = L.treeBase.x - 200; h.y = L.treeBase.y + 150; if (f % 50 === 0) S[0].aP = true; }
         return;
       }
-      // a hero who was hit waits: the friend goes there and presses the circle
-      for (const [a, b] of [[h, l], [l, h]]) {
-        if (a.down && !a.wasDown) bot.downs++; a.wasDown = a.down;
-        if (!a.down || b.down) continue;
-        const far = Math.hypot(a.x - b.x, a.y - b.y);
-        if (b.k === 0 && far > 120) { b.x = a.x - 90; b.y = a.y; } else if (b.k === 1 && far > 520) { b.x = a.x + 300; b.y = a.y; }
-        if (b.dizzy <= 0 && f % 8 === 0) { S[b.k].hP = true; bot.rescues++; }
-      }
-      if (h.down || l.down) return;
+      // a hero who was hit waits: the friend presses ○ from ANYWHERE (a bone or a ball). When both are down (or the ten seconds
+      // are over), both press ○ together: the bot presses both in the same frame (CONFIG.rescue.together)
+      for (const a of [h, l]) { if (a.down && !a.wasDown) bot.downs++; a.wasDown = a.down; }
+      if (h.down || l.down) { if (f % 8 === 0) { S[0].hP = true; S[1].hP = true; bot.rescues++; } return; }
       if (f % 90 === 0) S[1].aP = true; if (f % 90 < 12) S[1].a = true; if (f % 90 === 12) S[1].aR = true;
       S[1].x = Math.sin(f / 50); S[1].y = Math.cos(f / 70);
       if (P.nestOpen) {

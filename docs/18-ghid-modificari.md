@@ -26,7 +26,7 @@ Retete pas cu pas pentru schimbarile cele mai probabile. Dupa fiecare reteta: `.
 | Personajele sa nu mai vorbeasca | `babble: false` | Nu e inca in meniul Setari. |
 | Eroul lovit sa se ridice singur (regula veche) | `rescue.enabled: false` | |
 | Eroul lovit sa se ridice singur dupa un timp | `rescue.autoAfter` (secunde, 0 = niciodata) | Pentru cazul in care cel mic asteapta prea mult. |
-| Ajutorul de mai aproape sau de mai departe | `rescue.reachNear` (primul erou), `rescue.reachFar` (al doilea) | |
+| Ajutorul de oriunde (os, minge), cele 10 secunde, apasarea impreuna | `rescue.ballSpeed`, `rescue.limit`, `rescue.together` | `07-play.js` (`pressHelp`, `togetherPress`, `goTogether`) |
 | Inamicii mici sa dispara mai greu sau sa revina mai repede | `smallEnemy.hits`, `smallEnemy.respawn` | |
 | Lupte care nu se inmoaie cand copiii sunt loviti | `duel.mercy: 0` | |
 | Orice la Boon, Killer sau George | blocul `lupta` | Vezi `21-cea-mai-grea-lupta.md`, "Reglaje". |

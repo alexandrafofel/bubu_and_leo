@@ -135,7 +135,7 @@ Ce se deseneaza in plus, in ambele jocuri:
 |---|---|---|
 | Butonul □ si un punct in culoarea prietenului, deasupra eroului | `drawHeroFull` | cat eroul asteapta ajutor |
 | Inel punctat care pulseaza, in culoarea prietenului | `drawHeroFull`, sub erou | la fel |
-| Cercul plin, palid, in care trebuie sa intre primul erou (`reachNear`) | `drawHeroFull`, sub erou | cat asteapta ajutor al doilea erou (cel pe care il ajuta Bubu sau Boon) |
+| Cercul plin, palid, in care trebuia sa intre primul erou (scos 2 decembrie 2026: ajutorul vine de oriunde) | `drawHeroFull`, sub erou | cat asteapta ajutor al doilea erou (cel pe care il ajuta Bubu sau Boon) |
 | □ mare deasupra celui care poate ajuta | `drawHeroFull` | cand e destul de aproape |
 | Sageata spre prietenul lovit, cu □ in bula | `drawGuides`, `guideTarget` | mereu, si pentru jucatorul cu sageata oprita. Are prioritate fata de orice alta tinta. |
 | Mingea magica, cu o inimioara si o dara | `drawWorld`, din `P.heal` | cat zboara |

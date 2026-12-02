@@ -2,7 +2,7 @@
 /* ==========================================================================
    GAMEPLAY: heroes, powers, eggs, stars, enemies, wind, butterfly, boss
    ========================================================================== */
-const Game = { state: 'boot', t: 0, levelIdx: 0, team: { eggs: 0, stars: 0 }, results: [], diff: CONFIG.defaultDifficulty.slice(), paused: false, tries: [] };      // tries: how many times each chapter was started again
+const Game = { state: 'boot', t: 0, levelIdx: 0, team: { eggs: 0, stars: 0 }, results: [], diff: CONFIG.defaultDifficulty.slice(), paused: false };
 let P = null;                                   // everything about the level being played
 const D = k => CONFIG.difficulty[Game.diff[k]] || CONFIG.difficulty.normal;
 const rank = k => Game.diff[k] === 'easy' ? 0 : Game.diff[k] === 'hard' ? 2 : 1;      // 0 Ușor, 1 Normal, 2 Greu
@@ -31,7 +31,7 @@ function buildLevel(idx) {
 function makeHero(k, x, y) {
   return { k, x, y, px: x, py: y, vx: 0, vy: 0, face: 1, ax: 1, ay: 0, walk: 0, moving: false, dizzy: 0, inv: 0, boost: 0, squash: 0, z: 0, cd: 0,
     stompT: -1, charge: 0, charging: false, kickT: 0, inMud: false, mudT: 0, tagT: 5, t: Math.random() * 5,
-    down: false, downT: 0, downLeft: 0, downTick: null, hurried: false, callT: 0, small: 1, spinT: -1, spinNo: 0, shield: false, carried: null, hugT: 0, reachHint: 0, tooFarT: 0, giveT: 0, numT: 0, noT: 0,
+    down: false, downT: 0, downLeft: 0, downTick: null, hurried: false, together: false, pressT: null, callT: 0, small: 1, spinT: -1, spinNo: 0, shield: false, carried: null, hugT: 0, reachHint: 0, tooFarT: 0, giveT: 0, numT: 0, noT: 0,
     run: false, runIdle: 0, runT: 0, runRest: 0, runWord: -99, ghosts: [], ghostT: 0,         // run (L3): ghosts = the trail left behind
     throwCd: 0, homeState: 'held', home: { x, y, z: 0, spin: 0 }, chargeHold: 0,               // the thrown things (balls or bones): cooldown, whether they are all home, and the one kept at hand
     spinBeat: 0, spinLook: null, duelSweep: 0, bossSweep: 0,                                    // the spin (claws or gloves)
@@ -141,7 +141,7 @@ function startPlay(L) {
   for (const s of P.stars) { s.got = false; s.z = 0; s.pop = 0; }
   for (const e of L.beetles) e.hp = e.maxHp || CONFIG.smallEnemy.hits;      // Little George has his own 3 hearts (T15)
   for (const e of L.cones) e.hp = CONFIG.smallEnemy.hits;
-  closeGates(L);                                                           // T7: every gate starts closed (and again after "Încă o dată!": the level is made anew)
+  closeGates(L);                                                           // T7: every gate starts closed (and again when the level is made anew)
   if (L.cave) P.eggs.push(makeEgg(L.cave.egg.x, L.cave.egg.y, { big: true, value: CONFIG.giantEggValue, r: 44, req: false }));
   if (bs) {
     P.boss = { phase: 0, state: 'up', t: 0, shakes: 0, throwT: 3, x: L.nest.x, y: L.nest.y, fx: 0, fy: 0, treeShake: 0, proj: [], cawT: 0, said: false, rings: [], sc: 1 };
@@ -334,15 +334,10 @@ function shakeTree(t, power, byStomp) {
     } else { Snd.play('rustle'); P.hintCharge = 3.5; burst(t.x, t.y, 5, { kind: 'leaf', cols: L.pal.canopy, speed: 120, life: 1, g: 120, size: 9 }); }
   }
 }
-/* How many seconds the friend has. After a few restarts of the same chapter the children get more time (the safety net). */
-function rescueLimit() {
-  const RS = CONFIG.rescue;
-  if (!(RS.limit > 0)) return 0;
-  const tries = (Game.tries && Game.tries[Game.levelIdx]) || 0;
-  return RS.retryMercy > 0 && tries >= RS.retryMercy ? RS.limitMercy : RS.limit;
-}
+/* How many seconds the friend has to help from anywhere (CONFIG.rescue.limit). */
+function rescueLimit() { return CONFIG.rescue.limit; }
 /* The ten seconds of a hero who is down: a wooden tick and a short shake on BOTH controllers every second,
-   twice a second and stronger in the last three. At zero the chapter starts again. */
+   twice a second and stronger in the last three. At zero nobody leaves the spot: the two press ○ together (goTogether). */
 function countDown(h, dt) {
   h.downLeft = Math.max(0, h.downLeft - dt);
   const hurry = h.downLeft <= 3, beat = hurry ? 2 : 1, now = Math.ceil(h.downLeft * beat);    // the last three seconds tick twice as often
@@ -355,8 +350,17 @@ function countDown(h, dt) {
     }
     if (hurry && !h.hurried) { h.hurried = true; say(1 - h.k, 'hurry'); }
   }
-  if (h.downLeft <= 0) Game.failLevel();
+  if (h.downLeft <= 0) goTogether(h);
 }
+/* The ten seconds are over, or both heroes were hit at once: nobody can be helped from afar any more. The two press ○
+   together, as many times as it takes (CONFIG.rescue.together). No restart, no "Game Over". */
+function goTogether(h) {
+  h.together = true; h.downLeft = 0; h.downTick = null; h.pressT = null;
+  for (let k = 0; k < 2; k++) if (Input.slots[k].joined) Input.rumble(k, 0.5, 0.5, 220);
+  say(h.k, 'help');
+}
+/* Someone in the team is down and waits for the two presses together. */
+function teamTogether() { return P.heroes.some(x => x.down && x.together); }
 /* Is this a fight with George (the middle one, the one at the nest, or the arena)? Then the ring around each hero counts the hits. */
 function ringFight() {
   if (!CONFIG.ring.on || !isLupta() || !P || !P.L) return false;
@@ -382,7 +386,7 @@ function hitHero(h, sx, sy) {
   // with a friend in the game the hero stays down until the friend comes and helps (□)
   if (CONFIG.rescue.enabled && Input.slots[1 - h.k].joined) {
     h.down = true; h.downT = 0; h.callT = 1.3;
-    h.downLeft = rescueLimit(); h.downTick = null; h.hurried = false;      // the ten seconds start now (0 = no limit)
+    h.downLeft = rescueLimit(); h.downTick = null; h.hurried = false; h.together = false; h.pressT = null;      // the ten seconds start now
     if (h.downLeft > 0) Input.rumble(1 - h.k, 0.6, 0.5, 300);              // the friend feels it too: come, quickly
   }
   if (!h.down) h.ringHits = 0;                    // alone in the game he gets up by himself: the ring is whole again
@@ -406,7 +410,7 @@ function getUp(h, by) {
   const ring = h.downLeft > 0;
   h.down = false; h.dizzy = 0; h.inv = CONFIG.rescue.safeAfter; h.squash = -0.18; h.wasDizzy = false; h.dizzyVoice = 0;
   h.ringHits = 0;                                                        // helped up: the ring is whole again (CONFIG.ring)
-  h.downLeft = 0; h.downTick = null; h.hurried = false;                 // the ten seconds stop here
+  h.downLeft = 0; h.downTick = null; h.hurried = false; h.together = false; h.pressT = null;      // the ten seconds (or the two presses together) stop here
   Snd.play('heal', 0, h.k);
   if (ring) for (let i = 0; i < 10; i++) {                              // the ring of beads breaks into sparks
     const a2 = i / 10 * TAU - Math.PI / 2;
@@ -417,22 +421,35 @@ function getUp(h, by) {
   if (by) { P.rescues++; say(h.k, 'thanks'); Input.rumble(h.k, 0.2, 0.7, 200); Input.rumble(by.k, 0.2, 0.6, 140); }
   else say(h.k, 'recover');
 }
-/* □ pressed. The first hero must stand close (a hug, healing hands). The second one may stand far: he sends a magic ball. */
-function tryRescue(h) {
-  const o = P.heroes[1 - h.k], R = CONFIG.rescue;
-  if (!o.down) return false;
-  if (dist(h.x, h.y, o.x, o.y) > (h.k === 0 ? R.reachNear : R.reachFar)) { h.reachHint = 1.8; say(h.k, 'notYet'); return false; }
+/* ○ pressed. While the friend waits, the ten seconds are on: Boon sends a bone, Killer sends a ball, from ANYWHERE on the level
+   (CONFIG.rescue.ballSpeed). Once the "together" rule is on (goTogether), ○ is only a press that must meet the other one's press. */
+function pressHelp(h) {
+  const o = P.heroes[1 - h.k];
+  if (teamTogether()) return togetherPress(h);
+  if (h.down || !o.down) return false;                      // a hero who is down waits; nothing to help
   h.face = o.x >= h.x ? 1 : -1; say(h.k, 'rescue');
-  if (h.k === 0) { h.hugT = 0.7; getUp(o, h); }
-  else if (!P.heal.some(q => q.to === o)) { P.heal.push({ x: h.x + h.face * 30, y: h.y - 34, to: o, by: h, spin: 0 }); h.kickT = 0.28; Snd.play('kick', 0.2, 1); }
+  const look = abil(h.k, 'throw').look === 'bone' ? 'bone' : 'ball';      // Boon's bone, Killer's ball: the same look as their own throws
+  if (!P.heal.some(q => q.to === o)) P.heal.push({ x: h.x + h.face * 30, y: h.y - 34, to: o, by: h, spin: 0, look });
+  h.kickT = 0.28; Snd.play(look === 'bone' ? 'bone' : 'kick', 0.2, h.k);
+  return true;
+}
+/* Both presses of "together": the second press must come within CONFIG.rescue.together seconds of the first one.
+   Then both get up. Until then the press is kept: nobody can lose it, and nothing restarts. */
+function togetherPress(h) {
+  const o = P.heroes[1 - h.k], R = CONFIG.rescue;
+  if (o.pressT != null && P.time - o.pressT <= R.together) {
+    o.pressT = null; h.pressT = null;
+    if (h.down) getUp(h, o);
+    if (o.down) getUp(o, h);
+    return true;
+  }
+  h.pressT = P.time; Snd.play('kick', 0.2, h.k);
+  burst(h.x, h.y - 50, 6, { speed: 110, life: 0.5, cols: ['#FFE08A', '#FFF3C0'] });
   return true;
 }
 function updateRescue(dt) {
   const a = P.heroes[0], b = P.heroes[1], R = CONFIG.rescue;
-  if (a.down && b.down) {
-    if (R.bothDownRestart && R.limit > 0) { for (const h of [a, b]) if (h.downLeft > R.bothDown) { h.downLeft = R.bothDown; h.downTick = null; } }   // nobody left to help: the level starts again soon
-    else if (Math.min(a.downT, b.downT) > R.bothDown) { getUp(a, null); getUp(b, null); }                                                            // the old rule: both get up alone
-  }
+  if (a.down && b.down) for (const h of [a, b]) if (!h.together) goTogether(h);      // both hit: nobody left to call from afar, they press together from the start
   for (let i = P.heal.length - 1; i >= 0; i--) {
     const q = P.heal[i], dx = q.to.x - q.x, dy = q.to.y - 40 - q.y, m = Math.hypot(dx, dy) || 1, v = R.ballSpeed * dt;
     q.spin += dt * 12;
@@ -610,7 +627,7 @@ function updateHero(h, dt) {
     if (!Input.slots[1 - h.k].joined || (RS.autoAfter > 0 && h.downT > RS.autoAfter)) getUp(h, null);
   }
   if (h.carried) { h.moving = false; return; }   // a bird is carrying this hero
-  if (s.hP && s.joined && !h.down && h.dizzy <= 0 && !P.done) tryRescue(h);
+  if (s.hP && s.joined && (h.down || h.dizzy <= 0) && !P.done) pressHelp(h);      // a fallen hero presses too: the "together" presses (a down hero's dizzy is never 0)
   h.kickT = Math.max(0, h.kickT - dt); h.ringFlash = Math.max(0, (h.ringFlash || 0) - dt); h.squash += (0 - h.squash) * Math.min(1, dt * 9); h.tagT = Math.max(0, h.tagT - dt);
   if (!s.joined) {                       // nobody holds this controller: the hero follows a friend
     const o = P.heroes[1 - h.k]; let tx = o.x - o.face * 85, ty = o.y + 26; aP = aR = aH = false;

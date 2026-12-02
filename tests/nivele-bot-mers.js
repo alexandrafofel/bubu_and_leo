@@ -79,11 +79,8 @@ const { chromium } = require('./pw.js');
       const steps = forward ? mechSteps(fg) : [null, null];
       for (const h of P.heroes) {
         const s2 = S[h.k], fr = P.heroes[1 - h.k]; let tx = null, ty = null, att = false, aimOnly = false, sp0 = steps[h.k];
-        if (h.down) continue;
-        if (fr.down) {                                    // help the friend
-          const reach = h.k === 0 ? G.CONFIG.rescue.reachNear - 40 : G.CONFIG.rescue.reachFar - 60;
-          if (Math.hypot(fr.x - h.x, fr.y - h.y) > reach) { tx = fr.x; ty = fr.y; } else { if (bot.f % 8 === 0) s2.hP = true; continue; }
-        } else if (P.duel && !P.duel.over) {              // George: both attack him
+        if (h.down || fr.down) { if (bot.f % 8 === 0) s2.hP = true; continue; }      // the help comes from anywhere (bone or ball): press ○, no walking; a fallen hero presses too (together)
+        if (P.duel && !P.duel.over) {              // George: both attack him
           const d = P.duel, m = Math.hypot(d.x - h.x, d.y - h.y), R = h.k === 0 ? 200 : 420;
           tx = d.x; ty = d.y; if (m < R && d.z < 70) { aimOnly = true; if (bot.f % (h.k === 0 ? 24 : 18) === 0) att = true; }
         } else if (P.nestOpen) { tx = L.nest.x + (h.k ? 40 : -40); ty = L.nest.y; }

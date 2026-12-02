@@ -778,3 +778,10 @@ Noua verificari noi: toate foile de cadre exista, au loc pentru cadrele din `CON
 Camera fixa (`CONFIG.camera`): zoom-ul e 1.15 si nu scade niciodata cat eroii merg; un erou se opreste la marginea ecranului (stanga - dreapta, mergand si fugind, si sus - jos); amandoi eroii sunt mereu pe ecran, sub banda de sus; prietenul care nu se misca e dus dupa cel care impinge la margine, dar nu de pe o placa; cele doua placi ale fiecarei porti de pe nivelul 7 incap pe ecran; lesa nu pune pe nimeni in zid; singur, camera fixa merge dupa el, fara lesa; cu `leash: false` se intoarce camera veche. Intra in `tests/toate.sh`.
 
 `tests/mecanisme.js` citeste acum distanta placilor din `CONFIG.mech.plateGap` (masurata pe drum; in linie dreapta poate fi putin mai mica) in loc de 700.
+
+## Update 2 decembrie 2026: ajutorul de oriunde si apasarea impreuna
+
+- `zece-secunde.js`: vibratiile la lovitura, numaratoarea de 10 secunde, ajutorul de la 700 cu minge (`look` ball), la 10 s nimic nu reincepe (`together`), amandoi loviti (`together` imediat), pauza, un singur jucator, capturile `z_numaratoare.png` si `z_apasati-impreuna.png`. Nivelul e linistit (inamicii nu lovesc prietenul in timpul numaratorii).
+- `salvare-prieten.js`: ajutorul de la 800 (Killer, minge) si de la 700 (Boon, os), ajungerea lor, o singura apasare nu ajunge, apasarea dupa mai mult de 1.2 s nu conteaza, doua apasari la o jumatate de secunda ridica amandoi, amandoi loviti apasa impreuna de la inceput, paznicul din lupta.
+- Botii (`joc-complet-bot.js`, `nivele-bot-mers.js`, `mini-lupte-bot.js`): ○ de oriunde, fara mers spre prieten; cand ambii sunt jos, ambii apasa in acelasi cadru (altfel nivelul s-ar bloca).
+

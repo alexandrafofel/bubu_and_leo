@@ -97,7 +97,7 @@ Semnalat de proprietara pe 16 noiembrie 2026. Masurat cu `tests/hud-acoperire.js
 - **Daca 10 secunde sunt destule** pentru cei doi copii pe hartile de acum (3200 x 1800). Cu fuga (L3) drumul e de trei ori mai scurt, dar nu stim daca cel mic o foloseste cand e graba. Daca nu ajung, se creste `CONFIG.rescue.limit`.
 - **Daca pierderea progresului supara.** La reincepere se pierd cristalele si stelele nivelului. Rezultatele nivelurilor dinainte raman.
 - **Daca reincepe prea des in luptele mari**, unde eroii sunt loviti mai usor.
-- **Daca ecranul "Încă o dată!" e inteles** ca "mai incercam", nu ca o pedeapsa.
+- **Daca "apasati amandoi ○ deodata" e inteles** ca o joaca in doi, nu ca o pedeapsa. Nivelul nu mai reincepe (2 decembrie 2026); copiii trebuie sa stie ca nu pierd nimic.
 - Cum se simt vibratiile de fiecare secunda pe un controller adevarat, mai ales cele dese din ultimele 3 secunde: pot deveni suparatoare.
 - Daca lumina de pe margini se vede destul pe televizorul familiei, peste jungla de noapte.
 
@@ -163,7 +163,7 @@ Semnalat de proprietara pe 16 noiembrie 2026. Masurat cu `tests/hud-acoperire.js
 - **Pe un Mac real** marirea unui canvas mic ar fi probabil ieftina (placa video o face singura); masurat doar in SwiftShader. Daca vreodata se vrea harta din specificatie, se poate incerca acolo.
 - **Planul din fata e subtil**: lucrurile sunt doar la margini (150 de unitati pe laturi, 100 jos), iar pe o noapte inchisa se vad mai ales prin margine.
 - **Banda de cartonase** nu mai are hartia peste ea pe nivelurile cu harta: e putin mai alba.
-- Ecranele dintre niveluri (intrare, "Încă o dată!", final de nivel) pastreaza vinieta veche.
+- Ecranele dintre niveluri (intrare, final de nivel) pastreaza vinieta veche.
 
 ## T6.8 (22 noiembrie 2026): ce nu s-a putut verifica
 
