@@ -4525,7 +4525,8 @@ const CONFIG = {
   padSpeaker: {
     on: true,
     volume: 0x4F,               // the speaker volume, 0x00 - 0x4F (0x4F = all)
-    route: 3                    // 0 = both channels to the headphones, 2 = left to the headphones and right to the speaker, 3 = right channel to the speaker
+    route: 3,                   // 0 = both channels to the headphones, 2 = left to the headphones and right to the speaker, 3 = right channel to the speaker
+    hold: 20                    // seconds the microphone stream stays open after the speakers were listed or one was chosen (a page opened from a file loses them when it stops)
   },
   // ---- The voices of Boon and Killer (T13): short recorded lines of two children playing dinosaurs (docs/26-limba-personajelor.md)
   words: {
@@ -4798,7 +4799,6 @@ const STR = {
     'spk.noPad': 'Am găsit: {0}. Niciun controller: leagă-l cu cablu USB și îl găsesc singur.',
     'spk.hid': 'Pornește difuzorul din controller', 'spk.hidAsk': 'Chrome îți arată controllerele: alege „Wireless Controller” și apasă „Connect”.',
     'spk.hidOk': 'Difuzorul din controller e pornit. Ascultă: se aude din controller?',
-    'spk.hidSink': 'Difuzorul e pornit. Acum alege controllerul la „Sunetele lui {0} se aud în”.',
     'spk.hid.unsup': 'Acest browser nu poate vorbi direct cu controllerul.', 'spk.hid.none': 'Nu ai ales niciun controller.',
     'spk.hid.gesture': 'Apasă cu mouse-ul sau cu Enter: Chrome nu deschide fereastra de la un buton de controller.',
     'spk.hid.bt': 'Controllerul e pe Bluetooth: difuzorul lui merge doar cu cablu USB.', 'spk.hid.fail': 'Nu am putut porni difuzorul acestui controller.',
@@ -4918,7 +4918,6 @@ const STR = {
     'spk.noPad': 'Found: {0}. No controller: connect it with a USB cable and I will find it.',
     'spk.hid': 'Turn on the controller speaker', 'spk.hidAsk': 'Chrome shows the controllers: pick "Wireless Controller" and press "Connect".',
     'spk.hidOk': 'The controller speaker is on. Listen: does the sound come from the controller?',
-    'spk.hidSink': 'The speaker is on. Now choose the controller at "{0}\'s sounds play on".',
     'spk.hid.unsup': 'This browser cannot talk to the controller directly.', 'spk.hid.none': 'No controller was chosen.',
     'spk.hid.gesture': 'Use the mouse or Enter: Chrome does not open the window from a controller button.',
     'spk.hid.bt': 'The controller is on Bluetooth: its speaker only works over a USB cable.', 'spk.hid.fail': 'That controller speaker could not be turned on.',
@@ -6586,6 +6585,13 @@ const Snd = (() => {
     try { ds = await navigator.mediaDevices.enumerateDevices(); } catch (e) { ds = []; }
     return ds.filter(d => d.kind === 'audiooutput' && d.deviceId && d.deviceId !== 'default' && d.deviceId !== 'communications' && d.label).map(d => ({ id: d.deviceId, label: d.label }));
   }
+  /* A page opened from a file (file://) keeps the microphone permission only while a microphone stream is open: the moment it
+     stops, Chrome hides the speakers again (no name, no id) and refuses setSinkId. Seen on the owner's Mac (2 December 2026):
+     "Allow", then no speaker at all. So the stream stays open while the speakers are listed and chosen, and stops by itself
+     CONFIG.padSpeaker.hold seconds after the last use (each setSink extends it). Nothing is recorded: nobody reads the stream. */
+  let held = null, heldT = 0;
+  function release() { clearTimeout(heldT); heldT = 0; if (held) { held.getTracks().forEach(tr => tr.stop()); held = null; } }
+  function keepHeld() { if (!held) return; clearTimeout(heldT); heldT = setTimeout(release, (CONFIG.padSpeaker.hold || 20) * 1000); }
   async function listOutputs(ask, onAsk) {
     if (!canSink()) return null;
     let list = await readOutputs(), denied = false, picked = null;
@@ -6597,8 +6603,9 @@ const Snd = (() => {
         if (picked && !list.some(d => d.id === picked.id)) list.push(picked);
       }
       if (!list.length) {
-        try { const st = await navigator.mediaDevices.getUserMedia({ audio: true }); st.getTracks().forEach(tr => tr.stop()); } catch (e) { denied = true; }
+        try { const st = await navigator.mediaDevices.getUserMedia({ audio: true }); release(); held = st; keepHeld(); } catch (e) { denied = true; }
         list = await readOutputs();
+        if (!list.length) release();
       }
     }
     // a speaker that is gone (the cable was pulled): its output is closed, its hero's sounds go to the computer. Plugged in again, it gets a new output.
@@ -6611,6 +6618,7 @@ const Snd = (() => {
   }
   async function setSink(k, dev) {     // dev = { id, label } or null for the computer's speakers
     if (!dev) { outs[k] = null; return true; }
+    keepHeld();
     try {
       let s = sinks[dev.id];
       if (!s) {
@@ -6632,6 +6640,7 @@ const Snd = (() => {
   function swapOuts() { const t = outs[0]; outs[0] = outs[1]; outs[1] = t; }
 
   return {
+    release, held: () => !!held,
     init, play, talk, voiceInfo, introHas, introSay, introStop, introLine: () => intro.idx, sayWord: (k, id) => voiceSay(k, id), voiceReady: () => voice.ready, voiceCount: k => voice.buf[k].filter(Boolean).length, pet: (name, i, pitch, k) => petSample(name, pitch, k, 1, i), petCount: name => (petSnd[name] || []).filter(Boolean).length, petPlayed: () => petPlays, music, ambience, canSink, listOutputs, setSink, swapOuts, names: () => Object.keys(fx), names2: () => Object.keys(fx2), words: id => BABBLE[id || GAME] || BABBLE.bubu, debug: () => ({ ac, master, outs, sinks, chrBus, ambBus }),
     get ready() { return !!ac && ac.state === 'running'; },
     vol,
@@ -14287,7 +14296,7 @@ function padSpeakerOn(k) {
     UI.set.spk.hidBusy = false;
     if (r.err) { setMsg(T('spk.hid.' + r.err)); return; }
     if (isPadSpeaker(Opt.sink[k])) { setMsg(T('spk.hidOk')); Snd.talk(k, 'ready'); Snd.play('egg', 3, k); }
-    else setMsg(T('spk.hidSink', CONFIG.heroes[k].name));
+    else findSpeakers(k);      // the speaker is on: now the hero's sounds must go to the controller (it is chosen by itself when found)
   }).catch(() => { if (UI.set) { UI.set.spk.hidBusy = false; setMsg(T('spk.hid.fail')); } });
 }
 /* A controller plugged in (or out) while the game is open: the Settings list is read again, and a hero whose speaker comes back gets it again. */

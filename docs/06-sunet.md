@@ -393,3 +393,13 @@ Valorile sunt in `CONFIG.padSpeaker` (`on`, `volume`, `route`). Sunetele jocului
 In joc: Setari › Conectează controllerul › "Pornește difuzorul din controller". Chrome arata o fereastra cu controllerele (doar DualShock 4); se alege "Wireless Controller" si "Connect". Fereastra se deschide doar dupa un clic sau o tasta, nu dupa un buton de controller. Dupa aceea comanda pleaca singura: la pornirea jocului (`restoreSpeakers`), cand controllerul e bagat din nou (`connect`), cand se schimba difuzoarele si cand controllerul e ales ca difuzor (`pickSpeaker`). Pe Bluetooth nu se trimite nimic.
 
 Neverificat pe un controller adevarat: daca nu merge, `CONFIG.padSpeaker.on = false` opreste tot.
+
+## Update 2 decembrie 2026 (a treia parte): fluxul de microfon ramane deschis cat se aleg difuzoarele
+
+Ce s-a vazut pe Mac-ul proprietarei: dupa "Allow", jocul scria "Chrome nu a găsit alt difuzor", desi controllerul aparea ca microfon in fereastra Chrome. In consola, `enumerateDevices()` dadea un singur `audiooutput`, fara nume si fara id.
+
+Motivul: jocul e deschis din fisier (`file://`). Pentru o astfel de pagina Chrome tine voia la microfon doar cat un flux de microfon e deschis. Jocul oprea fluxul imediat, apoi citea difuzoarele: atunci Chrome le ascundea din nou.
+
+Acum (`listOutputs`, `setSink`, `release`, `keepHeld`): fluxul ramane deschis cat se citesc difuzoarele si cat se alege unul (`setSinkId`), apoi se inchide singur dupa `CONFIG.padSpeaker.hold` secunde (20) de la ultima folosire. Nimeni nu citeste fluxul: nu se inregistreaza nimic. Cat e deschis, Mac-ul arata punctul portocaliu de microfon.
+
+Tot de aici: dupa "Pornește difuzorul din controller", jocul cauta singur si difuzorul controllerului (`findSpeakers`). Nu mai trebuie apasat al doilea rand.
