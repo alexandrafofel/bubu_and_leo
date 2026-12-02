@@ -710,6 +710,19 @@ function speakersFound(k) {
   if (pads.length && !(cur >= 0 && isPadSpeaker(sp.list[cur].label))) { sp.i[k] = pads[Math.min(k, pads.length - 1)] - 1; pickSpeaker(k, 1); return; }
   setMsg(pads.length ? T('spk.pick') : T('spk.noPad', sp.list.map(d => d.label).join(', ')));
 }
+/* "Pornește difuzorul din controller": Chrome's chooser of controllers (WebHID), then the command that turns the DualShock 4 speaker on.
+   The chooser opens only after a click or a key: a controller button is not enough for Chrome. */
+function padSpeakerOn(k) {
+  const s = UI.set; if (!s || s.spk.hidBusy) return;
+  s.spk.hidBusy = true; setMsg(T('spk.hidAsk'));
+  PadHid.ask().then(r => {
+    if (!UI.set) return;
+    UI.set.spk.hidBusy = false;
+    if (r.err) { setMsg(T('spk.hid.' + r.err)); return; }
+    if (isPadSpeaker(Opt.sink[k])) { setMsg(T('spk.hidOk')); Snd.talk(k, 'ready'); Snd.play('egg', 3, k); }
+    else setMsg(T('spk.hidSink', CONFIG.heroes[k].name));
+  }).catch(() => { if (UI.set) { UI.set.spk.hidBusy = false; setMsg(T('spk.hid.fail')); } });
+}
 /* A controller plugged in (or out) while the game is open: the Settings list is read again, and a hero whose speaker comes back gets it again. */
 let speakerHook = false;
 function hookSpeakerChanges() {
@@ -729,6 +742,7 @@ function pickSpeaker(k, d) {
   Snd.setSink(k, dev).then(ok => {
     if (!ok) { Opt.sink[k] = ''; sp.i[k] = -1; setMsg(T('spk.fail')); return; }
     Opt.sink[k] = dev ? dev.label : ''; Save.write();
+    if (dev && isPadSpeaker(dev.label)) PadHid.wakeAll();      // its speaker on (when Chrome was already allowed to talk to the controller)
     setMsg(T('spk.ok', name, dev ? dev.label : T('set.spkMain')));
     Snd.talk(k, 'ready'); Snd.play('egg', 3, k);
   });
@@ -785,6 +799,7 @@ function settingsRows() {
     const i = s.spk.i[k], cur = Opt.sink[k] || T('set.spkMain');
     rows.push(s.spk.list && s.spk.list.length ? { kind: 'opt', label: T('set.spk', cfg.name), value: i >= 0 && s.spk.list[i] ? s.spk.list[i].label : cur, chg: d => pickSpeaker(k, d) }
       : { kind: 'go', label: T('set.spkFind'), ok: () => findSpeakers(k) });
+    if (PadHid.can()) rows.push({ kind: 'go', label: T('spk.hid'), ok: () => padSpeakerOn(k) });      // the DualShock 4 speaker (WebHID)
     rows.push({ kind: 'go', label: T('pad.other'), ok: () => { Input.unbind(k); Snd.setSink(k, null); Opt.sink[k] = ''; Snd.play('ui'); } });
   }
   rows.push({ kind: 'go', label: T('set.back'), ok: settingsBack });
@@ -867,7 +882,7 @@ function drawSettings(c, t) {
    forgets that permission when the page is closed. So when the saved speaker is not in the list, the question is asked again
    (ask = true). If the speaker is still not there, the start screen says so: the sounds are then on the computer. */
 function restoreSpeakers(ask, quiet) {      // quiet: a controller was plugged in or out. Nothing is asked: a lost speaker sends its sounds to the computer until it is back
-  hookSpeakerChanges();
+  hookSpeakerChanges(); PadHid.hook(); PadHid.wakeAll();
   if (!(Opt.sink[0] || Opt.sink[1]) || !Snd.canSink()) return;
   Snd.listOutputs(!!ask).then(res => {
     if (!res) return;

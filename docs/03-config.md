@@ -488,3 +488,13 @@ Chei noi in `CONFIG.mech`:
 | `anim.maxHz` | 3 | Picioarele nu fac mai mult de atatea cicluri pe secunda. |
 | `anim.dog`, `anim.lola` | (liste) | `cell`: pixelii unui cadru in foaie. `stand`: cat de inalt e animalul care sta, in celula. `floor`: pixelii de sub labe. Pentru fiecare miscare: `n` = cate cadre are foaia (scris de `tools/animale/banda.py`); `stride` = cate unitati de lume face la un ciclu al picioarelor (mers, fuga); `fps` = cadre pe secunda (respira, latra). `say` e o lista: fiecare miscare cu gura deschisa merge cu sunetul cu acelasi numar. |
 | `look.view3dBox.pet` | [300, 260, 50] | Mai lata decat inainte (220): cainele care fuge e mai lung. |
+
+## `padSpeaker` (2 decembrie 2026)
+
+| Cheie | Valoare | Ce face |
+|---|---|---|
+| `on` | `true` | Trimite comanda WebHID care porneste difuzorul DualShock 4 pe cablu USB. |
+| `volume` | `0x4F` | Volumul difuzorului, 0x00 - 0x4F. |
+| `route` | `3` | Unde merge sunetul: 0 casti, 2 stanga in casti si dreapta in difuzor, 3 canalul drept in difuzor. |
+
+Detalii: `docs/06-sunet.md`.

@@ -253,6 +253,13 @@ const CONFIG = {
   footsteps: true,
   babble: true,                // the heroes talk in their own invented words (30 each). false = only the sound effects
 
+  // ---- The DualShock 4 speaker over a USB cable (2 December 2026, docs/06-sunet.md). On a Mac the controller's sound goes to its headphone
+  // jack. A command sent over WebHID turns its own speaker on: output report 0x05 sets the speaker volume, feature report 0xE0 picks the route.
+  padSpeaker: {
+    on: true,
+    volume: 0x4F,               // the speaker volume, 0x00 - 0x4F (0x4F = all)
+    route: 3                    // 0 = both channels to the headphones, 2 = left to the headphones and right to the speaker, 3 = right channel to the speaker
+  },
   // ---- The voices of Boon and Killer (T13): short recorded lines of two children playing dinosaurs (docs/26-limba-personajelor.md)
   words: {
     on: true,                   // false = the old synthesized words instead of the recorded lines

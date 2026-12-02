@@ -685,6 +685,54 @@ const Snd = (() => {
   };
 })();
 
+/* The DualShock 4 speaker (2 December 2026). On a Mac a DualShock 4 on a USB cable is a sound card, but what it gets goes to its
+   headphone jack: its speaker stays silent (macOS itself cannot play anything in it). Over WebHID the game sends it what the console
+   sends: the speaker volume (output report 0x05: flag 0x80 in byte 1, the volume in byte 22) and the route (feature report 0xE0:
+   00 03 = the right channel to the speaker). Found by a PadForge user on a wired second-model DS4 (054C:09CC); not tried here on
+   real hardware. Chrome shows its controller chooser once (ask, after a click or a key); afterwards every time the controller comes
+   back the command is sent again by itself (wakeAll, the 'connect' event). Over Bluetooth it does nothing: there the speaker cannot be reached. */
+const PadHid = (() => {
+  const SONY = 0x054c, DS4 = [0x05c4, 0x09cc, 0x0ba0];      // DualShock 4 first and second model, Sony's USB wireless adapter
+  const can = () => !!(navigator.hid && navigator.hid.requestDevice);
+  const isDs4 = d => d && d.vendorId === SONY && DS4.includes(d.productId);
+  const onCable = d => (d.collections || []).some(c => (c.outputReports || []).some(r => r.reportId === 5));     // over Bluetooth the output report has another number
+  async function wake(d) {
+    const C = CONFIG.padSpeaker;
+    if (!C.on || !isDs4(d) || !onCable(d)) return false;
+    try {
+      if (!d.opened) await d.open();
+      const rep = new Uint8Array(31);                           // report 0x05 without its number: byte n of the report is rep[n - 1]
+      rep[0] = 0x80; rep[21] = clamp(C.volume | 0, 0, 0x4F); rep[22] = 0x85;      // 0x85 in byte 23: as in the report that worked
+      await d.sendReport(0x05, rep);
+      await d.sendFeatureReport(0xE0, new Uint8Array([0x00, C.route & 7]));
+      return true;
+    } catch (e) { return false; }
+  }
+  async function wakeAll() {
+    if (!can()) return 0;
+    let ds = []; try { ds = await navigator.hid.getDevices(); } catch (e) { ds = []; }
+    let n = 0; for (const d of ds) if (await wake(d)) n++;
+    return n;
+  }
+  /* Chrome's chooser of controllers. It opens only right after a click or a key (not a controller button). */
+  async function ask() {
+    if (!can()) return { err: 'unsup' };
+    hook();
+    let picked = [];
+    try { picked = await navigator.hid.requestDevice({ filters: DS4.map(p => ({ vendorId: SONY, productId: p })) }); } catch (e) { return { err: 'gesture' }; }
+    if (!picked || !picked.length) return { err: 'none' };
+    if (!picked.some(onCable)) return { err: 'bt' };
+    const n = await wakeAll();
+    return n ? { n } : { err: 'fail' };
+  }
+  let hooked = false;
+  function hook() {
+    if (hooked || !can() || !navigator.hid.addEventListener) return;
+    hooked = true; navigator.hid.addEventListener('connect', e => { wake(e.device); });
+  }
+  return { can, ask, wakeAll, hook, wake };
+})();
+
 /* Voice-over with a system voice in the chosen language, when one is installed. */
 const Voice = {
   v: null, ok: false, speaking: false, _hooked: false,
