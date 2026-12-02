@@ -4,7 +4,7 @@
 
 Fiecare functie, functie sageata si metoda din cod, in ordinea din fisier. Coloana "Comentariul din cod" este textul scris chiar langa functie. Explicatiile pe larg sunt in capitolele din docs/.
 
-Total: 808 intrari.
+Total: 813 intrari.
 
 ## 01-config.js
 
@@ -676,12 +676,17 @@ Nicio functie.
 | 80 | `petOwner(p)` | functie sageata |  |
 | 82 | `giftSwing(h, id)` | functie | A power close to a gift opens it (powerSweep). |
 | 86 | `openGift(g)` | functie |  |
-| 93 | `petTarget(p, h)` | functie |  |
-| 104 | `petMove(p, tx, ty, sp, dt, ease)` | functie | ease: he closes the gap softly (speed = distance x followGain, up to sp): walking behind a walking hero, not darting and stopping. |
-| 117 | `petStep(p, dt)` | functie | One pet, one frame: out of the gift, behind his hero, or after a monster. |
-| 167 | `updatePets(dt)` | functie |  |
-| 203 | `petsSort(list)` | functie | ---------- drawing ---------- |
-| 210 | `drawPetThing(c, o, t)` | functie |  |
+| 96 | `petAlive(e)` | functie | Everything that can hurt a hero on a level (2 December 2026): every small enemy (robots, snails, the children's monsters, George's thrown ones, Little George), asleep or awake, the rolling pinecones and the big birds. George himself is not one: he is the heroes' fight. |
+| 102 | `petFoes()` | functie |  |
+| 110 | `petClaimed(e, p)` | functie sageata | Already taken: another pet runs to it, or a kitten is on its way to it. |
+| 113 | `petTarget(p, h)` | functie | The closest foe inside the circle around the hero (guard), on the hero's side of every band (G4/G5). Lola picks the one closest to her hero (the first danger); Câine the one closest to himself (the shortest run). The diamonds stay on the ground. |
+| 123 | `petKill(e)` | functie | One hit and it is gone: it leaves its diamonds (hurtSmall), for Boon and Killer to pick up. A bird lets go of a hero first. |
+| 132 | `petSayCalm(p, pitch)` | functie | They do not meow or bark at every hit: at most once every quiet seconds. |
+| 134 | `petMove(p, tx, ty, sp, dt, ease)` | functie | ease: he closes the gap softly (speed = distance x followGain, up to sp): walking behind a walking hero, not darting and stopping. |
+| 147 | `petStep(p, dt)` | functie | One pet, one frame: out of the gift, behind his hero, or after a monster. |
+| 198 | `updatePets(dt)` | functie |  |
+| 230 | `petsSort(list)` | functie | ---------- drawing ---------- |
+| 237 | `drawPetThing(c, o, t)` | functie |  |
 
 ## 085-draw3d.js
 

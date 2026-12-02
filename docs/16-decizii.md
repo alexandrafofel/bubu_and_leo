@@ -685,3 +685,12 @@ Hotararea de proces: `balanseaza()` sta in `tests/common.js` si cheama `giveEgg`
 |---|---|
 | Puiul pleaca strans ghem si se intinde in salt pe drum spre monstru. Dupa lovitura se strange iar ghem si se rostogoleste inapoi. | Cererea proprietarei: "sa fie initial ghemuita si cand se duce catre inamic sa se intinda". |
 | Doua imagini Krea pe pui (`pet_kitball`, `pet_kitleap`), aceiasi cinci pui ca in imaginea aprobata. Puii vechi care stateau in fund au fost scosi. | Pastreaza puii pe care copiii ii stiu; fisierul nu duce imagini nefolosite. |
+
+## Lola si Câine pazesc un cerc si omoara tot din el (2 decembrie 2026)
+
+| Decizia | Motivul |
+|---|---|
+| Animalele pazesc un cerc de 650 in jurul eroului lor si omoara dintr-o lovitura tot ce e periculos in el: monstri treji si adormiti, melci, conuri, pasari. | Cererea proprietarei: "sa omoare toti inamicii din acea raza ... astfel incat personajele sa poata inainta fara niciun pericol". |
+| Se renunta la regula de pe 1 decembrie: "monstrii care dorm sunt lasati in pace". | Aceeasi cerere: tot ce e inamic. |
+| Diamantele raman pe jos; le iau doar Boon si Killer. | Cererea: "fara sa ia diamantele, asta tb sa faca Boon si Killer". |
+| George nu e tinta. | Nivelul se termina doar cand eroii il inving (regula 10). |

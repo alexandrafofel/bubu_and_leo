@@ -612,10 +612,10 @@ Lola este pisica lui Boon, Câine este cainele lui Killer. Codul e in `src/076-p
 
 - **Cadourile.** Pe nivelul 1 (`CONFIG.pets.giftLevel`, `glade`) un brad de Craciun sta langa start (`P.xmas`, `petsStart`). Sub el sunt ghetutele lui Killer (stanga) si ale lui Boon (dreapta), cu cate un cadou care straluceste. O putere (✕ sau □, ca la monstri: `giftSwing` in `powerSweep`) sau un lucru aruncat deschide un cadou (`openGift`). Din cadoul lui Killer iese Câine, din al lui Boon iese Lola. Oricare erou poate deschide oricare cadou.
 - **Dupa ei.** Animalele merg in urma eroului lor (`CONFIG.pets.follow`, `speed`). Daca raman prea departe (`far`), se blocheaza sau ajung de cealalta parte a unei porti, sar inapoi langa erou, mereu de aceeasi parte a benzilor (G4/G5). Un singur jucator: ambele merg dupa el.
-- **Apara singure.** Tinta e un monstru treaz (`chase` sau `wake`) aproape de eroul lor (`guard`). Monstrii care dorm sunt lasati in pace, ca sa nu termine animalele nivelul in locul copiilor.
+- **Apara singure.** Din 2 decembrie 2026 pazesc un cerc in jurul eroului lor (`guard`, 650) si omoara dintr-o lovitura tot ce e periculos in el (vezi "Update 2 decembrie 2026: paza" mai jos). Inainte tinta era doar un monstru treaz, iar monstrii care dormeau erau lasati in pace.
   - Lola arunca un pui de pisica (`P.kits`), o data la `lola.cool` secunde. Puiul zboara in arc, loveste monstrul (`hurtSmall`) si fuge inapoi la ea.
   - Din 2 decembrie 2026 puiul pleaca strans ghem si se rostogoleste in aer. Pe drum se intinde in salt, cu botul spre monstru si inclinat dupa arc (`q.open`, `lola.uncurl`). Dupa lovitura se strange iar ghem si se rostogoleste inapoi la Lola (`q.roll`).
-  - Câine fuge la monstru, face un pipi scurt (`dog.pee`), iar monstrul pierde o inima si aluneca (`knock`). Ramane o balta galbena care dispare.
+  - Câine fuge la monstru, il tine pe loc cu un pipi scurt (`dog.pee`) si monstrul dispare. Ramane o balta galbena care dispare.
 - **Pe nivelurile urmatoare.** Cand ambele cadouri au fost deschise, animalele sunt salvate (`g2.pets`, `CONFIG.pets.keep`) si vin cu eroii pe toate nivelurile (nu si in lupta mare). "Joc nou" le sterge. Pe nivelul 1 bradul cu cadourile apare de fiecare data.
 
 ## Update 1 decembrie 2026: Lola si Câine se misca real
@@ -668,3 +668,17 @@ Cererea: cand un erou e lovit, celalalt il poate ajuta de la distanta. Boon trim
 - Numaratoarea de 10 secunde (`drawDownRing`, cifra, vibratiile pe amandoua, `tick`, "hurry" in ultimele 3), pauza care o opreste, `autoAfter` (0 = niciodata), un singur jucator (nu asteapta pe nimeni).
 - Bannerul "Ajută-l pe X!" din banda de sus, cand prietenul e jos.
 - Boturile (`joc-complet-bot.js`, `nivele-bot-mers.js`, `mini-lupte-bot.js`): ○ de oriunde, iar cand ambii sunt jos, ambii apasa in acelasi cadru.
+
+## Update 2 decembrie 2026: paza Lolei si a lui Câine
+
+Cererea: animalele sa fie mult mai active, sa aiba o raza in jurul stapanului si sa omoare toti inamicii din ea, fara sa ia diamantele, ca eroii sa poata inainta fara pericol.
+
+- **Cercul.** Fiecare animal pazeste un cerc de `CONFIG.pets.guard` (650) in jurul eroului lui. Un singur jucator: ambele pazesc in jurul lui.
+- **Ce e periculos** (`petFoes`): toti inamicii mici din `L.beetles`, treji sau adormiti (roboti, melci, monstrii copiilor, cei aruncati de George, Micul George), conurile care se rostogolesc (`L.cones`) si pasarile mari (`L.birds`). George nu: lupta cu el e a eroilor (regula 10).
+- **O lovitura** (`petKill`): tinta moare indiferent cate inimi are (`rocketKill`, ca racheta). Lasa diamantele pe jos (`hurtSmall` -> `dropGems`); animalele nu le iau. O pasare care tine un erou il lasa intai jos (`dropHero`).
+- **Cine pe cine** (`petTarget`, `petClaimed`): Lola alege tinta cea mai apropiata de eroul ei; Câine pe cea mai apropiata de el. O tinta luata de unul (sau la care zboara un pui) nu e luata si de celalalt.
+- **Lola**: arunca un pui la fiecare `lola.cool` (0.3) secunde, cel mult `lola.kits` (3) in aer deodata, de pana la `lola.reach` (800). Puiul zboara cu `kitSpeed` 1000.
+- **Câine**: fuge cu `dog.run` (950), tine tinta pe loc (`stun`) cat face pipi (`dog.pee`, 0.3 s), apoi tinta dispare. O pasare o prinde dintr-un salt. Dupa `dog.giveUp` (3) secunde de alergat renunta.
+- **Liniste**: miauna sau latra cel mult o data la `quiet` (2.5) secunde cand ataca (`petSayCalm`).
+- Inamicii omorati revin dupa `CONFIG.smallEnemy.respawn` (22 s), ca inainte; cei aruncati de George nu revin.
+- Raman: benzile (G4/G5: tinta e de aceeasi parte cu eroul), saritul inapoi langa erou (`far`).
