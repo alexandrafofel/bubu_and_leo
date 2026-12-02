@@ -221,13 +221,25 @@ Regula sta in `camTarget(L, a, b)`, o functie fara efecte care intoarce `{ x, y,
 
 Ce face, pe rand:
 
-1. **Zoom**: amandoi eroii trebuie sa incapa, pe orizontala in 1920 cu o margine de 760, pe verticala in **1080 minus banda de sus** cu o margine de 560. Intre `minZoom` (0.6) si 1.
+1. **Zoom** (din 2 decembrie 2026, vezi mai jos "Camera fixa"): mereu `CONFIG.camera.zoom` (1.15). Mai mic doar daca ceva a pus eroii mai departe decat lesa (o pasare, o pluta), cat sa incapa amandoi. Cu `CONFIG.camera.leash: false` se intoarce regula veche: amandoi eroii trebuie sa incapa, pe orizontala in 1920 cu o margine de 760, pe verticala in **1080 minus banda de sus** cu o margine de 560, intre `minZoom` (0.6) si 1.
 2. **Stanga - dreapta**: mijlocul dintre eroi, fara sa iasa din harta.
 3. **Sus - jos**: mijlocul dintre eroi, coborat cu 30 si cu inca o jumatate de banda, ca eroii sa stea in mijlocul partii libere a ecranului. Apoi doua limite:
    - **nimic din eroul de sus nu are voie sa intre sub banda** (`HUD_TOP`, `08-draw.js`), nici numele lui (`HERO_BOX`, 190 de unitati). Pentru asta camera poate privi si mai sus decat marginea de sus a lumii, cu cel mult `HUD_TOP + 20` pixeli de ecran. Fasia fara pictura se umple cu culoarea cerului (vezi `12-desen-si-hud.md`).
    - **cand incape, eroul de jos ramane cu picioarele pe ecran**. Daca cele doua limite nu pot fi respectate amandoua (eroi la cele doua capete ale unei harti inalte, cu zoom-ul deja la minim), castiga banda: vezi `19-limitari.md`.
 
 La lupta mare nu se schimba nimic: harta e cat ecranul, `minZoom` e 1 si eroii nu pot urca peste y = 480.
+
+### Camera fixa (2 decembrie 2026)
+
+Proprietara a cerut ca eroii sa fie cu 15% mai mari si sa aiba mereu aceeasi marime: harta nu se mai departeaza cand Killer si Boon se departeaza unul de altul.
+
+- **Marimea**: camera sta la `CONFIG.camera.zoom` (1.15). Tot ce e pe ecran (eroi, copaci, porti) e cu 15% mai mare decat inainte cand eroii erau aproape. Ecranul arata 1670 x 939 unitati din lume.
+- **Lesa** (`leashBox`, `leashStep`, doar cu doi jucatori, `leashOn`): eroii pot fi cel mult `dx` = 1920 / 1.15 - 2 x `edgeX` = 1490 unitati unul de altul pe orizontala si `dy` = (1080 - 152) / 1.15 - `HERO_BOX` - `edgeTop` - `edgeBottom` = 547 pe verticala. Un erou care ar trece de ea se opreste, ca la un zid: la fiecare pas mic (`CONFIG.sprint.step`), partea de pas care l-ar duce mai departe e luata inapoi, doar pana unde era. Asa lesa nu baga pe nimeni in zid si nu trece pe nimeni peste o banda (G4/G5). Harta merge mai departe doar cand eroii merg impreuna.
+- **Singur**: camera merge dupa eroul care joaca. Fara lesa: celalalt erou il urmeaza oricum.
+- **Nimeni nu ramane blocat**: daca un erou impinge la marginea ecranului (`leashPush`, `h.leashT`) mai mult de `CONFIG.camera.tow` (3) secunde si prietenul nu-si atinge stick-ul, prietenul porneste dupa el (`h.towed`), cu viteza de mers, prin pasi normali (ocoleste zidurile ca oricine). Se opreste cand primul se opreste sau cand prietenul isi misca stick-ul. Nu e luat de pe o placa, un piedestal sau o manivela (`onMechInput`, `towKeep` 140): acolo e nevoie de el. Nici cand duce un cristal sau e jos.
+- **Daca totusi sunt prea departe** (o pasare duce un erou, o pluta), camera se micsoreaza doar cat trebuie ca amandoi sa incapa, si revine la 1.15 cand se apropie.
+- Ca toate portile sa se poata face cu lesa: placile nivelului 7 `plates2` sunt la +-230 de trecere (erau +-520), iar `CONFIG.mech.plateGap` e 560 (era 700). Un erou singur tot nu poate trece pe la poarta A (`tests/mecanisme.js`).
+- Testul: `tests/camera-fixa.js`.
 
 ## Particule
 

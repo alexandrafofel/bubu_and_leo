@@ -13,6 +13,7 @@ const boot = require('./common.js');
     go(0); step(10);
     const P = G.P, h = P.heroes[0], S = G.CONFIG.sprint;
     joined = [true, true];
+    G.CONFIG.camera.leash = false;      // the hero is put far from his friend to measure speeds: without the leash (tests/camera-fixa.js tests the leash)
     const CLEAR = 1150, SEC = 0.5;    // enough free ground to speed up (0.4 s) and then run half a second
     const free = () => {        // a spot with no walls, no mud and nothing solid in front, so the hero runs in a straight line
       const L = P.L;
