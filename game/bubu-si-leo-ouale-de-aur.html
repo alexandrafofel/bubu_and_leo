@@ -4786,8 +4786,10 @@ const STR = {
     'pad.s2': 'Apasă orice buton, ca să îl vadă Chrome', 'pad.seen': 'Controllere văzute: {0}',
     'pad.s3': 'Apasă ✕ pe controllerul lui {0}', 'pad.ok': 'Conectat!', 'pad.wait': 'Aștept...',
     'pad.test': 'Încearcă vibrația', 'pad.other': 'Alt controller', 'pad.try': 'Mișcă stickul și apasă butoanele.',
-    'spk.none': 'Chrome nu a găsit alt difuzor. Difuzorul controllerului apare doar cu cablu USB.',
-    'spk.denied': 'Ca să vadă difuzoarele, Chrome cere voie la microfon. Apasă „Permite” și încearcă din nou.',
+    'spk.none': 'Chrome nu a găsit alt difuzor. Leagă controllerul cu cablu USB: pe Bluetooth Mac-ul nu vede difuzorul lui.',
+    'spk.ask': 'Chrome te întreabă de microfon doar ca să vadă difuzoarele. Orice microfon e bun: apasă „Permite”.',
+    'spk.noPad': 'Am găsit: {0}. Niciun controller: leagă-l cu cablu USB și îl găsesc singur.',
+    'spk.denied': 'Fără „Permite” la microfon, Chrome nu arată difuzoarele. Încearcă din nou și apasă „Permite”.',
     'spk.unsup': 'Acest browser nu poate trimite sunetul în controller.', 'spk.wait': 'Caut difuzoare...',
     'spk.pick': 'Schimbă cu stânga / dreapta până auzi sunetul în controller.',
     'spk.test': 'Încearcă sunetul', 'spk.lost': 'Difuzorul ales pentru {0} nu a fost găsit. Sunetele lui se aud în calculator.',
@@ -4898,8 +4900,10 @@ const STR = {
     'pad.s2': 'Press any button so Chrome can see it', 'pad.seen': 'Controllers seen: {0}',
     'pad.s3': "Press ✕ on {0}'s controller", 'pad.ok': 'Connected!', 'pad.wait': 'Waiting...',
     'pad.test': 'Try the vibration', 'pad.other': 'Another controller', 'pad.try': 'Move the stick and press the buttons.',
-    'spk.none': 'Chrome found no other speaker. The controller speaker only shows up over a USB cable.',
-    'spk.denied': 'To list speakers, Chrome asks for microphone permission. Press "Allow" and try again.',
+    'spk.none': 'Chrome found no other speaker. Connect the controller with a USB cable: over Bluetooth the Mac cannot see its speaker.',
+    'spk.ask': 'Chrome asks about the microphone only to see the speakers. Any microphone is fine: press "Allow".',
+    'spk.noPad': 'Found: {0}. No controller: connect it with a USB cable and I will find it.',
+    'spk.denied': 'Without "Allow" for the microphone, Chrome hides the speakers. Try again and press "Allow".',
     'spk.unsup': 'This browser cannot send sound to the controller.', 'spk.wait': 'Looking for speakers...',
     'spk.pick': 'Change with left / right until you hear the sound in the controller.',
     'spk.test': 'Try the sound', 'spk.lost': 'The speaker chosen for {0} was not found. Their sounds play on the computer.',
@@ -6554,15 +6558,37 @@ const Snd = (() => {
 
   // ---- the controller's own speaker (only when the system shows it as an audio output) ----
   const canSink = () => !!(window.AudioContext && 'setSinkId' in AudioContext.prototype && navigator.mediaDevices && navigator.mediaDevices.enumerateDevices);
-  /* Chrome only tells the names of the speakers after the microphone permission was given (ask = true asks for it). */
-  async function listOutputs(ask) {
-    if (!canSink()) return null;
-    let denied = false;
-    if (ask) { try { const st = await navigator.mediaDevices.getUserMedia({ audio: true }); st.getTracks().forEach(tr => tr.stop()); } catch (e) { denied = true; } }
+  /* Chrome only tells the names of the speakers after a permission (ask = true asks for it). onAsk() runs just before a question
+     appears, so the screen can say why. (2 December 2026) Nothing is asked when the names are already visible. A browser with a
+     speaker chooser (selectAudioOutput) asks about speakers; otherwise Chrome asks about the microphone: any microphone is fine,
+     the stream is stopped at once and nothing is recorded. picked = the speaker chosen in the chooser. */
+  async function readOutputs() {
     let ds = [];
     try { ds = await navigator.mediaDevices.enumerateDevices(); } catch (e) { ds = []; }
-    const list = ds.filter(d => d.kind === 'audiooutput' && d.deviceId && d.deviceId !== 'default' && d.deviceId !== 'communications' && d.label).map(d => ({ id: d.deviceId, label: d.label }));
-    return { list, denied: denied && !list.length };
+    return ds.filter(d => d.kind === 'audiooutput' && d.deviceId && d.deviceId !== 'default' && d.deviceId !== 'communications' && d.label).map(d => ({ id: d.deviceId, label: d.label }));
+  }
+  async function listOutputs(ask, onAsk) {
+    if (!canSink()) return null;
+    let list = await readOutputs(), denied = false, picked = null;
+    if (ask && !list.length) {
+      if (onAsk) onAsk();
+      if (navigator.mediaDevices.selectAudioOutput) {
+        try { const d = await navigator.mediaDevices.selectAudioOutput(); if (d && d.deviceId) picked = { id: d.deviceId, label: d.label || d.deviceId }; } catch (e) { picked = null; }      // closed, or no click before it: the microphone way
+        list = await readOutputs();
+        if (picked && !list.some(d => d.id === picked.id)) list.push(picked);
+      }
+      if (!list.length) {
+        try { const st = await navigator.mediaDevices.getUserMedia({ audio: true }); st.getTracks().forEach(tr => tr.stop()); } catch (e) { denied = true; }
+        list = await readOutputs();
+      }
+    }
+    // a speaker that is gone (the cable was pulled): its output is closed, its hero's sounds go to the computer. Plugged in again, it gets a new output.
+    if (list.length) for (const id in sinks) if (!list.some(d => d.id === id)) {
+      for (let k = 0; k < 2; k++) if (outs[k] === sinks[id].bus) outs[k] = null;
+      try { sinks[id].ac.close(); } catch (e) { /* already closed */ }
+      delete sinks[id];
+    }
+    return { list, denied: denied && !list.length, picked };
   }
   async function setSink(k, dev) {     // dev = { id, label } or null for the computer's speakers
     if (!dev) { outs[k] = null; return true; }
@@ -14161,18 +14187,39 @@ function findSpeakers(k) {
   const s = UI.set, sp = s.spk;
   if (!Snd.canSink()) { setMsg(T('spk.unsup')); return; }
   if (sp.busy) return;
-  sp.busy = true; setMsg(T('spk.wait'));
-  Snd.listOutputs(true).then(res => {
+  sp.busy = true; setMsg(T('spk.wait')); hookSpeakerChanges();
+  Snd.listOutputs(true, () => setMsg(T('spk.ask'))).then(res => {
     sp.busy = false; if (!UI.set) return;
     sp.list = res ? res.list : [];
-    setMsg(!res ? T('spk.unsup') : res.denied ? T('spk.denied') : sp.list.length ? T('spk.pick') : T('spk.none'));
-    // a speaker that calls itself a controller is chosen at once: the first one for the first hero, the second one for the second hero.
-    // Left / right still changes it (two controllers have the same name: only the ear can tell which is which).
-    if (sp.list.length && !Opt.sink[k]) {
-      const pads = []; sp.list.forEach((dv, i) => { if (/controller|dualshock|dualsense|gamepad/i.test(dv.label)) pads.push(i); });
-      if (pads.length) { sp.i[k] = pads[Math.min(k, pads.length - 1)] - 1; pickSpeaker(k, 1); }
-    }
+    if (!res) { setMsg(T('spk.unsup')); return; }
+    if (res.denied) { setMsg(T('spk.denied')); return; }
+    if (!sp.list.length) { setMsg(T('spk.none')); return; }
+    if (res.picked) { const i = sp.list.findIndex(d => d.id === res.picked.id); if (i >= 0) { sp.i[k] = i - 1; pickSpeaker(k, 1); return; } }
+    speakersFound(k);
   }).catch(() => { sp.busy = false; setMsg(T('spk.none')); });
+}
+/* The list of speakers is known. A speaker that calls itself a controller is chosen at once (unless the hero's speaker is already one
+   in the list): the first one for the first hero, the second one for the second hero. Left / right still changes it (two controllers
+   have the same name: only the ear can tell which is which). No controller: the screen says what was found, and that the controller
+   speaker needs a USB cable (over Bluetooth the Mac does not show it). */
+const isPadSpeaker = label => /controller|dualshock|dualsense|gamepad|ds4/i.test(label || '');
+function speakersFound(k) {
+  const sp = UI.set.spk, cur = sp.list.findIndex(d => d.label === Opt.sink[k]);
+  sp.i[k] = cur;
+  const pads = []; sp.list.forEach((dv, i) => { if (isPadSpeaker(dv.label)) pads.push(i); });
+  if (pads.length && !(cur >= 0 && isPadSpeaker(sp.list[cur].label))) { sp.i[k] = pads[Math.min(k, pads.length - 1)] - 1; pickSpeaker(k, 1); return; }
+  setMsg(pads.length ? T('spk.pick') : T('spk.noPad', sp.list.map(d => d.label).join(', ')));
+}
+/* A controller plugged in (or out) while the game is open: the Settings list is read again, and a hero whose speaker comes back gets it again. */
+let speakerHook = false;
+function hookSpeakerChanges() {
+  if (speakerHook || !Snd.canSink() || !navigator.mediaDevices.addEventListener) return;
+  speakerHook = true;
+  navigator.mediaDevices.addEventListener('devicechange', () => {
+    restoreSpeakers(false, true);
+    const s = UI.set; if (!s || !s.spk || !s.spk.list || s.spk.busy || s.page !== 'pad') return;
+    Snd.listOutputs(false).then(res => { if (!res || !UI.set || UI.set.page !== 'pad') return; UI.set.spk.list = res.list; if (res.list.length) speakersFound(heroOf(UI.set.p)); });
+  });
 }
 function pickSpeaker(k, d) {
   const sp = UI.set.spk, name = CONFIG.heroes[k].name;
@@ -14319,12 +14366,18 @@ function drawSettings(c, t) {
 /* Chrome only tells the names of the speakers while it has the microphone permission, and for a page opened from a file it
    forgets that permission when the page is closed. So when the saved speaker is not in the list, the question is asked again
    (ask = true). If the speaker is still not there, the start screen says so: the sounds are then on the computer. */
-function restoreSpeakers(ask) {
+function restoreSpeakers(ask, quiet) {      // quiet: a controller was plugged in or out. Nothing is asked: a lost speaker sends its sounds to the computer until it is back
+  hookSpeakerChanges();
   if (!(Opt.sink[0] || Opt.sink[1]) || !Snd.canSink()) return;
   Snd.listOutputs(!!ask).then(res => {
     if (!res) return;
     let missing = -1;
-    for (let k = 0; k < 2; k++) { if (!Opt.sink[k]) continue; const dev = res.list.find(d => d.label === Opt.sink[k]); if (dev) Snd.setSink(k, dev); else missing = k; }
+    for (let k = 0; k < 2; k++) {
+      if (!Opt.sink[k]) continue;
+      const dev = res.list.find(d => d.label === Opt.sink[k]);
+      if (dev) Snd.setSink(k, dev); else { missing = k; if (quiet) Snd.setSink(k, null); }
+    }
+    if (quiet) return;
     if (missing >= 0 && !ask) restoreSpeakers(true);
     else if (missing >= 0) { UI.spkLost = missing; UI.spkLostT = 14; }
   }).catch(() => {});
@@ -14677,7 +14730,7 @@ function frame(ts) {
 Save.load(); Save.apply(); setLanguage(Opt.lang);
 resize();
 initScreens();
-window.__game = { Game, Input, UI, Save, CONFIG, Opt, STR, T, Snd, Voice, Perf, openDict, closeDict, dictList, pauseRows, titleMenu, get P() { return P; }, get GAME() { return GAME; }, setGame, buildLevel, genLevel, startPlay, startDuel, duelHit, openNest, hitHero, getUp, pressHelp, togetherPress, goTogether, hurtSmall, throwRing, recallBalls, startSpin, abil, hasAbil, makeEgg, collectEgg, quotaState, quotaOn, giveEgg, updateGifts, updateAutoGive, sendEgg, waitBanner, newBall, quotaOk, isJoined, drawBadge, teamFound, teamNeed, updateGeorge, dropGems, hurtSmall, georgeEnemies, georgeNestThrows, levelProgress, chapters, chapterLabel, titleMenu, chapterLayout, HUD_TOP, HERO_BOX, camTarget, update, draw, openSettings, closeSettings, swapHeroes, settingsRows, KEY_FIELDS, startRun, stopRun, canRun, rescueLimit };
+window.__game = { Game, Input, UI, Save, CONFIG, Opt, STR, T, Snd, Voice, Perf, openDict, closeDict, dictList, pauseRows, titleMenu, get P() { return P; }, get GAME() { return GAME; }, setGame, buildLevel, genLevel, startPlay, startDuel, duelHit, openNest, hitHero, getUp, pressHelp, togetherPress, goTogether, hurtSmall, throwRing, recallBalls, startSpin, abil, hasAbil, makeEgg, collectEgg, quotaState, quotaOn, giveEgg, updateGifts, updateAutoGive, sendEgg, waitBanner, newBall, quotaOk, isJoined, drawBadge, teamFound, teamNeed, updateGeorge, dropGems, hurtSmall, georgeEnemies, georgeNestThrows, levelProgress, chapters, chapterLabel, titleMenu, chapterLayout, HUD_TOP, HERO_BOX, camTarget, update, draw, openSettings, closeSettings, swapHeroes, settingsRows, KEY_FIELDS, startRun, stopRun, canRun, rescueLimit, findSpeakers, restoreSpeakers };
 requestAnimationFrame(ts => { _last = ts; requestAnimationFrame(frame); });
 
 </script>

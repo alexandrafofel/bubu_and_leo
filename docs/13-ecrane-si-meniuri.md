@@ -161,7 +161,7 @@ In dreapta, un tester (`drawPadTester`): D-pad, stick (punctul albastru se misca
 Dupa conectare:
 
 - "Încearcă vibrația": vibreaza 0.5 s (chiar daca vibratiile sunt oprite). Daca nu poate: "Acest controller nu poate vibra în Chrome."
-- "Caută difuzorul controllerului": cere permisiunea de microfon si listeaza difuzoarele. Apoi randul devine "Sunetele lui Bubu se aud în": stanga si dreapta trec prin difuzoare si canta un sunet de proba in fiecare. Mesajele posibile sunt in anexa C (`spk.`).
+- "Caută difuzorul controllerului": listeaza difuzoarele. Intreaba de microfon doar daca Chrome nu le stie inca numele, si spune intai de ce ("Chrome te întreabă de microfon doar ca să vadă difuzoarele..."). Fara niciun controller in lista, scrie ce a gasit si ca trebuie cablu USB; un controller bagat dupa aceea e gasit si ales singur (`devicechange`, `hookSpeakerChanges`). Apoi randul devine "Sunetele lui Bubu se aud în": stanga si dreapta trec prin difuzoare si canta un sunet de proba in fiecare. Mesajele posibile sunt in anexa C (`spk.`).
 - "Alt controller": elibereaza controllerul, ca sa poata fi ales altul.
 
 ## Festivalul: `startEnding`, `updateEnding`, `drawEnding`

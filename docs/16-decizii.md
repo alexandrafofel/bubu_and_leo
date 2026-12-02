@@ -700,3 +700,10 @@ Hotararea de proces: `balanseaza()` sta in `tests/common.js` si cheama `giveEgg`
 | Decizia | Motivul |
 |---|---|
 | Un clic cu mouse-ul pe butonul "Capitole", de pe ecranul de start, deschide lista pe loc, fara sa fie nevoie sa activez mai intai Boon sau Killer. | Cererea proprietarei: "acum se deschide doar dupa ce activez personajele (Boon/Killer)". Navigarea cu tastatura sau controller (prin "Gata!") ramane la fel. |
+
+## Difuzorul controllerului: fara intrebari inutile, cu explicatie (2 decembrie 2026)
+
+| Decizia | Motivul |
+|---|---|
+| Jocul intreaba de microfon doar cand Chrome nu stie numele difuzoarelor, spune intai de ce, si foloseste alegatorul de difuzoare unde exista. | Proprietara: "cand dau pe cauta difuzoarele nu imi gaseste difuzorul controllerului, ci imi deschide microfonul". Fereastra de microfon fara explicatie parea o greseala. |
+| Fara controller in lista, ecranul spune ce a gasit si ca trebuie cablu USB; controllerul bagat dupa aceea e gasit singur. | Pe Mac difuzorul DualShock 4 exista doar pe cablu USB. Pe Bluetooth nu se poate canta in el din Chrome. |

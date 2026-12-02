@@ -5,11 +5,11 @@
 | Ce | Cate |
 |---|---|
 | Fisiere sursa | 17 |
-| Linii de cod | 10304 |
-| Functii si metode | 813 |
+| Linii de cod | 10357 |
+| Functii si metode | 817 |
 | Culori hex diferite | 823 |
-| Texte (romana) | 248 |
-| Texte (engleza) | 247 |
+| Texte (romana) | 250 |
+| Texte (engleza) | 249 |
 | Efecte sonore | 44 |
 | Valori in CONFIG | 450 |
 
@@ -19,9 +19,9 @@
 |---|---|
 | 00-head.html | 16 |
 | 01-config.js | 427 |
-| 015-lang.js | 277 |
+| 015-lang.js | 281 |
 | 02-core.js | 822 |
-| 03-audio.js | 697 |
+| 03-audio.js | 719 |
 | 04-input.js | 166 |
 | 05-chars.js | 360 |
 | 055-lupta.js | 901 |
@@ -32,5 +32,5 @@
 | 076-pets.js | 304 |
 | 085-draw3d.js | 202 |
 | 08-draw.js | 1065 |
-| 09-screens.js | 1071 |
+| 09-screens.js | 1098 |
 | 10-main.js | 138 |

@@ -4,7 +4,7 @@
 
 Fiecare functie, functie sageata si metoda din cod, in ordinea din fisier. Coloana "Comentariul din cod" este textul scris chiar langa functie. Explicatiile pe larg sunt in capitolele din docs/.
 
-Total: 813 intrari.
+Total: 817 intrari.
 
 ## 01-config.js
 
@@ -18,11 +18,11 @@ Nicio functie.
 | 12 | `applyGameConfig()` | functie | Puts the chosen game's own heroes, villain and boss values into CONFIG. |
 | 15 | `TG(id, k, ...a)` | functie | A text of one of the two games, whichever game is being played (for the screen where the game is chosen). |
 | 28 | `playerOf(k)` | functie sageata | which player (0 or 1) plays hero k |
-| 257 | `T(k, a, b)` | functie | T('key') gives the text in the chosen language. {0} and {1} are filled in from the extra arguments. In the second game a text with the key 'L:key' takes the place of 'key' (its own title, its own words for crystals...). |
-| 265 | `lvlName(def)` | functie sageata |  |
-| 267 | `lvlTalk(def)` | functie sageata | {0} = how many goals the boss needs |
-| 268 | `eggWord(n)` | functie sageata |  |
-| 270 | `keyName(code)` | functie | Readable name of a keyboard key, for the "choose the keys" screen. |
+| 261 | `T(k, a, b)` | functie | T('key') gives the text in the chosen language. {0} and {1} are filled in from the extra arguments. In the second game a text with the key 'L:key' takes the place of 'key' (its own title, its own words for crystals...). |
+| 269 | `lvlName(def)` | functie sageata |  |
+| 271 | `lvlTalk(def)` | functie sageata | {0} = how many goals the boss needs |
+| 272 | `eggWord(n)` | functie sageata |  |
+| 274 | `keyName(code)` | functie | Readable name of a keyboard key, for the "choose the keys" screen. |
 
 ## 02-core.js
 
@@ -237,15 +237,16 @@ Nicio functie.
 | 605 | `retry(b, t)` | metoda |  |
 | 612 | `play(name, arg, k, vol)` | functie | play('egg', 3, k): k = the hero who made the sound. Their sounds go to their own speaker when one was chosen. |
 | 624 | `canSink()` | functie sageata | ---- the controller's own speaker (only when the system shows it as an audio output) ---- |
-| 626 | `listOutputs(ask)` | functie | Chrome only tells the names of the speakers after the microphone permission was given (ask = true asks for it). |
-| 635 | `setSink(k, dev)` | functie | dev = { id, label } or null for the computer's speakers |
-| 655 | `swapOuts()` | functie |  |
-| 661 | `setVol(k, v)` | metoda |  |
-| 662 | `setDuck(d)` | metoda |  |
-| 669 | `init()` | metoda |  |
-| 674 | `pick()` | metoda |  |
-| 680 | `say(txt, keep)` | metoda |  |
-| 695 | `stop()` | metoda |  |
+| 629 | `readOutputs()` | functie | Chrome only tells the names of the speakers after a permission (ask = true asks for it). onAsk() runs just before a question appears, so the screen can say why. (2 December 2026) Nothing is asked when the names are already visible. A browser with a speaker chooser (selectAudioOutput) asks about speakers; otherwise Chrome asks about the microphone: any microphone is fine, the stream is stopped at once and nothing is recorded. picked = the speaker chosen in the chooser. |
+| 634 | `listOutputs(ask, onAsk)` | functie |  |
+| 657 | `setSink(k, dev)` | functie | dev = { id, label } or null for the computer's speakers |
+| 677 | `swapOuts()` | functie |  |
+| 683 | `setVol(k, v)` | metoda |  |
+| 684 | `setDuck(d)` | metoda |  |
+| 691 | `init()` | metoda |  |
+| 696 | `pick()` | metoda |  |
+| 702 | `say(txt, keep)` | metoda |  |
+| 717 | `stop()` | metoda |  |
 
 ## 04-input.js
 
@@ -853,31 +854,34 @@ Nicio functie.
 | 674 | `settingsBack()` | functie |  |
 | 678 | `toggleFullscreen()` | functie |  |
 | 686 | `findSpeakers(k)` | functie |  |
-| 703 | `pickSpeaker(k, d)` | functie |  |
-| 715 | `captureKey(k, f)` | functie |  |
-| 728 | `settingsRows()` | functie |  |
-| 730 | `vol(label, id, test)` | functie sageata |  |
-| 772 | `updateSettings(dt)` | functie |  |
-| 785 | `drawPadTester(c, x, y, g, t)` | functie |  |
-| 787 | `b(n)` | functie sageata |  |
-| 815 | `drawPadBody(c, x, y, cw, k, t)` | functie |  |
-| 817 | `step(n, yy, done, label, w)` | functie sageata |  |
-| 822 | `small(str, yy, col)` | functie sageata |  |
-| 835 | `drawSettings(c, t)` | functie |  |
-| 848 | `restoreSpeakers(ask)` | functie | Chrome only tells the names of the speakers while it has the microphone permission, and for a page opened from a file it forgets that permission when the page is closed. So when the saved speaker is not in the list, the question is asked again (ask = true). If the speaker is still not there, the start screen says so: the sounds are then on the computer. |
-| 860 | `startEnding()` | functie | ---------- the Sunset Festival ---------- |
-| 889 | `updateEnding(dt)` | functie |  |
-| 908 | `drawEndingL(c, t)` | functie | The end of the second game: the Rainbow Party. The crystals are the present, the heroes get medals, and little stars fly in and hug them. |
-| 913 | `bob(k)` | functie sageata |  |
-| 967 | `drawEnding(c, t)` | functie |  |
-| 973 | `bob(k)` | functie sageata |  |
-| 1007 | `dictList(k)` | functie |  |
-| 1008 | `openDict()` | functie |  |
-| 1012 | `closeDict()` | functie |  |
-| 1013 | `dictSay(k, i)` | functie |  |
-| 1017 | `updateDict(dt)` | functie |  |
-| 1021 | `setK(k)` | functie sageata |  |
-| 1037 | `drawDict(c, t)` | functie |  |
+| 705 | `isPadSpeaker(label)` | functie sageata | The list of speakers is known. A speaker that calls itself a controller is chosen at once (unless the hero's speaker is already one in the list): the first one for the first hero, the second one for the second hero. Left / right still changes it (two controllers have the same name: only the ear can tell which is which). No controller: the screen says what was found, and that the controller speaker needs a USB cable (over Bluetooth the Mac does not show it). |
+| 706 | `speakersFound(k)` | functie |  |
+| 715 | `hookSpeakerChanges()` | functie |  |
+| 724 | `pickSpeaker(k, d)` | functie |  |
+| 736 | `captureKey(k, f)` | functie |  |
+| 749 | `settingsRows()` | functie |  |
+| 751 | `vol(label, id, test)` | functie sageata |  |
+| 793 | `updateSettings(dt)` | functie |  |
+| 806 | `drawPadTester(c, x, y, g, t)` | functie |  |
+| 808 | `b(n)` | functie sageata |  |
+| 836 | `drawPadBody(c, x, y, cw, k, t)` | functie |  |
+| 838 | `step(n, yy, done, label, w)` | functie sageata |  |
+| 843 | `small(str, yy, col)` | functie sageata |  |
+| 856 | `drawSettings(c, t)` | functie |  |
+| 869 | `restoreSpeakers(ask, quiet)` | functie | quiet: a controller was plugged in or out. Nothing is asked: a lost speaker sends its sounds to the computer until it is back |
+| 887 | `startEnding()` | functie | ---------- the Sunset Festival ---------- |
+| 916 | `updateEnding(dt)` | functie |  |
+| 935 | `drawEndingL(c, t)` | functie | The end of the second game: the Rainbow Party. The crystals are the present, the heroes get medals, and little stars fly in and hug them. |
+| 940 | `bob(k)` | functie sageata |  |
+| 994 | `drawEnding(c, t)` | functie |  |
+| 1000 | `bob(k)` | functie sageata |  |
+| 1034 | `dictList(k)` | functie |  |
+| 1035 | `openDict()` | functie |  |
+| 1039 | `closeDict()` | functie |  |
+| 1040 | `dictSay(k, i)` | functie |  |
+| 1044 | `updateDict(dt)` | functie |  |
+| 1048 | `setK(k)` | functie sageata |  |
+| 1064 | `drawDict(c, t)` | functie |  |
 
 ## 10-main.js
 

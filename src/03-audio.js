@@ -622,15 +622,37 @@ const Snd = (() => {
 
   // ---- the controller's own speaker (only when the system shows it as an audio output) ----
   const canSink = () => !!(window.AudioContext && 'setSinkId' in AudioContext.prototype && navigator.mediaDevices && navigator.mediaDevices.enumerateDevices);
-  /* Chrome only tells the names of the speakers after the microphone permission was given (ask = true asks for it). */
-  async function listOutputs(ask) {
-    if (!canSink()) return null;
-    let denied = false;
-    if (ask) { try { const st = await navigator.mediaDevices.getUserMedia({ audio: true }); st.getTracks().forEach(tr => tr.stop()); } catch (e) { denied = true; } }
+  /* Chrome only tells the names of the speakers after a permission (ask = true asks for it). onAsk() runs just before a question
+     appears, so the screen can say why. (2 December 2026) Nothing is asked when the names are already visible. A browser with a
+     speaker chooser (selectAudioOutput) asks about speakers; otherwise Chrome asks about the microphone: any microphone is fine,
+     the stream is stopped at once and nothing is recorded. picked = the speaker chosen in the chooser. */
+  async function readOutputs() {
     let ds = [];
     try { ds = await navigator.mediaDevices.enumerateDevices(); } catch (e) { ds = []; }
-    const list = ds.filter(d => d.kind === 'audiooutput' && d.deviceId && d.deviceId !== 'default' && d.deviceId !== 'communications' && d.label).map(d => ({ id: d.deviceId, label: d.label }));
-    return { list, denied: denied && !list.length };
+    return ds.filter(d => d.kind === 'audiooutput' && d.deviceId && d.deviceId !== 'default' && d.deviceId !== 'communications' && d.label).map(d => ({ id: d.deviceId, label: d.label }));
+  }
+  async function listOutputs(ask, onAsk) {
+    if (!canSink()) return null;
+    let list = await readOutputs(), denied = false, picked = null;
+    if (ask && !list.length) {
+      if (onAsk) onAsk();
+      if (navigator.mediaDevices.selectAudioOutput) {
+        try { const d = await navigator.mediaDevices.selectAudioOutput(); if (d && d.deviceId) picked = { id: d.deviceId, label: d.label || d.deviceId }; } catch (e) { picked = null; }      // closed, or no click before it: the microphone way
+        list = await readOutputs();
+        if (picked && !list.some(d => d.id === picked.id)) list.push(picked);
+      }
+      if (!list.length) {
+        try { const st = await navigator.mediaDevices.getUserMedia({ audio: true }); st.getTracks().forEach(tr => tr.stop()); } catch (e) { denied = true; }
+        list = await readOutputs();
+      }
+    }
+    // a speaker that is gone (the cable was pulled): its output is closed, its hero's sounds go to the computer. Plugged in again, it gets a new output.
+    if (list.length) for (const id in sinks) if (!list.some(d => d.id === id)) {
+      for (let k = 0; k < 2; k++) if (outs[k] === sinks[id].bus) outs[k] = null;
+      try { sinks[id].ac.close(); } catch (e) { /* already closed */ }
+      delete sinks[id];
+    }
+    return { list, denied: denied && !list.length, picked };
   }
   async function setSink(k, dev) {     // dev = { id, label } or null for the computer's speakers
     if (!dev) { outs[k] = null; return true; }

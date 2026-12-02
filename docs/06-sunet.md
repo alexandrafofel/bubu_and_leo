@@ -155,7 +155,7 @@ Ce stie browserul: Gamepad API nu are nicio functie de sunet. Singura cale este 
 Cum e facut:
 
 - `canSink()`: verifica daca browserul are `AudioContext.setSinkId` si `enumerateDevices`.
-- `listOutputs(ask)`: cere permisiunea de microfon (fara ea Chrome nu da numele dispozitivelor), apoi listeaza iesirile audio. Intoarce `{ list, denied }`.
+- `listOutputs(ask, onAsk)`: listeaza iesirile audio. Daca Chrome stie deja numele lor, nu intreaba nimic. Altfel (cu `ask`) cheama intai `onAsk()` (ecranul spune de ce vine intrebarea), apoi foloseste alegatorul de difuzoare (`selectAudioOutput`) acolo unde exista, iar daca nu, cere voie la microfon (orice microfon; fluxul e oprit pe loc, nu se inregistreaza nimic). Un difuzor care a disparut (cablul scos) isi inchide iesirea, iar sunetele eroului lui merg in calculator. Intoarce `{ list, denied, picked }`.
 - `setSink(k, dev)`: creeaza un `AudioContext` nou legat de difuzorul ales (unul per dispozitiv, pastrate in `sinks`), cu un compresor. Sunetele eroului `k` merg acolo. Volumul e "Sunete personaje" x 1.6 (difuzorul controllerului e mic).
 - `swapOuts()`: cand jucatorii schimba personajele, difuzoarele se schimba si ele.
 - `restoreSpeakers()` (in `09-screens.js`): la pornire cauta din nou difuzorul salvat dupa nume. Daca nu il gaseste, cere din nou permisiunea si, daca tot lipseste, scrie pe ecran (`spk.lost`).
@@ -361,3 +361,18 @@ Boon si Killer vorbesc cu clipuri inregistrate (`src/017-voci-data.js`, 44 pe er
 - `Snd.play('woof')` si `Snd.play('meow')` canta unul din sunetele inregistrate (niciodata acelasi de doua ori la rand, putin mai sus sau mai jos). Pana sunt decodate, sau fara ele, se aud sunetele moi facute cu Web Audio, ca inainte.
 - Ies unde ies sunetele eroului lor (`woof` si `meow` sunt acum sunete de personaj, `CHR`): in difuzorul controllerului lui, daca e ales, altfel in boxe, cu volumul "Sunete personaje". Volumul lor: `CONFIG.pets.sndGain`.
 - Sunt trecute printr-un filtru trece-jos la 7 kHz si aduse la acelasi varf, ca sa nu fie aspre (regula 5).
+
+## Update 2 decembrie 2026: cautarea difuzorului controllerului
+
+Problema: "Caută difuzorul controllerului" deschidea fereastra Chrome de alegere a microfonului, fara nicio explicatie, iar difuzorul controllerului nu aparea.
+
+Ce stim: Chrome nu are inca o fereastra proprie pentru difuzoare; numele lor le da doar dupa voia la microfon. Difuzorul unui DualShock 4 (sau DualSense) apare pe Mac doar cand controllerul e legat **cu cablu USB**. Pe Bluetooth, Sony foloseste un sunet al ei, pe care doar consola il stie: niciun program de pe Mac nu poate canta in el.
+
+Ce s-a schimbat (`listOutputs`, `findSpeakers`, `speakersFound`, `hookSpeakerChanges`, `restoreSpeakers(ask, quiet)`):
+
+- Nu se mai intreaba nimic cand Chrome stie deja difuzoarele.
+- Inainte de intrebare, ecranul spune: "Chrome te întreabă de microfon doar ca să vadă difuzoarele. Orice microfon e bun: apasă „Permite”."
+- Acolo unde exista alegatorul de difuzoare (`selectAudioOutput`), el e folosit in locul microfonului, iar difuzorul ales merge direct la erou.
+- Fara controller in lista, ecranul scrie ce difuzoare a gasit si ca trebuie cablu USB ("Am găsit: ... Niciun controller: leagă-l cu cablu USB și îl găsesc singur.").
+- Un controller bagat sau scos cat jocul e deschis e gasit singur, fara nicio intrebare: in Setari e ales pe loc, iar in joc sunetele eroului se intorc in el. Scos, sunetele lui merg in calculator.
+- Un difuzor care se numeste "DS4" e recunoscut si el ca al unui controller (`isPadSpeaker`).
