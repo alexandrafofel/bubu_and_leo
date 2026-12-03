@@ -352,3 +352,11 @@ Din 3 decembrie 2026 (I1) `boot_b` are si manseta alba de blana. Prima decupare 
 Puii vechi (`pet_kit0` - `pet_kit4`, care stateau in fund) au fost inlocuiti. Fiecare din cei cinci pui are acum doua imagini: `pet_kitball<n>` (strans ghem) si `pet_kitleap<n>` (intins in salt, spre dreapta). Doua foi Krea (`google/nano-banana-2.1`, cu `art/krea-ref/pui-lola-3d.jpg` ca referinta), fundalul scos cu Krea (Photoroom), puii decupati cu `tools/animale/pui.py`. Foile sunt in `art/krea-ref/pui-lola-ghem.jpg` si `pui-lola-salt.jpg`; prompturile in `tools/animale/prompturi.md`.
 
 In zbor, ghemul se stinge si saltul creste din el (`drawPetThing`, `q.open`). Saltul e oglindit cand monstrul e la stanga.
+
+## Update 3 decembrie 2026: Câine ridica piciorul, focul (I6)
+
+- `art/krea/anim_dog_pee.png`: 24 de cadre din clipul Krea "dog_pee" (Seedance 2.5, 480p, 5 s, referinta `caine-3d.jpg`): cainele ridica un picior din spate, il tine sus, il pune jos. Facuta cu `banda.py dog pee DIR --frames ... --scale 0.4058` (optiunea noua `--frames`: cadre alese de mana; scara = 168 / inaltimea cainelui in picioare din clip). Promptul e in `tools/animale/prompturi.md`.
+- `art/krea/anim_fire.png`: opt cadre ale unei flacari stilizate (film de animatie 3D), dintr-o imagine Krea pe negru (`art/krea-ref/foc-krea.png`, nano-banana 2.1). `tools/animale/foc.py` le taie, le pune pe aceeasi linie de jos si face negrul transparent (alfa = canalul cel mai luminos, culoarea impartita la el): pe ecran nu ramane nimic inchis.
+- In joc flacarile sunt colorate o singura data pentru fiecare culoare (`fireSheet`, `filter: hue-rotate`), intr-o panza a lor, apoi doar copiate. Fara gradienti si fara umbre pe cadru (`tests/stil-grafic.js`: `drawPeeJet`, `drawDrops`, `drawWet`, `drawFire`, `peeBead`, `peeDropPath`, `petLights`).
+- Jetul, stropii, picaturile si semnul cu doua picaturi sunt pictate pe canvas, in aurii calde (`#EDB93A`, `#FFE79A`, `#FFFBE6`), fara contur negru.
+- In 3D: `pet_jet`, `pet_fire`, `pet_fireBack`, `pet_wet` in `CONFIG.look.view3dBox`.

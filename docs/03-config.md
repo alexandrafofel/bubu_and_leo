@@ -485,7 +485,15 @@ Chei noi in `CONFIG.mech`:
 | `lola` | reach 800, cool 0.3, kitSpeed 1000, kits 3, size 66 | Lola arunca un pui pana la `reach`, o data la `cool` secunde, cel mult `kits` pui in aer deodata. |
 | `lola.kitBall`, `lola.kitLeap` | 46, 50 | Cat de inalt e puiul in lume: strans ghem si intins in salt (2 decembrie 2026). |
 | `lola.uncurl` | [0.3, 0.45] | Partea din zbor (0 = pleaca, 1 = la monstru) in care puiul se deschide din ghem in salt. Inainte e ghem, dupa e intins. |
-| `dog` | reach 110, cool 0.25, run 950, pee 0.3, giveUp 3, size 104 | Câine fuge la tinta, o tine pe loc cu un pipi de `pee` secunde si tinta dispare. Dupa `giveUp` secunde de alergat o lasa. `slip` a fost scos. |
+| `dog` | reach 40, cool 0.25, run 950, giveUp 3, size 104 | Câine fuge la tinta. Dupa `giveUp` secunde de alergat o lasa. `reach` = cat de aproape de locul lui se opreste. `slip` si `pee` au fost scoase. |
+| `dog.peeAt` | 150 | I6: cat de departe de monstru se opreste, cu spatele la el (jetul se vede). |
+| `dog.turn`, `lift`, `jet`, `flow`, `drain`, `lower` | 0.2, 0.5, 0.4, 1.9, 0.35, 0.5 | I6: secundele pipi-ului: se intoarce, ridica piciorul, jetul zboara pana la monstru, curge, se termina, pune piciorul jos. In total 3.45 s (era 0.3). |
+| `dog.hits` | 2 | I6: al catelea pipi aprinde monstrul. Pana atunci monstrul e doar ud. |
+| `dog.burn` | 2.4 | I6: secunde cat arde un monstru, apoi dispare si lasa diamantele. |
+| `dog.rest` | 1.0 | I6: secunde de pauza (si un latrat) dupa un pipi. |
+| `dog.jetFrom` | [0.34, 0.5] | I6: de unde pleaca jetul, ca parti din marimea lui: in spate si sus (piciorul ridicat). |
+| `dog.jetArc` | 0.35 | I6: cat de sus se arcuieste jetul, ca parte din lungimea lui. |
+| `anim.dog.pee` | n 24, up [0, 6], down [16, 23], fps 8 | I6: banda `anim_dog_pee`: piciorul urca (cadrele 0 - 6), sta sus (6 - 15, dus-intors), coboara (16 - 23). |
 
 ## Update 1 decembrie 2026: miscarea reala a animalelor (`CONFIG.pets`)
 

@@ -30,6 +30,7 @@ def find_loop(fr, pmin, pmax):
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('animal'); ap.add_argument('move'); ap.add_argument('dir')
     ap.add_argument('--loop', default='auto'); ap.add_argument('--n', type=int, default=12); ap.add_argument('--pmin', type=int, default=10); ap.add_argument('--pmax', type=int, default=40)
+    ap.add_argument('--frames', default='', help='the frames to take, by number (a,b,c...), instead of --loop / --n (I6: the leg goes up, stays, comes down)')
     ap.add_argument('--ref', action='store_true'); ap.add_argument('--scale', type=float, default=0, help='pixels of the clip -> pixels of the cell, instead of the measured one')
     A = ap.parse_args(); C = CELL[A.animal]; fr = load(A.dir)
     area = float(np.median([(f[..., 3] > 128).sum() for f in fr])); hh = float(np.median([box(f)[3] - box(f)[1] for f in fr]))
@@ -37,9 +38,12 @@ def main():
     if A.ref:
         ref[A.animal] = {'h': hh, 'area': area}; json.dump(ref, open(REF, 'w'), indent=1); print('masura', A.animal, ref[A.animal]); return
     R = ref[A.animal]; sc = A.scale or C['stand'] / R['h'] * (R['area'] / area) ** 0.5       # the same animal has the same silhouette area in every clip
-    if A.loop == 'auto': d, i, j = find_loop(fr, A.pmin, A.pmax); print('loop', i, j, 'diff', round(float(d), 2))
-    else: i, j = [int(x) for x in A.loop.split(':')]
-    idx = [int(round(i + q * (j - i) / A.n)) for q in range(A.n)]
+    if A.frames:
+        idx = [int(x) for x in A.frames.split(',')]; A.n = len(idx); i, j = idx[0], idx[-1]
+    else:
+        if A.loop == 'auto': d, i, j = find_loop(fr, A.pmin, A.pmax); print('loop', i, j, 'diff', round(float(d), 2))
+        else: i, j = [int(x) for x in A.loop.split(':')]
+        idx = [int(round(i + q * (j - i) / A.n)) for q in range(A.n)]
     bx = [box(fr[q]) for q in idx]
     cx = float(np.median([(b[0] + b[2]) / 2 for b in bx])); gy = float(np.percentile([b[3] for b in bx], 90))      # the middle of the animal, and the ground
     b0, b1 = box(fr[i]), box(fr[j]); drift = ((b1[0] + b1[2]) - (b0[0] + b0[2])) / 2 if A.move in ('walk', 'run') else 0      # a slow slide during the cycle is taken out, so the loop does not jump

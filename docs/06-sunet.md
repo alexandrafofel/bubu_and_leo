@@ -421,3 +421,10 @@ Ce s-a schimbat:
 - `heroOut(k)` (`03-audio.js`): iesirea unui erou, sau calculatorul cand eroul e jucat la tastatura. Toate sunetele unui erou trec pe aici: efectele (`play`, prin `busFor`), cuvintele, vocea de pe cartonasul de inceput, latratul si miorlaitul inregistrate.
 - `OWN` (`no`, `gift`, `psst`, `pop`): cu un erou, merg unde merg sunetele lui. Sunetele lumii (mecanisme, placi, poduri) raman in calculator.
 - `Snd.route(name, k)` spune unde ar merge un sunet (pentru teste): `'hero0'`, `'hero1'`, `'chr'` sau `'amb'` (calculatorul).
+
+## Update 3 decembrie 2026: pipi-ul si focul (I6)
+
+- `pee` (v = secunde): un susur moale si continuu (zgomot trece-banda si trece-jos), cu cateva picaturi luminoase (sinus) deasupra. Tine cat jetul.
+- `drip`: doua picaturi moi, cand monstrul e ud.
+- `fire`: un "fuum" cald care urca (zgomot trece-jos si sinus jos), apoi cateva pocnete de foc de tabara (triunghi cu trece-jos). Nimic care sperie.
+- Toate trei sunt ale eroului cainelui (`OWN`): se aud in controllerul lui Killer (I7).
