@@ -179,7 +179,7 @@ Valorile asa cum sunt acum in src/01-config.js. Explicatia fiecarei valori si mo
 | `pets.anim.lola.say.1.fps` | `12` |  |
 | `pets.speed` | `560` | Little George: follows the nearest hero (within `near`), never hits |
 | `pets.far` | `900` |  |
-| `pets.guard` | `650` |  |
+| `pets.guard` | `325` |  |
 | `pets.quiet` | `2.5` |  |
 | `pets.lola.reach` | `800` |  |
 | `pets.lola.cool` | `0.3` |  |

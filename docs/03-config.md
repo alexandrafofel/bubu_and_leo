@@ -471,7 +471,7 @@ Chei noi in `CONFIG.mech`:
 | `giftLevel` | `'glade'` | Nivelul cu bradul si cadourile (nivelul 1). |
 | `keep` | true | Odata scoase, vin pe toate nivelurile urmatoare. |
 | `follow`, `speed`, `far` | 120, 560, 900 | Cat de aproape merg in urma eroului, cat de repede, si de la ce distanta sar inapoi langa el. |
-| `guard` | 650 | Cercul pazit in jurul eroului (din 2 decembrie 2026). Tot ce e periculos in el moare dintr-o lovitura: monstri treji sau adormiti, melci, conuri, pasari. |
+| `guard` | 325 | Cercul pazit in jurul eroului (din 2 decembrie 2026; injumatatit de la 650 pe 3 decembrie 2026, I3). Tot ce e periculos in el moare dintr-o lovitura: monstri treji sau adormiti, melci, conuri, pasari. |
 | `quiet` | 2.5 | Secunde: dupa un miorlait sau un latrat ataca in liniste atata timp, ca sa nu miaune la fiecare pui. |
 | `lola` | reach 800, cool 0.3, kitSpeed 1000, kits 3, size 66 | Lola arunca un pui pana la `reach`, o data la `cool` secunde, cel mult `kits` pui in aer deodata. |
 | `lola.kitBall`, `lola.kitLeap` | 46, 50 | Cat de inalt e puiul in lume: strans ghem si intins in salt (2 decembrie 2026). |

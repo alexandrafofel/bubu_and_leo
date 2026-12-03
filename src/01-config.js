@@ -159,7 +159,7 @@ const CONFIG = {
     },
     speed: 560,                // ... at most this fast (a hero runs about 420)
     far: 900,                  // further than this from their hero (or on the other side of a gate) they hop back next to him
-    guard: 650,                // they guard a circle this big around their hero: everything dangerous in it (asleep or awake, pinecones, birds) is killed in one hit (2 December 2026)
+    guard: 325,                // they guard a circle this big around their hero: everything dangerous in it (asleep or awake, pinecones, birds) is killed in one hit (2 December 2026). I3 (3 December 2026): halved, was 650
     quiet: 2.5,                // seconds: after a meow or a bark they attack in silence for this long (so they do not meow at every kitten)
     lola: { reach: 800, cool: 0.3, kitSpeed: 1000, kits: 3, size: 66,   // Lola throws a kitten at a foe this far, every cool seconds, at most kits in the air at once. The kitten runs back to her
             // The kitten (2 December 2026, art/krea/pet_kitball*, pet_kitleap*): it leaves curled up in a ball, rolling, and stretches out in a leap

@@ -613,7 +613,7 @@ Lola este pisica lui Boon, Câine este cainele lui Killer. Codul e in `src/076-p
 
 - **Cadourile.** Pe nivelul 1 (`CONFIG.pets.giftLevel`, `glade`) un brad de Craciun sta langa start (`P.xmas`, `petsStart`). Sub el sunt ghetutele lui Killer (stanga) si ale lui Boon (dreapta), cu cate un cadou care straluceste. O putere (✕ sau □, ca la monstri: `giftSwing` in `powerSweep`) sau un lucru aruncat deschide un cadou (`openGift`). Din cadoul lui Killer iese Câine, din al lui Boon iese Lola. Oricare erou poate deschide oricare cadou.
 - **Dupa ei.** Animalele merg in urma eroului lor (`CONFIG.pets.follow`, `speed`). Daca raman prea departe (`far`), se blocheaza sau ajung de cealalta parte a unei porti, sar inapoi langa erou, mereu de aceeasi parte a benzilor (G4/G5). Un singur jucator: ambele merg dupa el.
-- **Apara singure.** Din 2 decembrie 2026 pazesc un cerc in jurul eroului lor (`guard`, 650) si omoara dintr-o lovitura tot ce e periculos in el (vezi "Update 2 decembrie 2026: paza" mai jos). Inainte tinta era doar un monstru treaz, iar monstrii care dormeau erau lasati in pace.
+- **Apara singure.** Din 2 decembrie 2026 pazesc un cerc in jurul eroului lor (`guard`, 325 din 3 decembrie 2026, I3; inainte 650) si omoara dintr-o lovitura tot ce e periculos in el (vezi "Update 2 decembrie 2026: paza" mai jos). Inainte tinta era doar un monstru treaz, iar monstrii care dormeau erau lasati in pace.
   - Lola arunca un pui de pisica (`P.kits`), o data la `lola.cool` secunde. Puiul zboara in arc, loveste monstrul (`hurtSmall`) si fuge inapoi la ea.
   - Din 2 decembrie 2026 puiul pleaca strans ghem si se rostogoleste in aer. Pe drum se intinde in salt, cu botul spre monstru si inclinat dupa arc (`q.open`, `lola.uncurl`). Dupa lovitura se strange iar ghem si se rostogoleste inapoi la Lola (`q.roll`).
   - Câine fuge la monstru, il tine pe loc cu un pipi scurt (`dog.pee`) si monstrul dispare. Ramane o balta galbena care dispare.
@@ -674,7 +674,7 @@ Cererea: cand un erou e lovit, celalalt il poate ajuta de la distanta. Boon trim
 
 Cererea: animalele sa fie mult mai active, sa aiba o raza in jurul stapanului si sa omoare toti inamicii din ea, fara sa ia diamantele, ca eroii sa poata inainta fara pericol.
 
-- **Cercul.** Fiecare animal pazeste un cerc de `CONFIG.pets.guard` (650) in jurul eroului lui. Un singur jucator: ambele pazesc in jurul lui.
+- **Cercul.** Fiecare animal pazeste un cerc de `CONFIG.pets.guard` (325; pana pe 3 decembrie 2026 era 650, I3) in jurul eroului lui. Un singur jucator: ambele pazesc in jurul lui.
 - **Ce e periculos** (`petFoes`): toti inamicii mici din `L.beetles`, treji sau adormiti (roboti, melci, monstrii copiilor, cei aruncati de George, Micul George), conurile care se rostogolesc (`L.cones`) si pasarile mari (`L.birds`). George nu: lupta cu el e a eroilor (regula 10).
 - **O lovitura** (`petKill`): tinta moare indiferent cate inimi are (`rocketKill`, ca racheta). Lasa diamantele pe jos (`hurtSmall` -> `dropGems`); animalele nu le iau. O pasare care tine un erou il lasa intai jos (`dropHero`).
 - **Cine pe cine** (`petTarget`, `petClaimed`): Lola alege tinta cea mai apropiata de eroul ei; Câine pe cea mai apropiata de el. O tinta luata de unul (sau la care zboara un pui) nu e luata si de celalalt.
