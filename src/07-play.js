@@ -132,7 +132,7 @@ function startPlay(L) {
   const bs = !!L.boss;
   P = { L, q: L.q || 0, found: [0, 0], gifts: [], needT: 0, autoT: 0, quotaMsg: [false, false], wasJoined: [isJoined(0), isJoined(1)], eggs: [], stars: L.stars, parts: [], rings: [], wave: -1, time: 0, sinceEgg: 0, levelEggs: 0, levelStars: 0, combo: 0, comboT: 0,
     cam: { x: L.spawn.x, y: L.spawn.y, zoom: 1 }, shake: 0, wind: { t: CONFIG.windEvery * 0.7, state: 'calm', dir: 1, power: 0 },
-    freeze: 0, kickT: 99, latch: {}, words: [null, null], newWords: [0, 0],
+    freeze: 0, kickT: 99, latch: {}, slow: null, slowGap: 0, words: [null, null], newWords: [0, 0],
     bfly: null, bflyT: 20 + Math.random() * 12, bflyCount: 0, crow: null, nestOpen: false, nestT: 0, done: false, doneT: 0, banner: null,
     tut: [{ moved: 0, used: false, used2: false, ran: false }, { moved: 0, used: false, used2: false, ran: false }], runHint: 0, runHintDone: false, nextWaveT: -1, waveNeed: 1, waveGot: 0, duel: null, hits: 0, hintCharge: 0, rumbleT: 0, bounceT: 0, glint: 0,
     heroes: [makeHero(0, bs ? 700 : L.spawn.x - 55, bs ? 830 : L.spawn.y), makeHero(1, bs ? 1220 : L.spawn.x + 55, bs ? 830 : L.spawn.y + 10)],
@@ -459,10 +459,11 @@ function updateRescue(dt) {
   }
 }
 /* A small enemy loses one of its hits. true = that was the last one: it disappears, another one comes later. */
-function hurtSmall(e) {
+function hurtSmall(e, quiet) {
   e.hp = (e.hp == null ? (e.maxHp || CONFIG.smallEnemy.hits) : e.hp) - 1; e.flash = 0.4;
   if (e.hp > 0) return false;
   dropGems(e);
+  if (quiet) return true;                 // I5: it crumbled to ash: the ash is its puff (076-pets.js)
   Snd.play('poof'); burst(e.x, e.y - 20, 14, { kind: 'dust', cols: ['#FFF3E0', '#F3E2C0'], speed: 150, life: 0.6, size: 16, g: -30, drag: 2 }); burst(e.x, e.y - 20, 8, { speed: 190, life: 0.6 });
   return true;
 }
@@ -1006,7 +1007,7 @@ function updateBoss(dt) {
 /* ---------- second game: big birds that pick a hero up and carry him a little way (it does not hurt) ---------- */
 /* The rocket (butterflyTime seconds, both heroes): a hero who touches a small enemy turns it into a diamond on the spot,
    and a hero who touches George takes one heart from him (once in CONFIG.rocketGeorgeCd seconds). */
-function rocketKill(e) { e.hp = 1; return hurtSmall(e); }
+function rocketKill(e, quiet) { e.hp = 1; return hurtSmall(e, quiet); }
 function updateRocketTouch(dt) {
   const L = P.L; if (P.duel) P.duel.rocketCd = Math.max(0, (P.duel.rocketCd || 0) - dt);
   for (const h of P.heroes) {

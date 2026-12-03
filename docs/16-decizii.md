@@ -775,8 +775,20 @@ Hotararea de proces: `balanseaza()` sta in `tests/common.js` si cheama `giveEgg`
 |---|---|
 | Pipi-ul tine 3.45 s, in sase parti, cu piciorul ridicat filmat cu Krea. | Ceruta de proprietara: prea repede, nu se vedea piciorul, nici jetul. |
 | Câine se opreste la 150 de monstru, cu spatele la el. | Asa jetul are loc sa se arcuiasca si se vede de la el pana la monstru. Un caine adevarat isi intoarce spatele. |
-| Primul pipi uda, al doilea aprinde (`dog.hits`). Doar pentru Câine; puii Lolei raman o lovitura (I5). | Ceruta de proprietara. Semnul cu doua picaturi arata copiilor cat mai e. |
+| Primul pipi uda, al doilea aprinde (`dog.hits`). Doar pentru Câine (Lola: I5, partul, mai jos). | Ceruta de proprietara. Semnul cu doua picaturi arata copiilor cat mai e. |
 | Un monstru care arde nu misca, nu loveste si nu mai e tinta. | Nu e drept sa fii lovit de un monstru deja invins; animalele nu pierd timp pe el. |
 | Focul e colorat dupa felul monstrului, din aceeasi imagine Krea. | Nota din lista (fiecare foc altfel); o singura imagine colorata in joc e mai mica decat zece imagini. |
 | Pasarile raman o saritura. | Zboara; nu stau pe loc pentru un pipi. |
 | Contul Krea: un clip (380 de unitati) si o imagine (44). | Atat a permis soldul (437 de unitati). |
+
+## Partul Lolei si cenusa (I5, 3 decembrie 2026)
+
+| Decizia | Motivul |
+|---|---|
+| Lola nu mai arunca pui. Trage un part: un nor verde zboara la monstru si tot ce e in el se face cenusa. Puii si imaginile lor (`pet_kitball*`, `pet_kitleap*`) au fost scosi. | Ceruta de proprietara ("Lola nu arunca pui ci trage pârțuri care transformă inamicii în cenușă"). Prima varianta a lui I5 (puiul mai lent, doua lovituri, un ciolan) a fost inlocuita. |
+| Un singur part ajunge: cenusa vine dintr-o data, dar incet (cam 2 s cu tot cu sfaramarea). Norul prinde tot ce e in el. | Cererea vorbeste de un part care face cenusa. Un nor care prinde mai multi monstri pastreaza Lola folositoare, chiar daca fiecare atac e mai lung decat puii. |
+| Slow motion pentru tot jocul cand loveste norul: 1.5 s reale la 22% din viteza, camera mai aproape, cel mult o data la 4 s. | Ceruta ("un pic de slow mo acolo să fie dramatic"). Pentru amandoi jucatorii, ca o clipa din film. Pauza de 4 s il pastreaza special si nu incurca jocul cand sunt multi monstri. |
+| Cenusa pastreaza desenul monstrului (ochi, umbre), in culoarea cenusii lui, apoi crapa si se sfarama grauncior cu grauncior, in vant. | Copiii trebuie sa recunoasca monstrul care s-a facut cenusa. Un desen al lui, nu un nor oarecare. |
+| Culoarea cenusii vine din culoarea focului (`PET_FIRE`), palida, niciodata gri; lucrurile mici (piulite, bule, stele, confetti, jaratic) sunt ale fiecarui fel de monstru. | "Fiecare diferit cum e și la Câine". O singura tabela pentru foc si cenusa: un monstru nou primeste amandoua deodata. Regula 4: fara gri. |
+| Coada ridicata e filmata cu Krea (`anim_lola_fart`, Seedance 2.5, ca `anim_dog_pee`), iar pufurile norului sunt o imagine Krea (`anim_fart`). Fara ele, Lola se apleaca pe labele din fata si norul e din cercuri. | Ceruta ("folosește Krea cu încredere"). Proprietara a cumparat 5000 de unitati; s-au folosit un clip (380) si o imagine (44). |
+| Proba de paza din `animale.js` are 10 s in loc de 5, iar slow motion-ul e oprit acolo. | Partul e un mic spectacol, mai lent decat puii. Slow motion-ul incetineste tot jocul, deci si numaratoarea cadrelor din test; e verificat separat in `animale-part.js`. |

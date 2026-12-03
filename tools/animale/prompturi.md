@@ -89,3 +89,24 @@ Focul (google/nano-banana-2.1, 21:9, 2K, 44 de unitati), salvat ca `art/krea-ref
 
     python3 tools/animale/foc.py
     python3 tools/pack-art.py && ./build.sh
+
+## Lola ridica coada si norul partului (I5, 3 decembrie 2026)
+
+Facute pe 3 decembrie 2026, dupa ce proprietara a cumparat unitati. Fara ele jocul merge tot: Lola se apleaca pe labele din fata (`anim.lola.fart: null`) si norul e pictat din cercuri (`fartPuff`).
+
+Clipul `lola_fart` (Seedance 2.5, 480p, 5 s, 16:9, referinta `lola-3d.jpg`, 380 de unitati): `{CAT}`, apoi
+
+    Action: the cat stands on all four legs in three-quarter side view facing right. At 1 second she lowers her chest and front paws a little and pushes her hindquarters up high, lifting her long tail straight up and stiff like a flagpole, the tip curling, exactly like a cat that is about to spray or show off its back: hind legs straight, back end clearly higher than the head. Her face turns back over her shoulder toward the camera with a cheeky, mischievous, very proud little grin and half-closed eyes. She holds this tail-up pose still from 1.7 to 3.7 seconds, only the tail tip twitching. At 3.7 seconds she lowers her tail and her back end and stands normally on all four legs until the end. Her four paws stay planted on the same spot the whole time; she never walks, never sits, never turns around.
+
+si `{END}` cu "cat", "Audio: NO MUSIC, silence." si "nothing on the floor". Nu se cere nimic despre nor: norul il deseneaza jocul.
+
+    python3 tools/animale/cadre.py RAW/lola_fart.mp4 OUT/lola_fart
+    python3 tools/animale/banda.py lola fart OUT/lola_fart --frames 20,22,24,26,28,30,32,40,48,56,64,72,80,88,96,102,104,106,108,110,112,114,116,120
+    # in src/01-config.js: anim.lola.fart = { n: 24, up: [0, 6], down: [16, 23], fps: 8 } (scara masurata: 0.376)
+
+Norul (google/nano-banana-2.1, 21:9, 2K, 44 de unitati), salvat ca `art/krea-ref/nor-krea.png`:
+
+    A flipbook sprite sheet for a children's animated video game: eight different small cartoon gas puffs, one puff per frame, in one straight horizontal row, evenly spaced, with wide empty space between them, all about the same size. Each puff is a soft round fluffy cloud made of three to five overlapping bulges, each a slightly different shape, like a cute cartoon fart cloud. Style: stylized 3D animated feature film, like a Pixar movie: soft volumetric cotton-candy look, pale minty spring-green and soft lime body, creamy yellow-green highlights on top, a slightly deeper sage green underneath, a faint glow. Friendly and funny, not gross. No faces, no stink lines, no particles. Background: one flat pure solid black (#000000), no glow spill on the background beyond the soft edge of each puff, no text, no frame borders, no labels, no numbers.
+
+    python3 tools/animale/nor.py          # art/krea/anim_fart.png (8 pufuri)
+    python3 tools/pack-art.py && ./build.sh

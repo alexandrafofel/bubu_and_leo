@@ -4,6 +4,8 @@ const boot = require('./common.js');
   const { page, done } = await boot();
   const bad = [];
   const check = (name, ok, info) => { console.log((ok ? 'OK        ' : 'NEREUSIT  ') + name + (ok ? '' : '  ' + JSON.stringify(info))); if (!ok) bad.push(name); };
+  // I5: Lola's slow motion slows the whole game; these checks count frames, so it is off here (tests/animale-part.js checks it)
+  await page.evaluate(() => { __game.CONFIG.pets.lola.slow.on = false; });
   const r = await page.evaluate(() => {
     const G = __game, out = {}; G.Game.diff = ['normal', 'normal']; joined[0] = joined[1] = true;
     try { localStorage.removeItem(G.CONFIG.saveKey); } catch (e) {} Save.load();
@@ -24,19 +26,19 @@ const boot = require('./common.js');
     const lola = P.pets.find(p => p.kind === 'lola'), dog = P.pets.find(p => p.kind === 'dog');
     out.near = Math.hypot(lola.x - h0.x, lola.y - h0.y) < 300 && Math.hypot(dog.x - h1.x, dog.y - h1.y) < 300;
     out.dist = [Math.round(Math.hypot(lola.x - h0.x, lola.y - h0.y)), Math.round(Math.hypot(dog.x - h1.x, dog.y - h1.y))];
-    // they defend: an awake monster near Boon gets a kitten, one near Killer gets Câine
+    // they defend: an awake monster near Boon gets Lola's cloud (I5), one near Killer gets Câine
     const L = P.L; G.CONFIG.lupta.george.on = false;
     const free = (h, dx) => { for (const s of [dx, -dx, 0]) for (const dy of [0, 120, -120]) { const x = h.x + s, y = h.y + dy; if (Math.abs(s) > 100 && L.grid[L.ci(x, y)] === 0) return [x, y]; } return [h.x + dx, h.y]; };
     const m1 = L.beetles.find(b => b.state !== 'dead'), m2 = L.beetles.find(b => b !== m1 && b.state !== 'dead');
     for (const b of L.beetles) if (b !== m1 && b !== m2) { b.state = 'dead'; b.t = 999; }
     const p1 = free(h0, 320), p2 = free(h1, -260);
     Object.assign(m1, { x: p1[0], y: p1[1], state: 'chase', t: 30, hp: 3, maxHp: 3 }); Object.assign(m2, { x: p2[0], y: p2[1], state: 'chase', t: 30, hp: 3, maxHp: 3 });
-    h0.inv = h1.inv = 99; let kit = false, pee = false;
-    for (let f = 0; f < 300; f++) { step(1); if (P.kits.length) kit = true; if (dog.state === 'pee') pee = true; }
+    h0.inv = h1.inv = 99; let kit = false, pee = false;      // kit: Lola's cloud (I5)
+    for (let f = 0; f < 300; f++) { step(1); if (P.clouds.length) kit = true; if (dog.state === 'pee') pee = true; }
     out.kit = kit; out.pee = pee; out.hurt = [m1.hp, m2.hp]; out.hurtOk = m1.hp < 3 || m1.state === 'dead'; out.hurtOk2 = m2.hp < 3 || m2.state === 'dead';
     // (2 December 2026) a sleeping monster close to the hero is killed too, not left to wake up
     for (const b of L.beetles) { b.state = 'dead'; b.t = 999; }
-    Object.assign(m1, { x: p1[0], y: p1[1], state: 'sleep', t: 0, hp: 3, cool: 99 }); step(200); out.sleepKilled = m1.state === 'dead';
+    Object.assign(m1, { x: p1[0], y: p1[1], state: 'sleep', t: 0, hp: 3, cool: 99 }); step(420); out.sleepKilled = m1.state === 'dead';      // I5: Lola's fart is a little show (about 2 s)
     // I10 (3 December 2026): on the next level they do not come by themselves any more, they are called with L2 (tests/animale-l2.js)
     go(chIdx('level', 1)); step(5); P = G.P; out.next = !P.xmas && P.pets.length === 0;
     // a new game without them: level 2 has no pets
@@ -54,7 +56,7 @@ const boot = require('./common.js');
   check('o minge aruncata deschide cadoul lui Killer: iese Caine', r.twoOpen, r);
   check('animalele raman salvate (g2.pets)', r.saved, r);
   check('animalele merg dupa eroul lor', r.follow && r.near, r.dist);
-  check('Lola arunca un pui in monstrul de langa Boon', r.kit && r.hurtOk, [r.kit, r.hurt]);
+  check('Lola trage un part in monstrul de langa Boon', r.kit && r.hurtOk, [r.kit, r.hurt]);
   check('Caine face pipi pe monstrul de langa Killer', r.pee && r.hurtOk2, [r.pee, r.hurt]);
   check('si monstrii care dorm, langa erou, sunt omorati', r.sleepKilled, r);
   check('pe nivelul 2 nu vin singure: se cheama cu L2 (I10)', r.next, r);
@@ -145,49 +147,18 @@ const boot = require('./common.js');
     const bird = L.birds[0]; Object.assign(bird, { x: cx + 0.58 * R, y: cy - 0.31 * R, state: 'fly', dir: -1, hp: 2, rest: 99, grab: null });
     const foes = [kid, kidB, snail, cone, bird], eggs0 = P.eggs.length, found0 = P.found[0] + P.found[1];
     const DD = C.difficulty, pick = {}; for (const d in DD) { pick[d] = DD[d].pickupRadius; DD[d].pickupRadius = 0; }      // the heroes pick nothing up here: only the pets act
-    let t = 0; for (; t < 360 && foes.some(e => petAlive(e)); t++) { b0.x = cx - 60; b0.y = cy; b1.x = cx + 60; b1.y = cy; step(1); }
+    let t = 0; for (; t < 720 && foes.some(e => petAlive(e)); t++) { b0.x = cx - 60; b0.y = cy; b1.x = cx + 60; b1.y = cy; step(1); }
     for (const d in DD) DD[d].pickupRadius = pick[d];
     out.secs = +(t / 60).toFixed(2); out.alive = foes.map(e => petAlive(e)); out.far = far.state;
     out.eggs = P.eggs.length - eggs0; out.found = P.found[0] + P.found[1] - found0;
-    out.kits = P.kits.length; C.lupta.george.on = true; return out;
+    C.lupta.george.on = true; return out;
   });
   console.log(JSON.stringify(g));
   check('paza: un loc liber pe un nivel cu conuri si pasari', g.spot, g);
-  check('paza: tot ce e periculos in cerc moare (treaz, adormit, melc, con, pasare)', g.alive.every(a => !a) && g.secs < 5, g);
+  check('paza: tot ce e periculos in cerc moare (treaz, adormit, melc, con, pasare)', g.alive.every(a => !a) && g.secs < 10, g);      // I5: Lola's fart and the ash take their time (it is a show), Câine pees twice
   check('paza: un monstru din afara cercului e lasat in pace', g.far === 'sleep', g);
   check('paza: diamantele raman pe jos, pentru Boon si Killer', g.eggs > 0 && g.found === 0, g);
-  // ---- Lola's kittens (2 December 2026): they leave curled up in a ball and stretch out in a leap on the way to the monster ----
-  const kitStage = (want) => page.evaluate((want) => {
-    const G = __game, P = G.P;
-    if (want === 0) {
-      G.Game.diff = ['normal', 'normal']; joined[0] = joined[1] = true; G.CONFIG.lupta.george.on = false;
-      Save.own().pets = false; go(chIdx('level', 0)); step(5); for (const g of G.P.xmas.gifts) openGift(g); step(150);
-      const Q = G.P, L = Q.L, h = Q.heroes[0], lola = Q.pets.find(p => p.kind === 'lola'); h.inv = 99; Q.heroes[1].inv = 99;
-      for (const b of L.beetles) { b.state = 'dead'; b.t = 999; } for (const c of L.cones) { c.state = 'gone'; c.t = 999; } if (L.birds) for (const bd of L.birds) { bd.state = 'gone'; bd.t = 999; }
-      Q.kits.length = 0; const m = L.beetles.find(b => !b.thrown) || L.beetles[0]; let x = lola.x + 260, y = lola.y;
-      outer: for (const dx of [260, 230, 200, -260, -230]) for (const dy of [0, 60, -60]) if (L.grid[L.ci(lola.x + dx, lola.y + dy)] === 0) { x = lola.x + dx; y = lola.y + dy; break outer; }
-      Object.assign(m, { x, y, hx: x, hy: y, state: 'sleep', cool: 99, t: 30, hp: 9, maxHp: 9, vx: 0, vy: 0 }); window.__kitM = m;
-      window.__kitSp = G.CONFIG.pets.lola.kitSpeed; G.CONFIG.pets.lola.kitSpeed = 300;      // slower only here, so the pictures catch each part of the flight
-      const dogP = Q.pets.find(p => p.kind === 'dog'); lola.cool = 0; for (let f = 0; f < 120 && !Q.kits.length; f++) { dogP.cool = 99; step(1); }     // only Lola here: Câine waits
-      const files = ['ball', 'leap'].every(k => [0, 1, 2, 3, 4].every(i => artOk('pet_kit' + k + i)));
-      return { files, kits: Q.kits.length, m: [Math.round(m.x - h.x), Math.round(m.y - h.y), m.state], lola: [Math.round(lola.x - h.x), Math.round(lola.y - h.y), lola.state, lola.cool] };
-    }
-    const q = P.kits.find(k => k.target === window.__kitM) || P.kits[0]; if (!q) return { gone: true };
-    for (let f = 0; f < 240 && q.state === 'fly' && q.t / q.dur < want; f++) step(1);
-    const m = window.__kitM; if (m) { m.x = q.tx; m.y = q.ty; }
-    G.draw(); const v = worldView(); return { u: q.t / q.dur, open: q.open, state: q.state, z: q.z, sx: (q.x - v.l) * v.z, sy: (q.y - 22 - q.z - v.tp) * v.z };
-  }, want);
-  const k0 = await kitStage(0);
-  const clip = (k) => ({ x: Math.max(0, Math.min(1920 - 520, k.sx - 200)), y: Math.max(0, Math.min(1080 - 360, k.sy - 140)), width: 520, height: 360 });     // close up, around the kitten
-  const k1 = await kitStage(0.06); await page.screenshot({ path: 'animale_pui_ghem.png', clip: clip(k1) });
-  const k2 = await kitStage(0.38); await page.screenshot({ path: 'animale_pui_deschide.png', clip: clip(k2) });
-  const k2b = await kitStage(0.7); await page.screenshot({ path: 'animale_pui_salt.png', clip: clip(k2b) });
-  const k3 = await page.evaluate(() => { const P = __game.P, q = P.kits.find(k => k.target === window.__kitM) || P.kits[0]; for (let f = 0; f < 240 && q && q.state === 'fly'; f++) step(1); __game.CONFIG.lupta.george.on = true; __game.CONFIG.pets.lola.kitSpeed = window.__kitSp; return q ? { state: q.state, open: q.open } : { gone: true }; });
-  console.log(JSON.stringify({ k0, k1, k2, k2b, k3 }));
-  check('puii: cele zece imagini (ghem si salt) exista', k0.files, k0);
-  check('Lola arunca puiul strans ghem', k0.kits === 1 && k1.state === 'fly' && k1.open === 0, k1);
-  check('pe drum se deschide, langa monstru e intins in salt', k2.open > 0 && k2b.state === 'fly' && k2b.open === 1, [k2, k2b]);
-  check('dupa lovitura se strange iar ghem si se rostogoleste inapoi', k3.gone || (k3.state === 'back' && k3.open === 0), k3);
+  // I5 (3 December 2026): Lola's kittens are gone; her fart and the ash have their own test (tests/animale-part.js)
   console.log(bad.length ? 'NEREUSIT: ' + bad.join(', ') : 'animale OK');
   await done();
 })();

@@ -422,9 +422,11 @@ Ce s-a schimbat:
 - `OWN` (`no`, `gift`, `psst`, `pop`): cu un erou, merg unde merg sunetele lui. Sunetele lumii (mecanisme, placi, poduri) raman in calculator.
 - `Snd.route(name, k)` spune unde ar merge un sunet (pentru teste): `'hero0'`, `'hero1'`, `'chr'` sau `'amb'` (calculatorul).
 
-## Update 3 decembrie 2026: pipi-ul si focul (I6)
+## Update 3 decembrie 2026: pipi-ul si focul (I6), partul si cenusa (I5)
 
 - `pee` (v = secunde): un susur moale si continuu (zgomot trece-banda si trece-jos), cu cateva picaturi luminoase (sinus) deasupra. Tine cat jetul.
 - `drip`: doua picaturi moi, cand monstrul e ud.
 - `fire`: un "fuum" cald care urca (zgomot trece-jos si sinus jos), apoi cateva pocnete de foc de tabara (triunghi cu trece-jos). Nimic care sperie.
-- Toate trei sunt ale eroului cainelui (`OWN`): se aud in controllerul lui Killer (I7).
+- `fart` (I5, 3 decembrie 2026): partul Lolei, un "pffrrt" moale si jos: un triunghi care tremura (`trem`) si coboara, prin trece-jos, sub o suflare de aer filtrat. Amuzant, niciodata tare sau urat.
+- `ash` (I5; v = cati monstri): monstrii se fac cenusa, un "vuuum" adanc si moale (in slow motion), apoi susurul uscat al cenusii care cade, cu cateva graunte luminoase (sinus sus).
+- `pee`, `drip`, `fire` sunt ale eroului cainelui (`OWN`): se aud in controllerul lui Killer (I7). `fart` si `ash` sunt ale lui Boon (Lola): se aud in controllerul lui.

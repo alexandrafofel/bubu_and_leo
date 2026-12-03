@@ -553,6 +553,13 @@ const Snd = (() => {
     // a monster catches fire: a warm soft "fwoomp" that rises, then a few cosy crackles (like a campfire, nothing that frightens)
     fire(b, t) { noise(b, t, 0.22, 0.12, 0.7, 'lowpass', 500, 1600); osc(b, 'sine', 140, t, 0.16, 0.05, 0.4, { f2: 260 });
       for (let i = 0; i < 9; i++) osc(b, 'triangle', 700 + (i * 271) % 900, t + 0.3 + i * 0.21 + (i % 3) * 0.05, 0.05, 0.002, 0.03, { f2: 420, lp: 2400 }); },
+    // I5: Lola's fart: a soft low "pffrrt" - a warm triangle that wobbles and sinks, under a breath of filtered air. Funny, never rude-loud.
+    fart(b, t) { osc(b, 'triangle', 118, t, 0.2, 0.02, 0.55, { f2: 68, lp: 420, trem: 31 }); osc(b, 'sine', 92, t + 0.03, 0.14, 0.03, 0.5, { f2: 55, trem: 23 });
+      noise(b, t, 0.07, 0.04, 0.5, 'lowpass', 700, 260); osc(b, 'triangle', 150, t + 0.48, 0.07, 0.01, 0.12, { f2: 120, lp: 500 }); },
+    // I5: monsters turn to ash (v = how many): a deep soft "whuum" in slow motion, then the dry trickle of ash falling, with a few tiny bright grains
+    ash(b, t, v) { osc(b, 'sine', 160, t, 0.2, 0.08, 1.2, { f2: 52 }); noise(b, t, 0.12, 0.3, 1.1, 'lowpass', 900, 250);
+      noise(b, t + 0.55, 0.05, 0.2, 1.4, 'bandpass', 3200, 1800, 0.9);
+      for (let i = 0; i < 6 + Math.min(4, v || 1) * 2; i++) osc(b, 'sine', 1900 + (i * 433) % 1300, t + 0.6 + i * 0.13, 0.025, 0.003, 0.05, { f2: 1200 }); },
     gift(b, t) { [0, 4, 7, 11, 12, 16].forEach((d, i) => chime(b, mtof(79 + d), t + i * 0.07, 0.11)); noise(b, t, 0.08, 0.01, 0.3, 'highpass', 3000, 6000); },   // a Christmas gift opens
     bird(b, t) { for (let i = 0; i < 3; i++) osc(b, 'triangle', 1250 - i * 140, t + i * 0.13, 0.09, 0.01, 0.1, { f2: 900 - i * 100, lp: 3200 }); }            // a big bird is coming
   };
@@ -617,7 +624,7 @@ const Snd = (() => {
   const CHR = { give: 1, egg: 1, star: 1, giant: 1, stomp: 1, kick: 1, bounce: 1, bonk: 1, drop: 1, squelch: 1, step: 1, swish: 1, heal: 1, grab: 1, dash: 1, bone: 1, tock: 1, gloves: 1, woof: 1, meow: 1 };
   /* I7 (3 December 2026): sounds that are not the characters' own, but that belong to one hero when he makes them: his "no", his pet
      coming out of a gift or called with L2, Câine's pee, the puff of a pet that leaves. With a hero, they go where his sounds go. */
-  const OWN = { no: 1, gift: 1, psst: 1, pop: 1, pee: 1, drip: 1, fire: 1 };
+  const OWN = { no: 1, gift: 1, psst: 1, pop: 1, pee: 1, drip: 1, fire: 1, fart: 1, ash: 1 };
   /* Where hero k's own sounds go: his chosen speaker (his controller), or null = the computer. A player on the keyboard is always
      heard from the computer (I7), whatever speaker was chosen before for that hero. */
   function heroOut(k) {

@@ -165,17 +165,25 @@ const CONFIG = {
       // say = the moves with the open mouth (anim_<animal>_say0, say1...); each goes with the recorded sound of the same number (woof_0, meow_1...), cut from the same seconds of the same clip
       dog: { cell: [340, 236], stand: 168, floor: 10, idle: { n: 48, fps: 12 }, walk: { n: 19, stride: 150 }, run: { n: 13, stride: 270 }, say: [{ n: 20, fps: 12 }, { n: 8, fps: 12 }],
              pee: { n: 24, up: [0, 6], down: [16, 23], fps: 8 } },      // I6: the hind leg goes up (frames 0 - 6), stays up (6 - 15, there and back, fps), comes down (16 - 23)
-      lola: { cell: [300, 200], stand: 140, floor: 8, idle: { n: 48, fps: 12 }, walk: { n: 23, stride: 120 }, run: { n: 20, stride: 200 }, say: [{ n: 13, fps: 12 }, { n: 12, fps: 12 }] }
+      lola: { cell: [300, 200], stand: 140, floor: 8, idle: { n: 48, fps: 12 }, walk: { n: 23, stride: 120 }, run: { n: 20, stride: 200 }, say: [{ n: 13, fps: 12 }, { n: 12, fps: 12 }],
+             fart: { n: 24, up: [0, 6], down: [16, 23], fps: 8 } }      // I5: the tail goes up (frames 0 - 6), stays up and she looks back (6 - 15, there and back), comes down (16 - 23); null = the idle frame, tilted
     },
     speed: 560,                // ... at most this fast (a hero runs about 420)
     far: 900,                  // further than this from their hero (or on the other side of a gate) they hop back next to him
     guard: 325,                // they guard a circle this big around their hero: everything dangerous in it (asleep or awake, pinecones, birds) is killed in one hit (2 December 2026). I3 (3 December 2026): halved, was 650
-    quiet: 2.5,                // seconds: after a meow or a bark they attack in silence for this long (so they do not meow at every kitten)
-    lola: { reach: 800, cool: 0.3, kitSpeed: 1000, kits: 3, size: 66,   // Lola throws a kitten at a foe this far, every cool seconds, at most kits in the air at once. The kitten runs back to her
-            // The kitten (2 December 2026, art/krea/pet_kitball*, pet_kitleap*): it leaves curled up in a ball, rolling, and stretches out in a leap
-            // on its way to the monster. ball / leap = how tall it is in the world, curled and stretched. uncurl = the part of the flight
-            // (0 = start, 1 = monster) in which it opens: before the first number it is a ball, after the second it is all stretched.
-            kitBall: 46, kitLeap: 50, uncurl: [0.3, 0.45] },
+    quiet: 2.5,                // seconds: after a meow or a bark they attack in silence for this long (so they do not meow at every hit)
+    // I5 (3 December 2026): Lola does not throw kittens any more. She walks to fartAt units from the monster with her back to it
+    // (turn s), lifts her tail (lift s) and lets go: a green cloud flies to the monster (blast s). Every foe inside the cloud
+    // (cloudR around the monster) turns to ash: it goes the colour of its ash (ashTint s), stands still as a little statue and
+    // cracks (ashHold s), then crumbles into the wind (ashFall s) and its diamonds fall out. She looks back (hold s), puts the tail
+    // down (lower s) and rests (rest s). The ash has the colour and the little things of each kind
+    // of monster, like Câine's fire (PET_FIRE).
+    // slow: when the cloud hits, the whole game slows down to scale for time real seconds (in to get there, out to come back) and
+    // the camera comes zoom closer. Never more often than once every gap real seconds (otherwise just the ash).
+    // range: when she cannot get to her spot (a wall, a tree in the way), she lets go from as far as this: the cloud flies over it.
+    lola: { cool: 0.3, size: 66, fartAt: 120, range: 420, turn: 0.18, lift: 0.4, blast: 0.5, hold: 0.55, lower: 0.35, rest: 0.6,
+            cloudR: 150, ashTint: 0.4, ashHold: 0.3, ashFall: 1.3,
+            slow: { on: true, scale: 0.22, time: 1.5, in: 0.08, out: 0.45, gap: 4, zoom: 0.07 } },
     dog:  { reach: 40, cool: 0.25, run: 950, giveUp: 3, size: 104,   // Câine runs to a foe and pees on it. giveUp = seconds he chases before he lets it go. reach = how close to his spot he stops
             // I6 (3 December 2026): the pee is a little show. He stops peeAt units from the monster with his back to it (turn s),
             // lifts a hind leg (lift s), the stream flies to the monster in jet s and flows (flow s), runs dry (drain s), and he puts
@@ -352,7 +360,7 @@ const CONFIG = {
     view3dFlatRes: 1,      // sharpness of the layer with what lies on the ground (eggs, stars, guides), 1 = as the screen
     // the box of each painted thing around its foot, in world units: [width, up, down]. Too small cuts the picture; too big costs time
     view3dBox: { 0: [500, 330, 140], 1: [220, 240, 60], 2: [180, 160, 50], 4: [260, 220, 120], 5: [760, 880, 160], 6: [340, 400, 60], 7: [340, 440, 110],
-      mill: [220, 340, 60], pet: [300, 260, 50], pet_tree: [230, 370, 60], pet_gift: [220, 300, 60], pet_puddle: [260, 90, 90], pet_kit: [120, 260, 40], pet_jet: [560, 300, 120], pet_fire: [260, 320, 70], pet_fireBack: [260, 320, 70], pet_wet: [160, 220, 60], other: [500, 500, 140] },
+      mill: [220, 340, 60], pet: [300, 260, 50], pet_tree: [230, 370, 60], pet_gift: [220, 300, 60], pet_puddle: [260, 90, 90], pet_cloud: [460, 300, 120], pet_ash: [260, 300, 80], pet_jet: [560, 300, 120], pet_fire: [260, 320, 70], pet_fireBack: [260, 320, 70], pet_wet: [160, 220, 60], other: [500, 500, 140] },
     preview: false,        // true = the new frame (light map, front plane, haze) also on levels 1 - 6, to see it before 7 - 12 exist
     frontFade: 0.2,        // seconds a thing of the front plane takes to fade when a hero comes near it
     frontMin: 0.15,        // how much of it stays when it fades

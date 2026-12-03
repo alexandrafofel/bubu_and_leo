@@ -3,13 +3,14 @@
    boots of each hero under it and a glowing gift in each pair. A power (✕ or □, as for the monsters) opens a gift:
    the animal jumps out, walks after its hero and defends him on its own:
    - (2 December 2026) both guard a circle around their hero (guard) and kill in one hit everything dangerous in it (petFoes):
-     Lola throws kittens (a few at once), Câine runs and pees on it. The diamonds stay for the heroes. The kitten runs back to Lola.
+     Câine runs and pees on it (two pees: wet, then fire, I6). Lola (I5, 3 December 2026) turns her back to it, lifts her tail and
+     lets go a green cloud: everything inside the cloud turns to ash, in slow motion (slowMo), and crumbles away. The diamonds stay for the heroes.
    Once out, they stay for the whole first level. From level 2 (I10, 3 December 2026) a hero calls his own pet with L2 for
    CONFIG.pets.buy.cost crystals (his own); it stays buy.time seconds, then goes, and can be called again (buyPet). The crystals are
    gone, so George (updateGeorge, teamFound) comes only when the team still holds its 15 and 30. CONFIG.pets.keep = true brings back
    the old way: once out of the gifts, they come along on every level (saved as g2.pets).
    The pictures come from the approved Krea pictures (art/krea-ref/caine-3d.jpg, lola-3d.jpg, pui-lola-3d.jpg,
-   brad-craciun.jpg, cadouri-*.jpg): pet_dog, pet_lola, pet_kitball0 - 4 and pet_kitleap0 - 4 (2 December 2026, tools/animale/pui.py), xmas_tree, gift_k, gift_b, boots_k, boot_b. */
+   brad-craciun.jpg, cadouri-*.jpg): pet_dog, pet_lola, xmas_tree, gift_k, gift_b, boots_k, boot_b. */
 
 const PET_KIND = ['lola', 'dog'];                 // by hero: Boon (0) gets Lola, Killer (1) gets Câine
 function petsOn() { return isLupta() && CONFIG.pets && CONFIG.pets.on; }
@@ -26,7 +27,7 @@ function petFree(L, x, y, r) {
 }
 /* At the start of a level (and again after "Încă o dată!"). */
 function petsStart() {
-  const L = P.L; P.pets = []; P.kits = []; P.puddles = []; P.drops = []; P.xmas = null; P.petHint = [false, false];
+  const L = P.L; P.pets = []; P.clouds = []; P.ashes = []; P.puddles = []; P.drops = []; P.xmas = null; P.petHint = [false, false];
   if (!petsOn() || P.boss) return;
   if (L.def.key === CONFIG.pets.giftLevel) {
     const sx = L.spawn.x, sy = L.spawn.y;
@@ -46,6 +47,7 @@ function petAnimOf(p) {
   const A = CONFIG.pets.anim, sp = p.spd || 0;
   if (p.state === 'pop') return 'idle';
   if (p.state === 'pee' && A[p.kind].pee && artOk('anim_' + p.kind + '_pee')) return 'pee';      // I6: the leg goes up, stays, comes down
+  if (p.state === 'fart' && A[p.kind].fart && artOk('anim_' + p.kind + '_fart')) return 'fart';   // I5: Lola's tail goes up, stays, comes down
   if (sp > (p.anim === 'run' ? A.runAt * 0.8 : A.runAt)) return 'run';
   if (sp > (p.anim === 'walk' || p.anim === 'run' ? A.idleAt * 0.5 : A.idleAt)) return 'walk';
   return p.sayT > 0 ? 'say' + (p.sayV || 0) : 'idle';
@@ -55,8 +57,8 @@ function petAnimDef(kind, a) { const K = CONFIG.pets.anim[kind]; return a.charCo
 /* The frame of the move it shows now. Walking and running go with the ground covered (p.phase), so the feet do not slide. */
 function petFrame(p, a) {
   const M = petAnimDef(p.kind, a), n = M.n;
-  if (a === 'pee') {                                                     // I6: up (frames up[0] - up[1]), the held leg (there and back), down
-    const q = peeParts(p), [u0, u1] = M.up, [d0, d1] = M.down;
+  if (a === 'pee' || a === 'fart') {                                     // I6, I5: up (frames up[0] - up[1]), held (there and back), down
+    const q = a === 'pee' ? peeParts(p) : fartParts(p), [u0, u1] = M.up, [d0, d1] = M.down;
     if (q.leg >= 1) { const m = d0 - u1, i = Math.floor((p.pt - q.t1) * M.fps) % Math.max(1, 2 * m - 2); return u1 + (m < 2 ? 0 : i < m ? i : 2 * m - 2 - i); }
     if ((p.pt || 0) < q.t3) return u0 + Math.round(q.leg * (u1 - u0));
     return d0 + Math.round((1 - q.leg) * (d1 - d0));
@@ -88,6 +90,7 @@ function addPet(k, x, y, pop) {
   P.pets.push({ k, kind: PET_KIND[k], x, y, face: 1, walk: 0, moving: false, state: pop ? 'pop' : 'follow', t: pop ? 0.7 : 0, cool: 1, target: null, sx: x, sy: y - 40, z: 0, stuck: 0, sayT: 0, anim: '', animT: 0, dist: 0, spd: 0, fadeT: 0, nextSay: CONFIG.pets.sayEvery[0] * (0.5 + Math.random()) });
 }
 const petOwner = p => P.heroes[isJoined(p.k) ? p.k : 1 - p.k];
+const isBird = e => !!(P.L.birds && P.L.birds.includes(e));
 /* I10: a level where L2 calls a pet: from level 2 on (not the level with the gifts, not the big fight), with the crystal quota on. */
 function petBuyLevel() { const B = CONFIG.pets.buy; return petsOn() && !!B && B.on && !P.boss && P.L.def.key !== CONFIG.pets.giftLevel && quotaOn(); }
 /* L2: hero k calls his pet (Boon: Lola, Killer: Câine) for buy.cost of his own crystals. Not while it is still with him.
@@ -131,7 +134,7 @@ function openGift(g) {
    George's thrown ones, Little George), asleep or awake, the rolling pinecones and the big birds. George himself is not one:
    he is the heroes' fight. */
 function petAlive(e) {
-  const L = P.L; if (!e || e.burn > 0) return false;      // I6: a burning monster is already done for
+  const L = P.L; if (!e || e.burn > 0 || e.ashT > 0) return false;      // I6, I5: a burning monster, or one turning to ash, is already done for
   if (L.cones.includes(e)) return e.state === 'roll' || e.state === 'stun';
   if (L.birds && L.birds.includes(e)) return e.state === 'fly';
   return e.state !== 'dead' && L.beetles.includes(e);
@@ -143,8 +146,8 @@ function petFoes() {
   if (L.birds) for (const bd of L.birds) if (bd.state === 'fly') out.push(bd);
   return out;
 }
-/* Already taken: another pet runs to it, or a kitten is on its way to it. */
-const petClaimed = (e, p) => P.pets.some(o => o !== p && o.target === e) || P.kits.some(q => q.state === 'fly' && q.target === e);
+/* Already taken: another pet runs to it, or Lola's cloud is on its way to it. */
+const petClaimed = (e, p) => P.pets.some(o => o !== p && o.target === e) || P.clouds.some(q => !q.hit && q.target === e);
 /* The closest foe inside the circle around the hero (guard), on the hero's side of every band (G4/G5). Lola picks the one closest
    to her hero (the first danger); Câine the one closest to himself (the shortest run). The diamonds stay on the ground. */
 function petTarget(p, h) {
@@ -156,13 +159,14 @@ function petTarget(p, h) {
   }
   return best;
 }
-/* One hit and it is gone: it leaves its diamonds (hurtSmall), for Boon and Killer to pick up. A bird lets go of a hero first. */
-function petKill(e) {
+/* One hit and it is gone: it leaves its diamonds (hurtSmall), for Boon and Killer to pick up. A bird lets go of a hero first.
+   quiet: no puff of sparks (the ash makes its own dust). */
+function petKill(e, quiet) {
   const L = P.L; if (!petAlive(e)) return false;
-  if (L.cones.includes(e)) { rocketKill(e); e.state = 'gone'; e.t = CONFIG.smallEnemy.respawn; }
-  else if (L.birds && L.birds.includes(e)) { if (e.grab) dropHero(e); rocketKill(e); e.state = 'gone'; e.t = CONFIG.smallEnemy.respawn; }
-  else { rocketKill(e); e.state = 'dead'; e.t = CONFIG.smallEnemy.respawn; }
-  burst(e.x, e.y - 30, 10, { speed: 180, life: 0.5, cols: ['#FFF3E0', '#E8D8F0', '#FFE28C'] });
+  if (L.cones.includes(e)) { rocketKill(e, quiet); e.state = 'gone'; e.t = CONFIG.smallEnemy.respawn; }
+  else if (L.birds && L.birds.includes(e)) { if (e.grab) dropHero(e); rocketKill(e, quiet); e.state = 'gone'; e.t = CONFIG.smallEnemy.respawn; }
+  else { rocketKill(e, quiet); e.state = 'dead'; e.t = CONFIG.smallEnemy.respawn; }
+  if (!quiet) burst(e.x, e.y - 30, 10, { speed: 180, life: 0.5, cols: ['#FFF3E0', '#E8D8F0', '#FFE28C'] });
   return true;
 }
 /* They do not meow or bark at every hit: at most once every quiet seconds. */
@@ -202,17 +206,23 @@ function petStep(p, dt) {
   if (p.state === 'follow') {
     petMove(p, h.x - (h.face || 1) * C.follow * (p.k === 0 ? 1 : 0.8), h.y + (p.k === 0 ? 30 : -20), h.run ? Math.max(C.speed, C.runSpeed) : C.speed, dt, true);
     if (!p.moving && (p.nextSay -= dt) <= 0) petSay(p);          // now and then, standing by his hero, he says something
-    const busy = p.kind === 'lola' && P.kits.filter(q => q.from === p && q.state === 'fly').length >= C.lola.kits;     // Lola: a few kittens in the air at once
-    if (p.cool <= 0 && !busy) { const b = petTarget(p, h); if (b) { p.target = b; p.state = p.kind === 'dog' ? 'run' : 'aim'; } }
+    if (p.cool <= 0) { const b = petTarget(p, h); if (b) { p.target = b; p.state = p.kind === 'dog' ? 'run' : 'aim'; p.runT = 0; } }
   }
-  if (p.state === 'aim') {                                            // Lola: a kitten flies to the monster
-    const b = p.target; if (!b) { p.state = 'follow'; return; }
-    const d = dist(p.x, p.y, b.x, b.y);
-    if (d > C.lola.reach) { petMove(p, b.x, b.y, C.speed, dt); return; }
-    p.moving = false; p.face = b.x > p.x ? 1 : -1;
-    P.kits.push({ k: p.k, from: p, x: p.x, y: p.y - 20, sx: p.x, sy: p.y - 20, tx: b.x, ty: b.y, t: 0, dur: Math.max(0.2, d / C.lola.kitSpeed), z: 0, spin: 0, target: b, state: 'fly', n: Math.random() * 5 | 0, open: 0 });     // n = which of the five kittens (pet_kitball<n>, pet_kitleap<n>)
-    petSayCalm(p, 1.12); p.cool = C.lola.cool; p.state = 'follow'; p.target = null;
+  if (p.state === 'aim') {                                            // I5: Lola goes to her spot, fartAt from the monster, on the side she comes from
+    const b = p.target; if (!b || !petAlive(b)) { p.state = 'follow'; p.target = null; return; }
+    const D = C.lola, bird = isBird(b);
+    let side = p.x < b.x ? -1 : 1, sx = b.x + side * D.fartAt;
+    if (!peeSpotOk(sx, b)) { side = -side; sx = b.x + side * D.fartAt; }
+    if (!peeSpotOk(sx, b)) sx = b.x + side * 60;
+    const d = petMove(p, sx, b.y + 6, C.speed, dt);
+    const db = dist(p.x, p.y, b.x, b.y), near = ((p.runT || 0) > 0.8 || p.stuck > 0.3) && db > 50 && db < D.range;      // her spot is out of reach (a wall, a tree): the cloud flies over it
+    if (d < 30 || near) {
+      p.state = 'fart'; p.pt = 0; p.moving = false; p.face = b.x > p.x ? -1 : 1; p.runT = 0; p.cloud = null;     // her back (and her tail) to the monster
+      if (!bird) { b.state = 'stun'; b.t = fartTotal() + 0.4; }                  // it stands still while she aims (a bird keeps flying: the cloud follows it)
+    }
+    else if ((p.runT = (p.runT || 0) + dt) > C.dog.giveUp + 1) { p.state = 'follow'; p.target = null; p.runT = 0; }
   }
+  if (p.state === 'fart') fartStep(p, dt);
   if (p.state === 'run') {                                            // Câine runs to the monster
     const b = p.target; if (!b || !petAlive(b)) { p.state = 'follow'; p.target = null; return; }
     const D = C.dog, bird = P.L.birds && P.L.birds.includes(b);
@@ -282,7 +292,7 @@ function peeHit(b, p) {
 function updateBurn(dt) {
   const L = P.L, all = L.beetles.concat(L.cones);
   for (const e of all) {
-    if (e.state === 'dead' || e.state === 'gone') { e.burn = 0; e.pees = 0; e.wet = 0; continue; }
+    if (e.state === 'dead' || e.state === 'gone') { e.burn = 0; e.pees = 0; e.wet = 0; e.ashT = 0; continue; }
     if (e.wet) { e.dripT = (e.dripT || 0) - dt; if (e.dripT <= 0) { e.dripT = 0.25 + Math.random() * 0.35; peeDrop(e.x + (Math.random() - 0.5) * (e.r || 24) * 1.2, e.y - (e.r || 24) * (0.2 + Math.random() * 0.6), 0, 20, e.y + 6, e); } }
     if (!(e.burn > 0)) continue;
     e.burn -= dt; e.state = 'stun'; e.t = Math.max(e.t || 0, 0.3);
@@ -366,26 +376,7 @@ function updatePets(dt) {
   }
   updatePetHint();
   for (const p of P.pets) { const ox = p.x, oy = p.y; petStep(p, dt); petAnimStep(p, dt, ox, oy); }
-  for (let i = P.kits.length - 1; i >= 0; i--) {                       // Lola's kittens: fly in an arc, then run back to her
-    const q = P.kits[i]; q.spin += dt * 14;
-    if (q.state === 'fly') {
-      q.t += dt; const u = Math.min(1, q.t / q.dur);
-      if (petAlive(q.target)) { q.tx = q.target.x; q.ty = q.target.y; }
-      q.x = lerp(q.sx, q.tx, u); q.y = lerp(q.sy, q.ty - 20, u); q.z = Math.sin(u * Math.PI) * Math.min(160, q.dur * 260);
-      const U = CONFIG.pets.lola.uncurl; q.open = clamp((u - U[0]) / (U[1] - U[0]), 0, 1);       // curled ball at the start, stretched out near the monster
-      q.slope = Math.cos(u * Math.PI) * Math.min(160, q.dur * 260) * Math.PI / Math.max(1, Math.hypot(q.tx - q.sx, q.ty - q.sy));   // how steep the arc is now
-      if (u >= 1) {
-        const b = q.target;
-        if (petAlive(b) && dist(b.x, b.y, q.x, q.y) < 90) petKill(b);
-        q.state = 'back'; q.z = 0; q.open = 0;                       // curls up again and rolls back to Lola
-      }
-    } else {
-      const to = q.from, dx = to.x - q.x, dy = to.y - q.y, m = Math.hypot(dx, dy);
-      if (m < 30 || !P.pets.includes(to)) { P.kits.splice(i, 1); continue; }
-      const v = Math.min(m, 520 * dt); q.x += dx / m * v; q.y += dy / m * v; q.z = Math.abs(Math.sin(q.spin * 0.6)) * 10;
-      q.roll = (q.roll || 0) + (dx > 0 ? 1 : -1) * v / (CONFIG.pets.lola.kitBall * 0.5);         // a ball that rolls: turns as far as it goes
-    }
-  }
+  updateClouds(dt); updateAshes(dt);
   for (let i = P.puddles.length - 1; i >= 0; i--) { P.puddles[i].t -= dt; if (P.puddles[i].t <= 0) P.puddles.splice(i, 1); }
   updateBurn(dt);
 }
@@ -396,7 +387,8 @@ function petsSort(list) {
   for (const q of P.puddles) list.push({ y: q.y - 60, k: 8, o: { what: 'puddle', q } });
   if (P.xmas) { list.push({ y: P.xmas.y, k: 8, o: { what: 'tree', q: P.xmas } }); for (const g of P.xmas.gifts) list.push({ y: g.y, k: 8, o: { what: 'gift', q: g } }); }
   for (const p of P.pets) list.push({ y: p.y, k: 8, o: { what: 'pet', q: p } });
-  for (const q of P.kits) list.push({ y: q.y, k: 8, o: { what: 'kit', q } });
+  for (const q of P.clouds) list.push({ y: q.hit ? q.gy - 30 : q.gy + 3, k: 8, o: { what: 'cloud', q } });      // I5: Lola's cloud: in front while it flies, behind the ash once it hits (the statue must be seen)
+  for (const q of P.ashes) list.push({ y: q.y + 1, k: 8, o: { what: 'ash', q } });
   for (const p of P.pets) if (p.state === 'pee' && p.target) {          // I6: the stream, in front of whichever of the two is further down
     const b = p.target, c = peeCurve(p, b); list.push({ y: Math.max(p.y, b.y) + 2, k: 8, o: { what: 'jet', q: { x: (c.x0 + c.x1) / 2, p, b } } });
   }
@@ -461,6 +453,10 @@ function drawPetThing(c, o, t) {
       if (warn) c.globalAlpha *= 0.6 + 0.4 * Math.abs(Math.cos(t * 8));      // the last seconds: it blinks
     }
     const K = C.anim[p.kind], an = p.anim || 'idle', sn = 'anim_' + p.kind + '_' + an;
+    if (p.state === 'fart' && an !== 'fart') {                         // I5, no strip yet: she tips forward on her front paws, tail end up, and jolts as it goes
+      const q2 = fartParts(p), f = p.face || 1, kick = q2.cloud > 0 && q2.cloud < 0.35 ? Math.sin(q2.cloud / 0.35 * Math.PI) : 0;
+      c.translate(p.x + f * hh * 0.32, p.y + 6); c.rotate(f * 0.2 * q2.leg); c.scale(1 + 0.08 * kick, 1 - 0.1 * kick); c.translate(-(p.x + f * hh * 0.32) + f * kick * 6, -(p.y + 6));
+    }
     if (A && K && artOk(sn)) {                                          // the filmed movement: one frame of the strip of the move it shows now
       drawArtFrame(c, sn, petFrame(p, an), K.cell[0], K.cell[1], p.x, p.y + 6 - p.z, hh, K.stand, K.floor, p.face);
       const pn = 'anim_' + p.kind + '_' + p.prev;                       // the move before blends out over it
@@ -471,23 +467,8 @@ function drawPetThing(c, o, t) {
     c.restore();
     return;
   }
-  if (o.what === 'kit') {
-    c.fillStyle = rgba(SHADOW, 0.2); c.beginPath(); c.ellipse(q.x, q.y + 4, 18, 6, 0, 0, TAU); c.fill();
-    const K = CONFIG.pets.lola, ball = 'pet_kitball' + q.n, leap = 'pet_kitleap' + q.n, o2 = q.open || 0, fx = q.tx >= q.sx ? 1 : -1;
-    c.save(); c.translate(q.x, q.y - 22 - q.z);
-    if (A && artOk(ball) && artOk(leap)) {
-      if (o2 < 1) {                                                   // the ball: rolls while it flies (and on the way back), shrinks a little as it opens
-        c.save(); c.rotate(q.state === 'fly' ? q.spin * fx : q.roll || 0); const s = 1 - 0.25 * o2; c.globalAlpha *= 1 - o2;
-        drawArt(c, ball, 0, K.kitBall * 0.5 * s, K.kitBall * s, 0.5); c.restore();
-      }
-      if (o2 > 0) {                                                   // the leap: grows long from the ball, nose to the monster, tilted along the arc
-        c.save(); c.rotate(fx * Math.atan(-(q.slope || 0)) * 0.6); c.scale(fx * (0.55 + 0.45 * o2), 0.8 + 0.2 * o2); c.globalAlpha *= o2;
-        drawArt(c, leap, 0, K.kitLeap * 0.5, K.kitLeap, 0.5); c.restore();
-      }
-    } else { c.fillStyle = '#B89A88'; c.beginPath(); c.ellipse(0, 0, 18 + 14 * o2, 18 - 4 * o2, 0, 0, TAU); c.fill(); }
-    c.restore();
-    if (q.state === 'fly' && Math.random() < 0.5) part(q.x, q.y - 22 - q.z, { life: 0.4, max: 0.4, size: 6, col: RAINBOW[Math.random() * 7 | 0], kind: 'spark' });
-  }
+  if (o.what === 'cloud') { drawFartCloud(c, q, t); return; }
+  if (o.what === 'ash') { drawAsh(c, q, t); return; }
 }
 
 /* ---------- I6: drawing the stream, the wet monster and the fire (no gradients, no shadows: tests/stil-grafic.js) ---------- */
@@ -582,4 +563,234 @@ function drawFire(c, e, t, back) {
     else { c.fillStyle = rgba(st.sparks[j % 3], a); c.beginPath(); c.arc(x, y, 2.4, 0, TAU); c.fill(); }
   }
   c.restore();
+}
+
+/* ---------- I5 (3 December 2026): Lola's fart, the green cloud and the ash ---------- */
+const fartTotal = () => { const D = CONFIG.pets.lola; return D.turn + D.lift + D.blast + D.hold + D.lower; };
+/* Where she is: leg = how high the tail end is (0 - 1, as the dog's leg), cloud = how far the cloud has flown (0 - 1). */
+function fartParts(p) {
+  const D = CONFIG.pets.lola, t = p.pt || 0, t1 = D.turn + D.lift, t2 = t1 + D.blast, t3 = t2 + D.hold, t4 = t3 + D.lower;
+  const leg = t < D.turn ? 0 : t < t1 ? (t - D.turn) / D.lift : t < t3 ? 1 : t < t4 ? 1 - (t - t3) / D.lower : 0;
+  return { leg, cloud: clamp((t - t1) / D.blast, 0, 1), t1, t2, t3, t4 };
+}
+/* The point the cloud flies to: the middle of the monster (a bird: up where it flies). */
+function fartAim(b) { return isBird(b) ? { gx: b.x, gy: b.y, z: 170 } : { gx: b.x, gy: b.y, z: (b.r || 24) * 0.9 }; }
+function fartStep(p, dt) {
+  const D = CONFIG.pets.lola, b = p.target; p.moving = false;
+  const was = fartParts(p); p.pt += dt; const q = fartParts(p), alive = b && petAlive(b);
+  if (alive && !isBird(b)) { b.state = 'stun'; b.t = Math.max(b.t, q.t2 - p.pt + 0.3); }
+  if (q.cloud > 0 && was.cloud <= 0) {                                       // she lets go: the cloud leaves from under her tail
+    const hh = D.size, f = p.face || 1, a = b ? fartAim(b) : { gx: p.x - f * 200, gy: p.y, z: 30 };
+    p.cloud = { k: p.k, from: p, target: b, x0: p.x - f * hh * 0.5, y0: p.y - hh * 0.38, gx: a.gx, gy: a.gy, z: a.z, t: 0, dur: D.blast, hit: false, seed: Math.random() * 9 };
+    P.clouds.push(p.cloud); Snd.play('fart', 0, p.k); Input.rumble(p.k, 0.25, 0.4, 180);
+  }
+  if (p.cloud && !p.cloud.hit && alive) { const a = fartAim(b); p.cloud.gx = a.gx; p.cloud.gy = a.gy; p.cloud.z = a.z; }      // the cloud follows a bird that flies on
+  if (p.pt >= q.t4) { p.runT = 0; petSayCalm(p, 0.9); p.state = 'follow'; p.target = null; p.cool = D.rest; p.cloud = null; }
+}
+/* The clouds: they fly to the monster in dur seconds, then hang there, swell and fade (linger). */
+const CLOUD_LINGER = 1.8;
+function updateClouds(dt) {
+  for (let i = P.clouds.length - 1; i >= 0; i--) {
+    const q = P.clouds[i]; q.t += dt;
+    if (!q.hit && q.t >= q.dur) { q.hit = true; fartHit(q); }
+    if (q.t > q.dur + CLOUD_LINGER) P.clouds.splice(i, 1);
+  }
+}
+/* The cloud has arrived: every foe inside it (cloudR around the point on the ground, on the same side of every band) turns to ash.
+   One slow motion for all of them. */
+function fartHit(q) {
+  const D = CONFIG.pets.lola, L = P.L, side = bandSide(L, q.gx, q.gy); let n = 0;
+  for (const e of petFoes()) {
+    if (!petAlive(e) || bandSide(L, e.x, e.y) !== side) continue;
+    if (dist(e.x, (e.y - q.gy) * 1.6 + q.gy, q.gx, q.gy) > D.cloudR && e !== q.target) continue;      // the cloud is flatter than it is wide
+    ashStart(e, q); n++;
+  }
+  burst(q.gx, q.gy - q.z, 14, { kind: 'dust', cols: FART_COLS.slice(0, 3), speed: 210, life: 0.8, size: 22, g: -40, drag: 2.5 });
+  if (n) { slowMo(); Snd.play('ash', n, q.k); Input.rumble(q.k, 0.35, 0.7, 300); }
+}
+/* ---------- the ash: the monster goes the colour of its ash, cracks, and crumbles into the wind ---------- */
+/* The colours of the ash of one kind of monster: the hue of its fire (PET_FIRE), soft and pale, never grey. */
+function ashStyle(e) {
+  if (e._ash) return e._ash;
+  const st = fireStyle(e), h = st.hue;
+  return (e._ash = { hue: h, extra: st.extra, sparks: st.sparks, ash: hueHex(h, 0.36, 0.72), dark: hueHex(h, 0.32, 0.5), light: hueHex(h, 0.5, 0.88), deep: hueHex(h + 10, 0.34, 0.38) });
+}
+const ASH_K = 1.5;                       // the pictures of the ash are painted this many pixels per world unit (sharp on a big screen)
+/* The monster as it looks now, painted once into a canvas of its own; then its ash version, with specks and cracks;
+   and the grains it will crumble into (one every ASH_G pixels), with their colour and the moment each one lets go. */
+const ASH_G = 5;
+function ashMake(e, bird, st) {
+  const S = bird ? 420 : 320, ax = S / 2, ay = S - 24, W = Math.round(S * ASH_K), t = P.time;
+  const cv = makeCanvas(W, W), c = cv.getContext('2d'); c.scale(ASH_K, ASH_K);
+  if (bird) drawBird(c, ax, ay - 190, { t: e.wing || 0, face: e.dir || 1, grab: false });
+  else if (P.L.cones.includes(e)) drawRoller(c, e, ax, ay, t);
+  else drawSleeper(c, Object.assign({}, e, { x: ax, y: ay, flash: 0, born: 0, dance: 0 }), t);
+  const tint = makeCanvas(W, W), g = tint.getContext('2d');
+  // the colour of the ash over the light and dark of the monster ('color' keeps its eyes, its shading, its shape), then a wash of ash on top
+  g.drawImage(cv, 0, 0); g.globalCompositeOperation = 'color'; g.fillStyle = st.ash; g.fillRect(0, 0, W, W);
+  g.globalCompositeOperation = 'destination-in'; g.drawImage(cv, 0, 0); g.globalCompositeOperation = 'source-atop';
+  g.fillStyle = rgba(st.ash, 0.38); g.fillRect(0, 0, W, W);
+  for (let i = 0; i < 260; i++) { g.fillStyle = rgba(i % 3 ? st.dark : st.light, 0.45); g.beginPath(); g.arc(Math.random() * W, Math.random() * W, (1 + Math.random() * 2.2) * ASH_K, 0, TAU); g.fill(); }
+  g.fillStyle = rgba(st.light, 0.35); g.fillRect(0, 0, W, W * 0.45);      // a little lighter on top, where the light falls
+  // where the picture is, and its top and bottom (for the cracks and the order the grains let go)
+  const im = g.getImageData(0, 0, W, W).data, A = (x, y) => im[(y * W + x) * 4 + 3];
+  let top = W, bot = 0, lft = W, rgt = 0;
+  for (let y = 0; y < W; y += 3) for (let x = 0; x < W; x += 3) if (A(x, y) > 60) { if (y < top) top = y; if (y > bot) bot = y; if (x < lft) lft = x; if (x > rgt) rgt = x; }
+  if (bot <= top) { top = 0; bot = W - 1; lft = 0; rgt = W - 1; }
+  const crack = makeCanvas(W, W), k = crack.getContext('2d');
+  k.drawImage(tint, 0, 0); k.globalCompositeOperation = 'source-atop'; k.lineCap = 'round'; k.lineJoin = 'round';
+  const cx = (lft + rgt) / 2, hgt = bot - top;
+  for (let j = 0; j < 4; j++) {                                            // cracks from the top down, that fork
+    let x = cx + (Math.random() - 0.5) * (rgt - lft) * 0.6, y = top + hgt * 0.05, a = Math.PI / 2 + (Math.random() - 0.5) * 0.8;
+    k.beginPath(); k.moveTo(x, y);
+    for (let s = 0; s < 6; s++) { a += (Math.random() - 0.5) * 1.1; x += Math.cos(a) * hgt * 0.13; y += Math.sin(a) * hgt * 0.13; k.lineTo(x, y); }
+    k.strokeStyle = rgba(st.deep, 0.75); k.lineWidth = 2.2 * ASH_K; k.stroke();
+    k.strokeStyle = rgba(st.light, 0.7); k.lineWidth = 0.9 * ASH_K; k.translate(-ASH_K, -ASH_K); k.stroke(); k.setTransform(1, 0, 0, 1, 0, 0);
+  }
+  const cd = k.getImageData(0, 0, W, W).data, G = Math.round(ASH_G * ASH_K), rows = [];
+  for (let y = 0; y + G <= W; y += G) {
+    const row = [];
+    for (let x = 0; x + G <= W; x += G) {
+      const i = ((y + (G >> 1)) * W + x + (G >> 1)) * 4; if (cd[i + 3] < 70) continue;
+      const fy = clamp((y - top) / Math.max(1, hgt), 0, 1);
+      row.push({ sx: x, sy: y, col: '#' + [cd[i], cd[i + 1], cd[i + 2]].map(v => v.toString(16).padStart(2, '0')).join(''),
+        rel: fy * 0.55 + Math.random() * 0.3, vx: 60 + Math.random() * 190, vy: -(30 + Math.random() * 130), r: 0.35 + Math.random() * 0.4, ph: Math.random() * TAU });
+    }
+    if (row.length) rows.push(row);
+  }
+  return { cv, tint, crack, W, ax: ax * ASH_K, ay: ay * ASH_K, rows, top, bot, lft, rgt, G };
+}
+/* A foe starts to turn to ash. A monster or a pinecone stands still in the meantime (e.ashT) and is drawn only as its ash;
+   a bird lets go of a hero, falls out of the sky at once (its diamonds too) and only its ash stays up there. */
+function ashStart(e, q) {
+  const bird = isBird(e), st = ashStyle(e);
+  if (bird && e.grab) dropHero(e);
+  const a = Object.assign(ashMake(e, bird, st), { e, x: e.x, y: e.y, t: 0, st, bird, wind: q.gx >= q.x0 ? 1 : -1, killed: false, seed: Math.random() * 9 });
+  P.ashes.push(a);
+  if (bird) { petKill(e, true); a.killed = true; }
+  else { e.ashT = 1; e.state = 'stun'; e.t = 9; e.wet = 0; }
+}
+function updateAshes(dt) {
+  const D = CONFIG.pets.lola, end = D.ashTint + D.ashHold;
+  for (let i = P.ashes.length - 1; i >= 0; i--) {
+    const a = P.ashes[i]; a.t += dt;
+    if (!a.killed) {
+      const e = a.e;
+      if (e.state === 'dead' || e.state === 'gone') { a.killed = true; e.ashT = 0; }      // a hero hit it in the meantime: it already left its diamonds
+      else if (a.t >= end) { e.ashT = 0; petKill(e, true); a.killed = true; }               // it crumbles: the diamonds fall out of the ash
+      else { e.state = 'stun'; e.t = Math.max(e.t, 0.5); }
+    }
+    if (a.t > end + D.ashFall + 2.2) P.ashes.splice(i, 1);
+  }
+}
+/* ---------- the slow motion (I5) ---------- */
+/* The whole game slows down for a moment: never more often than once every slow.gap real seconds. */
+function slowMo() {
+  const S = CONFIG.pets.lola.slow; if (!S || !S.on || P.slowGap > 0) return false;
+  P.slow = 0; P.slowGap = S.gap; return true;
+}
+/* Called every frame with the real time that passed; returns how fast the game runs now (1 = normal, slow.scale = slowest). */
+function slowScale(dt) {
+  if (!P) return 1;
+  if (P.slowGap > 0) P.slowGap -= dt;
+  if (P.slow == null) return 1;
+  const S = CONFIG.pets.lola.slow, t = (P.slow += dt);
+  if (t >= S.time) { P.slow = null; return 1; }
+  return lerp(1, S.scale, slowEnv(t, S));
+}
+const slowEnv = (t, S) => easeOut(clamp(t < S.in ? t / S.in : t > S.time - S.out ? (S.time - t) / S.out : 1, 0, 1));
+/* The camera comes a little closer while the game is slow (worldView). */
+function slowZoom() { const S = CONFIG.pets.lola.slow; return P && P.slow != null && S ? 1 + S.zoom * slowEnv(P.slow, S) : 1; }
+
+/* ---------- drawing the cloud and the ash (no gradients, no shadows: tests/stil-grafic.js) ---------- */
+const FART_COLS = ['#C9E494', '#B2D57A', '#E9F4C4', '#9EC466', '#F2F0B0'];
+/* One soft puff, like a dab of watercolour: a darker belly, the body, a light top. With the Krea puffs (anim_fart): one of them. */
+function fartPuff(c, x, y, r, a, n) {
+  if (a <= 0.01 || r <= 1) return;
+  if (artOn() && artOk('anim_fart')) {
+    const im = ART.anim_fart, cw = im.naturalWidth / 8, ch = im.naturalHeight, s = r * 2.3 / Math.max(cw, ch);
+    c.globalAlpha = a; c.drawImage(im, (Math.abs(n | 0) % 8) * cw, 0, cw, ch, x - cw * s / 2, y - ch * s / 2, cw * s, ch * s); c.globalAlpha = 1; return;
+  }
+  c.fillStyle = rgba(FART_COLS[3], 0.32 * a); c.beginPath(); c.arc(x + r * 0.08, y + r * 0.16, r * 1.04, 0, TAU); c.fill();
+  c.fillStyle = rgba(FART_COLS[0], 0.62 * a); c.beginPath(); c.arc(x, y, r, 0, TAU); c.fill();
+  c.fillStyle = rgba(FART_COLS[2], 0.6 * a); c.beginPath(); c.arc(x - r * 0.28, y - r * 0.3, r * 0.48, 0, TAU); c.fill();
+}
+/* The cloud: a trail of puffs that grows from her tail to the monster, then a big billow over it with wavy smell lines on top. */
+function drawFartCloud(c, q, t) {
+  const D = CONFIG.pets.lola, tx = q.gx, ty = q.gy - q.z, s = Math.min(1, q.t / q.dur), head = easeOut(s), N = 10;
+  const life = q.t > q.dur ? Math.pow(1 - (q.t - q.dur) / CLOUD_LINGER, 1.8) * 0.75 : 1;      // it thins out at once: what happens inside must be seen
+  for (let i = 0; i < N; i++) {                                             // the trail: small at her tail, big at the head
+    const u = head * (i + 1) / N, x = lerp(q.x0, tx, u), y = lerp(q.y0, ty, u) - Math.sin(u * Math.PI) * 40 + Math.sin(t * 6 + i * 1.7 + q.seed) * 5;
+    const r = (9 + 26 * u) * (q.t > q.dur ? 1 + (q.t - q.dur) * 0.5 : 1), fade = q.t > q.dur ? Math.max(0, life * 1.4 - (1 - u) * 0.8) : 1;
+    fartPuff(c, x, y - (q.t > q.dur ? (q.t - q.dur) * 18 * (1 - u) : 0), r, 0.9 * fade, i + q.seed);
+  }
+  if (q.t <= q.dur * 0.6) return;
+  const g = clamp((q.t - q.dur * 0.6) / 0.6, 0, 1), R = D.cloudR * (0.4 + 0.5 * easeOut(g)), al = Math.min(1, g * 2) * life;
+  for (let j = 0; j < 8; j++) {                                             // the billow over the monster
+    const an = j / 8 * TAU + q.seed, rr = R * (0.55 + 0.25 * Math.sin(j * 2.3 + q.seed));
+    fartPuff(c, tx + Math.cos(an) * rr, ty + Math.sin(an) * rr * 0.45 - g * 14 + Math.sin(t * 3 + j) * 4, R * (0.38 + 0.1 * Math.sin(j * 1.9)), al * 0.85, j + 3);
+  }
+  fartPuff(c, tx, ty - g * 10, R * 0.55, al * 0.9, 5);
+  c.save(); c.lineCap = 'round'; c.lineWidth = 4;                           // three wavy smell lines rising from it
+  for (let j = 0; j < 3; j++) {
+    const x0 = tx + (j - 1) * R * 0.45, y0 = ty - R * 0.55 - ((t * 0.6 + j * 0.3) % 1) * 30;
+    c.strokeStyle = rgba(FART_COLS[3], 0.75 * al); c.beginPath();
+    for (let k = 0; k <= 8; k++) { const yy = y0 - k * 7, xx = x0 + Math.sin(k * 1.1 + t * 7 + j) * 7; k ? c.lineTo(xx, yy) : c.moveTo(xx, yy); }
+    c.stroke();
+  }
+  c.restore();
+}
+/* The ash of one foe, in four acts: its colour drains into ash (shivering a little), it stands still and cracks, it crumbles from
+   the top down into the wind - grain by grain, with the little things of its kind - and a soft heap is left that fades. */
+function drawAsh(c, a, t) {
+  const D = CONFIG.pets.lola, u = a.t, K = ASH_K, W = a.W / K, x0 = a.x - a.ax / K, y0 = a.y - a.ay / K;
+  const t1 = D.ashTint, t2 = t1 + D.ashHold, f = clamp((u - t2) / D.ashFall, 0, 1), st = a.st;
+  if (u < t1) {
+    const k = easeOut(u / t1), sh = Math.sin(u * 70) * 1.6 * k;
+    c.drawImage(a.cv, x0 + sh, y0, W, W); c.globalAlpha = k; c.drawImage(a.tint, x0 + sh, y0, W, W); c.globalAlpha = 1;
+    return;
+  }
+  if (u < t2) { const k = (u - t1) / D.ashHold; c.drawImage(a.tint, x0, y0, W, W); c.globalAlpha = k; c.drawImage(a.crack, x0, y0, W, W); c.globalAlpha = 1; }
+  const heap = a.bird ? 0 : easeOut(f) * Math.max(0, 1 - (u - t2 - D.ashFall) / 2);
+  if (heap > 0) {                                                            // the heap of ash at its feet
+    const hw = (a.rgt - a.lft) / K * 0.42;
+    c.fillStyle = rgba(st.dark, 0.5 * heap); c.beginPath(); c.ellipse(a.x, a.y + 4, hw * 1.08, 11 * heap + 3, 0, 0, TAU); c.fill();
+    c.fillStyle = rgba(st.ash, 0.95 * heap); c.beginPath(); c.ellipse(a.x, a.y + 1, hw, 9 * heap + 2, 0, Math.PI, TAU); c.ellipse(a.x, a.y + 1, hw, 4, 0, 0, Math.PI); c.fill();
+    c.fillStyle = rgba(st.light, 0.8 * heap); c.beginPath(); c.ellipse(a.x - hw * 0.25, a.y - 3 * heap, hw * 0.35, 3 * heap + 1, 0, 0, TAU); c.fill();
+  }
+  if (u < t2) return;
+  const G = a.G, gw = G / K, ft = f * D.ashFall;
+  for (const row of a.rows) {                                                // the grains still in place, drawn in runs
+    let run = null;
+    const flush = () => { if (run) { c.drawImage(a.crack, run.sx, row[0].sy, run.w, G, x0 + run.sx / K, y0 + row[0].sy / K, run.w / K, gw); run = null; } };
+    for (const g of row) {
+      if (f < g.rel - 0.07) { if (run && run.sx + run.w === g.sx) run.w += G; else { flush(); run = { sx: g.sx, w: G }; } continue; }
+      flush();
+      if (f < g.rel) {                                                       // about to let go: it loosens, a little lighter and lower (no hard steps at the edge)
+        const k = (g.rel - f) / 0.07; c.globalAlpha = 0.35 + 0.65 * k;
+        c.drawImage(a.crack, g.sx, g.sy, G, G, x0 + g.sx / K, y0 + g.sy / K + (1 - k) * 2, gw, gw); c.globalAlpha = 1; continue;
+      }
+      const age = ft - g.rel * D.ashFall, life = 1 - age / 1.1; if (life <= 0) continue;
+      const gx = x0 + (g.sx + G / 2) / K + a.wind * g.vx * age + Math.sin(age * 5 + g.ph) * 10 * age;
+      const gy = y0 + (g.sy + G / 2) / K + g.vy * age + 150 * age * age;
+      c.fillStyle = rgba(g.col, life); c.beginPath(); c.arc(gx, gy, gw * g.r * (0.6 + 0.4 * life) + 0.8, 0, TAU); c.fill();
+    }
+    flush();
+  }
+  if (f <= 0 || f >= 1) return;
+  const ex = st.extra, cx = a.x, top = y0 + a.top / K, hgt = (a.bot - a.top) / K;
+  for (let j = 0; j < 7; j++) {                                              // the little things of its kind come out of the ash
+    const v = clamp((f - j * 0.06) / 0.6, 0, 1), al = Math.sin(v * Math.PI); if (al <= 0) continue;
+    const sx = cx + Math.sin(j * 2.7 + a.seed) * hgt * 0.35 + a.wind * v * 60;
+    if (ex === 'bolts') {                                                    // robots: little nuts fall and bounce
+      const yy = Math.min(a.y - 4, top + hgt * 0.3 + v * v * hgt * 1.4) - Math.abs(Math.sin(v * 9)) * 10 * (1 - v);
+      c.save(); c.translate(sx, yy); c.rotate(v * 8 + j); c.fillStyle = rgba(st.dark, al); c.beginPath();
+      for (let k = 0; k < 6; k++) { const an = k / 6 * TAU; k ? c.lineTo(Math.cos(an) * 6, Math.sin(an) * 6) : c.moveTo(6, 0); } c.closePath(); c.fill();
+      c.fillStyle = rgba(st.light, al); c.beginPath(); c.arc(0, 0, 2.2, 0, TAU); c.fill(); c.restore();
+    }
+    else if (ex === 'bubbles') { c.strokeStyle = rgba(st.light, al); c.lineWidth = 2; c.beginPath(); c.arc(sx, top - v * 90, 3 + v * 6, 0, TAU); c.stroke(); }
+    else if (ex === 'stars') drawStarSpark(c, sx, top - v * 100, 6 + 4 * (1 - v), al);
+    else if (ex === 'confetti') { c.save(); c.translate(sx + a.wind * v * 40, top + hgt * 0.2 + v * hgt * 0.8); c.rotate(t * 7 + j); c.fillStyle = rgba(st.sparks[j % 2], al); c.fillRect(-5, -2.5, 10, 5); c.restore(); }
+    else { c.fillStyle = rgba(st.sparks[j % 3], al); c.beginPath(); c.arc(sx, top - v * 110, 2.6, 0, TAU); c.fill(); }      // embers: a pinecone, the dragon
+  }
 }

@@ -481,10 +481,15 @@ Chei noi in `CONFIG.mech`:
 | `buy.hint` | true | Prima data pe un nivel cand un erou are destule cristale si n-are animal, cartonasul de sus ii spune de L2. |
 | `follow`, `speed`, `far` | 120, 560, 900 | Cat de aproape merg in urma eroului, cat de repede, si de la ce distanta sar inapoi langa el. |
 | `guard` | 325 | Cercul pazit in jurul eroului (din 2 decembrie 2026; injumatatit de la 650 pe 3 decembrie 2026, I3). Tot ce e periculos in el moare dintr-o lovitura: monstri treji sau adormiti, melci, conuri, pasari. |
-| `quiet` | 2.5 | Secunde: dupa un miorlait sau un latrat ataca in liniste atata timp, ca sa nu miaune la fiecare pui. |
-| `lola` | reach 800, cool 0.3, kitSpeed 1000, kits 3, size 66 | Lola arunca un pui pana la `reach`, o data la `cool` secunde, cel mult `kits` pui in aer deodata. |
-| `lola.kitBall`, `lola.kitLeap` | 46, 50 | Cat de inalt e puiul in lume: strans ghem si intins in salt (2 decembrie 2026). |
-| `lola.uncurl` | [0.3, 0.45] | Partea din zbor (0 = pleaca, 1 = la monstru) in care puiul se deschide din ghem in salt. Inainte e ghem, dupa e intins. |
+| `quiet` | 2.5 | Secunde: dupa un miorlait sau un latrat ataca in liniste atata timp, ca sa nu miaune la fiecare atac. |
+| `lola` | cool 0.3, size 66 | Lola: pauza minima intre doua atacuri, inaltimea ei. Puii (`reach`, `kitSpeed`, `kits`, `kitBall`, `kitLeap`, `uncurl`) au fost scosi pe 3 decembrie 2026 (I5). |
+| `lola.fartAt` | 120 | I5: cat de departe de monstru se opreste, cu spatele (si coada) la el. |
+| `lola.range` | 420 | I5: cand nu poate ajunge la locul ei (un copac, un perete), trage de unde e, de la cel mult atat. |
+| `lola.turn`, `lift`, `blast`, `hold`, `lower`, `rest` | 0.18, 0.4, 0.5, 0.55, 0.35, 0.6 | I5: secundele partului: se intoarce, ridica coada, norul zboara la monstru, se uita inapoi, lasa coada, se odihneste. |
+| `lola.cloudR` | 150 | I5: tot ce e la cel mult atat de locul unde ajunge norul se face cenusa (pe verticala norul e mai turtit). |
+| `lola.ashTint`, `ashHold`, `ashFall` | 0.4, 0.3, 1.3 | I5: secundele cenusii: ia culoarea cenusii, sta si crapa, se sfarama (atunci cad diamantele). |
+| `lola.slow` | on true, scale 0.22, time 1.5, in 0.08, out 0.45, gap 4, zoom 0.07 | I5: slow motion cand loveste norul: jocul merge la `scale` din viteza, `time` secunde reale (intra in `in`, iese lin in `out`), camera se apropie cu `zoom`. Cel mult o data la `gap` secunde reale. |
+| `anim.lola.fart` | n 24, up [0, 6], down [16, 23], fps 8 | I5: banda Krea `anim_lola_fart`: coada urca (cadrele 0 - 6), sta sus si Lola se uita inapoi (6 - 15, dus-intors), coboara (16 - 23). Cu `null` Lola se apleaca pe labele din fata. |
 | `dog` | reach 40, cool 0.25, run 950, giveUp 3, size 104 | Câine fuge la tinta. Dupa `giveUp` secunde de alergat o lasa. `reach` = cat de aproape de locul lui se opreste. `slip` si `pee` au fost scoase. |
 | `dog.peeAt` | 150 | I6: cat de departe de monstru se opreste, cu spatele la el (jetul se vede). |
 | `dog.turn`, `lift`, `jet`, `flow`, `drain`, `lower` | 0.2, 0.5, 0.4, 1.9, 0.35, 0.5 | I6: secundele pipi-ului: se intoarce, ridica piciorul, jetul zboara pana la monstru, curge, se termina, pune piciorul jos. In total 3.45 s (era 0.3). |
