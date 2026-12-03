@@ -696,3 +696,17 @@ Cererea: "Din level 2 ca sa activezi câinele sau lola apeși pe L2 si plăteșt
 - **Indiciul.** Prima data pe un nivel cand un erou tine 10 cristale si n-are animal, cartonasul de sus scrie „Lola te poate apăra! Apasă L2. Costă 10 cristale.” (`pet.buy`, cu tasta lui daca joaca la tastatura), cu portretul lui si iconita L2 (`iconL2`). O singura data pe nivel pentru fiecare erou (`P.petHint`), doar cand nu e alt cartonas si nu e o lupta.
 - **Un singur jucator.** Isi cheama doar animalul lui.
 - Cand e lovit, eroul nu pierde inca animalul: asta e I11.
+
+## Update 3 decembrie 2026: pipi-ul lui Câine si focul (I6)
+
+Cererea: "Pipi-ul lui Câine se întâmplă prea repede. Câine trebuie să ridice un picior, iar jetul să se vadă clar până la inamic. Tot procesul trebuie încetinit. Un inamic lovit de două ori ia foc, nu dispare dintr-o lovitură." Modelat cu Krea, "sa arate top 1% gaming mondial".
+
+- **Locul.** Câine fuge pana la `CONFIG.pets.dog.peeAt` (150) de monstru, pe partea de unde vine, pe pamant pe care se poate merge si pe partea monstrului a benzilor (`peeSpotOk`, G4/G5). Se opreste cu spatele la monstru. Daca locul nu se poate atinge (un perete), se multumeste cu "destul de aproape".
+- **Pipi-ul** (`peeStep`, `peeParts`), 3.45 s in loc de 0.3: se intoarce (`turn`), ridica un picior din spate (`lift`; banda filmata `anim_dog_pee`), jetul zboara pana la monstru (`jet`), curge (`flow`), se termina (`drain`), pune piciorul jos (`lower`). Monstrul sta pe loc tot timpul (`stun`). Dupa pipi Câine sta o secunda si latra (`rest`).
+- **Jetul** (`drawPeeJet`, `peeCurve`): un arc auriu de sub piciorul ridicat pana la mijlocul monstrului, cu o lumina moale, un miez deschis si o dunga care curge de-a lungul lui. Picaturi se desprind din el, la monstru sar stropi (`P.drops`) si sub el creste o balta (`P.puddles`, `g`). Cand se termina, jetul se subtiaza si capatul lui zboara spre monstru.
+- **Primul pipi** uda monstrul (`b.pees`, `b.wet`): picaturi aurii curg pe el, picura, sta intr-o balta mica. Deasupra lui sunt doua picaturi-semn: una plina, una goala (inca un pipi si arde).
+- **Al doilea pipi** (`dog.hits`) il aprinde (`peeHit`, `b.burn`): arde `dog.burn` (2.4) secunde, cu flacari in spatele lui si in fata lui, o lumina care palpaie pe jos si in harta de lumina (`petLights`), scantei. In timpul asta nu se misca, nu loveste si nu mai e tinta (`petAlive`). La sfarsit dispare intr-un nor in culorile focului si lasa diamantele (`petKill`).
+- **Focul e altfel pentru fiecare fel de monstru** (`PET_FIRE`, `fireStyle`): robotii ard albastru, cu fulgere; melcii verde, cu bule; Micul George violet, cu stele; conurile ca un foc de tabara; fiecare din cei zece monstri ai copiilor are culoarea lui (dragonul rosu cu scantei, regele auriu cu stele, pinguinul ca gheata cu bule...). Monstrii copiilor se recunosc dupa `b.look` inainte de melc.
+- **Pasarile** sunt prinse tot dintr-o saritura (nu stau pe loc pentru un pipi).
+- Un monstru ud lovit de un erou moare ca de obicei; cand reapare nu mai e ud.
+- Puii Lolei omoara in continuare dintr-o lovitura (I5 e separat).

@@ -71,3 +71,21 @@ Salt:
     The same five kittens from the reference image, in the same order left to right (...), identical fur colors, faces, eyes and the same realistic soft 3D render look. Each kitten is now caught mid-air in a big joyful flying leap toward the right, seen exactly from the side, facing right: body fully stretched out long and horizontal, both front legs reaching far forward with paws open, both hind legs stretched straight back, the tail stretched straight out behind, ears forward, mouth open in a happy little cry, eyes looking right. Like a superhero flying pose. The five leaping kittens are placed in one straight row, evenly spaced, not touching, all the same size, each fully inside the frame with margin. Background: one flat plain uniform cream color (#F4EEE2), no floor, no shadows, no motion lines, no sparkles, no props, no text.
 
 In foaia cu salturi labele unui pui si coada urmatorului se suprapun pe orizontala: de aceea `pui.py` cauta bucatile care nu se ating, nu coloanele goale.
+
+## Câine ridica piciorul si focul (I6, 3 decembrie 2026)
+
+Clipul `dog_pee` (Seedance 2.5, 480p, 5 s, 16:9, referinta `caine-3d.jpg`, 380 de unitati): `{DOG}`, apoi
+
+    Action: the dog stands on all four legs in three-quarter side view facing right. At 1 second he lifts his hind leg nearest to the camera high up and out to the side, exactly like a male dog marking a tree: the raised hind leg bent at the knee, paw clearly in the air at hip height, body leaning a little toward the other side, tail up, a proud happy face looking back over his shoulder. He holds this raised-leg pose still from 1.7 to 3.7 seconds, only breathing and wagging the tail. At 3.7 seconds he puts the leg back down on the floor and stands normally on all four legs until the end. His three other paws stay planted on the same spot the whole time; he never walks, never sits, never turns around.
+
+si `{END}` cu "Audio: NO MUSIC, silence." si "nothing on the floor". Nu se cere nimic despre pipi: jetul il deseneaza jocul.
+
+    python3 tools/animale/cadre.py RAW/dog_pee.mp4 OUT/dog_pee
+    python3 tools/animale/banda.py dog pee OUT/dog_pee --frames 6,8,10,12,14,16,18,22,30,38,46,54,62,70,78,86,94,96,98,100,102,104,106,108 --scale 0.4058
+
+Focul (google/nano-banana-2.1, 21:9, 2K, 44 de unitati), salvat ca `art/krea-ref/foc-krea.png`:
+
+    A flipbook sprite sheet for a children's animated video game: eight frames of the very same small cartoon campfire flame, one flame per frame, in one straight horizontal row, evenly spaced, with wide empty space between them, all the same size and standing on the same invisible baseline. Read left to right, the eight frames are one smooth looping flicker cycle: the flame sways a little to the left, rises tall, splits into two tongues, licks to the right, shrinks and gathers, sways left again, so the last frame flows back into the first. Style: stylized 3D animated feature film fire, like a Pixar movie: soft rounded volumetric tongues of flame with smooth curves, a bright warm cream-gold core at the bottom, glowing orange body, soft rose-pink and coral tips, a few tiny round glowing embers floating just above each flame. Friendly and cozy, not scary. No smoke, no wood, no logs, no ground. Background: one flat pure solid black (#000000), no glow spill on the background beyond the soft edge of each flame, no text, no frame borders, no labels, no numbers.
+
+    python3 tools/animale/foc.py
+    python3 tools/pack-art.py && ./build.sh

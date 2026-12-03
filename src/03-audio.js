@@ -545,6 +545,14 @@ const Snd = (() => {
     meow(b, t, p) { const f = 620 * (p || 1); voc(b, t, f, f * 1.35, 0.12, 0.09, 1500, 2400); voc(b, t + 0.12, f * 1.35, f * 0.8, 0.22, 0.08, 2200, 1200); },      // Lola, or a kitten that is thrown (Lola and Câine, 1 December 2026)
     woof(b, t) { voc(b, t, 260, 200, 0.12, 0.13, 700, 500); voc(b, t + 0.16, 280, 210, 0.13, 0.12, 750, 520); },                                          // Câine, a soft bark
     psst(b, t) { noise(b, t, 0.1, 0.05, 0.6, 'bandpass', 2600, 1800, 1.5); noise(b, t + 0.05, 0.05, 0.05, 0.5, 'lowpass', 900, 600); },                   // Câine's little stream
+    // I6: Câine's real stream (v = seconds): a soft steady trickle, a little higher and lower like water, and a few bright drops on top
+    pee(b, t, v) { const d = Math.max(0.6, v || 2); noise(b, t, 0.07, 0.25, d, 'bandpass', 2300, 2000, 1.2); noise(b, t + 0.1, 0.05, 0.3, d - 0.2, 'lowpass', 1100, 900);
+      for (let i = 0; i < Math.floor(d * 5); i++) osc(b, 'sine', 1300 + (i * 397) % 700, t + 0.25 + i * 0.19, 0.035, 0.004, 0.06, { f2: 900 }); },
+    // a monster gets wet: two soft drops
+    drip(b, t) { osc(b, 'sine', 1180, t, 0.09, 0.004, 0.08, { f2: 620 }); osc(b, 'sine', 980, t + 0.13, 0.07, 0.004, 0.08, { f2: 520 }); },
+    // a monster catches fire: a warm soft "fwoomp" that rises, then a few cosy crackles (like a campfire, nothing that frightens)
+    fire(b, t) { noise(b, t, 0.22, 0.12, 0.7, 'lowpass', 500, 1600); osc(b, 'sine', 140, t, 0.16, 0.05, 0.4, { f2: 260 });
+      for (let i = 0; i < 9; i++) osc(b, 'triangle', 700 + (i * 271) % 900, t + 0.3 + i * 0.21 + (i % 3) * 0.05, 0.05, 0.002, 0.03, { f2: 420, lp: 2400 }); },
     gift(b, t) { [0, 4, 7, 11, 12, 16].forEach((d, i) => chime(b, mtof(79 + d), t + i * 0.07, 0.11)); noise(b, t, 0.08, 0.01, 0.3, 'highpass', 3000, 6000); },   // a Christmas gift opens
     bird(b, t) { for (let i = 0; i < 3; i++) osc(b, 'triangle', 1250 - i * 140, t + i * 0.13, 0.09, 0.01, 0.1, { f2: 900 - i * 100, lp: 3200 }); }            // a big bird is coming
   };
@@ -609,7 +617,7 @@ const Snd = (() => {
   const CHR = { give: 1, egg: 1, star: 1, giant: 1, stomp: 1, kick: 1, bounce: 1, bonk: 1, drop: 1, squelch: 1, step: 1, swish: 1, heal: 1, grab: 1, dash: 1, bone: 1, tock: 1, gloves: 1, woof: 1, meow: 1 };
   /* I7 (3 December 2026): sounds that are not the characters' own, but that belong to one hero when he makes them: his "no", his pet
      coming out of a gift or called with L2, Câine's pee, the puff of a pet that leaves. With a hero, they go where his sounds go. */
-  const OWN = { no: 1, gift: 1, psst: 1, pop: 1 };
+  const OWN = { no: 1, gift: 1, psst: 1, pop: 1, pee: 1, drip: 1, fire: 1 };
   /* Where hero k's own sounds go: his chosen speaker (his controller), or null = the computer. A player on the keyboard is always
      heard from the computer (I7), whatever speaker was chosen before for that hero. */
   function heroOut(k) {

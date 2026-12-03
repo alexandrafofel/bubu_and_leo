@@ -819,3 +819,10 @@ Imita Chrome pe o pagina deschisa din fisier: numele si id-urile difuzoarelor se
 ## Update 3 decembrie 2026: fiecare erou doar in controllerul lui (I7)
 
 `difuzor-controller.js`, partea a opta: doua iesiri false cu acelasi nume ("Wireless Controller (054c:09cc)"). Fiecare erou primeste alt controller; in lista al doilea e "(2)"; pasii, vocea, sunetele animalelor si "nu" merg in controllerul eroului lor, mecanismele in calculator (`Snd.route`); Boon la tastatura se aude din calculator, Killer tot din controllerul lui; dupa pornire fiecare isi regaseste controllerul (dupa id), si dintr-o salvare veche (doar nume); Boon alege controllerul lui Killer si fac schimb; cu un singur controller, Killer nu-l ia pe al lui Boon si ecranul spune al cui e.
+
+## Update 3 decembrie 2026: pipi-ul lui Câine si focul (I6)
+
+- `animale-pipi.js` (nou, in `toate.sh`), 17 verificari: se opreste departe, cu spatele la monstru; banda `anim_dog_pee` si cadrele urca; jetul pleaca dupa ce piciorul e sus si ajunge la monstru, de sub piciorul ridicat; stropi si balta; pipi-ul tine peste 3 s; primul pipi doar uda; al doilea aprinde; monstrul care arde nu e tinta, nu loveste, nu se misca; arde, dispare, lasa diamante; pasarea tot dintr-o saritura; 15 culori de foc diferite (robot, melc, Micul George, cei zece ai copiilor, con), toate hex; flacarile colorate intr-o panza a lor. Captura: `foc_feluri.png`.
+- `animale.js`: proba de paza nu lasa eroii sa ia diamante (doar animalele lucreaza); proba latratului porneste cu Câine langa erou (un pipi tine acum cateva secunde).
+- `stil-grafic.js`: functiile noi de desen sunt in lista fara gradienti.
+- Pentru un film din test: `window.requestAnimationFrame = () => 0` dupa pregatire, altfel bucla jocului merge si ea, in timp real, intre capturi, si filmul iese prea repede.

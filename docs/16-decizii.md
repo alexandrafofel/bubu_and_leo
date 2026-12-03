@@ -768,3 +768,15 @@ Hotararea de proces: `balanseaza()` sta in `tests/common.js` si cheama `giveEgg`
 | Decizia | Motivul |
 |---|---|
 | `CONFIG.pets.buy.time` 45 in loc de 30. | Ceruta de proprietara: 30 de secunde e prea putin. |
+
+## Pipi-ul lui Câine si focul (I6, 3 decembrie 2026)
+
+| Decizia | Motivul |
+|---|---|
+| Pipi-ul tine 3.45 s, in sase parti, cu piciorul ridicat filmat cu Krea. | Ceruta de proprietara: prea repede, nu se vedea piciorul, nici jetul. |
+| Câine se opreste la 150 de monstru, cu spatele la el. | Asa jetul are loc sa se arcuiasca si se vede de la el pana la monstru. Un caine adevarat isi intoarce spatele. |
+| Primul pipi uda, al doilea aprinde (`dog.hits`). Doar pentru Câine; puii Lolei raman o lovitura (I5). | Ceruta de proprietara. Semnul cu doua picaturi arata copiilor cat mai e. |
+| Un monstru care arde nu misca, nu loveste si nu mai e tinta. | Nu e drept sa fii lovit de un monstru deja invins; animalele nu pierd timp pe el. |
+| Focul e colorat dupa felul monstrului, din aceeasi imagine Krea. | Nota din lista (fiecare foc altfel); o singura imagine colorata in joc e mai mica decat zece imagini. |
+| Pasarile raman o saritura. | Zboara; nu stau pe loc pentru un pipi. |
+| Contul Krea: un clip (380 de unitati) si o imagine (44). | Atat a permis soldul (437 de unitati). |

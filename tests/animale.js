@@ -106,7 +106,7 @@ const boot = require('./common.js');
     out.say = [dog.anim, lola.anim, G.Snd.petCount('woof'), G.Snd.petCount('meow'), G.Snd.petPlayed() - p0, A.dog.say.length, A.lola.say.length];
     step(Math.ceil(Math.max(dog.sayT, lola.sayT) * 60) + 20); out.sayEnd = [dog.anim, lola.anim];
     // now and then they say something by themselves
-    dog.nextSay = 0.2; step(30); out.self = dog.sayT > 0 && dog.nextSay >= C.sayEvery[0];
+    dog.state = 'follow'; dog.target = null; dog.cool = 99; dog.nextSay = 0.2; step(30); out.self = dog.sayT > 0 && dog.nextSay >= C.sayEvery[0]; dog.cool = 1;      // standing by his hero (I6: a pee now lasts a few seconds)
     // without the sheets (or with the Krea look off) the one picture is still drawn: nothing breaks
     G.CONFIG.look.art = false; G.draw(); G.CONFIG.look.art = true; out.plain = true;
     G.CONFIG.lupta.george.on = true;
@@ -144,7 +144,9 @@ const boot = require('./common.js');
     const cone = L.cones[0]; Object.assign(cone, { x: cx - 0.46 * R, y: cy - 0.38 * R, state: 'roll', hp: 2, fade: 1, lane: { x: cx - 0.46 * R, y0: cy - 600, y1: cy + 2000 } });
     const bird = L.birds[0]; Object.assign(bird, { x: cx + 0.58 * R, y: cy - 0.31 * R, state: 'fly', dir: -1, hp: 2, rest: 99, grab: null });
     const foes = [kid, kidB, snail, cone, bird], eggs0 = P.eggs.length, found0 = P.found[0] + P.found[1];
+    const DD = C.difficulty, pick = {}; for (const d in DD) { pick[d] = DD[d].pickupRadius; DD[d].pickupRadius = 0; }      // the heroes pick nothing up here: only the pets act
     let t = 0; for (; t < 360 && foes.some(e => petAlive(e)); t++) { b0.x = cx - 60; b0.y = cy; b1.x = cx + 60; b1.y = cy; step(1); }
+    for (const d in DD) DD[d].pickupRadius = pick[d];
     out.secs = +(t / 60).toFixed(2); out.alive = foes.map(e => petAlive(e)); out.far = far.state;
     out.eggs = P.eggs.length - eggs0; out.found = P.found[0] + P.found[1] - found0;
     out.kits = P.kits.length; C.lupta.george.on = true; return out;

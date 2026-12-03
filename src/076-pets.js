@@ -26,7 +26,7 @@ function petFree(L, x, y, r) {
 }
 /* At the start of a level (and again after "Încă o dată!"). */
 function petsStart() {
-  const L = P.L; P.pets = []; P.kits = []; P.puddles = []; P.xmas = null; P.petHint = [false, false];
+  const L = P.L; P.pets = []; P.kits = []; P.puddles = []; P.drops = []; P.xmas = null; P.petHint = [false, false];
   if (!petsOn() || P.boss) return;
   if (L.def.key === CONFIG.pets.giftLevel) {
     const sx = L.spawn.x, sy = L.spawn.y;
@@ -45,6 +45,7 @@ function petsStart() {
 function petAnimOf(p) {
   const A = CONFIG.pets.anim, sp = p.spd || 0;
   if (p.state === 'pop') return 'idle';
+  if (p.state === 'pee' && A[p.kind].pee && artOk('anim_' + p.kind + '_pee')) return 'pee';      // I6: the leg goes up, stays, comes down
   if (sp > (p.anim === 'run' ? A.runAt * 0.8 : A.runAt)) return 'run';
   if (sp > (p.anim === 'walk' || p.anim === 'run' ? A.idleAt * 0.5 : A.idleAt)) return 'walk';
   return p.sayT > 0 ? 'say' + (p.sayV || 0) : 'idle';
@@ -54,6 +55,12 @@ function petAnimDef(kind, a) { const K = CONFIG.pets.anim[kind]; return a.charCo
 /* The frame of the move it shows now. Walking and running go with the ground covered (p.phase), so the feet do not slide. */
 function petFrame(p, a) {
   const M = petAnimDef(p.kind, a), n = M.n;
+  if (a === 'pee') {                                                     // I6: up (frames up[0] - up[1]), the held leg (there and back), down
+    const q = peeParts(p), [u0, u1] = M.up, [d0, d1] = M.down;
+    if (q.leg >= 1) { const m = d0 - u1, i = Math.floor((p.pt - q.t1) * M.fps) % Math.max(1, 2 * m - 2); return u1 + (m < 2 ? 0 : i < m ? i : 2 * m - 2 - i); }
+    if ((p.pt || 0) < q.t3) return u0 + Math.round(q.leg * (u1 - u0));
+    return d0 + Math.round((1 - q.leg) * (d1 - d0));
+  }
   if (M.stride) return Math.floor((p.phase || 0) * n) % n;
   if (a !== 'idle') return Math.min(n - 1, Math.floor((p.animT || 0) * M.fps * (p.sayRate || 1)));      // barking, meowing: once, in step with the sound
   const i = Math.floor((p.animT || 0) * M.fps);
@@ -124,7 +131,7 @@ function openGift(g) {
    George's thrown ones, Little George), asleep or awake, the rolling pinecones and the big birds. George himself is not one:
    he is the heroes' fight. */
 function petAlive(e) {
-  const L = P.L; if (!e) return false;
+  const L = P.L; if (!e || e.burn > 0) return false;      // I6: a burning monster is already done for
   if (L.cones.includes(e)) return e.state === 'roll' || e.state === 'stun';
   if (L.birds && L.birds.includes(e)) return e.state === 'fly';
   return e.state !== 'dead' && L.beetles.includes(e);
@@ -207,23 +214,136 @@ function petStep(p, dt) {
     petSayCalm(p, 1.12); p.cool = C.lola.cool; p.state = 'follow'; p.target = null;
   }
   if (p.state === 'run') {                                            // Câine runs to the monster
-    const b = p.target; if (!b) { p.state = 'follow'; return; }
-    const d = petMove(p, b.x - (b.x > p.x ? 50 : -50), b.y + 6, C.dog.run, dt);
-    if (d < C.dog.reach) {
-      p.state = 'pee'; p.t = C.dog.pee; p.face = b.x > p.x ? 1 : -1; p.moving = false; Snd.play('psst', 0, p.k);
-      if (P.L.birds && P.L.birds.includes(b)) { petKill(b); p.t = 0.05; }                 // a bird: he jumps at it, no time to pee
-      else { b.state = 'stun'; b.t = C.dog.pee + 0.2; }                                    // the monster (or the pinecone) stops while he pees on it
+    const b = p.target; if (!b || !petAlive(b)) { p.state = 'follow'; p.target = null; return; }
+    const D = C.dog, bird = P.L.birds && P.L.birds.includes(b);
+    let side = p.x < b.x ? -1 : 1, sx = b.x + side * D.peeAt;            // I6: his spot, peeAt from the monster, on the side he comes from
+    if (!bird && !peeSpotOk(sx, b)) { side = -side; sx = b.x + side * D.peeAt; }
+    if (!bird && !peeSpotOk(sx, b)) sx = b.x + side * 60;
+    const d = bird ? petMove(p, b.x - (b.x > p.x ? 50 : -50), b.y + 6, D.run, dt) : petMove(p, sx, b.y + 6, D.run, dt);
+    if (bird && d < 110) { petKill(b); p.state = 'follow'; p.target = null; p.cool = D.cool; p.runT = 0; Snd.play('psst', 0, p.k); return; }      // a bird: he jumps at it, no time to pee
+    const db = dist(p.x, p.y, b.x, b.y), near = (p.runT || 0) > 0.8 && db > 70 && db < D.peeAt + 90;      // his spot is out of reach (a wall): close enough is good
+    if (!bird && (d < D.reach || near)) {
+      p.state = 'pee'; p.pt = 0; p.moving = false; p.face = b.x > p.x ? -1 : 1; p.jetHit = false; p.dropAcc = 0; p.runT = 0;     // his back to the monster
+      b.state = 'stun'; b.t = peeTotal() + 0.4;                           // the monster (or the pinecone) stands still while he pees on it
     }
-    else if ((p.runT = (p.runT || 0) + dt) > C.dog.giveUp) { p.state = 'follow'; p.target = null; p.runT = 0; }
+    else if ((p.runT = (p.runT || 0) + dt) > D.giveUp + 1) { p.state = 'follow'; p.target = null; p.runT = 0; }
   }
-  if (p.state === 'pee') {
-    p.t -= dt; p.moving = false;
-    if (p.t <= 0) {
-      const b = p.target; p.runT = 0;
-      if (petAlive(b)) { P.puddles.push({ x: b.x, y: b.y + 8, t: 3 }); petKill(b); }
-      petSayCalm(p); p.state = 'follow'; p.target = null; p.cool = C.dog.cool;
+  if (p.state === 'pee') peeStep(p, dt);
+}
+/* ---------- I6: the pee, the wet monster and the fire ---------- */
+/* A spot for the pee: on ground he can walk on (grass or mud, no water, no wall), on the monster's side of every band (G4/G5). */
+function peeSpotOk(x, b) {
+  const L = P.L, y = b.y + 6; if (x < 80 || x > L.W - 80) return false;
+  for (const dx of [-24, 0, 24]) if (L.grid[L.ci(x + dx, y)] >= 2) return false;
+  return bandSide(L, x, y) === bandSide(L, b.x, b.y);
+}
+const peeTotal = () => { const D = CONFIG.pets.dog; return D.turn + D.lift + D.flow + D.drain + D.lower; };
+/* Where the pee is: leg = how high the hind leg is (0 - 1), head / tail = how far the front and the end of the stream have flown (0 - 1). */
+function peeParts(p) {
+  const D = CONFIG.pets.dog, t = p.pt || 0, t1 = D.turn + D.lift, t2 = t1 + D.flow, t3 = t2 + D.drain, t4 = t3 + D.lower;
+  const leg = t < D.turn ? 0 : t < t1 ? (t - D.turn) / D.lift : t < t3 ? 1 : t < t4 ? 1 - (t - t3) / D.lower : 0;
+  return { leg, head: clamp((t - t1) / D.jet, 0, 1), tail: clamp((t - t2) / D.drain, 0, 1), on: t >= t1 && t < t3, t1, t2, t3, t4 };
+}
+/* The stream: from under his lifted leg to the middle of the monster, a curve (x, y at s = 0 - 1). */
+function peeCurve(p, b) {
+  const D = CONFIG.pets.dog, hh = D.size, f = p.face || 1;
+  const x0 = p.x - f * hh * D.jetFrom[0], y0 = p.y - hh * D.jetFrom[1];
+  const x1 = b.x, y1 = b.y - (b.r || 24) * 0.8, len = Math.hypot(x1 - x0, y1 - y0), up = 40 + len * D.jetArc;
+  return { x0, y0, x1, y1, cx: (x0 + x1) / 2, cy: Math.min(y0, y1) - up, len };
+}
+const curveAt = (q, s, w) => { const u = 1 - s; return [u * u * q.x0 + 2 * u * s * q.cx + s * s * q.x1, u * u * q.y0 + 2 * u * s * (q.cy + (w || 0)) + s * s * q.y1]; };
+function peeStep(p, dt) {
+  const D = CONFIG.pets.dog, b = p.target; p.moving = false;
+  const was = peeParts(p), t0 = p.pt; p.pt += dt; const q = peeParts(p);
+  if (b && petAlive(b)) b.t = Math.max(b.t, q.t4 - p.pt + 0.3);
+  else if (p.pt < q.t2) p.pt = q.t2;                                   // the monster went (a hero hit it): the stream stops at once
+  if (q.on && !was.on) Snd.play('pee', D.flow + D.drain, p.k);
+  if (q.on && q.head >= 1 && b && petAlive(b)) {                      // it hits: splashes, and a puddle that grows under the monster
+    if (!p.jetHit) { p.jetHit = true; p.puddle = { x: b.x, y: b.y + 8, t: 5, g: 0 }; P.puddles.push(p.puddle); }
+    p.puddle.g = Math.min(1, p.puddle.g + dt / D.flow); p.puddle.t = 5;
+    p.dropAcc += dt * 55; const c = peeCurve(p, b);
+    while (p.dropAcc >= 1) { p.dropAcc--; const a = -Math.PI / 2 + (Math.random() - 0.5) * 2.4, v = 120 + Math.random() * 170;
+      peeDrop(c.x1 + (Math.random() - 0.5) * 14, c.y1 + (Math.random() - 0.5) * 10, Math.cos(a) * v, Math.sin(a) * v, b.y + 8, b); }
+  }
+  if (t0 < q.t2 && p.pt >= q.t2 && b && petAlive(b) && p.jetHit) peeHit(b, p);      // the stream ends: wet, or the second time, fire
+  if (p.pt >= q.t4) { p.runT = 0; petSayCalm(p); p.state = 'follow'; p.target = null; p.cool = D.rest; }
+}
+function peeDrop(x, y, vx, vy, gy, own) { if (P.drops.length < 260) P.drops.push({ x, y, vx, vy, gy, t: 0, own }); }
+/* The monster is peed on: the first time it is wet (it drips), the hits-th time it catches fire. */
+function peeHit(b, p) {
+  const D = CONFIG.pets.dog; b.pees = (b.pees || 0) + 1;
+  if (b.pees < D.hits) { b.wet = 1; b.flash = 0.3; Snd.play('drip', 0, p.k); return; }
+  b.burn = b.burn0 = D.burn; b.wet = 0; b.flash = 0.4; b.state = 'stun'; b.t = D.burn + 0.5;
+  const st = fireStyle(b); burst(b.x, b.y - 30, 22, { speed: 260, life: 0.7, cols: st.sparks });
+  Snd.play('fire', 0, p.k); Input.rumble(p.k, 0.35, 0.6, 220);
+}
+/* Each burning monster: it stands still and burns, sparks fly, then it is gone with its diamonds (petKill). A monster that went
+   another way (a hero's hit) forgets that it was wet. */
+function updateBurn(dt) {
+  const L = P.L, all = L.beetles.concat(L.cones);
+  for (const e of all) {
+    if (e.state === 'dead' || e.state === 'gone') { e.burn = 0; e.pees = 0; e.wet = 0; continue; }
+    if (e.wet) { e.dripT = (e.dripT || 0) - dt; if (e.dripT <= 0) { e.dripT = 0.25 + Math.random() * 0.35; peeDrop(e.x + (Math.random() - 0.5) * (e.r || 24) * 1.2, e.y - (e.r || 24) * (0.2 + Math.random() * 0.6), 0, 20, e.y + 6, e); } }
+    if (!(e.burn > 0)) continue;
+    e.burn -= dt; e.state = 'stun'; e.t = Math.max(e.t || 0, 0.3);
+    if ((e.sparkT = (e.sparkT || 0) - dt) <= 0) { e.sparkT = 0.12; const st = fireStyle(e); burst(e.x + (Math.random() - 0.5) * 30, e.y - (e.r || 24) * 1.6, 2, { speed: 90, life: 0.8, g: -120, cols: st.sparks }); }
+    if (Math.sin(e.burn * 18) > 0.85) e.flash = 0.08;
+    if (e.burn <= 0) {
+      e.burn = 0; e.pees = 0; e.wet = 0; const st = fireStyle(e);
+      petKill(e); burst(e.x, e.y - 30, 26, { kind: 'dust', cols: st.smoke, speed: 170, life: 0.9, size: 20, g: -60, drag: 2 });
     }
   }
+  for (let i = P.drops.length - 1; i >= 0; i--) {
+    const d = P.drops[i]; d.t += dt; d.vy += 900 * dt; d.x += d.vx * dt; d.y += d.vy * dt;
+    if (d.y >= d.gy || d.t > 1.5) P.drops.splice(i, 1);
+  }
+}
+/* I6: the fire is different for every kind of monster: its colour (the Krea flames turned to that hue), its sparks and its smoke. */
+const PET_FIRE = {
+  cone: { hue: 24, sat: 1.0, sparks: ['#FFD27A', '#FFB060', '#FFF0C0'], smoke: ['#F6E2C8', '#EBC8B8'], extra: 'embers' },      // a pinecone: a real campfire
+  robot: { hue: 195, sat: 1.25, sparks: ['#BFF4FF', '#7FD8FF', '#FFFFFF'], smoke: ['#DDF2FA', '#C8E0F4'], extra: 'bolts' },      // the robots: blue electric fire
+  snail: { hue: 110, sat: 1.1, sparks: ['#D8FFB0', '#A8F08A', '#FFFFE0'], smoke: ['#E4F4D4', '#D0E8C4'], extra: 'bubbles' },    // the snails: green, with bubbles
+  mini: { hue: 275, sat: 1.2, sparks: ['#E8C8FF', '#C89CFF', '#FFF0FF'], smoke: ['#EEDDF8', '#DCC8F0'], extra: 'stars' },       // Little George: violet, with stars
+  // the ten monsters drawn by the children (CONFIG.kids.looks): each one burns in its own colour, most with confetti
+  kid: { kid_car: [210, 'confetti'], kid_dragon: [10, 'embers'], kid_bird: [295, 'confetti'], kid_cyclops: [135, 'confetti'], kid_frog: [80, 'bubbles'],
+         kid_bat: [262, 'stars'], kid_boy: [165, 'confetti'], kid_kite: [330, 'confetti'], kid_penguin: [190, 'bubbles'], kid_king: [45, 'stars'] }
+};
+/* A colour from hue (degrees), saturation and lightness (0 - 1), as #RRGGBB (rgba() and mix() read only that). */
+function hueHex(h, s, l) {
+  h = ((h % 360) + 360) % 360; const k = n => (n + h / 30) % 12, a = s * Math.min(l, 1 - l);
+  const f = n => Math.round(255 * (l - a * Math.max(-1, Math.min(k(n) - 3, 9 - k(n), 1)))).toString(16).padStart(2, '0');
+  return '#' + f(0) + f(8) + f(4);
+}
+function fireStyle(e) {
+  if (e._fire) return e._fire;
+  const L = P.L; let st;
+  if (L.cones.includes(e)) st = PET_FIRE.cone;
+  else if (e.look === 'mini') st = PET_FIRE.mini;
+  else if (isKidLook(e.look)) {                                           // first the look: a snail drawn as a child's monster burns as that monster
+    let k = PET_FIRE.kid[e.look];
+    if (!k) { let n = 0; for (const ch of String(e.look)) n = (n * 31 + ch.charCodeAt(0)) % 9973; k = [(n * 47) % 360, 'confetti']; }      // a new drawing: a colour of its own
+    const hue = k[0];
+    st = { hue, sat: 1.15, sparks: [hueHex(hue, 0.9, 0.78), hueHex(hue + 35, 0.9, 0.72), '#FFF6E0'], smoke: [hueHex(hue, 0.6, 0.92), '#F6EEE4'], extra: k[1] };
+  }
+  else if (e.look === 'snail' || e.wasSnail) st = PET_FIRE.snail;
+  else st = PET_FIRE.robot;
+  e._fire = st; return st;
+}
+/* The Krea flames (art/krea/anim_fire), turned to one hue: painted once into a canvas of its own, then only copied. */
+const _fireSheets = {};
+function fireSheet(st) {
+  const key = st.hue + ':' + st.sat; if (_fireSheets[key]) return _fireSheets[key];
+  const im = ART.anim_fire, cv = makeCanvas(im.naturalWidth, im.naturalHeight), c = cv.getContext('2d');
+  const turn = st.hue - 24;                                             // the Krea flames are orange (hue about 24)
+  if (turn || st.sat !== 1) c.filter = 'hue-rotate(' + turn + 'deg) saturate(' + st.sat + ')';
+  c.drawImage(im, 0, 0); c.filter = 'none';
+  return (_fireSheets[key] = cv);
+}
+/* The lights of the fires (on the levels with light, collectLights). */
+function petLights() {
+  if (!P.pets) return;
+  const L = P.L;
+  for (const e of L.beetles.concat(L.cones)) if (e.burn > 0) { const st = fireStyle(e), g = Math.min(1, e.burn0 - e.burn, e.burn * 2); addLight(e.x, e.y - 40, 170, st.sparks[0], 0.6 * Math.max(0, g), true); }
 }
 function updatePets(dt) {
   if (!P.pets) return;
@@ -267,6 +387,7 @@ function updatePets(dt) {
     }
   }
   for (let i = P.puddles.length - 1; i >= 0; i--) { P.puddles[i].t -= dt; if (P.puddles[i].t <= 0) P.puddles.splice(i, 1); }
+  updateBurn(dt);
 }
 
 /* ---------- drawing ---------- */
@@ -276,10 +397,29 @@ function petsSort(list) {
   if (P.xmas) { list.push({ y: P.xmas.y, k: 8, o: { what: 'tree', q: P.xmas } }); for (const g of P.xmas.gifts) list.push({ y: g.y, k: 8, o: { what: 'gift', q: g } }); }
   for (const p of P.pets) list.push({ y: p.y, k: 8, o: { what: 'pet', q: p } });
   for (const q of P.kits) list.push({ y: q.y, k: 8, o: { what: 'kit', q } });
+  for (const p of P.pets) if (p.state === 'pee' && p.target) {          // I6: the stream, in front of whichever of the two is further down
+    const b = p.target, c = peeCurve(p, b); list.push({ y: Math.max(p.y, b.y) + 2, k: 8, o: { what: 'jet', q: { x: (c.x0 + c.x1) / 2, p, b } } });
+  }
+  const L = P.L;
+  for (const e of L.beetles.concat(L.cones)) {
+    if (e.burn > 0) { list.push({ y: e.y - 1, k: 8, o: { what: 'fireBack', q: e } }); list.push({ y: e.y + 1, k: 8, o: { what: 'fire', q: e } }); }      // flames behind the monster and in front of it: it is in the fire
+    else if (e.wet && e.state !== 'dead' && e.state !== 'gone') list.push({ y: e.y + 1, k: 8, o: { what: 'wet', q: e } });
+  }
 }
 function drawPetThing(c, o, t) {
   const q = o.q, A = artOn();
-  if (o.what === 'puddle') { const a = Math.min(1, q.t) * 0.55; c.fillStyle = rgba('#F2D45A', a); c.beginPath(); c.ellipse(q.x, q.y, 34, 11, 0, 0, TAU); c.fill(); c.fillStyle = rgba('#FFF4B0', a); c.beginPath(); c.ellipse(q.x - 8, q.y - 3, 12, 4, 0, 0, TAU); c.fill(); return; }
+  if (o.what === 'puddle') {                                            // a puddle that grows while he pees (g), shines, and dries up
+    const a = Math.min(1, q.t) * 0.6, g = q.g == null ? 1 : 0.25 + 0.75 * q.g, rx = 40 * g, ry = 13 * g;
+    c.fillStyle = rgba('#E8B83A', a * 0.55); c.beginPath(); c.ellipse(q.x, q.y + 1, rx + 4, ry + 2, 0, 0, TAU); c.fill();
+    c.fillStyle = rgba('#F6D35A', a); c.beginPath(); c.ellipse(q.x, q.y, rx, ry, 0, 0, TAU); c.fill();
+    c.fillStyle = rgba('#FFF6C8', a * 0.9); c.beginPath(); c.ellipse(q.x - rx * 0.3, q.y - ry * 0.3, rx * 0.32, ry * 0.3, -0.1, 0, TAU); c.fill();
+    if (q.g != null && q.g < 1 && q.t > 4.5) { const u = (t * 2.2) % 1; c.strokeStyle = rgba('#FFF6C8', (1 - u) * 0.7); c.lineWidth = 2; c.beginPath(); c.ellipse(q.x, q.y, rx * (0.3 + u * 0.8), ry * (0.3 + u * 0.8), 0, 0, TAU); c.stroke(); }
+    return;
+  }
+  if (o.what === 'jet') { drawPeeJet(c, q.p, q.b, t); return; }
+  if (o.what === 'wet') { drawWet(c, q, t); drawDrops(c, q); return; }
+  if (o.what === 'fireBack') { drawFire(c, q, t, true); return; }
+  if (o.what === 'fire') { drawFire(c, q, t, false); drawDrops(c, q); return; }
   if (o.what === 'tree') {
     c.fillStyle = rgba(SHADOW, 0.25); c.beginPath(); c.ellipse(q.x, q.y + 6, 90, 22, 0, 0, TAU); c.fill();
     if (A && artOk('xmas_tree')) drawArt(c, 'xmas_tree', q.x, q.y + 10, 340, 0.5);
@@ -328,11 +468,6 @@ function drawPetThing(c, o, t) {
     }
     else if (A && artOk(n)) drawArtChar(c, n, p.x, p.y + 6, { face: p.face, moving: p.moving, walk: p.walk, t: t + p.k, z: p.z }, hh, 0.5);
     else { c.fillStyle = dog ? '#C8783A' : '#B8A0B8'; c.beginPath(); c.ellipse(p.x, p.y - hh * 0.4 - p.z, hh * 0.5, hh * 0.35, 0, 0, TAU); c.fill(); }
-    if (p.state === 'pee') {                                            // a short, silly yellow stream (only from the back, at the ground)
-      const u = 1 - p.t / C.dog.pee, bx = p.x - p.face * hh * 0.42, by = p.y - hh * 0.25, ex = bx - p.face * 40 + p.face * 120 * Math.min(1, u * 2), ey = p.y + 4;
-      c.strokeStyle = rgba('#F2D45A', 0.85); c.lineWidth = 5; c.lineCap = 'round'; c.beginPath(); c.moveTo(bx, by); c.quadraticCurveTo((bx + ex) / 2, by - 30, ex, ey); c.stroke();
-      c.fillStyle = rgba('#FFF4B0', 0.9); for (let j = 0; j < 3; j++) { c.beginPath(); c.arc(ex + Math.sin(t * 20 + j) * 10, ey - 4 - j * 5, 3, 0, TAU); c.fill(); }
-    }
     c.restore();
     return;
   }
@@ -353,4 +488,98 @@ function drawPetThing(c, o, t) {
     c.restore();
     if (q.state === 'fly' && Math.random() < 0.5) part(q.x, q.y - 22 - q.z, { life: 0.4, max: 0.4, size: 6, col: RAINBOW[Math.random() * 7 | 0], kind: 'spark' });
   }
+}
+
+/* ---------- I6: drawing the stream, the wet monster and the fire (no gradients, no shadows: tests/stil-grafic.js) ---------- */
+/* The stream: a soft golden glow, the body, a bright core, and a dashed shine that runs along it, so it is seen to flow. Beads fly off it. */
+function drawPeeJet(c, p, b, t) {
+  const q = peeParts(p); if (!q.on && q.tail >= 1) return; if (q.head <= 0) return;
+  const cv = peeCurve(p, b), w = Math.sin(t * 16) * 5 + Math.sin(t * 9.3) * 4, s0 = q.tail, s1 = q.head, N = 26;
+  c.save(); c.lineCap = 'round'; c.lineJoin = 'round';
+  const path = () => { c.beginPath(); for (let i = 0; i <= N; i++) { const pt = curveAt(cv, s0 + (s1 - s0) * i / N, w); i ? c.lineTo(pt[0], pt[1]) : c.moveTo(pt[0], pt[1]); } };
+  const thin = 0.55 + 0.45 * Math.min(1, (q.t3 - p.pt) / 0.3);         // it thins out as it runs dry
+  path(); c.strokeStyle = rgba('#FFE27A', 0.25); c.lineWidth = 18 * thin; c.stroke();
+  path(); c.strokeStyle = rgba('#EDB93A', 0.92); c.lineWidth = 9 * thin; c.stroke();
+  path(); c.strokeStyle = rgba('#FFE79A', 0.95); c.lineWidth = 4.2 * thin; c.stroke();
+  path(); c.setLineDash([7, 15]); c.lineDashOffset = -t * 320; c.strokeStyle = rgba('#FFFDF0', 0.95); c.lineWidth = 1.8; c.stroke(); c.setLineDash([]);
+  for (let j = 0; j < 7; j++) {                                          // beads that leave the stream
+    const s = s0 + (s1 - s0) * ((t * 1.6 + j / 7) % 1), pt = curveAt(cv, s, w), off = Math.sin(j * 2.7 + t * 5) * 9;
+    c.fillStyle = rgba('#F6CD4E', 0.9); c.beginPath(); c.arc(pt[0] + off * 0.4, pt[1] + off, 2.6, 0, TAU); c.fill();
+    c.fillStyle = rgba('#FFFBE6', 0.95); c.beginPath(); c.arc(pt[0] + off * 0.4 - 0.8, pt[1] + off - 0.8, 0.9, 0, TAU); c.fill();
+  }
+  const hd = curveAt(cv, s1, w);
+  if (s1 < 1) { c.fillStyle = rgba('#F2C445', 0.95); c.beginPath(); c.arc(hd[0], hd[1], 5.5, 0, TAU); c.fill(); }
+  else if (q.on) {                                                       // the splash on the monster: a crown of short strokes
+    c.strokeStyle = rgba('#FFE79A', 0.9); c.lineWidth = 3;
+    for (let j = 0; j < 7; j++) { const a = -Math.PI / 2 + (j - 3) * 0.42 + Math.sin(t * 13 + j) * 0.12, l = 10 + 8 * Math.abs(Math.sin(t * 11 + j * 1.7));
+      c.beginPath(); c.moveTo(hd[0] + Math.cos(a) * 6, hd[1] + Math.sin(a) * 6); c.lineTo(hd[0] + Math.cos(a) * (6 + l), hd[1] + Math.sin(a) * (6 + l)); c.stroke(); }
+  }
+  c.restore();
+  if (!(b.wet || b.burn > 0)) drawDrops(c, b);
+}
+/* The drops that belong to one monster: the splashes of the stream, and the drips of a wet monster. */
+function drawDrops(c, e) {
+  for (const d of P.drops || []) {
+    if (d.own !== e) continue;
+    const r = d.vx ? 3 : 2.4, st = Math.min(2.2, 1 + Math.abs(d.vy) / 500);
+    c.fillStyle = rgba('#F2C445', 0.9); c.beginPath(); c.ellipse(d.x, d.y, r, r * st, 0, 0, TAU); c.fill();
+    c.fillStyle = rgba('#FFFBE6', 0.95); c.beginPath(); c.arc(d.x - r * 0.35, d.y - r * 0.5, r * 0.35, 0, TAU); c.fill();
+  }
+}
+/* A wet monster: shiny golden drops slide down it, one more pee and it burns. */
+function drawWet(c, e, t) {
+  const r = Math.max(20, e.r || 24);
+  c.fillStyle = rgba('#F2C445', 0.35); c.beginPath(); c.ellipse(e.x, e.y + 6, r * 1.3, r * 0.4, 0, 0, TAU); c.fill();      // it stands in its own little puddle
+  for (let j = 0; j < 5; j++) {                                          // golden drops slide down it
+    const u = (t * 0.5 + j * 0.21) % 1, x = e.x + (j - 2) * r * 0.45 + Math.sin(j * 3.1) * 4, y = e.y - r * (1.9 - u * 1.6), a = Math.min(1, u * 5, (1 - u) * 4);
+    peeBead(c, x, y, 9, a);
+  }
+  // the sign above it: one golden drop filled, the next one empty - one more pee and it burns
+  const D = CONFIG.pets.dog, n = D.hits, y0 = e.y - r * 2.6 - 34 + Math.sin(t * 3) * 3, b = 1 + 0.12 * Math.max(0, Math.sin(t * 6));
+  for (let j = 0; j < n; j++) {
+    const x = e.x + (j - (n - 1) / 2) * 34;
+    if (j < (e.pees || 0)) peeBead(c, x, y0, 17 * b, 1);
+    else { c.fillStyle = rgba('#FFF3C4', 0.35); peeDropPath(c, x, y0, 17 * b); c.fill(); c.strokeStyle = rgba('#FFF3C4', 0.95); c.lineWidth = 3; c.setLineDash([5, 4]); peeDropPath(c, x, y0, 17 * b); c.stroke(); c.setLineDash([]); }
+  }
+}
+/* A drop: round at the bottom, pointed at the top. s = its height. */
+function peeDropPath(c, x, y, s) { c.beginPath(); c.moveTo(x, y - s); c.quadraticCurveTo(x + s * 0.75, y - s * 0.05, x, y + s * 0.55); c.quadraticCurveTo(x - s * 0.75, y - s * 0.05, x, y - s); }
+function peeBead(c, x, y, s, a) {
+  if (a <= 0) return;
+  c.fillStyle = rgba('#E9B637', a); peeDropPath(c, x, y + 1, s); c.fill();
+  c.fillStyle = rgba('#FFD95E', a); peeDropPath(c, x - 0.5, y, s * 0.82); c.fill();
+  c.fillStyle = rgba('#FFFBE6', a); c.beginPath(); c.ellipse(x - s * 0.22, y - s * 0.15, s * 0.14, s * 0.24, -0.3, 0, TAU); c.fill();
+}
+/* A burning monster: three Krea flames in its colour, flickering out of step, and the little things of its kind (bolts, bubbles, stars, confetti, embers). */
+function drawFire(c, e, t, back) {
+  const st = fireStyle(e), r = Math.max(20, e.r || 24), age = (e.burn0 || 1) - e.burn;
+  const grow = age < 0.35 ? easeBack(clamp(age / 0.35, 0, 1)) : 1, end = clamp(e.burn / 0.45, 0, 1), s = grow * end;
+  if (s <= 0.01) return;
+  const fl = back ? [{ dx: -r * 0.75, h: 5.2, ph: 2 }, { dx: r * 0.8, h: 5.5, ph: 6 }, { dx: 0, h: 7.0, ph: 0 }]          // behind: the big flames
+                  : [{ dx: -r * 1.0, h: 3.0, ph: 4 }, { dx: r * 1.0, h: 3.2, ph: 1 }, { dx: r * 0.1, h: 2.3, ph: 7 }];    // in front: low tongues over its feet
+  if (back) {                                                            // the light it throws on the ground flickers
+    const fk = 0.8 + 0.2 * Math.sin(t * 17) * Math.sin(t * 7.3);
+    c.fillStyle = rgba(st.sparks[1], 0.22 * s * fk); c.beginPath(); c.ellipse(e.x, e.y + 6, r * 3, r * 0.9, 0, 0, TAU); c.fill();
+    c.fillStyle = rgba(st.sparks[0], 0.3 * s * fk); c.beginPath(); c.ellipse(e.x, e.y + 6, r * 1.7, r * 0.5, 0, 0, TAU); c.fill();
+  }
+  if (artOn() && artOk('anim_fire')) {
+    const sh = fireSheet(st), cw = sh.width / 8, ch = sh.height;
+    for (const f of fl) { const fr = Math.floor(t * 12 + f.ph) % 8, hh = r * f.h * s, ww = hh * cw / ch;
+      c.drawImage(sh, fr * cw, 0, cw, ch, e.x + f.dx * s - ww / 2, e.y + 6 - hh, ww, hh); }
+  } else for (const f of fl) {                                             // no picture: a painted flame in the same colours
+    const hh = r * f.h * s * (0.9 + 0.1 * Math.sin(t * 14 + f.ph)), x = e.x + f.dx * s, y = e.y + 4;
+    c.fillStyle = rgba(st.sparks[1], 0.85); c.beginPath(); c.moveTo(x, y - hh); c.quadraticCurveTo(x + hh * 0.42, y - hh * 0.35, x, y); c.quadraticCurveTo(x - hh * 0.42, y - hh * 0.35, x, y - hh); c.fill();
+    c.fillStyle = rgba(st.sparks[2], 0.9); c.beginPath(); c.moveTo(x, y - hh * 0.55); c.quadraticCurveTo(x + hh * 0.2, y - hh * 0.2, x, y); c.quadraticCurveTo(x - hh * 0.2, y - hh * 0.2, x, y - hh * 0.55); c.fill();
+  }
+  if (back) return;
+  c.save();
+  for (let j = 0; j < 6; j++) {
+    const u = (t * 0.9 + j / 6) % 1, x = e.x + Math.sin(j * 2.3 + t * 2) * r * 1.1, y = e.y - r * (1.6 + u * 3.4) * s, a = (1 - u) * s;
+    if (st.extra === 'bolts') { c.strokeStyle = rgba(st.sparks[0], a); c.lineWidth = 2.5; c.beginPath(); c.moveTo(x, y); c.lineTo(x + 6, y + 7); c.lineTo(x - 2, y + 10); c.lineTo(x + 5, y + 18); c.stroke(); }
+    else if (st.extra === 'bubbles') { c.strokeStyle = rgba(st.sparks[0], a); c.lineWidth = 2; c.beginPath(); c.arc(x, y, 3 + u * 5, 0, TAU); c.stroke(); }
+    else if (st.extra === 'stars') drawStarSpark(c, x, y, 6 + 4 * (1 - u), a);
+    else if (st.extra === 'confetti') { c.save(); c.translate(x, y); c.rotate(t * 6 + j); c.fillStyle = rgba(st.sparks[j % 2], a); c.fillRect(-4, -2, 8, 4); c.restore(); }
+    else { c.fillStyle = rgba(st.sparks[j % 3], a); c.beginPath(); c.arc(x, y, 2.4, 0, TAU); c.fill(); }
+  }
+  c.restore();
 }
