@@ -229,7 +229,13 @@ function updatePets(dt) {
   if (!P.pets) return;
   const C = CONFIG.pets, L = P.L;
   if (P.xmas) for (const g of P.xmas.gifts) {
-    if (g.open) { g.t += dt; continue; }
+    if (g.open) {
+      g.t += dt;
+      // the boots never hide a hero or a pet standing just behind them: they become see-through (CONFIG.pets.bootSee)
+      const behind = P.heroes.concat(P.pets).some(o => o.y < g.y + 4 && g.y - o.y < 150 && Math.abs(o.x - g.x) < 110);
+      g.see = lerp(g.see == null ? 1 : g.see, behind ? C.bootSee : 1, Math.min(1, dt * 8));
+      continue;
+    }
     for (const f of P.flock) if (f.state === 'fly' && isJoined(f.owner) && dist(f.x, f.y, g.x, g.y - 30) < 70) { openGift(g); break; }      // a thrown bone or ball opens it too
   }
   for (let i = P.pets.length - 1; i >= 0; i--) {                       // I10: a called pet stays buy.time seconds, then goes in a little puff
@@ -291,8 +297,10 @@ function drawPetThing(c, o, t) {
       c.restore();
       if (Math.sin(t * 6 + k * 2) > 0.6) { c.fillStyle = rgba('#FFF6D0', 0.8); c.beginPath(); c.arc(q.x + Math.sin(t * 3 + k) * 40, q.y - 120 + Math.cos(t * 2) * 10, 5, 0, TAU); c.fill(); }
     } else {
-      if (k === 1) { if (A && artOk('boots_k')) drawArt(c, 'boots_k', q.x, q.y + 8, 96, 0.5); }
-      else if (A && artOk('boot_b')) { drawArt(c, 'boot_b', q.x - 36, q.y + 6, 120, 0.5); drawArt(c, 'boot_b', q.x + 36, q.y + 10, 120, 0.5); }      // I1: the picture has the white fur cuff now (120 tall, the felt part as big as before)
+      const bs = CONFIG.pets.bootSize; c.globalAlpha = q.see == null ? 1 : q.see;
+      if (k === 1) { if (A && artOk('boots_k')) drawArt(c, 'boots_k', q.x, q.y + 8, bs, 0.5); }
+      else if (A && artOk('boot_b')) { drawArt(c, 'boot_b', q.x - 30, q.y + 6, bs, 0.5); drawArt(c, 'boot_b', q.x + 30, q.y + 10, bs, 0.5); }      // I1: with the white fur cuff, as tall as Killer's pair
+      c.globalAlpha = 1;
       if (q.t < 1) {                                                    // the lid flies up and the ribbons fall
         const u = q.t; c.globalAlpha = 1 - u; c.fillStyle = k === 1 ? '#5A8AE0' : '#3FC8B8';
         c.save(); c.translate(q.x + (k ? -1 : 1) * u * 60, q.y - 110 - u * 140); c.rotate(u * 3 * (k ? -1 : 1)); c.fillRect(-34, -10, 68, 20); c.fillStyle = k === 1 ? '#E0504A' : '#F2C04A'; c.fillRect(-6, -10, 12, 20); c.restore();

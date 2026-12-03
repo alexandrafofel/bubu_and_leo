@@ -5,20 +5,20 @@
 | Ce | Cate |
 |---|---|
 | Fisiere sursa | 17 |
-| Linii de cod | 10525 |
+| Linii de cod | 10535 |
 | Functii si metode | 832 |
 | Culori hex diferite | 823 |
 | Texte (romana) | 260 |
 | Texte (engleza) | 259 |
 | Efecte sonore | 44 |
-| Valori in CONFIG | 464 |
+| Valori in CONFIG | 466 |
 
 ## Linii pe fisier
 
 | Fisier | Linii |
 |---|---|
 | 00-head.html | 16 |
-| 01-config.js | 445 |
+| 01-config.js | 447 |
 | 015-lang.js | 291 |
 | 02-core.js | 824 |
 | 03-audio.js | 777 |
@@ -29,7 +29,7 @@
 | 065-mech.js | 685 |
 | 07-play.js | 1276 |
 | 075-duel.js | 442 |
-| 076-pets.js | 349 |
+| 076-pets.js | 357 |
 | 085-draw3d.js | 202 |
 | 08-draw.js | 1074 |
 | 09-screens.js | 1113 |

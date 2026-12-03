@@ -139,6 +139,8 @@ Valorile asa cum sunt acum in src/01-config.js. Explicatia fiecarei valori si mo
 | `rescue.limit` | `10` |  |
 | `rescue.together` | `1.2` |  |
 | `pets.on` | `true` |  |
+| `pets.bootSize` | `96` |  |
+| `pets.bootSee` | `0.4` |  |
 | `pets.giftLevel` | `"glade"` |  |
 | `pets.keep` | `false` |  |
 | `pets.buy.on` | `true` |  |
