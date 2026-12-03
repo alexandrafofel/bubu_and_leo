@@ -614,8 +614,7 @@ Lola este pisica lui Boon, Câine este cainele lui Killer. Codul e in `src/076-p
 - **Cadourile.** Pe nivelul 1 (`CONFIG.pets.giftLevel`, `glade`) un brad de Craciun sta langa start (`P.xmas`, `petsStart`). Sub el sunt ghetutele lui Killer (stanga) si ale lui Boon (dreapta), cu cate un cadou care straluceste. O putere (✕ sau □, ca la monstri: `giftSwing` in `powerSweep`) sau un lucru aruncat deschide un cadou (`openGift`). Din cadoul lui Killer iese Câine, din al lui Boon iese Lola. Oricare erou poate deschide oricare cadou.
 - **Dupa ei.** Animalele merg in urma eroului lor (`CONFIG.pets.follow`, `speed`). Daca raman prea departe (`far`), se blocheaza sau ajung de cealalta parte a unei porti, sar inapoi langa erou, mereu de aceeasi parte a benzilor (G4/G5). Un singur jucator: ambele merg dupa el.
 - **Apara singure.** Din 2 decembrie 2026 pazesc un cerc in jurul eroului lor (`guard`, 325 din 3 decembrie 2026, I3; inainte 650) si omoara dintr-o lovitura tot ce e periculos in el (vezi "Update 2 decembrie 2026: paza" mai jos). Inainte tinta era doar un monstru treaz, iar monstrii care dormeau erau lasati in pace.
-  - Lola arunca un pui de pisica (`P.kits`), o data la `lola.cool` secunde. Puiul zboara in arc, loveste monstrul (`hurtSmall`) si fuge inapoi la ea.
-  - Din 2 decembrie 2026 puiul pleaca strans ghem si se rostogoleste in aer. Pe drum se intinde in salt, cu botul spre monstru si inclinat dupa arc (`q.open`, `lola.uncurl`). Dupa lovitura se strange iar ghem si se rostogoleste inapoi la Lola (`q.roll`).
+  - Lola arunca un pui de pisica (`P.kits`), o data la `lola.cool` secunde. Puiul zboara in arc, loveste monstrul (`hurtSmall`) si fuge inapoi la ea. **Scos pe 3 decembrie 2026 (I5):** Lola trage acum un part care face monstrii cenusa, vezi "Update 3 decembrie 2026: partul Lolei si cenusa (I5)".
   - Câine fuge la monstru, il tine pe loc cu un pipi scurt (`dog.pee`) si monstrul dispare. Ramane o balta galbena care dispare.
 - **Pe nivelurile urmatoare.** Cand ambele cadouri au fost deschise, animalele sunt salvate (`g2.pets`). Pana pe 3 decembrie 2026 veneau apoi singure pe toate nivelurile (`CONFIG.pets.keep`). Din I10 (`keep: false`) se cheama cu L2, vezi "Update 3 decembrie 2026: animalele chemate cu L2". Pe nivelul 1 bradul cu cadourile apare de fiecare data.
 
@@ -631,9 +630,9 @@ Lola si Câine nu mai sunt o singura imagine care se leagana. Merg, fug, respira
 - **Picioarele merg dupa drum.** Un ciclu al picioarelor la fiecare `stride` unitati mers (`p.phase`), deci labele nu aluneca. Niciodata mai repede de `maxHz` (3) cicluri pe secunda.
 - **Merg lin in urma eroului.** Inainte tasneau cu 560 si se opreau la cativa pasi. Acum viteza creste cu distanta pana la locul lor (`followGain`): merg cand eroul merge si se opresc moale.
 - **Tin pasul cu un erou care fuge** (L3): pana la `runSpeed` (1050). Inainte ramaneau in urma si sareau inapoi langa el.
-- **Latra si miauna** (`petSay`): cand ies din cadou, cand ataca (Lola cand arunca un pui, Câine dupa ce face pipi) si, din cand in cand, cand stau langa eroul lor (`sayEvery`, intre 14 si 30 de secunde). Sunetul e inregistrat (`docs/06-sunet.md`) si iese unde ies sunetele eroului lor (difuzorul controllerului, daca e ales).
+- **Latra si miauna** (`petSay`): cand ies din cadou, cand ataca (Lola dupa part, Câine dupa ce face pipi) si, din cand in cand, cand stau langa eroul lor (`sayEvery`, intre 14 si 30 de secunde). Sunetul e inregistrat (`docs/06-sunet.md`) si iese unde ies sunetele eroului lor (difuzorul controllerului, daca e ales).
 - O miscare trece in alta in `fade` (0,12 s).
-- Regulile nu s-au schimbat altfel: tintele, puii, pipi, saritul inapoi langa erou, G4/G5.
+- Regulile nu s-au schimbat altfel: tintele, atacurile, pipi, saritul inapoi langa erou, G4/G5.
 - Fara stilul Krea (`CONFIG.look.art` oprit) sau fara benzi se deseneaza imaginea veche, ca inainte.
 
 ## Update 2 decembrie 2026: ajutorul de oriunde, apasarea impreuna, fara reluare
@@ -677,8 +676,8 @@ Cererea: animalele sa fie mult mai active, sa aiba o raza in jurul stapanului si
 - **Cercul.** Fiecare animal pazeste un cerc de `CONFIG.pets.guard` (325; pana pe 3 decembrie 2026 era 650, I3) in jurul eroului lui. Un singur jucator: ambele pazesc in jurul lui.
 - **Ce e periculos** (`petFoes`): toti inamicii mici din `L.beetles`, treji sau adormiti (roboti, melci, monstrii copiilor, cei aruncati de George, Micul George), conurile care se rostogolesc (`L.cones`) si pasarile mari (`L.birds`). George nu: lupta cu el e a eroilor (regula 10).
 - **O lovitura** (`petKill`): tinta moare indiferent cate inimi are (`rocketKill`, ca racheta). Lasa diamantele pe jos (`hurtSmall` -> `dropGems`); animalele nu le iau. O pasare care tine un erou il lasa intai jos (`dropHero`).
-- **Cine pe cine** (`petTarget`, `petClaimed`): Lola alege tinta cea mai apropiata de eroul ei; Câine pe cea mai apropiata de el. O tinta luata de unul (sau la care zboara un pui) nu e luata si de celalalt.
-- **Lola**: arunca un pui la fiecare `lola.cool` (0.3) secunde, cel mult `lola.kits` (3) in aer deodata, de pana la `lola.reach` (800). Puiul zboara cu `kitSpeed` 1000.
+- **Cine pe cine** (`petTarget`, `petClaimed`): Lola alege tinta cea mai apropiata de eroul ei; Câine pe cea mai apropiata de el. O tinta luata de unul (sau la care zboara norul Lolei) nu e luata si de celalalt.
+- **Lola**: arunca un pui la fiecare `lola.cool` (0.3) secunde, cel mult `lola.kits` (3) in aer deodata, de pana la `lola.reach` (800). Puiul zboara cu `kitSpeed` 1000. Din 3 decembrie 2026 (I5) trage un part, vezi mai jos.
 - **Câine**: fuge cu `dog.run` (950), tine tinta pe loc (`stun`) cat face pipi (`dog.pee`, 0.3 s), apoi tinta dispare. O pasare o prinde dintr-un salt. Dupa `dog.giveUp` (3) secunde de alergat renunta.
 - **Liniste**: miauna sau latra cel mult o data la `quiet` (2.5) secunde cand ataca (`petSayCalm`).
 - Inamicii omorati revin dupa `CONFIG.smallEnemy.respawn` (22 s), ca inainte; cei aruncati de George nu revin.
@@ -710,3 +709,21 @@ Cererea: "Pipi-ul lui Câine se întâmplă prea repede. Câine trebuie să ridi
 - **Pasarile** sunt prinse tot dintr-o saritura (nu stau pe loc pentru un pipi).
 - Un monstru ud lovit de un erou moare ca de obicei; cand reapare nu mai e ud.
 - Puii Lolei omoara in continuare dintr-o lovitura (I5 e separat).
+
+## Update 3 decembrie 2026: partul Lolei si cenusa (I5)
+
+Cererea: "Lola nu arunca pui ci trage pârțuri care transformă inamicii în cenușă (fiecare diferit cum e și la Câine). Un pic de slow mo acolo să fie dramatic." Puii au fost scosi (`P.kits`, `pet_kitball*`, `pet_kitleap*`).
+
+- **Locul** (starea `aim`, `src/076-pets.js`). Lola merge pana la `CONFIG.pets.lola.fartAt` (120) de monstru, pe partea de unde vine, pe pamant bun si pe partea monstrului a benzilor (`peeSpotOk`, ca la Câine, G4/G5). Se opreste cu spatele (si cu coada) la monstru. Daca nu poate ajunge acolo (un copac, un perete), trage de unde e, de la cel mult `range` (420): norul zboara peste.
+- **Partul** (starea `fart`, `fartStep`, `fartParts`), cam 2 secunde: se intoarce (`turn`), ridica coada (`lift`; fara banda Krea se apleaca pe labele din fata, cu spatele in sus), da drumul norului (`blast`, sunetul `fart`, o vibratie mica), se uita inapoi (`hold`), lasa coada (`lower`), se odihneste (`rest`). Monstrul sta pe loc (`stun`) cat ocheste ea. O pasare zboara mai departe: norul o urmareste.
+- **Norul** (`P.clouds`, `updateClouds`, `drawFartCloud`). Un sir de pufuri verzi care cresc de sub coada ei pana la monstru, apoi un nor mare peste el, cu trei linii ondulate de miros. Cand loveste, se subtiaza pe loc si trece in spatele monstrului, ca sa se vada ce se intampla.
+- **Tot ce e in nor se face cenusa** (`fartHit`): fiecare dusman din `petFoes` aflat la cel mult `cloudR` (150) de locul unde a ajuns norul (norul e mai lat decat inalt), de aceeasi parte a benzilor. George nu (nu e in `petFoes`). Un erou din nor nu pateste nimic.
+- **Slow motion** (`slowMo`, `slowScale`, `slowZoom`). Cand loveste norul, tot jocul merge mai incet: la `slow.scale` (0.22) din viteza, timp de `slow.time` (1.5) secunde reale, cu intrare de `slow.in` (0.08 s) si iesire lina de `slow.out` (0.45 s). Camera se apropie cu `slow.zoom` (7%). Cel mult o data la `slow.gap` (4) secunde reale: un al doilea part prea curand face cenusa fara alt slow motion. `slow.on: false` il opreste. Bucla (`src/10-main.js`) inmulteste timpul jocului cu `slowScale(dt)`; ceasurile reale (cuvintele, sunetul) nu se schimba.
+- **Cenusa** (`P.ashes`, `ashStart`, `ashMake`, `updateAshes`, `drawAsh`), in patru acte:
+  1. culoarea monstrului se scurge in culoarea cenusii lui (`ashTint`, 0.4 s), cu un tremur mic. Ochii, umbrele si forma raman (`'color'` peste desenul monstrului, apoi pete mici);
+  2. sta ca o statuie si crapa de sus in jos (`ashHold`, 0.3 s);
+  3. se sfarama de sus in jos, in vant, departe de Lola (`ashFall`, 1.3 s): graunte de cenusa (unul la fiecare 5 unitati) care se desprind, zboara si cad. Atunci cad si diamantele (`petKill`, fara norul obisnuit de scantei: `hurtSmall(e, quiet)`);
+  4. la picioare ramane o gramajoara de cenusa care se stinge.
+  Cat se face cenusa, monstrul nu se misca, nu loveste, nu mai e tinta (`e.ashT`, `petAlive`) si se deseneaza doar cenusa lui (`drawStanding`). O pasare lasa intai eroul pe care il tine, cade pe loc cu diamantele, iar cenusa ei se sfarama sus, in aer. Un monstru lovit de un erou in timpul asta moare ca de obicei.
+- **Cenusa e alta pentru fiecare fel de monstru** (`ashStyle`), dupa culoarea focului lui (`PET_FIRE`): robotii au cenusa albastruie si scapa piulite care sar pe jos; melcii verzuie, cu bule; Micul George violet, cu stele; conurile maro cald, cu jaratic; fiecare din cei zece monstri ai copiilor are culoarea lui si confetti, bule, stele sau jaratic. Cenusa nu e niciodata gri (regula 4).
+- **Sunetele** (`docs/06-sunet.md`): `fart` si `ash` sunt ale lui Boon: ies din difuzorul controllerului lui, daca e ales (I7).

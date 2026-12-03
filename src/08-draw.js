@@ -237,7 +237,7 @@ function drawProjs(c, list) {
 
 /* What part of the world the screen shows this frame: left, top and zoom. The 2D world and the 3D world (draw3D) use the same. */
 function worldView() {
-  const L = P.L, cam = P.cam, z = cam.zoom * kickZoom(), vw = W / z, vh = H / z, t = P.time;      // kickZoom: the camera comes closer at a big hit (T6.9)
+  const L = P.L, cam = P.cam, z = cam.zoom * kickZoom() * slowZoom(), vw = W / z, vh = H / z, t = P.time;      // kickZoom: the camera comes closer at a big hit (T6.9)
   let l = cam.x - vw / 2, tp = cam.y - vh / 2;
   if (P.shake > 0) { l += Math.sin(t * 90) * P.shake * 22; tp += Math.cos(t * 77) * P.shake * 22; }
   const tpMin = -(HUD_TOP + 20) / z;         // the camera may look above the top edge of the world, so no hero hides under the band
@@ -330,6 +330,7 @@ function drawStanding(c, it, t) {
       else { c.fillStyle = rgba(SHADOW, 0.2); c.beginPath(); c.ellipse(b.x, b.y + 3, 13, 5, 0, 0, TAU); c.fill(); drawThrown(c, b.x, b.y - 13 - (b.z || 0), 14, b.spin, look); }
     }
   }
+  else if ((it.k === 1 || it.k === 2) && o.ashT > 0) return;        // I5: turning to ash: only its ash is drawn (drawAsh, 076-pets.js)
   else if (it.k === 1) {                 // beetles (robots in the second game): they blink when hit and pop up when a new one arrives
     if (o.flash > 0 && Math.sin(t * 45) > 0) c.globalAlpha = 0.45;
     if (o.dance) { c.save(); const w = Math.sin(t * 9 + (o.seed || 0)); c.translate(o.x, o.y - Math.abs(w) * 10); c.rotate(w * 0.16); c.translate(-o.x, -o.y); }      // T8: the robots dance

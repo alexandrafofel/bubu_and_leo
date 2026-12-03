@@ -10,7 +10,7 @@ Fiecare fisier este impartit in sectiuni. O sectiune incepe la un comentariu-tit
 |---|---|
 | 1-16 | tot fisierul |
 
-## 01-config.js (456 linii)
+## 01-config.js (464 linii)
 
 | Liniile | Sectiunea |
 |---|---|
@@ -24,19 +24,19 @@ Fiecare fisier este impartit in sectiuni. O sectiune incepe la un comentariu-tit
 | 87-125 | Co-op mechanisms of levels 7 - 12 (T7): bands cut the map, each crossing opens only when both heroes do their part. |
 | 126-130 | The help comes from ANYWHERE on the level (2 December 2026): Boon sends a bone, Killer sends a ball. Nobody has to come close. |
 | 131-136 | The ten seconds, then "together": nobody leaves the spot and there is no restart. After the ten seconds, or when both |
-| 137-202 | Small enemies: beetles and pinecones (robots, snails and birds in the second game) |
-| 203-211 | Obstacles |
-| 212-218 | Helpers |
-| 219-226 | Boss |
-| 227-245 | Two mini-fights per level: one in the middle of the path, one at the nest |
-| 246-254 | Controls (keys and controller/keyboard are chosen in Setări). |
-| 255-271 | Run: press the left stick (L3) |
-| 272-276 | Sound |
-| 277-284 | The DualShock 4 speaker over a USB cable (2 December 2026, docs/06-sunet.md). On a Mac the controller's sound goes to its headphone |
-| 285-304 | The voices of Boon and Killer (T13): short recorded lines of two children playing dinosaurs (docs/26-limba-personajelor.md) |
-| 305-310 | Look |
-| 311-379 | The look of levels 7 - 12 and of the heroes (docs/24-sisteme-noi.md, S7) |
-| 380-456 | The second game, "Cea mai grea luptă" (invented by the children) |
+| 137-210 | Small enemies: beetles and pinecones (robots, snails and birds in the second game) |
+| 211-219 | Obstacles |
+| 220-226 | Helpers |
+| 227-234 | Boss |
+| 235-253 | Two mini-fights per level: one in the middle of the path, one at the nest |
+| 254-262 | Controls (keys and controller/keyboard are chosen in Setări). |
+| 263-279 | Run: press the left stick (L3) |
+| 280-284 | Sound |
+| 285-292 | The DualShock 4 speaker over a USB cable (2 December 2026, docs/06-sunet.md). On a Mac the controller's sound goes to its headphone |
+| 293-312 | The voices of Boon and Killer (T13): short recorded lines of two children playing dinosaurs (docs/26-limba-personajelor.md) |
+| 313-318 | Look |
+| 319-387 | The look of levels 7 - 12 and of the heroes (docs/24-sisteme-noi.md, S7) |
+| 388-464 | The second game, "Cea mai grea luptă" (invented by the children) |
 
 ## 015-lang.js (292 linii)
 
@@ -78,7 +78,7 @@ Fiecare fisier este impartit in sectiuni. O sectiune incepe la un comentariu-tit
 | 749-750 | A painted card (panel) used by menus and story screens. |
 | 751-824 | Things that never change are painted once and then stamped: much faster per frame. |
 
-## 03-audio.js (803 linii)
+## 03-audio.js (810 linii)
 
 | Liniile | Sectiunea |
 |---|---|
@@ -95,13 +95,13 @@ Fiecare fisier este impartit in sectiuni. O sectiune incepe la un comentariu-tit
 | 496-497 | sound effects |
 | 498-499 | Every effect gets: b = the bus to play on, t = the time now on that bus, x = an optional value. |
 | 500-515 | the heroes' own sounds (volume "Sunete personaje"; they can play in the controller) |
-| 516-614 | the world (volume "Sunete ambientale") |
-| 615-627 | Running (L3) in the first game too: the same short soft whoosh. |
-| 628-634 | Which bus a sound goes to (also for the tests): name = a sound of fx / fx2, or null for the voice of the hero (talk, words, intro). |
-| 635-646 | play('egg', 3, k): k = the hero who made the sound. Their sounds go to their own speaker when one was chosen. |
-| 647-752 | the controller's own speaker (only when the system shows it as an audio output) |
-| 753-771 | Chrome's chooser of controllers. It opens only right after a click or a key (not a controller button). |
-| 772-803 | Voice-over with a system voice in the chosen language, when one is installed. |
+| 516-621 | the world (volume "Sunete ambientale") |
+| 622-634 | Running (L3) in the first game too: the same short soft whoosh. |
+| 635-641 | Which bus a sound goes to (also for the tests): name = a sound of fx / fx2, or null for the voice of the hero (talk, words, intro). |
+| 642-653 | play('egg', 3, k): k = the hero who made the sound. Their sounds go to their own speaker when one was chosen. |
+| 654-759 | the controller's own speaker (only when the system shows it as an audio output) |
+| 760-778 | Chrome's chooser of controllers. It opens only right after a click or a key (not a controller button). |
+| 779-810 | Voice-over with a system voice in the chosen language, when one is installed. |
 
 ## 04-input.js (169 linii)
 
@@ -224,7 +224,7 @@ Fiecare fisier este impartit in sectiuni. O sectiune incepe la un comentariu-tit
 | 616-642 | A power of hero h (spin or stomp; powerSweep calls this once per power id, and the spin every frame). |
 | 643-685 | Every frame: the wobble runs down, and a ball thrown by a hero counts once when it passes the cage. |
 
-## 07-play.js (1276 linii)
+## 07-play.js (1277 linii)
 
 | Liniile | Sectiunea |
 |---|---|
@@ -249,22 +249,22 @@ Fiecare fisier este impartit in sectiuni. O sectiune incepe la un comentariu-tit
 | 362-363 | Someone in the team is down and waits for the two presses together. |
 | 364-406 | Is this a fight with George (the middle one, the one at the nest, or the arena)? Then the ring around each hero counts the hits. |
 | 407-460 | rescue: the friend helps a hero who was hit |
-| 461-469 | A small enemy loses one of its hits. true = that was the last one: it disappears, another one comes later. |
-| 470-517 | powers |
-| 518-519 | The gloves shake the controller in three short beats (0, 0.28 and 0.56 s), so they feel different in the hand. |
-| 520-535 | A stomp (or the claws) next to the big tree, or next to George's throne, shakes it. |
-| 536-559 | This hero can throw again: everything of his is home, or his cooldown is over. |
-| 560-734 | A second press while his things are still out (inside the cooldown) calls back everything of HIS. The friend's stay out. |
-| 735-755 | The spin (claws, gloves, or Bubu's stomp) of one hero, on its own button. |
-| 756-784 | The throw (balls or bones) of one hero, on its own button. |
-| 785-932 | One ball in the air. Returns false when the ball has come home to Leo and can go. |
-| 933-933 | boss: Ciori in the tallest tree (first game), George on his stone throne (second game) |
-| 934-1005 | Where the ball must land. Ciori: the nest in the tree. George: George himself, while he lies dizzy on the ground. |
-| 1006-1068 | second game: big birds that pick a hero up and carry him a little way (it does not hurt) |
-| 1069-1233 | Thrown things (pinecones, mud balls) fly in an arc and land on a marked spot. |
-| 1234-1248 | The leash (CONFIG.camera): how far apart two heroes may be, in world units, so both always fit on the screen of the fixed camera. |
-| 1249-1253 | Is hero h at the edge of the leash, with his stick pointing away from his friend? |
-| 1254-1276 | Is hero h standing where his friend needs him (a plate, a pedestal, a crank)? Then he is never walked away from it. |
+| 461-470 | A small enemy loses one of its hits. true = that was the last one: it disappears, another one comes later. |
+| 471-518 | powers |
+| 519-520 | The gloves shake the controller in three short beats (0, 0.28 and 0.56 s), so they feel different in the hand. |
+| 521-536 | A stomp (or the claws) next to the big tree, or next to George's throne, shakes it. |
+| 537-560 | This hero can throw again: everything of his is home, or his cooldown is over. |
+| 561-735 | A second press while his things are still out (inside the cooldown) calls back everything of HIS. The friend's stay out. |
+| 736-756 | The spin (claws, gloves, or Bubu's stomp) of one hero, on its own button. |
+| 757-785 | The throw (balls or bones) of one hero, on its own button. |
+| 786-933 | One ball in the air. Returns false when the ball has come home to Leo and can go. |
+| 934-934 | boss: Ciori in the tallest tree (first game), George on his stone throne (second game) |
+| 935-1006 | Where the ball must land. Ciori: the nest in the tree. George: George himself, while he lies dizzy on the ground. |
+| 1007-1069 | second game: big birds that pick a hero up and carry him a little way (it does not hurt) |
+| 1070-1234 | Thrown things (pinecones, mud balls) fly in an arc and land on a marked spot. |
+| 1235-1249 | The leash (CONFIG.camera): how far apart two heroes may be, in world units, so both always fit on the screen of the fixed camera. |
+| 1250-1254 | Is hero h at the edge of the leash, with his stick pointing away from his friend? |
+| 1255-1277 | Is hero h standing where his friend needs him (a plate, a pedestal, a crank)? Then he is never walked away from it. |
 
 ## 075-duel.js (442 linii)
 
@@ -287,40 +287,52 @@ Fiecare fisier este impartit in sectiuni. O sectiune incepe la un comentariu-tit
 | 405-418 | Things on the ground during a mini-fight: where the next attack will land, shadows. (The shelter ring is in drawNestShelter.) |
 | 419-442 | Things above everything: flying guardians, thrown pinecones, leaves, hearts. |
 
-## 076-pets.js (586 linii)
+## 076-pets.js (797 linii)
 
 | Liniile | Sectiunea |
 |---|---|
-| 27-42 | At the start of a level (and again after "Încă o dată!"). |
-| 43-43 | the filmed movement (CONFIG.pets.anim, art/krea/anim_*) |
-| 44-52 | Which move a pet shows: running or walking by its real speed, barking or meowing while it says something and stands, else standing and breathing. |
-| 53-54 | The numbers of a move: frames, and stride or frames per second. 'say0', 'say1'... are the moves with the open mouth. |
-| 55-79 | The frame of the move it shows now. Walking and running go with the ground covered (p.phase), so the feet do not slide. |
-| 80-90 | Câine barks, Lola meows: the recorded sound (or the soft made one), and the move with the open mouth while standing. |
-| 91-108 | I10: a level where L2 calls a pet: from level 2 on (not the level with the gifts, not the big fight), with the crystal quota on. |
-| 109-117 | The first time on a level a hero holds enough crystals and has no pet: the card at the top tells him which button calls it. |
-| 118-145 | A power close to a gift opens it (powerSweep). |
-| 146-158 | Already taken: another pet runs to it, or a kitten is on its way to it. |
-| 159-167 | One hit and it is gone: it leaves its diamonds (hurtSmall), for Boon and Killer to pick up. A bird lets go of a hero first. |
-| 168-169 | They do not meow or bark at every hit: at most once every quiet seconds. |
-| 170-182 | ease: he closes the gap softly (speed = distance x followGain, up to sp): walking behind a walking hero, not darting and stopping. |
-| 183-232 | One pet, one frame: out of the gift, behind his hero, or after a monster. |
-| 233-233 | I6: the pee, the wet monster and the fire |
-| 234-240 | A spot for the pee: on ground he can walk on (grass or mud, no water, no wall), on the monster's side of every band (G4/G5). |
-| 241-246 | Where the pee is: leg = how high the hind leg is (0 - 1), head / tail = how far the front and the end of the stream have flown (0 - 1). |
-| 247-271 | The stream: from under his lifted leg to the middle of the monster, a curve (x, y at s = 0 - 1). |
-| 272-300 | The monster is peed on: the first time it is wet (it drips), the hits-th time it catches fire. |
-| 301-310 | I6: the fire is different for every kind of monster: its colour (the Krea flames turned to that hue), its sparks and its smoke. |
-| 311-331 | A colour from hue (degrees), saturation and lightness (0 - 1), as #RRGGBB (rgba() and mix() read only that). |
-| 332-341 | The Krea flames (art/krea/anim_fire), turned to one hue: painted once into a canvas of its own, then only copied. |
-| 342-392 | The lights of the fires (on the levels with light, collectLights). |
-| 393-492 | drawing |
-| 493-493 | I6: drawing the stream, the wet monster and the fire (no gradients, no shadows: tests/stil-grafic.js) |
-| 494-519 | The stream: a soft golden glow, the body, a bright core, and a dashed shine that runs along it, so it is seen to flow. Beads fly off it. |
-| 520-528 | The drops that belong to one monster: the splashes of the stream, and the drips of a wet monster. |
-| 529-544 | A wet monster: shiny golden drops slide down it, one more pee and it burns. |
-| 545-552 | A drop: round at the bottom, pointed at the top. s = its height. |
-| 553-586 | A burning monster: three Krea flames in its colour, flickering out of step, and the little things of its kind (bolts, bubbles, stars, confetti, embers). |
+| 28-43 | At the start of a level (and again after "Încă o dată!"). |
+| 44-44 | the filmed movement (CONFIG.pets.anim, art/krea/anim_*) |
+| 45-54 | Which move a pet shows: running or walking by its real speed, barking or meowing while it says something and stands, else standing and breathing. |
+| 55-56 | The numbers of a move: frames, and stride or frames per second. 'say0', 'say1'... are the moves with the open mouth. |
+| 57-81 | The frame of the move it shows now. Walking and running go with the ground covered (p.phase), so the feet do not slide. |
+| 82-93 | Câine barks, Lola meows: the recorded sound (or the soft made one), and the move with the open mouth while standing. |
+| 94-111 | I10: a level where L2 calls a pet: from level 2 on (not the level with the gifts, not the big fight), with the crystal quota on. |
+| 112-120 | The first time on a level a hero holds enough crystals and has no pet: the card at the top tells him which button calls it. |
+| 121-148 | A power close to a gift opens it (powerSweep). |
+| 149-171 | Already taken: another pet runs to it, or Lola's cloud is on its way to it. |
+| 172-173 | They do not meow or bark at every hit: at most once every quiet seconds. |
+| 174-186 | ease: he closes the gap softly (speed = distance x followGain, up to sp): walking behind a walking hero, not darting and stopping. |
+| 187-242 | One pet, one frame: out of the gift, behind his hero, or after a monster. |
+| 243-243 | I6: the pee, the wet monster and the fire |
+| 244-250 | A spot for the pee: on ground he can walk on (grass or mud, no water, no wall), on the monster's side of every band (G4/G5). |
+| 251-256 | Where the pee is: leg = how high the hind leg is (0 - 1), head / tail = how far the front and the end of the stream have flown (0 - 1). |
+| 257-281 | The stream: from under his lifted leg to the middle of the monster, a curve (x, y at s = 0 - 1). |
+| 282-310 | The monster is peed on: the first time it is wet (it drips), the hits-th time it catches fire. |
+| 311-320 | I6: the fire is different for every kind of monster: its colour (the Krea flames turned to that hue), its sparks and its smoke. |
+| 321-341 | A colour from hue (degrees), saturation and lightness (0 - 1), as #RRGGBB (rgba() and mix() read only that). |
+| 342-351 | The Krea flames (art/krea/anim_fire), turned to one hue: painted once into a canvas of its own, then only copied. |
+| 352-383 | The lights of the fires (on the levels with light, collectLights). |
+| 384-473 | drawing |
+| 474-474 | I6: drawing the stream, the wet monster and the fire (no gradients, no shadows: tests/stil-grafic.js) |
+| 475-500 | The stream: a soft golden glow, the body, a bright core, and a dashed shine that runs along it, so it is seen to flow. Beads fly off it. |
+| 501-509 | The drops that belong to one monster: the splashes of the stream, and the drips of a wet monster. |
+| 510-525 | A wet monster: shiny golden drops slide down it, one more pee and it burns. |
+| 526-533 | A drop: round at the bottom, pointed at the top. s = its height. |
+| 534-567 | A burning monster: three Krea flames in its colour, flickering out of step, and the little things of its kind (bolts, bubbles, stars, confetti, embers). |
+| 568-569 | I5 (3 December 2026): Lola's fart, the green cloud and the ash |
+| 570-575 | Where she is: leg = how high the tail end is (0 - 1, as the dog's leg), cloud = how far the cloud has flown (0 - 1). |
+| 576-589 | The point the cloud flies to: the middle of the monster (a bird: up where it flies). |
+| 590-610 | The clouds: they fly to the monster in dur seconds, then hang there, swell and fade (linger). |
+| 611-611 | the ash: the monster goes the colour of its ash, cracks, and crumbles into the wind |
+| 612-685 | The colours of the ash of one kind of monster: the hue of its fire (PET_FIRE), soft and pale, never grey. |
+| 686-686 | the slow motion (I5) |
+| 687-691 | The whole game slows down for a moment: never more often than once every slow.gap real seconds. |
+| 692-701 | Called every frame with the real time that passed; returns how fast the game runs now (1 = normal, slow.scale = slowest). |
+| 702-704 | The camera comes a little closer while the game is slow (worldView). |
+| 705-706 | drawing the cloud and the ash (no gradients, no shadows: tests/stil-grafic.js) |
+| 707-717 | One soft puff, like a dab of watercolour: a darker belly, the body, a light top. With the Krea puffs (anim_fart): one of them. |
+| 718-797 | The cloud: a trail of puffs that grows from her tail to the monster, then a big billow over it with wavy smell lines on top. |
 
 ## 085-draw3d.js (202 linii)
 
@@ -343,7 +355,7 @@ Fiecare fisier este impartit in sectiuni. O sectiune incepe la un comentariu-tit
 | 144-199 | Draws the 3D world for this frame. v: the view of worldView (left, top, zoom). |
 | 200-202 | Hides the 3D canvas when the world is drawn in 2D (other screens, option off, a 2D level). |
 
-## 08-draw.js (1075 linii)
+## 08-draw.js (1076 linii)
 
 | Liniile | Sectiunea |
 |---|---|
@@ -351,22 +363,22 @@ Fiecare fisier este impartit in sectiuni. O sectiune incepe la un comentariu-tit
 | 43-201 | Boon's claws while they spin: rainbow slashes that run around him, on a soft shield. |
 | 202-237 | Small enemies show how many hits they still take, once they were hit. |
 | 238-306 | What part of the world the screen shows this frame: left, top and zoom. The 2D world and the 3D world (draw3D) use the same. |
-| 307-385 | Everything that stands up, sorted by depth, into _sorted: {y, k, o}. drawStanding draws one of them. |
-| 386-436 | What flies over everything that stands: George's throws, the magic ball, the birds, the waterfall, the particles. |
-| 437-460 | Wind streaks, in screen space. |
-| 461-586 | The helper arrow: a soft arrow next to a hero that shows where to go and, in a small bubble, what waits there. |
-| 587-640 | How far the level is: eggs in groups, then the guardian, then the nest. |
-| 641-652 | The round picture of a hero (the one painted after the children's drawings) in a ring of his color; r = the radius of the ring. |
-| 653-662 | A round green tick, painted: the quota is found. |
-| 663-684 | The corner badge: portrait, name, difficulty and, when the level has a quota, "found / quota" in green (done) or red (still missing). 300 x 108, inside the band (16 to 124). |
-| 685-685 | "We wait for X in the nest": it used to be written in the world, over the nest. Now it is a banner in the band. |
-| 686-700 | "Ajută-l pe Boon! ○" while a friend is down and the seconds are running. It comes before any other banner. |
-| 701-805 | The card in the middle, with what a banner says when there is one. A banner never comes down over the world. |
-| 806-1016 | A little four-pointed sparkle (the rocket's shine). |
-| 1017-1026 | The last three seconds: the edge of the screen breathes in the fallen hero's own color. Never red-dark, never black. |
-| 1027-1034 | The shelter ring around the nest. It is there on every level: lighter when a hero stands inside, stronger during a mini-fight. |
-| 1035-1050 | The moving decor on screen (snails, ladybugs), every frame. All other decor is already in the level picture. |
-| 1051-1075 | George's arena (the last level of the second game) |
+| 307-386 | Everything that stands up, sorted by depth, into _sorted: {y, k, o}. drawStanding draws one of them. |
+| 387-437 | What flies over everything that stands: George's throws, the magic ball, the birds, the waterfall, the particles. |
+| 438-461 | Wind streaks, in screen space. |
+| 462-587 | The helper arrow: a soft arrow next to a hero that shows where to go and, in a small bubble, what waits there. |
+| 588-641 | How far the level is: eggs in groups, then the guardian, then the nest. |
+| 642-653 | The round picture of a hero (the one painted after the children's drawings) in a ring of his color; r = the radius of the ring. |
+| 654-663 | A round green tick, painted: the quota is found. |
+| 664-685 | The corner badge: portrait, name, difficulty and, when the level has a quota, "found / quota" in green (done) or red (still missing). 300 x 108, inside the band (16 to 124). |
+| 686-686 | "We wait for X in the nest": it used to be written in the world, over the nest. Now it is a banner in the band. |
+| 687-701 | "Ajută-l pe Boon! ○" while a friend is down and the seconds are running. It comes before any other banner. |
+| 702-806 | The card in the middle, with what a banner says when there is one. A banner never comes down over the world. |
+| 807-1017 | A little four-pointed sparkle (the rocket's shine). |
+| 1018-1027 | The last three seconds: the edge of the screen breathes in the fallen hero's own color. Never red-dark, never black. |
+| 1028-1035 | The shelter ring around the nest. It is there on every level: lighter when a hero stands inside, stronger during a mini-fight. |
+| 1036-1051 | The moving decor on screen (snails, ladybugs), every frame. All other decor is already in the level picture. |
+| 1052-1076 | George's arena (the last level of the second game) |
 
 ## 09-screens.js (1128 linii)
 

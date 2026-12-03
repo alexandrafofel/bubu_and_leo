@@ -826,3 +826,9 @@ Imita Chrome pe o pagina deschisa din fisier: numele si id-urile difuzoarelor se
 - `animale.js`: proba de paza nu lasa eroii sa ia diamante (doar animalele lucreaza); proba latratului porneste cu Câine langa erou (un pipi tine acum cateva secunde).
 - `stil-grafic.js`: functiile noi de desen sunt in lista fara gradienti.
 - Pentru un film din test: `window.requestAnimationFrame = () => 0` dupa pregatire, altfel bucla jocului merge si ea, in timp real, intre capturi, si filmul iese prea repede.
+
+## Update 3 decembrie 2026: partul Lolei si cenusa (I5)
+
+- `animale-part.js` (nou, in `toate.sh`), 18 verificari: Lola se opreste langa monstru cu spatele la el si monstrul sta pe loc; ridica coada inainte sa iasa norul; norul iese de sub coada si zboara la monstru; amandoi monstrii din nor se fac cenusa, cel de departe nu; slow motion si camera mai aproape; in slow motion timpul jocului merge sub jumatate; se sfarama si lasa diamantele; slow motion-ul se termina; partul tine peste 1.5 s; Lola se intoarce la Boon; un erou din nor nu pateste nimic; al doilea part prea curand face cenusa fara alt slow motion; o pasare se face cenusa in zbor; cenusa e alta la fiecare din cele 14 feluri de monstri, niciuna gri; fiecare statuie are graunte; sunetele `fart` si `ash` merg unde merg ale lui Boon. Capturi: `part_1_coada.png`, `part_2_nor.png`, `part_3_statuie.png`, `part_4_crapa.png`, `part_5_sfarama.png`, `part_6_gramada.png`, `cenusa_feluri.png`.
+- `animale.js`: proba cu puii a fost scoasa; "Lola trage un part"; slow motion-ul e oprit (testul numara cadre); proba de paza are 10 s in loc de 5, iar monstrul adormit 7 s.
+- `stil-grafic.js`: `drawFartCloud`, `fartPuff`, `drawAsh` sunt in lista fara gradienti.

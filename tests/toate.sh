@@ -16,7 +16,7 @@ run() {   # run <game> <test> [args...]
 run lupta un-singur-joc.js
 for g in lupta; do
   for t in sunete-personaje.js sunete-controller.js difuzor-controller.js sunete-volum.js sunete-limita.js joc-complet-bot.js controller-simulat.js setari-ui.js tastatura-reala.js pauza-setari-engleza.js nivele-bot-mers.js \
-           salvare-prieten.js inamici-mici.js cuib-amandoi.js capitole.js control-nou.js fuga.js puteri-doi.js zece-secunde.js cuib-adapost.js mingi-leo.js ordine-nivel.js cota.js limba.js george.js inel.js mecanisme.js animale.js animale-l2.js animale-pipi.js lume-3d.js camera-fixa.js nivel7-traversare.js numara-elemente.js hud-acoperire.js \
+           salvare-prieten.js inamici-mici.js cuib-amandoi.js capitole.js control-nou.js fuga.js puteri-doi.js zece-secunde.js cuib-adapost.js mingi-leo.js ordine-nivel.js cota.js limba.js george.js inel.js mecanisme.js animale.js animale-l2.js animale-pipi.js animale-part.js lume-3d.js camera-fixa.js nivel7-traversare.js numara-elemente.js hud-acoperire.js \
            stil-grafic.js greutate.js performanta.js performanta-lupta.js; do run $g $t; done
   if [ "$1" = "tot" ]; then run $g mini-lupte-bot.js; run $g capturi-ecran.js; fi
 done
