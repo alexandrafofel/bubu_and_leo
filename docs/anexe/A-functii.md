@@ -601,31 +601,31 @@ Nicio functie.
 | 584 | `startRun(h)` | functie |  |
 | 593 | `stopRun(h)` | functie |  |
 | 594 | `updateRun(h, s, ix, iy, dt)` | functie |  |
-| 611 | `updateHero(h, dt)` | functie |  |
-| 728 | `updateSpin(h, dt, pressed)` | functie | The spin (claws, gloves, or Bubu's stomp) of one hero, on its own button. |
-| 749 | `updateThrow(h, dt, pressed, released, held)` | functie | The throw (balls or bones) of one hero, on its own button. |
-| 763 | `updateBall(dt)` | functie |  |
-| 778 | `stepFlyBall(b, dt)` | functie | One ball in the air. Returns false when the ball has come home to Leo and can go. |
-| 828 | `updateEggs(dt)` | functie |  |
-| 856 | `enemyMul(x, y)` | functie | enemies slow down near a player on "Ușor" |
-| 861 | `updateEnemies(dt)` | functie |  |
-| 927 | `bossGoal()` | functie | Where the ball must land. Ciori: the nest in the tree. George: George himself, while he lies dizzy on the ground. |
-| 931 | `bossBall(b)` | functie |  |
-| 946 | `updateBoss(dt)` | functie |  |
-| 1001 | `rocketKill(e)` | functie | The rocket (butterflyTime seconds, both heroes): a hero who touches a small enemy turns it into a diamond on the spot, and a hero who touches George takes one heart from him (once in CONFIG.rocketGeorgeCd seconds). |
-| 1002 | `updateRocketTouch(dt)` | functie |  |
-| 1017 | `hitBird(bd)` | functie |  |
-| 1022 | `dropHero(bd)` | functie |  |
-| 1038 | `updateBirds(dt)` | functie |  |
-| 1062 | `stepProj(list, dt, spare)` | functie | Thrown things (pinecones, mud balls) fly in an arc and land on a marked spot. |
-| 1078 | `updateDecor(dt)` | functie | The reacting decor. Grass, clover, daisies, reeds, dandelions and leaves send up a little puff of leaves, petals or seeds and rustle when a hero walks past (a stomp makes the dandelions and leaves jump). Snails pull in and a ladybug flies off and comes back. Only what is near a hero or a ball reacts. |
-| 1105 | `updatePlay(dt)` | functie |  |
-| 1227 | `leashBox()` | functie | The leash (CONFIG.camera): how far apart two heroes may be, in world units, so both always fit on the screen of the fixed camera. |
-| 1231 | `leashOn()` | functie |  |
-| 1234 | `leashStep(h, L)` | functie | One small step of hero h: if it took him farther from his friend than the leash, that part of the step is taken back, as at a wall (only back to where he just was: never through a wall or across a band). |
-| 1242 | `leashPush(h, ix, iy)` | functie | Is hero h at the edge of the leash, with his stick pointing away from his friend? |
-| 1247 | `onMechInput(h)` | functie | Is hero h standing where his friend needs him (a plate, a pedestal, a crank)? Then he is never walked away from it. |
-| 1255 | `camTarget(L, a, b)` | functie | Where the camera wants to be for two heroes: no side effects, so a test can ask the game itself. Rules: both heroes on screen; nothing of a hero (name included) above the band at the top (HUD_TOP, 08-draw.js); the camera may look up to HUD_TOP + 20 screen pixels above the top edge of the world, and that strip is painted sky. |
+| 618 | `updateHero(h, dt)` | functie |  |
+| 735 | `updateSpin(h, dt, pressed)` | functie | The spin (claws, gloves, or Bubu's stomp) of one hero, on its own button. |
+| 756 | `updateThrow(h, dt, pressed, released, held)` | functie | The throw (balls or bones) of one hero, on its own button. |
+| 770 | `updateBall(dt)` | functie |  |
+| 785 | `stepFlyBall(b, dt)` | functie | One ball in the air. Returns false when the ball has come home to Leo and can go. |
+| 835 | `updateEggs(dt)` | functie |  |
+| 863 | `enemyMul(x, y)` | functie | enemies slow down near a player on "Ușor" |
+| 868 | `updateEnemies(dt)` | functie |  |
+| 934 | `bossGoal()` | functie | Where the ball must land. Ciori: the nest in the tree. George: George himself, while he lies dizzy on the ground. |
+| 938 | `bossBall(b)` | functie |  |
+| 953 | `updateBoss(dt)` | functie |  |
+| 1008 | `rocketKill(e)` | functie | The rocket (butterflyTime seconds, both heroes): a hero who touches a small enemy turns it into a diamond on the spot, and a hero who touches George takes one heart from him (once in CONFIG.rocketGeorgeCd seconds). |
+| 1009 | `updateRocketTouch(dt)` | functie |  |
+| 1024 | `hitBird(bd)` | functie |  |
+| 1029 | `dropHero(bd)` | functie |  |
+| 1045 | `updateBirds(dt)` | functie |  |
+| 1069 | `stepProj(list, dt, spare)` | functie | Thrown things (pinecones, mud balls) fly in an arc and land on a marked spot. |
+| 1085 | `updateDecor(dt)` | functie | The reacting decor. Grass, clover, daisies, reeds, dandelions and leaves send up a little puff of leaves, petals or seeds and rustle when a hero walks past (a stomp makes the dandelions and leaves jump). Snails pull in and a ladybug flies off and comes back. Only what is near a hero or a ball reacts. |
+| 1112 | `updatePlay(dt)` | functie |  |
+| 1234 | `leashBox()` | functie | The leash (CONFIG.camera): how far apart two heroes may be, in world units, so both always fit on the screen of the fixed camera. |
+| 1238 | `leashOn()` | functie |  |
+| 1241 | `leashStep(h, L)` | functie | One small step of hero h: if it took him farther from his friend than the leash, that part of the step is taken back, as at a wall (only back to where he just was: never through a wall or across a band). |
+| 1249 | `leashPush(h, ix, iy)` | functie | Is hero h at the edge of the leash, with his stick pointing away from his friend? |
+| 1254 | `onMechInput(h)` | functie | Is hero h standing where his friend needs him (a plate, a pedestal, a crank)? Then he is never walked away from it. |
+| 1262 | `camTarget(L, a, b)` | functie | Where the camera wants to be for two heroes: no side effects, so a test can ask the game itself. Rules: both heroes on screen; nothing of a hero (name included) above the band at the top (HUD_TOP, 08-draw.js); the camera may look up to HUD_TOP + 20 screen pixels above the top edge of the world, and that strip is painted sky. |
 
 ## 075-duel.js
 

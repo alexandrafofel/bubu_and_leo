@@ -719,3 +719,12 @@ Hotararea de proces: `balanseaza()` sta in `tests/common.js` si cheama `giveEgg`
 | Decizia | Motivul |
 |---|---|
 | Cat se aleg difuzoarele, fluxul de microfon ramane deschis (cel mult 20 s dupa ultima alegere, `CONFIG.padSpeaker.hold`). | Pe o pagina deschisa din fisier, Chrome ascunde difuzoarele si refuza `setSinkId` imediat ce fluxul se opreste. Asa nu se gasea niciun difuzor pe Mac-ul proprietarei. |
+
+## L3 nu mai pierde apasari (I9, 3 decembrie 2026)
+
+| Decizia | Motivul |
+|---|---|
+| Fuga porneste cu stick-ul impins macar 0.12 (dupa zona moarta), nu 0.5. | O apasare cu stick-ul impins putin nu facea nimic: eroul mergea, dar nu fugea. |
+| O apasare care nu poate porni fuga e tinuta minte 0.6 s (`armFor`). | Copiii apasa des L3 si abia apoi imping stick-ul, sau apasa in timp ce incarca o aruncare. Apasarea se pierdea. |
+| Fuga se opreste doar cand stick-ul e chiar in centru (sub 0.02), nu sub 0.25. | Cu stick-ul impins usor eroul mergea mai departe, dar fuga se oprea dupa 0.25 s. |
+| A doua apasare de L3 nu mai opreste fuga. | Un copil care apasa iar, crezand ca nu a mers, o oprea. Fuga se opreste lasand stick-ul. |

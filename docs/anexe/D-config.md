@@ -277,6 +277,9 @@ Valorile asa cum sunt acum in src/01-config.js. Explicatia fiecarei valori si mo
 | `sprint.maxSpeed` | `1100` |  |
 | `sprint.mode` | `"click"` |  |
 | `sprint.stopAfter` | `0.25` |  |
+| `sprint.startTilt` | `0.12` |  |
+| `sprint.idleTilt` | `0.02` |  |
+| `sprint.armFor` | `0.6` |  |
 | `sprint.inDuel` | `true` |  |
 | `sprint.max` | `0` |  |
 | `sprint.rest` | `2` |  |

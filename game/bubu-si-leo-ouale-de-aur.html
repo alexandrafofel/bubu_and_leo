@@ -4506,8 +4506,11 @@ const CONFIG = {
     enabled: true,
     mult: 3,                   // how many times faster
     maxSpeed: 1100,            // never faster than this, even with the rocket boost
-    mode: 'click',             // 'click' = one press, runs until the stick is let go. 'hold' = only while L3 is held
+    mode: 'click',             // 'click' = one press, runs until the stick is let go (a second press keeps it running). 'hold' = only while L3 is held
     stopAfter: 0.25,           // seconds with the stick in the middle before the run ends
+    startTilt: 0.12,           // I9: how far the stick must be pushed (after the deadzone, 0 - 1) for a press to start the run. Was 0.5: a small push lost the press
+    idleTilt: 0.02,            // I9: under this the stick counts as "in the middle" (stopAfter). Was 0.25: a hero still walking with a small push stopped running
+    armFor: 0.6,               // I9: seconds a press is kept when it cannot start the run yet (stick in the middle, charging a throw): the run starts as soon as it can
     inDuel: true,              // false = no running during a mini-fight
     max: 0,                    // seconds of running before a rest is needed. 0 = no limit
     rest: 2,                   // the rest, when max is not 0
@@ -10332,7 +10335,7 @@ function makeHero(k, x, y) {
   return { k, x, y, px: x, py: y, vx: 0, vy: 0, face: 1, ax: 1, ay: 0, walk: 0, moving: false, dizzy: 0, inv: 0, boost: 0, squash: 0, z: 0, cd: 0,
     stompT: -1, charge: 0, charging: false, kickT: 0, inMud: false, mudT: 0, tagT: 5, t: Math.random() * 5,
     down: false, downT: 0, downLeft: 0, downTick: null, hurried: false, together: false, pressT: null, callT: 0, small: 1, spinT: -1, spinNo: 0, shield: false, carried: null, hugT: 0, reachHint: 0, tooFarT: 0, giveT: 0, numT: 0, noT: 0,
-    run: false, runIdle: 0, runT: 0, runRest: 0, runWord: -99, ghosts: [], ghostT: 0,         // run (L3): ghosts = the trail left behind
+    run: false, runIdle: 0, runT: 0, runRest: 0, runArm: 0, runWord: -99, ghosts: [], ghostT: 0,         // run (L3): ghosts = the trail left behind
     throwCd: 0, homeState: 'held', home: { x, y, z: 0, spin: 0 }, chargeHold: 0,               // the thrown things (balls or bones): cooldown, whether they are all home, and the one kept at hand
     spinBeat: 0, spinLook: null, duelSweep: 0, bossSweep: 0,                                    // the spin (claws or gloves)
     tail: [0, 0, 0, 0], wasMoving: false, pz: 0, ghostCv: [], ghostNo: 0 };                    // the tail spring (two joints), squash on start / stop / landing, the ghosts' pictures
@@ -10899,13 +10902,20 @@ function updateRun(h, s, ix, iy, dt) {
     h.run = canRun(h) && o.run && dist(h.x, h.y, o.x, o.y) > 300;
     return;
   }
+  // I9: a press is never lost. It is kept armFor seconds (h.runArm) when it cannot start the run yet: the stick is still in the
+  // middle (a child often presses L3 first and pushes after), or the hero cannot run this moment (charging a throw, dizzy).
+  if (s.runP) h.runArm = S.armFor;
+  else h.runArm = Math.max(0, (h.runArm || 0) - dt);
   if (!canRun(h)) { if (h.run) stopRun(h); return; }
-  if (S.mode === 'hold') { const want = s.run && tilt > 0.5; if (want && !h.run) startRun(h); else if (!want && h.run) stopRun(h); }
-  else if (s.runP) { if (h.run) stopRun(h); else if (tilt > 0.5) startRun(h); }      // a second press stops it
+  if (S.mode === 'hold') { const want = s.run && tilt > S.startTilt; if (want && !h.run) startRun(h); else if (!want && h.run) stopRun(h); }
+  else if (h.runArm > 0) {
+    if (h.run) { h.runIdle = 0; h.runArm = 0; }                                   // a second press keeps the run going (it used to stop it)
+    else if (tilt > S.startTilt) { h.runArm = 0; startRun(h); }
+  }
   if (!h.run) return;
   h.runT += dt;
   if (S.max > 0 && h.runT > S.max) { stopRun(h); h.runRest = S.rest; return; }       // out of breath (max = 0: never)
-  h.runIdle = tilt > 0.25 ? 0 : h.runIdle + dt;
+  h.runIdle = tilt > S.idleTilt ? 0 : h.runIdle + dt;
   if (h.runIdle > S.stopAfter) stopRun(h);
 }
 function updateHero(h, dt) {

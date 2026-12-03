@@ -239,8 +239,11 @@ const CONFIG = {
     enabled: true,
     mult: 3,                   // how many times faster
     maxSpeed: 1100,            // never faster than this, even with the rocket boost
-    mode: 'click',             // 'click' = one press, runs until the stick is let go. 'hold' = only while L3 is held
+    mode: 'click',             // 'click' = one press, runs until the stick is let go (a second press keeps it running). 'hold' = only while L3 is held
     stopAfter: 0.25,           // seconds with the stick in the middle before the run ends
+    startTilt: 0.12,           // I9: how far the stick must be pushed (after the deadzone, 0 - 1) for a press to start the run. Was 0.5: a small push lost the press
+    idleTilt: 0.02,            // I9: under this the stick counts as "in the middle" (stopAfter). Was 0.25: a hero still walking with a small push stopped running
+    armFor: 0.6,               // I9: seconds a press is kept when it cannot start the run yet (stick in the middle, charging a throw): the run starts as soon as it can
     inDuel: true,              // false = no running during a mini-fight
     max: 0,                    // seconds of running before a rest is needed. 0 = no limit
     rest: 2,                   // the rest, when max is not 0
