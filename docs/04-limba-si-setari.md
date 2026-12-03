@@ -16,6 +16,7 @@ Fisierul are patru lucruri: `Opt` (setarile alese), `playerOf`, `STR` (toate tex
 | `keys` | copie din `CONFIG.keys` | Tastele fiecarui erou: `up`, `down`, `left`, `right`, `a` (puterea). |
 | `guide` | copie din `CONFIG.guideArrow` | Sageata ajutatoare pentru fiecare erou. |
 | `sink` | `['', '']` | Numele difuzorului in care se aud sunetele fiecarui erou. Gol = boxele calculatorului. |
+| `sinkId` | `['', '']` | Id-ul aceluiasi difuzor in Chrome (din 3 decembrie 2026, I7). Doua controllere au acelasi nume; id-ul le deosebeste. |
 
 Atentie la doua numerotari diferite:
 
@@ -24,7 +25,7 @@ Atentie la doua numerotari diferite:
 
 `playerOf(k)` (in acest fisier) da jucatorul care joaca eroul `k`. `heroOf(p)` (in `09-screens.js`) da eroul jucat de jucatorul `p`.
 
-`Opt.ctrl`, `Opt.keys`, `Opt.guide`, `Opt.sink` si dificultatea sunt pe erou. Cand jucatorii schimba personajele (`swapHeroes()`), aceste liste se inverseaza si ele. Asa controllerul, tastele, dificultatea si sageata raman la acelasi copil, nu la acelasi personaj.
+`Opt.ctrl`, `Opt.keys`, `Opt.guide`, `Opt.sink`, `Opt.sinkId` si dificultatea sunt pe erou. Cand jucatorii schimba personajele (`swapHeroes()`), aceste liste se inverseaza si ele. Asa controllerul, tastele, dificultatea si sageata raman la acelasi copil, nu la acelasi personaj.
 
 ## `STR`: toate textele
 

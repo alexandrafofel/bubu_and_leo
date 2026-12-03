@@ -372,7 +372,7 @@ const Snd = (() => {
     const next = i => {
       if (run !== intro.run) return;
       if (i >= L.length || !bufs[i]) { intro.idx = -1; return; }
-      const w = L[i].w, b = (outs[w] && outs[w].context.state === 'running') ? outs[w] : chrBus, A = b.context;
+      const w = L[i].w, b = heroOut(w) || chrBus, A = b.context;
       const src = A.createBufferSource(), g = A.createGain();
       src.buffer = voiceBufFor(A, bufs[i]); g.gain.value = (CONFIG.words.gain[w] || 1) * (CONFIG.words.introGain || 1);
       src.connect(g); g.connect(b === chrBus ? b : padVoiceIn(b));
@@ -410,7 +410,7 @@ const Snd = (() => {
     const L = which == null ? (petSnd[name] || []).filter(Boolean) : [(petSnd[name] || [])[which]].filter(Boolean); if (!L.length) return false;
     let i = Math.random() * L.length | 0; if (L.length > 1 && L[i] === petLast[name]) i = (i + 1) % L.length;
     petLast[name] = L[i];
-    const b = ((k === 0 || k === 1) && outs[k] && outs[k].context.state === 'running') ? outs[k] : chrBus, A = b.context, src = A.createBufferSource(), g = A.createGain();
+    const b = heroOut(k) || chrBus, A = b.context, src = A.createBufferSource(), g = A.createGain();
     src.buffer = voiceBufFor(A, L[i]); src.playbackRate.value = (pitch > 0 ? pitch : 1) * (which == null ? 0.95 + Math.random() * 0.1 : 1);      // a chosen one goes with a move: exactly as long as recorded
     g.gain.value = (CONFIG.pets.sndGain[name] || 1) * (vol == null ? 1 : vol);
     src.connect(g); g.connect(b); src.start(A.currentTime + 0.01 + (b.lead || 0)); petPlays++;
@@ -457,7 +457,7 @@ const Snd = (() => {
     return (b.voiceIn = g);
   }
   function voiceSay(k, id, quiet) {
-    const buf = voice.buf[k][id], b = (outs[k] && outs[k].context.state === 'running') ? outs[k] : chrBus; if (!buf) return -1;
+    const buf = voice.buf[k][id], b = heroOut(k) || chrBus; if (!buf) return -1;
     const A = b.context, src = A.createBufferSource(), g = A.createGain();
     src.buffer = voiceBufFor(A, buf); g.gain.value = (CONFIG.words.gain[k] || 1) * (quiet == null ? 1 : quiet);
     src.connect(g); g.connect(b === chrBus ? b : padVoiceIn(b)); src.start(A.currentTime + 0.01 + (b.lead || 0));
@@ -485,7 +485,7 @@ const Snd = (() => {
     if (now < tb.until && pr < tb.prio) return -1;
     let syls = w;
     if (Array.isArray(w[0][0])) { let i; do { i = Math.random() * w.length | 0; } while (w.length > 1 && i === tb.last); tb.last = i; syls = w[i]; }
-    const b = (outs[k] && outs[k].context.state === 'running') ? outs[k] : chrBus, Vv = (VOICES[GAME] || VOICES.bubu)[k];
+    const b = heroOut(k) || chrBus, Vv = (VOICES[GAME] || VOICES.bubu)[k];
     let t = b.context.currentTime + 0.01 + (b.lead || 0);
     for (const s of syls) { syl(b, t, k, s, Vv); t += s[2] * 0.85; }
     tb.until = now + (t - b.context.currentTime); tb.prio = pr;
@@ -607,13 +607,29 @@ const Snd = (() => {
   /* Running (L3) in the first game too: the same short soft whoosh. */
   fx.dash = fx2.dash; fx.tick = fx2.tick; fx.retry = fx2.retry;
   const CHR = { give: 1, egg: 1, star: 1, giant: 1, stomp: 1, kick: 1, bounce: 1, bonk: 1, drop: 1, squelch: 1, step: 1, swish: 1, heal: 1, grab: 1, dash: 1, bone: 1, tock: 1, gloves: 1, woof: 1, meow: 1 };
+  /* I7 (3 December 2026): sounds that are not the characters' own, but that belong to one hero when he makes them: his "no", his pet
+     coming out of a gift or called with L2, Câine's pee, the puff of a pet that leaves. With a hero, they go where his sounds go. */
+  const OWN = { no: 1, gift: 1, psst: 1, pop: 1 };
+  /* Where hero k's own sounds go: his chosen speaker (his controller), or null = the computer. A player on the keyboard is always
+     heard from the computer (I7), whatever speaker was chosen before for that hero. */
+  function heroOut(k) {
+    if (k !== 0 && k !== 1) return null;
+    if (typeof Opt !== 'undefined' && Opt.ctrl && Opt.ctrl[k] === 'kb') return null;
+    const o = outs[k]; return o && o.context.state === 'running' ? o : null;
+  }
+  /* Which bus a sound goes to (also for the tests): name = a sound of fx / fx2, or null for the voice of the hero (talk, words, intro). */
+  function busFor(name, k) {
+    if (name == null) return heroOut(k) || chrBus;
+    if (CHR[name] || (OWN[name] && (k === 0 || k === 1))) return heroOut(k) || (CHR[name] ? chrBus : ambBus);
+    return ambBus;
+  }
   fx.dash = fx2.dash; fx.tick = fx2.tick; fx.retry = fx2.retry; fx.click = fx2.click;
   /* play('egg', 3, k): k = the hero who made the sound. Their sounds go to their own speaker when one was chosen. */
   function play(name, arg, k, vol) {
     const f = (GAME === 'lupta' && fx2[name]) || fx[name];
     if (!ac || ac.state !== 'running' || !f) return;
     if (petSnd[name] && petSample(name, arg, k, vol)) return;      // Câine's recorded bark, Lola's recorded meow
-    let b = CHR[name] ? ((k === 0 || k === 1) && outs[k] && outs[k].context.state === 'running' ? outs[k] : chrBus) : ambBus;
+    let b = busFor(name, k);
     if (vol != null && vol !== 1) {      // a quieter copy of the same sound (running footsteps): a small gain in front of the bus
       const g = b.context.createGain(); g.gain.value = vol; g.connect(b); g.small = b.small; g.lead = b.lead; b = g;
     }
@@ -629,7 +645,9 @@ const Snd = (() => {
   async function readOutputs() {
     let ds = [];
     try { ds = await navigator.mediaDevices.enumerateDevices(); } catch (e) { ds = []; }
-    return ds.filter(d => d.kind === 'audiooutput' && d.deviceId && d.deviceId !== 'default' && d.deviceId !== 'communications' && d.label).map(d => ({ id: d.deviceId, label: d.label }));
+    const seen = {};      // I7: two DualShock 4 on cables have the same name: the second one is "Wireless Controller (2)", so they can be told apart
+    return ds.filter(d => d.kind === 'audiooutput' && d.deviceId && d.deviceId !== 'default' && d.deviceId !== 'communications' && d.label)
+      .map(d => { const n = seen[d.label] = (seen[d.label] || 0) + 1; return { id: d.deviceId, label: n > 1 ? d.label + ' (' + n + ')' : d.label }; });
   }
   /* A page opened from a file (file://) keeps the microphone permission only while a microphone stream is open: the moment it
      stops, Chrome hides the speakers again (no name, no id) and refuses setSinkId. Seen on the owner's Mac (2 December 2026):
@@ -687,7 +705,7 @@ const Snd = (() => {
 
   return {
     release, held: () => !!held,
-    init, play, talk, voiceInfo, introHas, introSay, introStop, introLine: () => intro.idx, sayWord: (k, id) => voiceSay(k, id), voiceReady: () => voice.ready, voiceCount: k => voice.buf[k].filter(Boolean).length, pet: (name, i, pitch, k) => petSample(name, pitch, k, 1, i), petCount: name => (petSnd[name] || []).filter(Boolean).length, petPlayed: () => petPlays, music, ambience, canSink, listOutputs, setSink, swapOuts, names: () => Object.keys(fx), names2: () => Object.keys(fx2), words: id => BABBLE[id || GAME] || BABBLE.bubu, debug: () => ({ ac, master, outs, sinks, chrBus, ambBus }),
+    init, play, talk, route: (name, k) => { const b = busFor(name, k); return b === chrBus ? 'chr' : b === ambBus ? 'amb' : b === outs[0] ? 'hero0' : b === outs[1] ? 'hero1' : '?'; }, voiceInfo, introHas, introSay, introStop, introLine: () => intro.idx, sayWord: (k, id) => voiceSay(k, id), voiceReady: () => voice.ready, voiceCount: k => voice.buf[k].filter(Boolean).length, pet: (name, i, pitch, k) => petSample(name, pitch, k, 1, i), petCount: name => (petSnd[name] || []).filter(Boolean).length, petPlayed: () => petPlays, music, ambience, canSink, listOutputs, setSink, swapOuts, names: () => Object.keys(fx), names2: () => Object.keys(fx2), words: id => BABBLE[id || GAME] || BABBLE.bubu, debug: () => ({ ac, master, outs, sinks, chrBus, ambBus }),
     get ready() { return !!ac && ac.state === 'running'; },
     vol,
     setVol(k, v) { if (!(k in vol) || !isFinite(v)) return; vol[k] = clamp(Math.round(v * 10) / 10, 0, 1); applyVol(); },

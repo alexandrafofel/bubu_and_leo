@@ -23,7 +23,8 @@ const Opt = {
   ctrl: ['pad', 'pad'],                          // 'pad' = controller, 'kb' = keyboard
   keys: CONFIG.keys.map(k => Object.assign({}, k)),
   guide: CONFIG.guideArrow.slice(),
-  sink: ['', '']                                 // name of the speaker that plays this hero's own sounds ('' = computer)
+  sink: ['', ''],                                // name of the speaker that plays this hero's own sounds ('' = computer)
+  sinkId: ['', '']                               // I7: its id in Chrome (two controllers have the same name; the id tells them apart)
 };
 const playerOf = k => Opt.swap ? 1 - k : k;      // which player (0 or 1) plays hero k
 
@@ -94,7 +95,7 @@ const STR = {
     'pad.s3': 'Apasă ✕ pe controllerul lui {0}', 'pad.ok': 'Conectat!', 'pad.wait': 'Aștept...',
     'pad.test': 'Încearcă vibrația', 'pad.other': 'Alt controller', 'pad.try': 'Mișcă stickul și apasă butoanele.',
     'spk.none': 'Chrome nu a găsit alt difuzor. Leagă controllerul cu cablu USB: pe Bluetooth Mac-ul nu vede difuzorul lui.',
-    'spk.ask': 'Chrome te întreabă de microfon doar ca să vadă difuzoarele. Orice microfon e bun: apasă „Permite”.',
+    'spk.taken': 'Difuzorul controllerului e deja al lui {0}. Leagă cu cablu și celălalt controller.', 'spk.ask': 'Chrome te întreabă de microfon doar ca să vadă difuzoarele. Orice microfon e bun: apasă „Permite”.',
     'spk.noPad': 'Am găsit: {0}. Niciun controller: leagă-l cu cablu USB și îl găsesc singur.',
     'spk.hid': 'Pornește difuzorul din controller', 'spk.hidAsk': 'Chrome îți arată controllerele: alege „Wireless Controller” și apasă „Connect”.',
     'spk.hidOk': 'Difuzorul din controller e pornit. Ascultă: se aude din controller?',
@@ -213,7 +214,7 @@ const STR = {
     'pad.s3': "Press ✕ on {0}'s controller", 'pad.ok': 'Connected!', 'pad.wait': 'Waiting...',
     'pad.test': 'Try the vibration', 'pad.other': 'Another controller', 'pad.try': 'Move the stick and press the buttons.',
     'spk.none': 'Chrome found no other speaker. Connect the controller with a USB cable: over Bluetooth the Mac cannot see its speaker.',
-    'spk.ask': 'Chrome asks about the microphone only to see the speakers. Any microphone is fine: press "Allow".',
+    'spk.taken': 'The controller speaker is already {0}’s. Connect the other controller with a cable too.', 'spk.ask': 'Chrome asks about the microphone only to see the speakers. Any microphone is fine: press "Allow".',
     'spk.noPad': 'Found: {0}. No controller: connect it with a USB cable and I will find it.',
     'spk.hid': 'Turn on the controller speaker', 'spk.hidAsk': 'Chrome shows the controllers: pick "Wireless Controller" and press "Connect".',
     'spk.hidOk': 'The controller speaker is on. Listen: does the sound come from the controller?',

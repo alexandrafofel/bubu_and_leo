@@ -753,3 +753,12 @@ Hotararea de proces: `balanseaza()` sta in `tests/common.js` si cheama `giveEgg`
 | `boot_b` se decupeaza din nou din `art/krea-ref/ghetute-boon.jpg`, cu manseta alba, cu un script in repo (`tools/animale/ghetuta-boon.py`). | Mansheta de blana era crem ca fundalul si se pierduse la decupare: din ghetuta se vedea doar pasla verde. Scriptul face imaginea la fel de fiecare data. |
 | Se deseneaza la 96, cat perechea lui Killer (`CONFIG.pets.bootSize`). | La 120 erau prea mari si ii acopereau pe eroi (proprietara: "tot nu e ok"). |
 | Ghetele devin transparente (0.4) cand cineva sta chiar in spatele lor. | Nimic nu ascunde un erou, ca la planul din fata. |
+
+## Fiecare erou doar in controllerul lui (I7, 3 decembrie 2026)
+
+| Decizia | Motivul |
+|---|---|
+| Difuzorul unui erou se tine minte si dupa id (`Opt.sinkId`), nu doar dupa nume. | Doua DualShock 4 au acelasi nume; dupa nume, amandoi eroii primeau acelasi controller. |
+| Un difuzor de controller e al unui singur erou; alegerea celui al prietenului inseamna schimb. | Asa un sunet nu iese niciodata din ambele controllere, iar doua controllere puse invers se repara dintr-o apasare. |
+| Un erou jucat la tastatura se aude mereu din calculator. | Ceruta de proprietara. |
+| "nu", cadoul, pipi-ul si norul animalului merg in controllerul eroului; mecanismele raman in calculator. | Sunt ale eroului sau ale animalului lui; mecanismele sunt ale lumii, le aud amandoi. |
