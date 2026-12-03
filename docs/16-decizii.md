@@ -762,3 +762,9 @@ Hotararea de proces: `balanseaza()` sta in `tests/common.js` si cheama `giveEgg`
 | Un difuzor de controller e al unui singur erou; alegerea celui al prietenului inseamna schimb. | Asa un sunet nu iese niciodata din ambele controllere, iar doua controllere puse invers se repara dintr-o apasare. |
 | Un erou jucat la tastatura se aude mereu din calculator. | Ceruta de proprietara. |
 | "nu", cadoul, pipi-ul si norul animalului merg in controllerul eroului; mecanismele raman in calculator. | Sunt ale eroului sau ale animalului lui; mecanismele sunt ale lumii, le aud amandoi. |
+
+## Animalele chemate stau 45 de secunde (I12, 3 decembrie 2026)
+
+| Decizia | Motivul |
+|---|---|
+| `CONFIG.pets.buy.time` 45 in loc de 30. | Ceruta de proprietara: 30 de secunde e prea putin. |

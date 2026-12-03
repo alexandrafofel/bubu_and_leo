@@ -476,7 +476,7 @@ Chei noi in `CONFIG.mech`:
 | `keep` | false | `true` = odata scoase din cadouri, vin singure pe toate nivelurile urmatoare (felul de dinainte de I10). Din 3 decembrie 2026 e `false`: din nivelul 2 se cheama cu L2. |
 | `buy.on` | true | I10: din nivelul 2 (nu pe nivelul cu cadourile, nu in lupta mare) un erou isi cheama animalul cu L2. |
 | `buy.cost` | 10 | Cristale platite din ale eroului care cheama. Se duc de tot: George vine doar cand echipa mai are 15 (si 30). |
-| `buy.time` | 30 | Secunde cat sta animalul chemat. Apoi pleaca si poate fi chemat din nou. |
+| `buy.time` | 45 | Secunde cat sta animalul chemat (45 din 3 decembrie 2026, I12; era 30). Apoi pleaca si poate fi chemat din nou. |
 | `buy.warn` | 5 | Ultimele secunde: animalul clipeste, iar inelul de la picioarele lui e aproape gol. |
 | `buy.hint` | true | Prima data pe un nivel cand un erou are destule cristale si n-are animal, cartonasul de sus ii spune de L2. |
 | `follow`, `speed`, `far` | 120, 560, 900 | Cat de aproape merg in urma eroului, cat de repede, si de la ce distanta sar inapoi langa el. |

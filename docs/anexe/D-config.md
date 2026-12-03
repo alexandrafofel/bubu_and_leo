@@ -145,7 +145,7 @@ Valorile asa cum sunt acum in src/01-config.js. Explicatia fiecarei valori si mo
 | `pets.keep` | `false` |  |
 | `pets.buy.on` | `true` |  |
 | `pets.buy.cost` | `10` |  |
-| `pets.buy.time` | `30` |  |
+| `pets.buy.time` | `45` |  |
 | `pets.buy.warn` | `5` |  |
 | `pets.buy.hint` | `true` |  |
 | `pets.follow` | `120` |  |
