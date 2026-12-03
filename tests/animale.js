@@ -37,8 +37,8 @@ const boot = require('./common.js');
     // (2 December 2026) a sleeping monster close to the hero is killed too, not left to wake up
     for (const b of L.beetles) { b.state = 'dead'; b.t = 999; }
     Object.assign(m1, { x: p1[0], y: p1[1], state: 'sleep', t: 0, hp: 3, cool: 99 }); step(200); out.sleepKilled = m1.state === 'dead';
-    // on the next level they come along (saved), without gifts
-    go(chIdx('level', 1)); step(5); P = G.P; out.next = !P.xmas && P.pets.length === 2;
+    // I10 (3 December 2026): on the next level they do not come by themselves any more, they are called with L2 (tests/animale-l2.js)
+    go(chIdx('level', 1)); step(5); P = G.P; out.next = !P.xmas && P.pets.length === 0;
     // a new game without them: level 2 has no pets
     Save.own().pets = false; go(chIdx('level', 1)); step(5); out.none = G.P.pets.length === 0;
     // alone: both gifts can still be opened, both animals walk after the one hero
@@ -57,7 +57,7 @@ const boot = require('./common.js');
   check('Lola arunca un pui in monstrul de langa Boon', r.kit && r.hurtOk, [r.kit, r.hurt]);
   check('Caine face pipi pe monstrul de langa Killer', r.pee && r.hurtOk2, [r.pee, r.hurt]);
   check('si monstrii care dorm, langa erou, sunt omorati', r.sleepKilled, r);
-  check('pe nivelul urmator vin cu eroii, fara cadouri', r.next, r);
+  check('pe nivelul 2 nu vin singure: se cheama cu L2 (I10)', r.next, r);
   check('fara cadourile deschise, nu vin pe alte niveluri', r.none, r);
   check('un singur jucator: ambele animale merg dupa el', r.solo, r);
   // ---- the filmed movement (1 December 2026): they walk, run, breathe, bark and meow from Krea clips ----
@@ -125,7 +125,8 @@ const boot = require('./common.js');
   const g = await page.evaluate(() => {
     const G = __game, C = G.CONFIG, out = {}; G.Game.diff = ['normal', 'normal']; joined[0] = joined[1] = true; C.lupta.george.on = false;
     Save.own().pets = true; let n = 0;
-    for (; n < 7; n++) { go(chIdx('level', n)); step(5); if (G.P.L.birds && G.P.L.cones.length && G.P.pets.length === 2) break; }
+    for (n = 1; n < 7; n++) { go(chIdx('level', n)); step(5); if (G.P.L.birds && G.P.L.cones.length) break; }
+    { const Q = G.P, cost = C.pets.buy.cost; Q.found[0] = Q.found[1] = cost; buyPet(0); buyPet(1); step(50); Q.found[0] = Q.found[1] = 0; out.called = Q.pets.length; }      // I10: from level 2 they are called with L2
     const P = G.P, L = P.L, [b0, b1] = P.heroes; out.level = n;
     for (const b of L.beetles) { b.state = 'dead'; b.t = 999; } for (const c of L.cones) { c.state = 'gone'; c.t = 999; } for (const bd of L.birds) { bd.state = 'gone'; bd.t = 999; }
     // the two heroes stand together on free ground, the pets next to them

@@ -138,7 +138,14 @@ const CONFIG = {
   pets: {                      // Lola (Boon's cat) and Câine (Killer's dog), 1 December 2026 (src/076-pets.js, art/krea/pet_*, docs/10-gameplay.md)
     on: true,
     giftLevel: 'glade',        // on this level a Christmas tree waits near the start, with a gift in each hero's boots. ✕ or □ on a gift opens it
-    keep: true,                // once out, they come with the heroes on every level after (saved: g2.pets)
+    keep: false,               // true = once out, they come with the heroes on every level after (saved: g2.pets). I10 (3 December 2026): false, from level 2 they are bought with L2
+    buy: {                     // I10 (3 December 2026): from level 2 a hero calls his pet with L2 (Boon: Lola, Killer: Câine). On level 1 they stay free, from the gifts
+      on: true,
+      cost: 10,                // crystals the hero pays from his own. They are gone: George comes only when the team has 15 (and 30) it still holds
+      time: 30,                // seconds the pet stays, then it goes. After that it can be called again
+      warn: 5,                 // the last seconds: the pet blinks and its ring is almost empty
+      hint: true               // the first time on a level a hero has enough crystals and no pet, the card at the top tells him L2
+    },
     follow: 120,               // they walk this close behind their hero
     runSpeed: 1050,            // when their hero runs (L3) they keep up with him, up to this fast, instead of falling behind and hopping back
     followGain: 5,             // how eagerly they close the gap to their place: speed = distance x this, up to `speed`. So they walk with a walking hero and stop softly, instead of darting and stopping
@@ -230,8 +237,8 @@ const CONFIG = {
   deadzone: 0.25,              // stick deadzone (0.25 or more)
   vibration: true,
   keys: [                      // starting keys: player 1, player 2 (KeyboardEvent.code names)
-    { up: 'KeyW', down: 'KeyS', left: 'KeyA', right: 'KeyD', a: 'Space', b: 'KeyE', c: 'KeyQ', r: 'ShiftLeft', g: 'KeyR' },   // a = first power (✕), b = help the friend (○), c = second power (□), r = run (L3), g = give an egg (L1)
-    { up: 'ArrowUp', down: 'ArrowDown', left: 'ArrowLeft', right: 'ArrowRight', a: 'Enter', b: 'ShiftRight', c: 'Slash', r: 'AltRight', g: 'Period' }
+    { up: 'KeyW', down: 'KeyS', left: 'KeyA', right: 'KeyD', a: 'Space', b: 'KeyE', c: 'KeyQ', r: 'ShiftLeft', g: 'KeyR', p: 'KeyT' },   // a = first power (✕), b = help the friend (○), c = second power (□), r = run (L3), g = give an egg (L1), p = call the pet (L2, I10)
+    { up: 'ArrowUp', down: 'ArrowDown', left: 'ArrowLeft', right: 'ArrowRight', a: 'Enter', b: 'ShiftRight', c: 'Slash', r: 'AltRight', g: 'Period', p: 'Comma' }
   ],
 
   // ---- Run: press the left stick (L3) ----

@@ -132,6 +132,8 @@ Inainte de fiecare rafala este 1 secunda de avertizare (sunet "whoosh" si frunze
 | `vibration` | `true` | Vibratiile pornite la prima pornire. | Se schimba din Setari. |
 | `keys` | vezi mai jos | Tastele de la inceput, pentru jucatorul 1 si 2. | Din cerere: WASD + Spatiu, sageti + Enter. |
 
+Din 3 decembrie 2026 (I10) fiecare jucator are si tasta `p` (cheama animalul, ca L2): `T` pentru primul, `,` (Comma) pentru al doilea.
+
 `keys` foloseste numele `KeyboardEvent.code`: `KeyW`, `ArrowUp`, `Space`, `Enter`. Asa tastele sunt aceleasi pe orice aranjament de tastatura (inclusiv romana). Tastele se pot schimba din Setari. "Tastele de la început" din Setari revine la aceste valori.
 
 ## Sunet
@@ -469,7 +471,12 @@ Chei noi in `CONFIG.mech`:
 |---|---|---|
 | `on` | true | Lola si Câine exista. |
 | `giftLevel` | `'glade'` | Nivelul cu bradul si cadourile (nivelul 1). |
-| `keep` | true | Odata scoase, vin pe toate nivelurile urmatoare. |
+| `keep` | false | `true` = odata scoase din cadouri, vin singure pe toate nivelurile urmatoare (felul de dinainte de I10). Din 3 decembrie 2026 e `false`: din nivelul 2 se cheama cu L2. |
+| `buy.on` | true | I10: din nivelul 2 (nu pe nivelul cu cadourile, nu in lupta mare) un erou isi cheama animalul cu L2. |
+| `buy.cost` | 10 | Cristale platite din ale eroului care cheama. Se duc de tot: George vine doar cand echipa mai are 15 (si 30). |
+| `buy.time` | 30 | Secunde cat sta animalul chemat. Apoi pleaca si poate fi chemat din nou. |
+| `buy.warn` | 5 | Ultimele secunde: animalul clipeste, iar inelul de la picioarele lui e aproape gol. |
+| `buy.hint` | true | Prima data pe un nivel cand un erou are destule cristale si n-are animal, cartonasul de sus ii spune de L2. |
 | `follow`, `speed`, `far` | 120, 560, 900 | Cat de aproape merg in urma eroului, cat de repede, si de la ce distanta sar inapoi langa el. |
 | `guard` | 325 | Cercul pazit in jurul eroului (din 2 decembrie 2026; injumatatit de la 650 pe 3 decembrie 2026, I3). Tot ce e periculos in el moare dintr-o lovitura: monstri treji sau adormiti, melci, conuri, pasari. |
 | `quiet` | 2.5 | Secunde: dupa un miorlait sau un latrat ataca in liniste atata timp, ca sa nu miaune la fiecare pui. |

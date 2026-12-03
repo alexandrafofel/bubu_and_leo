@@ -4,7 +4,7 @@
 
 Textele sunt in `STR` din src/015-lang.js. Cheia este numele folosit in cod: `T('cheie')`. `{0}` si `{1}` sunt locuri completate de cod (un nume, un numar).
 
-Total: 258 texte in romana si 257 in engleza.
+Total: 260 texte in romana si 259 in engleza.
 
 | Cheie | Linia (ro) | Romana | Engleza |
 |---|---|---|---|
@@ -183,6 +183,7 @@ Total: 258 texte in romana si 257 in engleza.
 | `key.c` | 86 | A doua putere (butonul □) | Second power (the □ button) |
 | `key.r` | 86 | Fugă (apasă stick-ul, L3) | Run (press the stick, L3) |
 | `key.g` | 86 | Dă un ou prietenului (butonul L1) | Give an egg to your friend (the L1 button) |
+| `key.p` | 86 | Cheamă animalul (butonul L2) | Call your pet (the L2 button) |
 | `key.press` | 87 | Apasă tasta nouă | Press the new key |
 | `key.reset` | 87 | Tastele de la început | Starting keys |
 | `key.space` | 87 | Spațiu | Space |
@@ -301,6 +302,7 @@ K: Then we swap! On the second water the current pulls the raft back: turn fast!
 | `lvl.cave.name` | 136 | Peștera Ecoului | The Echo Cave |
 | `pet.lola` | 137 | Lola | Lola |
 | `pet.dog` | 137 | Câine | Dog |
+| `pet.buy` | 137 | {0} te poate apăra! Apasă {1}. Costă {2} cristale. | {0} can guard you! Press {1}. It costs {2} crystals. |
 | `lvl.cave.intro` | 138 | Ce întuneric e în peștera asta! Monștrii de aici sunt umbre. Nu intră în lumină. Lovește ciupercile mari și se aprind. Lumina lor ne apără. Cine duce Cristalul-Soare nu are puteri. Celălalt îl apără! Pune cristalul pe piedestal și stai lângă el. Așa se deschide ușa pentru prieten. La a doua ușă, fiecare își duce cristalul lui: Boon pe cel turcoaz, eu pe cel albastru. | It's so dark in this cave! The monsters here are shadows. They can't go into the light. Hit the big mushrooms and they light up. Their light keeps us safe. Whoever carries the Sun Crystal has no powers. The other one protects them! Put the crystal on its stand and stay next to it. That opens the door for your friend. At the second door, each of us carries our own crystal: Boon the turquoise one, me the blue one. |
 | `lvl.cave.talk` | 139 | K: Ce întuneric e în peștera asta! Monștrii de aici sunt umbre. Nu intră în lumină.
 B: Lovește ciupercile mari și se aprind. Lumina lor ne apără.

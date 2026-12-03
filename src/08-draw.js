@@ -726,6 +726,15 @@ function drawMidCard(c, ban) {
       c.globalAlpha = 1; c.restore();
       return;
     }
+    if (ban.kind === 'petBuy') {                     // I10: this hero has enough crystals: his picture, the words, and L2
+      const k = ban.k, btn = Opt.ctrl[k] === 'kb' ? keyName(Opt.keys[k].p) : 'L2', lines = wrapLines(c, T('pet.buy', T(k ? 'pet.dog' : 'pet.lola'), btn).replace('{2}', CONFIG.pets.buy.cost), cw - 250, 28);
+      drawPort(c, k, W / 2 - cw / 2 + 54, yc, 30, false);
+      const ly = yc - (Math.min(lines.length, 2) - 1) * 17;
+      lines.slice(0, 2).forEach((ln, i) => text(c, ln, W / 2 - 14, ly + i * 34, 28, '#7A4A52', { halo: 0, shadow: 0, weight: 'bold' }));
+      iconL2(c, W / 2 + cw / 2 - 54, yc, 24, Math.sin(t * 7));
+      c.globalAlpha = 1; c.restore();
+      return;
+    }
     const label = ban.kind === 'quotaBoth' ? T('quota.both') : ban.kind === 'need' ? T('quota.need', ban.name, ban.n === 1 ? T('quota.one') : T('quota.many', ban.n)) : ban.kind === 'auto' ? T('quota.auto', ban.name) : T('ban.' + ban.kind, ban.kind === 'wait' ? ban.name : isLupta() ? CONFIG.lupta.rainbowBonus : '');
     if (ban.kind === 'duel') {
       text(c, label, W / 2, y0 + 30, 40, '#C4573D', { title: true, halo: 0 });

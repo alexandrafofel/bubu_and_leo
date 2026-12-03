@@ -103,7 +103,7 @@ const Save = {
   /* the furthest chapter open on the Chapters screen (-1: no chapter was ever finished, the button is not shown) */
   maxOpen(id) { const s = this.slot(id); return s && (s.max | 0) > 0 ? Math.min(s.max | 0, chapters(id).length - 1) : -1; }
 };
-const KEY_FIELDS = ['up', 'down', 'left', 'right', 'a', 'b', 'c', 'r', 'g'];      // a = first power (✕), b = help (○), c = second power (□), r = run (L3), g = give an egg (L1)
+const KEY_FIELDS = ['up', 'down', 'left', 'right', 'a', 'b', 'c', 'r', 'g', 'p'];      // a = first power (✕), b = help (○), c = second power (□), r = run (L3), g = give an egg (L1), p = call the pet (L2)
 
 /* Mouse: every clickable thing adds a rectangle while it is drawn. */
 function hitAdd(x, y, w, h, id, v, act, val) { UI.hits.push({ x, y, w, h, id, v, act, val }); }
@@ -874,7 +874,7 @@ function drawSettings(c, t) {
   const o = { msg: s.msg, hint: T('set.hint') };
   if (s.page === 'main') drawMenu(c, t, T('set.title'), rows, s.sel.main, Object.assign(o, { rh: 70 }));
   else if (s.page === 'player') drawMenu(c, t, T('set.player', s.p + 1, name), rows, s.sel.player, Object.assign(o, { rh: 80 }));
-  else if (s.page === 'keys') drawMenu(c, t, T('key.title', name), rows, s.sel.keys, Object.assign(o, { rh: 70 }));
+  else if (s.page === 'keys') drawMenu(c, t, T('key.title', name), rows, s.sel.keys, Object.assign(o, { rh: 64 }));      // 10 keys + 2 buttons: 64, so the card fits
   else drawMenu(c, t, T('pad.title', name), rows, s.sel.pad, Object.assign(o, { rh: 62, top: 400, body: (cc, x, y, cw) => drawPadBody(cc, x, y, cw, k, t) }));
 }
 /* After a restart: send each hero's sounds to the speaker chosen last time, if Chrome still shows it. */

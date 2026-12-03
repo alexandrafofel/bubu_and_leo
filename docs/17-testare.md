@@ -809,3 +809,9 @@ Cu un `navigator.hid` fals (un DualShock 4 al doilea model, pe cablu sau pe Blue
 ## Update 2 decembrie 2026: `difuzor-controller.js`, partea a saptea
 
 Imita Chrome pe o pagina deschisa din fisier: numele si id-urile difuzoarelor se vad doar cat un flux de microfon e deschis. Verifica: fara flux nu se vede nimic; jocul gaseste si alege controllerul; `setSinkId` e chemat cat fluxul e deschis; fluxul se inchide singur dupa `hold` secunde, iar controllerul ramane difuzorul eroului. Codul de dinainte pica exact cu mesajul vazut pe Mac ("Chrome nu a găsit alt difuzor").
+
+## Update 3 decembrie 2026: animalele chemate cu L2 (I10)
+
+- `animale-l2.js` (nou, in `toate.sh`): pe nivelul 1 L2 nu face nimic; pe nivelul 2 nu sunt animale la inceput, nici cu `g2.pets`; cu 9 cristale nimic (numarul tremura); cu 12 vine Lola si raman 2; a doua apasare nu plateste nimic; Killer il cheama pe Câine; dupa 30 de secunde pleaca amandoi si pot fi chemati din nou; cartonasul de sus cu L2; George nu vine cu 6 cristale ramase din 16 (10 date pe Lola) si vine cand echipa are iar 15. Captura: `animale_l2_banda.png`.
+- `animale.js`: "pe nivelul 2 nu vin singure: se cheama cu L2"; proba de paza isi cheama animalele cu `buyPet`.
+- `control-nou.js`: L2 (butonul 6) si tasta T dau cate un `pP`; pagina "Alege tastele" are 12 randuri si incape.

@@ -617,7 +617,7 @@ Lola este pisica lui Boon, Câine este cainele lui Killer. Codul e in `src/076-p
   - Lola arunca un pui de pisica (`P.kits`), o data la `lola.cool` secunde. Puiul zboara in arc, loveste monstrul (`hurtSmall`) si fuge inapoi la ea.
   - Din 2 decembrie 2026 puiul pleaca strans ghem si se rostogoleste in aer. Pe drum se intinde in salt, cu botul spre monstru si inclinat dupa arc (`q.open`, `lola.uncurl`). Dupa lovitura se strange iar ghem si se rostogoleste inapoi la Lola (`q.roll`).
   - Câine fuge la monstru, il tine pe loc cu un pipi scurt (`dog.pee`) si monstrul dispare. Ramane o balta galbena care dispare.
-- **Pe nivelurile urmatoare.** Cand ambele cadouri au fost deschise, animalele sunt salvate (`g2.pets`, `CONFIG.pets.keep`) si vin cu eroii pe toate nivelurile (nu si in lupta mare). "Joc nou" le sterge. Pe nivelul 1 bradul cu cadourile apare de fiecare data.
+- **Pe nivelurile urmatoare.** Cand ambele cadouri au fost deschise, animalele sunt salvate (`g2.pets`). Pana pe 3 decembrie 2026 veneau apoi singure pe toate nivelurile (`CONFIG.pets.keep`). Din I10 (`keep: false`) se cheama cu L2, vezi "Update 3 decembrie 2026: animalele chemate cu L2". Pe nivelul 1 bradul cu cadourile apare de fiecare data.
 
 ## Update 1 decembrie 2026: Lola si Câine se misca real
 
@@ -683,3 +683,16 @@ Cererea: animalele sa fie mult mai active, sa aiba o raza in jurul stapanului si
 - **Liniste**: miauna sau latra cel mult o data la `quiet` (2.5) secunde cand ataca (`petSayCalm`).
 - Inamicii omorati revin dupa `CONFIG.smallEnemy.respawn` (22 s), ca inainte; cei aruncati de George nu revin.
 - Raman: benzile (G4/G5: tinta e de aceeasi parte cu eroul), saritul inapoi langa erou (`far`).
+
+## Update 3 decembrie 2026: animalele chemate cu L2 (I10)
+
+Cererea: "Din level 2 ca sa activezi câinele sau lola apeși pe L2 si plătești 10 diamante. Va tine 30 de secunde si apoi va dispărea. După vor putea din nou sa facă asta. Atenție - George cel rău vine când au 15 diamante disponibile împreună sau 30 - daca le-au consumat pe animale, nu vine încă." Proprietara a adaugat: pe nivelul 1 animalele raman gratis.
+
+- **Nivelul 1.** Neschimbat: bradul, cadourile, animalele stau tot nivelul. L2 nu face nimic acolo.
+- **Din nivelul 2.** Niciun animal la inceput (`CONFIG.pets.keep = false`). L2 cheama animalul eroului care apasa (`buyPet`, `src/076-pets.js`): Boon pe Lola, Killer pe Câine. Costa `CONFIG.pets.buy.cost` (10) din cristalele lui (`P.found[k]`). Animalul sare langa erou, pe partea lui a benzilor (G4/G5), si pazeste ca pana acum.
+- **Nu se poate**: cu mai putin de 10 cristale, cand animalul lui e deja acolo, cand eroul e lovit sau dus de o pasare, in lupta mare. Atunci se aude "nu" si numarul de sus tremura, ca la L1. Nimic nu se plateste.
+- **30 de secunde** (`buy.time`). Un inel in culoarea eroului, la picioarele animalului, se goleste cu timpul ramas. In ultimele 5 secunde (`buy.warn`) animalul si inelul clipesc. La sfarsit animalul pleaca intr-un nor mic (`pop`) si poate fi chemat din nou.
+- **Cristalele se duc de tot.** `P.found[k]` scade cu 10. George (`updateGeorge`, `teamFound`) numara doar cristalele pe care echipa inca le are, deci vine la 15 si la 30 disponibile. Cota (15 de erou) se numara la fel: cine cheama animalul are de strans iar cristalele date. Statistica nivelului (`Game.team.eggs`) nu scade: ele au fost gasite.
+- **Indiciul.** Prima data pe un nivel cand un erou tine 10 cristale si n-are animal, cartonasul de sus scrie „Lola te poate apăra! Apasă L2. Costă 10 cristale.” (`pet.buy`, cu tasta lui daca joaca la tastatura), cu portretul lui si iconita L2 (`iconL2`). O singura data pe nivel pentru fiecare erou (`P.petHint`), doar cand nu e alt cartonas si nu e o lupta.
+- **Un singur jucator.** Isi cheama doar animalul lui.
+- Cand e lovit, eroul nu pierde inca animalul: asta e I11.

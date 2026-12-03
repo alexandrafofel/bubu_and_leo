@@ -4,7 +4,10 @@
    the animal jumps out, walks after its hero and defends him on its own:
    - (2 December 2026) both guard a circle around their hero (guard) and kill in one hit everything dangerous in it (petFoes):
      Lola throws kittens (a few at once), Câine runs and pees on it. The diamonds stay for the heroes. The kitten runs back to Lola.
-   Once out, they come with the heroes on every next level (CONFIG.pets.keep, saved as g2.pets).
+   Once out, they stay for the whole first level. From level 2 (I10, 3 December 2026) a hero calls his own pet with L2 for
+   CONFIG.pets.buy.cost crystals (his own); it stays buy.time seconds, then goes, and can be called again (buyPet). The crystals are
+   gone, so George (updateGeorge, teamFound) comes only when the team still holds its 15 and 30. CONFIG.pets.keep = true brings back
+   the old way: once out of the gifts, they come along on every level (saved as g2.pets).
    The pictures come from the approved Krea pictures (art/krea-ref/caine-3d.jpg, lola-3d.jpg, pui-lola-3d.jpg,
    brad-craciun.jpg, cadouri-*.jpg): pet_dog, pet_lola, pet_kitball0 - 4 and pet_kitleap0 - 4 (2 December 2026, tools/animale/pui.py), xmas_tree, gift_k, gift_b, boots_k, boot_b. */
 
@@ -23,7 +26,7 @@ function petFree(L, x, y, r) {
 }
 /* At the start of a level (and again after "Încă o dată!"). */
 function petsStart() {
-  const L = P.L; P.pets = []; P.kits = []; P.puddles = []; P.xmas = null;
+  const L = P.L; P.pets = []; P.kits = []; P.puddles = []; P.xmas = null; P.petHint = [false, false];
   if (!petsOn() || P.boss) return;
   if (L.def.key === CONFIG.pets.giftLevel) {
     const sx = L.spawn.x, sy = L.spawn.y;
@@ -78,6 +81,33 @@ function addPet(k, x, y, pop) {
   P.pets.push({ k, kind: PET_KIND[k], x, y, face: 1, walk: 0, moving: false, state: pop ? 'pop' : 'follow', t: pop ? 0.7 : 0, cool: 1, target: null, sx: x, sy: y - 40, z: 0, stuck: 0, sayT: 0, anim: '', animT: 0, dist: 0, spd: 0, fadeT: 0, nextSay: CONFIG.pets.sayEvery[0] * (0.5 + Math.random()) });
 }
 const petOwner = p => P.heroes[isJoined(p.k) ? p.k : 1 - p.k];
+/* I10: a level where L2 calls a pet: from level 2 on (not the level with the gifts, not the big fight), with the crystal quota on. */
+function petBuyLevel() { const B = CONFIG.pets.buy; return petsOn() && !!B && B.on && !P.boss && P.L.def.key !== CONFIG.pets.giftLevel && quotaOn(); }
+/* L2: hero k calls his pet (Boon: Lola, Killer: Câine) for buy.cost of his own crystals. Not while it is still with him.
+   Returns true when the pet came. Too few crystals, or the pet is already here: the "no" sound and the number shakes (like L1). */
+function buyPet(k) {
+  const B = CONFIG.pets.buy, h = P.heroes[k];
+  if (!petBuyLevel() || P.done || !isJoined(k) || h.down || h.carried) return false;
+  if (P.pets.some(p => p.k === k) || P.found[k] < B.cost) { Snd.play('no', 0, k); h.noT = 0.5; return false; }
+  P.found[k] -= B.cost; h.numT = 0.3;
+  const L = P.L, side = bandSide(L, h.x, h.y);
+  let x = h.x - (h.face || 1) * 70, y = h.y + 30;
+  if (!petFree(L, x, y, 20) || bandSide(L, x, y) !== side) { x = h.x; y = h.y + 10; }       // never on the other side of a band (G4/G5)
+  addPet(k, x, y, true); const p = P.pets[P.pets.length - 1]; p.life = p.life0 = B.time; p.sx = x; p.sy = y - 40;
+  Snd.play('gift', 0, k); Input.rumble(k, 0.3, 0.5, 160);
+  burst(x, y - 40, 18, { speed: 220, life: 0.8, cols: ['#FFE28C', '#FFF6D0', '#FFB0C8', '#9FE0FF'] });
+  P.petHint[k] = true;
+  return true;
+}
+/* The first time on a level a hero holds enough crystals and has no pet: the card at the top tells him which button calls it. */
+function updatePetHint() {
+  const B = CONFIG.pets.buy;
+  if (!B || !B.hint || !petBuyLevel() || P.done || P.banner || (P.duel && !P.duel.over)) return;
+  for (let k = 0; k < 2; k++) {
+    if (P.petHint[k] || !isJoined(k) || P.found[k] < B.cost || P.pets.some(p => p.k === k)) continue;
+    P.petHint[k] = true; P.banner = { kind: 'petBuy', t: 6, k }; return;
+  }
+}
 /* A power close to a gift opens it (powerSweep). */
 function giftSwing(h, id) {
   if (!P.xmas || !isJoined(h.k)) return;
@@ -88,7 +118,7 @@ function openGift(g) {
   Snd.play('gift', 0, g.k); bigHit(); Input.rumble(g.k, 0.4, 0.6, 220);
   burst(g.x, g.y - 60, 24, { speed: 260, life: 1, cols: ['#FFE28C', '#FFF6D0', '#FFB0C8', '#9FE0FF'] });
   addPet(g.k, g.x, g.y + 10, true);
-  if (CONFIG.pets.keep && P.xmas.gifts.every(q => q.open)) { const sl = Save.own(); if (!sl.pets) { sl.pets = true; Save.write(); } }
+  if (P.xmas.gifts.every(q => q.open)) { const sl = Save.own(); if (!sl.pets) { sl.pets = true; Save.write(); } }      // remembered (g2.pets); they come along by themselves only with CONFIG.pets.keep
 }
 /* Everything that can hurt a hero on a level (2 December 2026): every small enemy (robots, snails, the children's monsters,
    George's thrown ones, Little George), asleep or awake, the rolling pinecones and the big birds. George himself is not one:
@@ -202,6 +232,13 @@ function updatePets(dt) {
     if (g.open) { g.t += dt; continue; }
     for (const f of P.flock) if (f.state === 'fly' && isJoined(f.owner) && dist(f.x, f.y, g.x, g.y - 30) < 70) { openGift(g); break; }      // a thrown bone or ball opens it too
   }
+  for (let i = P.pets.length - 1; i >= 0; i--) {                       // I10: a called pet stays buy.time seconds, then goes in a little puff
+    const p = P.pets[i]; if (p.life == null) continue;
+    p.life -= dt; if (p.life > 0) continue;
+    burst(p.x, p.y - 40, 14, { speed: 160, life: 0.6, cols: ['#FFF3E0', '#E8D8F0', '#FFE28C'] }); Snd.play('pop', 0, p.k);
+    P.pets.splice(i, 1);
+  }
+  updatePetHint();
   for (const p of P.pets) { const ox = p.x, oy = p.y; petStep(p, dt); petAnimStep(p, dt, ox, oy); }
   for (let i = P.kits.length - 1; i >= 0; i--) {                       // Lola's kittens: fly in an arc, then run back to her
     const q = P.kits[i]; q.spin += dt * 14;
@@ -267,7 +304,14 @@ function drawPetThing(c, o, t) {
   }
   if (o.what === 'pet') {
     const p = q, C = CONFIG.pets, dog = p.kind === 'dog', n = dog ? 'pet_dog' : 'pet_lola', hh = dog ? C.dog.size : C.lola.size;
+    c.save();
     c.fillStyle = rgba(SHADOW, 0.25); c.beginPath(); c.ellipse(p.x, p.y + 4, hh * 0.55, hh * 0.14, 0, 0, TAU); c.fill();
+    if (p.life != null) {                                               // I10: a called pet: a ring at its feet, in its hero's color, empties with the time left
+      const f = clamp(p.life / p.life0, 0, 1), warn = p.life < C.buy.warn;
+      c.strokeStyle = rgba(CONFIG.lupta.heroes[p.k].color, warn ? 0.45 + 0.4 * Math.sin(t * 12) : 0.7); c.lineWidth = 5; c.lineCap = 'round';
+      c.beginPath(); c.ellipse(p.x, p.y + 4, hh * 0.72, hh * 0.2, 0, -Math.PI / 2, -Math.PI / 2 + TAU * f); c.stroke();
+      if (warn) c.globalAlpha *= 0.6 + 0.4 * Math.abs(Math.cos(t * 8));      // the last seconds: it blinks
+    }
     const K = C.anim[p.kind], an = p.anim || 'idle', sn = 'anim_' + p.kind + '_' + an;
     if (A && K && artOk(sn)) {                                          // the filmed movement: one frame of the strip of the move it shows now
       drawArtFrame(c, sn, petFrame(p, an), K.cell[0], K.cell[1], p.x, p.y + 6 - p.z, hh, K.stand, K.floor, p.face);
@@ -281,6 +325,7 @@ function drawPetThing(c, o, t) {
       c.strokeStyle = rgba('#F2D45A', 0.85); c.lineWidth = 5; c.lineCap = 'round'; c.beginPath(); c.moveTo(bx, by); c.quadraticCurveTo((bx + ex) / 2, by - 30, ex, ey); c.stroke();
       c.fillStyle = rgba('#FFF4B0', 0.9); for (let j = 0; j < 3; j++) { c.beginPath(); c.arc(ex + Math.sin(t * 20 + j) * 10, ey - 4 - j * 5, 3, 0, TAU); c.fill(); }
     }
+    c.restore();
     return;
   }
   if (o.what === 'kit') {

@@ -187,7 +187,7 @@ function kickZoom() {
 }
 /* Called every frame before updatePlay. True while the game holds its breath: then updatePlay must not run. A button that is pressed or
    let go in these frames (they last 0.06 s, three or four frames) is not lost: it is kept and given to the first frame that runs. */
-const EDGES = ['aP', 'aR', 'cP', 'cR', 'hP', 'runP'];
+const EDGES = ['aP', 'aR', 'cP', 'cR', 'hP', 'runP', 'pP'];
 function holdBreath(dt) {
   P.kickT += dt;
   const slots = Input.slots;
@@ -625,6 +625,7 @@ function updateHero(h, dt) {
   h.wasDizzy = h.dizzy > 0;
   h.hugT = Math.max(0, h.hugT - dt); h.reachHint = Math.max(0, h.reachHint - dt); h.tooFarT = Math.max(0, h.tooFarT - dt); h.giveT = Math.max(0, h.giveT - dt); h.numT = Math.max(0, h.numT - dt); h.noT = Math.max(0, h.noT - dt);
   if (quotaOn() && (s.gP || (s.g && h.giveT <= 0))) { h.giveT = CONFIG.quota.giveEvery; giveEgg(h.k); }        // L1: give an egg to the friend (held down: again every giveEvery)
+  if (s.pP) buyPet(h.k);                                                                                    // L2: call the pet for 10 crystals (I10)
   h.small += ((h.down && isLupta() ? CONFIG.lupta.shrink : 1) - h.small) * Math.min(1, dt * 7);        // second game: a hero who was hit is tiny until the friend helps
   if (h.down) {                          // hit: waits for the friend. Nothing can hit a hero who is down.
     const RS = CONFIG.rescue;

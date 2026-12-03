@@ -250,3 +250,7 @@ Codul e in `src/07-play.js` (`teamNeed`, `teamFound`, `updateGeorge`, `dropGems`
 | Cuibul | Se deschide dupa George | `openNest()` doar la sfarsitul luptei de la cuib; valurile doar aprind copacii | Ca pe hartie. Fara lupte (`CONFIG.duel.enabled = false`), cuibul se deschide la cota echipei. |
 | **In plus**: jocul cu un singur jucator | Nespecificat | Ce culege eroul care nu joaca se numara la cel care joaca | Greseala gasita de botul care merge singur: eroul care nu joaca lua diamante, George venea, dar cota celui care juca nu se umplea si nivelul nu se mai termina. |
 | **In plus**: Micul George la inceputul nivelului | 3 inimi | `startPlay` pune `maxHp`, nu numarul general | Greseala gasita de `tests/george.js`: pornea cu 2 inimi. |
+
+## Update 3 decembrie 2026: cristalele date pe animale (I10)
+
+Din nivelul 2 un erou isi poate chema animalul cu L2, pentru 10 cristale (`10-gameplay.md`). Cristalele platite scad din `P.found`, deci `teamFound` le scoate singur: George vine la 15 si la 30 de cristale **disponibile**. Testul e in `tests/animale-l2.js`.

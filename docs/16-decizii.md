@@ -735,3 +735,13 @@ Hotararea de proces: `balanseaza()` sta in `tests/common.js` si cheama `giveEgg`
 |---|---|
 | `CONFIG.pets.guard` scade de la 650 la 325. | Ceruta de proprietara: Lola si Caine plecau dupa monstri prea departe de erou si faceau ei toata treaba. |
 | `tests/animale.js` pune monstrii din proba de paza ca parti din `guard`, nu la distante fixe. | Asa testul ramane bun daca cercul se mai schimba. Monstrul "din afara cercului" sta la 1.6 x 325 = 520, care era inauntrul cercului vechi: testul arata ca cercul chiar e mai mic. |
+
+## Animalele se cheama cu L2 din nivelul 2 (I10, 3 decembrie 2026)
+
+| Decizia | Motivul |
+|---|---|
+| Din nivelul 2 animalele nu mai vin singure: L2 le cheama pentru 10 cristale, 30 de secunde (`CONFIG.pets.buy`, `keep: false`). | Ceruta de proprietara. Pe nivelul 1 raman gratis, din cadouri (decis de ea pe 3 decembrie 2026). |
+| Plateste eroul care apasa, din cristalele lui, si isi cheama doar animalul lui. | L2 e pe controllerul lui; asa fiecare copil hotaraste pentru el. |
+| Cristalele platite scad din `P.found`. | Asa George numara singur doar ce e disponibil (cerinta: "daca le-au consumat pe animale, nu vine încă"), fara un al doilea numar. Cota se numara la fel. |
+| Tastele `T` si `,` pentru L2 la tastatura, pagina "Alege tastele" cu randuri de 64. | Fiecare buton are o tasta (regula 8). Cu 12 randuri de 70 cartonasul nu mai incapea pe ecran. |
+| `g2.pets` se salveaza in continuare cand se deschid cadourile. | Nu mai aduce animalele, dar ramane pentru `keep: true`. |

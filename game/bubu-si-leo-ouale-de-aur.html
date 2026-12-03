@@ -4405,7 +4405,14 @@ const CONFIG = {
   pets: {                      // Lola (Boon's cat) and Câine (Killer's dog), 1 December 2026 (src/076-pets.js, art/krea/pet_*, docs/10-gameplay.md)
     on: true,
     giftLevel: 'glade',        // on this level a Christmas tree waits near the start, with a gift in each hero's boots. ✕ or □ on a gift opens it
-    keep: true,                // once out, they come with the heroes on every level after (saved: g2.pets)
+    keep: false,               // true = once out, they come with the heroes on every level after (saved: g2.pets). I10 (3 December 2026): false, from level 2 they are bought with L2
+    buy: {                     // I10 (3 December 2026): from level 2 a hero calls his pet with L2 (Boon: Lola, Killer: Câine). On level 1 they stay free, from the gifts
+      on: true,
+      cost: 10,                // crystals the hero pays from his own. They are gone: George comes only when the team has 15 (and 30) it still holds
+      time: 30,                // seconds the pet stays, then it goes. After that it can be called again
+      warn: 5,                 // the last seconds: the pet blinks and its ring is almost empty
+      hint: true               // the first time on a level a hero has enough crystals and no pet, the card at the top tells him L2
+    },
     follow: 120,               // they walk this close behind their hero
     runSpeed: 1050,            // when their hero runs (L3) they keep up with him, up to this fast, instead of falling behind and hopping back
     followGain: 5,             // how eagerly they close the gap to their place: speed = distance x this, up to `speed`. So they walk with a walking hero and stop softly, instead of darting and stopping
@@ -4497,8 +4504,8 @@ const CONFIG = {
   deadzone: 0.25,              // stick deadzone (0.25 or more)
   vibration: true,
   keys: [                      // starting keys: player 1, player 2 (KeyboardEvent.code names)
-    { up: 'KeyW', down: 'KeyS', left: 'KeyA', right: 'KeyD', a: 'Space', b: 'KeyE', c: 'KeyQ', r: 'ShiftLeft', g: 'KeyR' },   // a = first power (✕), b = help the friend (○), c = second power (□), r = run (L3), g = give an egg (L1)
-    { up: 'ArrowUp', down: 'ArrowDown', left: 'ArrowLeft', right: 'ArrowRight', a: 'Enter', b: 'ShiftRight', c: 'Slash', r: 'AltRight', g: 'Period' }
+    { up: 'KeyW', down: 'KeyS', left: 'KeyA', right: 'KeyD', a: 'Space', b: 'KeyE', c: 'KeyQ', r: 'ShiftLeft', g: 'KeyR', p: 'KeyT' },   // a = first power (✕), b = help the friend (○), c = second power (□), r = run (L3), g = give an egg (L1), p = call the pet (L2, I10)
+    { up: 'ArrowUp', down: 'ArrowDown', left: 'ArrowLeft', right: 'ArrowRight', a: 'Enter', b: 'ShiftRight', c: 'Slash', r: 'AltRight', g: 'Period', p: 'Comma' }
   ],
 
   // ---- Run: press the left stick (L3) ----
@@ -4787,7 +4794,7 @@ const STR = {
     'set.fsHint': 'Apasă tasta F pentru ecran complet.',
     'pad.noVib': 'Acest controller nu poate vibra în Chrome.', 'spk.ok': 'Sunetele lui {0} se aud acum în: {1}', 'spk.fail': 'Nu am putut porni acest difuzor.',
     'set.hint': 'sus / jos = alege      stânga / dreapta = schimbă      ✕ sau Enter = OK      ○ sau Backspace = înapoi',
-    'key.title': 'Tastele lui {0}', 'key.up': 'Sus', 'key.down': 'Jos', 'key.left': 'Stânga', 'key.right': 'Dreapta', 'key.a': 'Prima putere (butonul ✕)', 'key.b': 'Ajută prietenul (butonul ○)', 'key.c': 'A doua putere (butonul □)', 'key.r': 'Fugă (apasă stick-ul, L3)', 'key.g': 'Dă un ou prietenului (butonul L1)',
+    'key.title': 'Tastele lui {0}', 'key.up': 'Sus', 'key.down': 'Jos', 'key.left': 'Stânga', 'key.right': 'Dreapta', 'key.a': 'Prima putere (butonul ✕)', 'key.b': 'Ajută prietenul (butonul ○)', 'key.c': 'A doua putere (butonul □)', 'key.r': 'Fugă (apasă stick-ul, L3)', 'key.g': 'Dă un ou prietenului (butonul L1)', 'key.p': 'Cheamă animalul (butonul L2)',
     'key.press': 'Apasă tasta nouă', 'key.reset': 'Tastele de la început', 'key.space': 'Spațiu', 'key.taken': 'Tasta era folosită. Le-am schimbat între ele.',
     'key.no': 'Tasta aceasta este păstrată pentru meniu.',
     'pad.title': 'Controllerul lui {0}', 'pad.s1': 'Pornește controllerul',
@@ -4838,7 +4845,7 @@ const STR = {
     'lvl.lake.intro': 'Lacul e prea adânc ca să trecem înot. Unul urcă pe plută. Celălalt învârte manivela de pe mal. Manivela o învârt cu ✕. Killer o învârte cu □. Apoi facem schimb! Pe a doua apă curentul trage pluta înapoi: învârte repede!',
     'lvl.lake.talk': 'B: Lacul e prea adânc ca să trecem înot.\nK: Unul urcă pe plută. Celălalt învârte manivela de pe mal.\nB: Manivela o învârt cu ✕. Killer o învârte cu □.\nK: Apoi facem schimb! Pe a doua apă curentul trage pluta înapoi: învârte repede!',
     'lvl.cave.name': 'Peștera Ecoului',
-    'pet.lola': 'Lola', 'pet.dog': 'Câine',
+    'pet.lola': 'Lola', 'pet.dog': 'Câine', 'pet.buy': '{0} te poate apăra! Apasă {1}. Costă {2} cristale.',
     'lvl.cave.intro': 'Ce întuneric e în peștera asta! Monștrii de aici sunt umbre. Nu intră în lumină. Lovește ciupercile mari și se aprind. Lumina lor ne apără. Cine duce Cristalul-Soare nu are puteri. Celălalt îl apără! Pune cristalul pe piedestal și stai lângă el. Așa se deschide ușa pentru prieten. La a doua ușă, fiecare își duce cristalul lui: Boon pe cel turcoaz, eu pe cel albastru.',
     'lvl.cave.talk': 'K: Ce întuneric e în peștera asta! Monștrii de aici sunt umbre. Nu intră în lumină.\nB: Lovește ciupercile mari și se aprind. Lumina lor ne apără.\nK: Cine duce Cristalul-Soare nu are puteri. Celălalt îl apără!\nB: Pune cristalul pe piedestal și stai lângă el. Așa se deschide ușa pentru prieten.\nK: La a doua ușă, fiecare își duce cristalul lui: Boon pe cel turcoaz, eu pe cel albastru.',
     'lvl.works.name': 'Atelierul lui George',
@@ -4906,7 +4913,7 @@ const STR = {
     'set.fsHint': 'Press the F key for full screen.',
     'pad.noVib': 'This controller cannot vibrate in Chrome.', 'spk.ok': "{0}'s sounds now play on: {1}", 'spk.fail': 'That speaker could not be started.',
     'set.hint': 'up / down = choose      left / right = change      ✕ or Enter = OK      ○ or Backspace = back',
-    'key.title': "{0}'s keys", 'key.up': 'Up', 'key.down': 'Down', 'key.left': 'Left', 'key.right': 'Right', 'key.a': 'First power (the ✕ button)', 'key.b': 'Help your friend (the ○ button)', 'key.c': 'Second power (the □ button)', 'key.r': 'Run (press the stick, L3)', 'key.g': 'Give an egg to your friend (the L1 button)',
+    'key.title': "{0}'s keys", 'key.up': 'Up', 'key.down': 'Down', 'key.left': 'Left', 'key.right': 'Right', 'key.a': 'First power (the ✕ button)', 'key.b': 'Help your friend (the ○ button)', 'key.c': 'Second power (the □ button)', 'key.r': 'Run (press the stick, L3)', 'key.g': 'Give an egg to your friend (the L1 button)', 'key.p': 'Call your pet (the L2 button)',
     'key.press': 'Press the new key', 'key.reset': 'Starting keys', 'key.space': 'Space', 'key.taken': 'That key was in use. The two were swapped.',
     'key.no': 'That key is kept for the menu.',
     'pad.title': "{0}'s controller", 'pad.s1': 'Turn the controller on',
@@ -4956,7 +4963,7 @@ const STR = {
     'lvl.lake.intro': 'The lake is too deep to swim across. One of us climbs on the raft. The other turns the crank on the bank. I turn the crank with ✕. Killer turns it with □. Then we swap! On the second water the current pulls the raft back: turn fast!',
     'lvl.lake.talk': 'B: The lake is too deep to swim across.\nK: One of us climbs on the raft. The other turns the crank on the bank.\nB: I turn the crank with ✕. Killer turns it with □.\nK: Then we swap! On the second water the current pulls the raft back: turn fast!',
     'lvl.cave.name': 'The Echo Cave',
-    'pet.lola': 'Lola', 'pet.dog': 'Dog',
+    'pet.lola': 'Lola', 'pet.dog': 'Dog', 'pet.buy': '{0} can guard you! Press {1}. It costs {2} crystals.',
     'lvl.cave.intro': "It's so dark in this cave! The monsters here are shadows. They can't go into the light. Hit the big mushrooms and they light up. Their light keeps us safe. Whoever carries the Sun Crystal has no powers. The other one protects them! Put the crystal on its stand and stay next to it. That opens the door for your friend. At the second door, each of us carries our own crystal: Boon the turquoise one, me the blue one.",
     'lvl.cave.talk': "K: It's so dark in this cave! The monsters here are shadows. They can't go into the light.\nB: Hit the big mushrooms and they light up. Their light keeps us safe.\nK: Whoever carries the Sun Crystal has no powers. The other one protects them!\nB: Put the crystal on its stand and stay next to it. That opens the door for your friend.\nK: At the second door, each of us carries our own crystal: Boon the turquoise one, me the blue one.",
     'lvl.works.name': "George's Workshop",
@@ -5822,16 +5829,18 @@ function iconSq(c, x, y, r, pulse) {
   c.strokeRect(-r * 0.4, -r * 0.4, r * 0.8, r * 0.8);
   c.restore();
 }
-/* L1: give an egg to the friend. A cream disc with a lilac rim and the letters L1 (the shoulder button). */
-function iconL1(c, x, y, r, pulse) {
+/* L1: give an egg to the friend. A cream disc with a lilac rim and the letters L1 (the shoulder button). label: another shoulder button (iconL2). */
+function iconL1(c, x, y, r, pulse, label) {
   const s = 1 + (pulse || 0) * 0.08;
   c.save(); c.translate(x, y); c.scale(s, s);
   soft(c, r * 0.06, r * 0.1, r, r, SHADOW, 0.25, 3);
   puff(c, 0, 0, r, r, '#FFF6E2', 4, 'rgba(142,124,195,0.55)');
   c.strokeStyle = '#8E7CC3'; c.lineWidth = r * 0.16; c.beginPath(); c.arc(0, 0, r * 0.72, 0, TAU); c.stroke();
-  text(c, 'L1', 0, r * 0.04, r * 0.82, '#5A4A8E', { halo: 0, shadow: 0, weight: 'bold' });
+  text(c, label || 'L1', 0, r * 0.04, r * 0.82, '#5A4A8E', { halo: 0, shadow: 0, weight: 'bold' });
   c.restore();
 }
+/* L2: call the pet (I10). The same disc as L1. */
+function iconL2(c, x, y, r, pulse) { iconL1(c, x, y, r, pulse, 'L2'); }
 /* Text that may contain ✕ or □, drawn with the painted icons. Returns nothing. */
 /* ○: help the friend. Same shape as ✕ and □, in the warm coral of the ○ button. */
 function iconO(c, x, y, r, pulse) {
@@ -6735,7 +6744,7 @@ const Voice = {
 /* ==========================================================================
    INPUT: two DualShock 4 controllers through the Gamepad API (standard mapping)
    or the keyboard. ✕ (button 0) = first power, ○ (button 1) = help the friend, □ (button 2) = second power,
-   L3 (button 10, pressing the left stick) = run. Each hero is played with what was chosen in Setări:
+   L3 (button 10, pressing the left stick) = run, L1 (button 4) = give a crystal, L2 (button 6) = call the pet. Each hero is played with what was chosen in Setări:
    a controller ('pad') or the keyboard ('kb') with its own keys.
    Menus listen to everything: every controller, the arrow keys, Enter, Space,
    Backspace and the players' own keys.
@@ -6748,6 +6757,7 @@ const Input = (() => {
     c: false, cP: false, cR: false,           // □: the second power
     run: false, runP: false,                  // L3: run
     g: false, gP: false,                      // L1: give an egg to the friend (second game)
+    p: false, pP: false,                      // L2: call the pet (I10)
     start: false, tri: false, back: false, up: false, down: false, left: false, right: false, _p: {}, _rep: 0 });
   const slots = [mk(), mk()];
   const menu = { up: false, down: false, left: false, right: false, ok: false, back: false, pause: false, _p: {}, _rep: 0 };
@@ -6801,7 +6811,7 @@ const Input = (() => {
     for (let k = 0; k < 2; k++) {
       const s = slots[k], kb = Opt.keys[k];
       let x = 0, y = 0, a = false, start = false, tri = false, back = false, sq = false, hp = false, l3 = false;
-      let dU = false, dD = false, dL = false, dR = false, l1 = false;
+      let dU = false, dD = false, dL = false, dR = false, l1 = false, l2 = false;
       s.lost = false;
       if (s.pad != null) {
         const g = gp[s.pad];
@@ -6814,6 +6824,7 @@ const Input = (() => {
           if (b(12)) y = -1; if (b(13)) y = 1; if (b(14)) x = -1; if (b(15)) x = 1;
           a = b(0); start = b(9); tri = b(3); back = b(1); hp = b(1); sq = b(2); l3 = b(10);      // ○ is "back" in the menus and "help the friend" in the game
           l1 = b(4);                                   // L1: give an egg to the friend
+          l2 = b(6);                                   // L2: call the pet (I10)
           dU = y < -0.55; dD = y > 0.55; dL = x < -0.55; dR = x > 0.55;
           s.joined = true;
         }
@@ -6825,7 +6836,7 @@ const Input = (() => {
         if (kd(kb.left)) kx -= 1; if (kd(kb.right)) kx += 1; if (kd(kb.up)) ky -= 1; if (kd(kb.down)) ky += 1;
         if (kx || ky || kd(kb.a)) { s.usedKb = true; s.joined = true; }
         if (kx || ky) { x = kx; y = ky; dU = ky < 0; dD = ky > 0; dL = kx < 0; dR = kx > 0; }
-        a = kd(kb.a); hp = kd(kb.b); sq = kd(kb.c); l3 = kd(kb.r); l1 = kd(kb.g);
+        a = kd(kb.a); hp = kd(kb.b); sq = kd(kb.c); l3 = kd(kb.r); l1 = kd(kb.g); l2 = kd(kb.p);
         mU = mU || dU; mD = mD || dD; mL = mL || dL; mR = mR || dR; mOk = mOk || a;
       }
       const m = Math.hypot(x, y); if (m > 1) { x /= m; y /= m; }
@@ -6836,6 +6847,7 @@ const Input = (() => {
       s.cP = sq && !p.sq; s.cR = !sq && !!p.sq; s.c = sq;      // □ (or its key): the second power
       s.runP = l3 && !p.l3; s.run = l3;             // L3 (or its key): run
       s.gP = l1 && !p.g; s.g = l1;                  // L1 (or its key): give an egg
+      s.pP = l2 && !p.l2; s.p = l2;                 // L2 (or its key): call the pet
       s.start = start && !p.start; s.tri = tri && !p.tri; s.back = back && !p.back;
       s.up = dU && !p.dU; s.down = dD && !p.dD;
       // left/right repeat while held (for the volume sliders)
@@ -6845,7 +6857,7 @@ const Input = (() => {
         if (p.lr !== lr) { s._rep = 0.4; s.left = lr < 0; s.right = lr > 0; }
         else { s._rep -= dt; if (s._rep <= 0) { s._rep = 0.16; s.left = lr < 0; s.right = lr > 0; } }
       }
-      p.a = a; p.sq = sq; p.hp = hp; p.l3 = l3; p.g = l1; p.start = start; p.tri = tri; p.back = back; p.dU = dU; p.dD = dD; p.lr = lr;
+      p.a = a; p.sq = sq; p.hp = hp; p.l3 = l3; p.g = l1; p.l2 = l2; p.start = start; p.tri = tri; p.back = back; p.dU = dU; p.dD = dD; p.lr = lr;
     }
     // menus: fixed keys always work
     mU = mU || kd('ArrowUp'); mD = mD || kd('ArrowDown'); mL = mL || kd('ArrowLeft'); mR = mR || kd('ArrowRight');
@@ -10490,7 +10502,7 @@ function kickZoom() {
 }
 /* Called every frame before updatePlay. True while the game holds its breath: then updatePlay must not run. A button that is pressed or
    let go in these frames (they last 0.06 s, three or four frames) is not lost: it is kept and given to the first frame that runs. */
-const EDGES = ['aP', 'aR', 'cP', 'cR', 'hP', 'runP'];
+const EDGES = ['aP', 'aR', 'cP', 'cR', 'hP', 'runP', 'pP'];
 function holdBreath(dt) {
   P.kickT += dt;
   const slots = Input.slots;
@@ -10928,6 +10940,7 @@ function updateHero(h, dt) {
   h.wasDizzy = h.dizzy > 0;
   h.hugT = Math.max(0, h.hugT - dt); h.reachHint = Math.max(0, h.reachHint - dt); h.tooFarT = Math.max(0, h.tooFarT - dt); h.giveT = Math.max(0, h.giveT - dt); h.numT = Math.max(0, h.numT - dt); h.noT = Math.max(0, h.noT - dt);
   if (quotaOn() && (s.gP || (s.g && h.giveT <= 0))) { h.giveT = CONFIG.quota.giveEvery; giveEgg(h.k); }        // L1: give an egg to the friend (held down: again every giveEvery)
+  if (s.pP) buyPet(h.k);                                                                                    // L2: call the pet for 10 crystals (I10)
   h.small += ((h.down && isLupta() ? CONFIG.lupta.shrink : 1) - h.small) * Math.min(1, dt * 7);        // second game: a hero who was hit is tiny until the friend helps
   if (h.down) {                          // hit: waits for the friend. Nothing can hit a hero who is down.
     const RS = CONFIG.rescue;
@@ -12022,7 +12035,10 @@ function drawDuelTop(c) {
    the animal jumps out, walks after its hero and defends him on its own:
    - (2 December 2026) both guard a circle around their hero (guard) and kill in one hit everything dangerous in it (petFoes):
      Lola throws kittens (a few at once), Câine runs and pees on it. The diamonds stay for the heroes. The kitten runs back to Lola.
-   Once out, they come with the heroes on every next level (CONFIG.pets.keep, saved as g2.pets).
+   Once out, they stay for the whole first level. From level 2 (I10, 3 December 2026) a hero calls his own pet with L2 for
+   CONFIG.pets.buy.cost crystals (his own); it stays buy.time seconds, then goes, and can be called again (buyPet). The crystals are
+   gone, so George (updateGeorge, teamFound) comes only when the team still holds its 15 and 30. CONFIG.pets.keep = true brings back
+   the old way: once out of the gifts, they come along on every level (saved as g2.pets).
    The pictures come from the approved Krea pictures (art/krea-ref/caine-3d.jpg, lola-3d.jpg, pui-lola-3d.jpg,
    brad-craciun.jpg, cadouri-*.jpg): pet_dog, pet_lola, pet_kitball0 - 4 and pet_kitleap0 - 4 (2 December 2026, tools/animale/pui.py), xmas_tree, gift_k, gift_b, boots_k, boot_b. */
 
@@ -12041,7 +12057,7 @@ function petFree(L, x, y, r) {
 }
 /* At the start of a level (and again after "Încă o dată!"). */
 function petsStart() {
-  const L = P.L; P.pets = []; P.kits = []; P.puddles = []; P.xmas = null;
+  const L = P.L; P.pets = []; P.kits = []; P.puddles = []; P.xmas = null; P.petHint = [false, false];
   if (!petsOn() || P.boss) return;
   if (L.def.key === CONFIG.pets.giftLevel) {
     const sx = L.spawn.x, sy = L.spawn.y;
@@ -12096,6 +12112,33 @@ function addPet(k, x, y, pop) {
   P.pets.push({ k, kind: PET_KIND[k], x, y, face: 1, walk: 0, moving: false, state: pop ? 'pop' : 'follow', t: pop ? 0.7 : 0, cool: 1, target: null, sx: x, sy: y - 40, z: 0, stuck: 0, sayT: 0, anim: '', animT: 0, dist: 0, spd: 0, fadeT: 0, nextSay: CONFIG.pets.sayEvery[0] * (0.5 + Math.random()) });
 }
 const petOwner = p => P.heroes[isJoined(p.k) ? p.k : 1 - p.k];
+/* I10: a level where L2 calls a pet: from level 2 on (not the level with the gifts, not the big fight), with the crystal quota on. */
+function petBuyLevel() { const B = CONFIG.pets.buy; return petsOn() && !!B && B.on && !P.boss && P.L.def.key !== CONFIG.pets.giftLevel && quotaOn(); }
+/* L2: hero k calls his pet (Boon: Lola, Killer: Câine) for buy.cost of his own crystals. Not while it is still with him.
+   Returns true when the pet came. Too few crystals, or the pet is already here: the "no" sound and the number shakes (like L1). */
+function buyPet(k) {
+  const B = CONFIG.pets.buy, h = P.heroes[k];
+  if (!petBuyLevel() || P.done || !isJoined(k) || h.down || h.carried) return false;
+  if (P.pets.some(p => p.k === k) || P.found[k] < B.cost) { Snd.play('no', 0, k); h.noT = 0.5; return false; }
+  P.found[k] -= B.cost; h.numT = 0.3;
+  const L = P.L, side = bandSide(L, h.x, h.y);
+  let x = h.x - (h.face || 1) * 70, y = h.y + 30;
+  if (!petFree(L, x, y, 20) || bandSide(L, x, y) !== side) { x = h.x; y = h.y + 10; }       // never on the other side of a band (G4/G5)
+  addPet(k, x, y, true); const p = P.pets[P.pets.length - 1]; p.life = p.life0 = B.time; p.sx = x; p.sy = y - 40;
+  Snd.play('gift', 0, k); Input.rumble(k, 0.3, 0.5, 160);
+  burst(x, y - 40, 18, { speed: 220, life: 0.8, cols: ['#FFE28C', '#FFF6D0', '#FFB0C8', '#9FE0FF'] });
+  P.petHint[k] = true;
+  return true;
+}
+/* The first time on a level a hero holds enough crystals and has no pet: the card at the top tells him which button calls it. */
+function updatePetHint() {
+  const B = CONFIG.pets.buy;
+  if (!B || !B.hint || !petBuyLevel() || P.done || P.banner || (P.duel && !P.duel.over)) return;
+  for (let k = 0; k < 2; k++) {
+    if (P.petHint[k] || !isJoined(k) || P.found[k] < B.cost || P.pets.some(p => p.k === k)) continue;
+    P.petHint[k] = true; P.banner = { kind: 'petBuy', t: 6, k }; return;
+  }
+}
 /* A power close to a gift opens it (powerSweep). */
 function giftSwing(h, id) {
   if (!P.xmas || !isJoined(h.k)) return;
@@ -12106,7 +12149,7 @@ function openGift(g) {
   Snd.play('gift', 0, g.k); bigHit(); Input.rumble(g.k, 0.4, 0.6, 220);
   burst(g.x, g.y - 60, 24, { speed: 260, life: 1, cols: ['#FFE28C', '#FFF6D0', '#FFB0C8', '#9FE0FF'] });
   addPet(g.k, g.x, g.y + 10, true);
-  if (CONFIG.pets.keep && P.xmas.gifts.every(q => q.open)) { const sl = Save.own(); if (!sl.pets) { sl.pets = true; Save.write(); } }
+  if (P.xmas.gifts.every(q => q.open)) { const sl = Save.own(); if (!sl.pets) { sl.pets = true; Save.write(); } }      // remembered (g2.pets); they come along by themselves only with CONFIG.pets.keep
 }
 /* Everything that can hurt a hero on a level (2 December 2026): every small enemy (robots, snails, the children's monsters,
    George's thrown ones, Little George), asleep or awake, the rolling pinecones and the big birds. George himself is not one:
@@ -12220,6 +12263,13 @@ function updatePets(dt) {
     if (g.open) { g.t += dt; continue; }
     for (const f of P.flock) if (f.state === 'fly' && isJoined(f.owner) && dist(f.x, f.y, g.x, g.y - 30) < 70) { openGift(g); break; }      // a thrown bone or ball opens it too
   }
+  for (let i = P.pets.length - 1; i >= 0; i--) {                       // I10: a called pet stays buy.time seconds, then goes in a little puff
+    const p = P.pets[i]; if (p.life == null) continue;
+    p.life -= dt; if (p.life > 0) continue;
+    burst(p.x, p.y - 40, 14, { speed: 160, life: 0.6, cols: ['#FFF3E0', '#E8D8F0', '#FFE28C'] }); Snd.play('pop', 0, p.k);
+    P.pets.splice(i, 1);
+  }
+  updatePetHint();
   for (const p of P.pets) { const ox = p.x, oy = p.y; petStep(p, dt); petAnimStep(p, dt, ox, oy); }
   for (let i = P.kits.length - 1; i >= 0; i--) {                       // Lola's kittens: fly in an arc, then run back to her
     const q = P.kits[i]; q.spin += dt * 14;
@@ -12285,7 +12335,14 @@ function drawPetThing(c, o, t) {
   }
   if (o.what === 'pet') {
     const p = q, C = CONFIG.pets, dog = p.kind === 'dog', n = dog ? 'pet_dog' : 'pet_lola', hh = dog ? C.dog.size : C.lola.size;
+    c.save();
     c.fillStyle = rgba(SHADOW, 0.25); c.beginPath(); c.ellipse(p.x, p.y + 4, hh * 0.55, hh * 0.14, 0, 0, TAU); c.fill();
+    if (p.life != null) {                                               // I10: a called pet: a ring at its feet, in its hero's color, empties with the time left
+      const f = clamp(p.life / p.life0, 0, 1), warn = p.life < C.buy.warn;
+      c.strokeStyle = rgba(CONFIG.lupta.heroes[p.k].color, warn ? 0.45 + 0.4 * Math.sin(t * 12) : 0.7); c.lineWidth = 5; c.lineCap = 'round';
+      c.beginPath(); c.ellipse(p.x, p.y + 4, hh * 0.72, hh * 0.2, 0, -Math.PI / 2, -Math.PI / 2 + TAU * f); c.stroke();
+      if (warn) c.globalAlpha *= 0.6 + 0.4 * Math.abs(Math.cos(t * 8));      // the last seconds: it blinks
+    }
     const K = C.anim[p.kind], an = p.anim || 'idle', sn = 'anim_' + p.kind + '_' + an;
     if (A && K && artOk(sn)) {                                          // the filmed movement: one frame of the strip of the move it shows now
       drawArtFrame(c, sn, petFrame(p, an), K.cell[0], K.cell[1], p.x, p.y + 6 - p.z, hh, K.stand, K.floor, p.face);
@@ -12299,6 +12356,7 @@ function drawPetThing(c, o, t) {
       c.strokeStyle = rgba('#F2D45A', 0.85); c.lineWidth = 5; c.lineCap = 'round'; c.beginPath(); c.moveTo(bx, by); c.quadraticCurveTo((bx + ex) / 2, by - 30, ex, ey); c.stroke();
       c.fillStyle = rgba('#FFF4B0', 0.9); for (let j = 0; j < 3; j++) { c.beginPath(); c.arc(ex + Math.sin(t * 20 + j) * 10, ey - 4 - j * 5, 3, 0, TAU); c.fill(); }
     }
+    c.restore();
     return;
   }
   if (o.what === 'kit') {
@@ -13248,6 +13306,15 @@ function drawMidCard(c, ban) {
       c.globalAlpha = 1; c.restore();
       return;
     }
+    if (ban.kind === 'petBuy') {                     // I10: this hero has enough crystals: his picture, the words, and L2
+      const k = ban.k, btn = Opt.ctrl[k] === 'kb' ? keyName(Opt.keys[k].p) : 'L2', lines = wrapLines(c, T('pet.buy', T(k ? 'pet.dog' : 'pet.lola'), btn).replace('{2}', CONFIG.pets.buy.cost), cw - 250, 28);
+      drawPort(c, k, W / 2 - cw / 2 + 54, yc, 30, false);
+      const ly = yc - (Math.min(lines.length, 2) - 1) * 17;
+      lines.slice(0, 2).forEach((ln, i) => text(c, ln, W / 2 - 14, ly + i * 34, 28, '#7A4A52', { halo: 0, shadow: 0, weight: 'bold' }));
+      iconL2(c, W / 2 + cw / 2 - 54, yc, 24, Math.sin(t * 7));
+      c.globalAlpha = 1; c.restore();
+      return;
+    }
     const label = ban.kind === 'quotaBoth' ? T('quota.both') : ban.kind === 'need' ? T('quota.need', ban.name, ban.n === 1 ? T('quota.one') : T('quota.many', ban.n)) : ban.kind === 'auto' ? T('quota.auto', ban.name) : T('ban.' + ban.kind, ban.kind === 'wait' ? ban.name : isLupta() ? CONFIG.lupta.rainbowBonus : '');
     if (ban.kind === 'duel') {
       text(c, label, W / 2, y0 + 30, 40, '#C4573D', { title: true, halo: 0 });
@@ -13689,7 +13756,7 @@ const Save = {
   /* the furthest chapter open on the Chapters screen (-1: no chapter was ever finished, the button is not shown) */
   maxOpen(id) { const s = this.slot(id); return s && (s.max | 0) > 0 ? Math.min(s.max | 0, chapters(id).length - 1) : -1; }
 };
-const KEY_FIELDS = ['up', 'down', 'left', 'right', 'a', 'b', 'c', 'r', 'g'];      // a = first power (✕), b = help (○), c = second power (□), r = run (L3), g = give an egg (L1)
+const KEY_FIELDS = ['up', 'down', 'left', 'right', 'a', 'b', 'c', 'r', 'g', 'p'];      // a = first power (✕), b = help (○), c = second power (□), r = run (L3), g = give an egg (L1), p = call the pet (L2)
 
 /* Mouse: every clickable thing adds a rectangle while it is drawn. */
 function hitAdd(x, y, w, h, id, v, act, val) { UI.hits.push({ x, y, w, h, id, v, act, val }); }
@@ -14460,7 +14527,7 @@ function drawSettings(c, t) {
   const o = { msg: s.msg, hint: T('set.hint') };
   if (s.page === 'main') drawMenu(c, t, T('set.title'), rows, s.sel.main, Object.assign(o, { rh: 70 }));
   else if (s.page === 'player') drawMenu(c, t, T('set.player', s.p + 1, name), rows, s.sel.player, Object.assign(o, { rh: 80 }));
-  else if (s.page === 'keys') drawMenu(c, t, T('key.title', name), rows, s.sel.keys, Object.assign(o, { rh: 70 }));
+  else if (s.page === 'keys') drawMenu(c, t, T('key.title', name), rows, s.sel.keys, Object.assign(o, { rh: 64 }));      // 10 keys + 2 buttons: 64, so the card fits
   else drawMenu(c, t, T('pad.title', name), rows, s.sel.pad, Object.assign(o, { rh: 62, top: 400, body: (cc, x, y, cw) => drawPadBody(cc, x, y, cw, k, t) }));
 }
 /* After a restart: send each hero's sounds to the speaker chosen last time, if Chrome still shows it. */
