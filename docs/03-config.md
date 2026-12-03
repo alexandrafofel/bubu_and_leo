@@ -471,6 +471,8 @@ Chei noi in `CONFIG.mech`:
 |---|---|---|
 | `on` | true | Lola si Câine exista. |
 | `giftLevel` | `'glade'` | Nivelul cu bradul si cadourile (nivelul 1). |
+| `bootSize` | 96 | Cat de inalte se deseneaza ghetele de sub brad: perechea lui Killer si fiecare ghetuta a lui Boon (I1). |
+| `bootSee` | 0.4 | Cat de opace sunt ghetele cand un erou sau un animal sta chiar in spatele lor (1 = niciodata transparente). |
 | `keep` | false | `true` = odata scoase din cadouri, vin singure pe toate nivelurile urmatoare (felul de dinainte de I10). Din 3 decembrie 2026 e `false`: din nivelul 2 se cheama cu L2. |
 | `buy.on` | true | I10: din nivelul 2 (nu pe nivelul cu cadourile, nu in lupta mare) un erou isi cheama animalul cu L2. |
 | `buy.cost` | 10 | Cristale platite din ale eroului care cheama. Se duc de tot: George vine doar cand echipa mai are 15 (si 30). |

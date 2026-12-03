@@ -137,6 +137,8 @@ const CONFIG = {
   // ---- Small enemies: beetles and pinecones (robots, snails and birds in the second game) ----
   pets: {                      // Lola (Boon's cat) and Câine (Killer's dog), 1 December 2026 (src/076-pets.js, art/krea/pet_*, docs/10-gameplay.md)
     on: true,
+    bootSize: 96,              // how tall the boots under the tree are drawn (Killer's pair and each of Boon's boots: the same size)
+    bootSee: 0.4,              // a hero or a pet just behind the boots sees through them: they are drawn this opaque (1 = never)
     giftLevel: 'glade',        // on this level a Christmas tree waits near the start, with a gift in each hero's boots. ✕ or □ on a gift opens it
     keep: false,               // true = once out, they come with the heroes on every level after (saved: g2.pets). I10 (3 December 2026): false, from level 2 they are bought with L2
     buy: {                     // I10 (3 December 2026): from level 2 a hero calls his pet with L2 (Boon: Lola, Killer: Câine). On level 1 they stay free, from the gifts

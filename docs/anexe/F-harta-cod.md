@@ -10,7 +10,7 @@ Fiecare fisier este impartit in sectiuni. O sectiune incepe la un comentariu-tit
 |---|---|
 | 1-16 | tot fisierul |
 
-## 01-config.js (445 linii)
+## 01-config.js (447 linii)
 
 | Liniile | Sectiunea |
 |---|---|
@@ -24,19 +24,19 @@ Fiecare fisier este impartit in sectiuni. O sectiune incepe la un comentariu-tit
 | 87-125 | Co-op mechanisms of levels 7 - 12 (T7): bands cut the map, each crossing opens only when both heroes do their part. |
 | 126-130 | The help comes from ANYWHERE on the level (2 December 2026): Boon sends a bone, Killer sends a ball. Nobody has to come close. |
 | 131-136 | The ten seconds, then "together": nobody leaves the spot and there is no restart. After the ten seconds, or when both |
-| 137-191 | Small enemies: beetles and pinecones (robots, snails and birds in the second game) |
-| 192-200 | Obstacles |
-| 201-207 | Helpers |
-| 208-215 | Boss |
-| 216-234 | Two mini-fights per level: one in the middle of the path, one at the nest |
-| 235-243 | Controls (keys and controller/keyboard are chosen in Setări). |
-| 244-260 | Run: press the left stick (L3) |
-| 261-265 | Sound |
-| 266-273 | The DualShock 4 speaker over a USB cable (2 December 2026, docs/06-sunet.md). On a Mac the controller's sound goes to its headphone |
-| 274-293 | The voices of Boon and Killer (T13): short recorded lines of two children playing dinosaurs (docs/26-limba-personajelor.md) |
-| 294-299 | Look |
-| 300-368 | The look of levels 7 - 12 and of the heroes (docs/24-sisteme-noi.md, S7) |
-| 369-445 | The second game, "Cea mai grea luptă" (invented by the children) |
+| 137-193 | Small enemies: beetles and pinecones (robots, snails and birds in the second game) |
+| 194-202 | Obstacles |
+| 203-209 | Helpers |
+| 210-217 | Boss |
+| 218-236 | Two mini-fights per level: one in the middle of the path, one at the nest |
+| 237-245 | Controls (keys and controller/keyboard are chosen in Setări). |
+| 246-262 | Run: press the left stick (L3) |
+| 263-267 | Sound |
+| 268-275 | The DualShock 4 speaker over a USB cable (2 December 2026, docs/06-sunet.md). On a Mac the controller's sound goes to its headphone |
+| 276-295 | The voices of Boon and Killer (T13): short recorded lines of two children playing dinosaurs (docs/26-limba-personajelor.md) |
+| 296-301 | Look |
+| 302-370 | The look of levels 7 - 12 and of the heroes (docs/24-sisteme-noi.md, S7) |
+| 371-447 | The second game, "Cea mai grea luptă" (invented by the children) |
 
 ## 015-lang.js (291 linii)
 
@@ -286,7 +286,7 @@ Fiecare fisier este impartit in sectiuni. O sectiune incepe la un comentariu-tit
 | 405-418 | Things on the ground during a mini-fight: where the next attack will land, shadows. (The shelter ring is in drawNestShelter.) |
 | 419-442 | Things above everything: flying guardians, thrown pinecones, leaves, hearts. |
 
-## 076-pets.js (349 linii)
+## 076-pets.js (357 linii)
 
 | Liniile | Sectiunea |
 |---|---|
@@ -303,8 +303,8 @@ Fiecare fisier este impartit in sectiuni. O sectiune incepe la un comentariu-tit
 | 152-160 | One hit and it is gone: it leaves its diamonds (hurtSmall), for Boon and Killer to pick up. A bird lets go of a hero first. |
 | 161-162 | They do not meow or bark at every hit: at most once every quiet seconds. |
 | 163-175 | ease: he closes the gap softly (speed = distance x followGain, up to sp): walking behind a walking hero, not darting and stopping. |
-| 176-265 | One pet, one frame: out of the gift, behind his hero, or after a monster. |
-| 266-349 | drawing |
+| 176-271 | One pet, one frame: out of the gift, behind his hero, or after a monster. |
+| 272-357 | drawing |
 
 ## 085-draw3d.js (202 linii)
 

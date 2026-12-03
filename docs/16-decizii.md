@@ -751,4 +751,5 @@ Hotararea de proces: `balanseaza()` sta in `tests/common.js` si cheama `giveEgg`
 | Decizia | Motivul |
 |---|---|
 | `boot_b` se decupeaza din nou din `art/krea-ref/ghetute-boon.jpg`, cu manseta alba, cu un script in repo (`tools/animale/ghetuta-boon.py`). | Mansheta de blana era crem ca fundalul si se pierduse la decupare: din ghetuta se vedea doar pasla verde. Scriptul face imaginea la fel de fiecare data. |
-| Se deseneaza la 120 in loc de 88. | Imaginea e acum mai inalta (are si manseta); pasla ramane cat era. |
+| Se deseneaza la 96, cat perechea lui Killer (`CONFIG.pets.bootSize`). | La 120 erau prea mari si ii acopereau pe eroi (proprietara: "tot nu e ok"). |
+| Ghetele devin transparente (0.4) cand cineva sta chiar in spatele lor. | Nimic nu ascunde un erou, ca la planul din fata. |
