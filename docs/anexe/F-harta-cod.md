@@ -10,7 +10,7 @@ Fiecare fisier este impartit in sectiuni. O sectiune incepe la un comentariu-tit
 |---|---|
 | 1-16 | tot fisierul |
 
-## 01-config.js (435 linii)
+## 01-config.js (438 linii)
 
 | Liniile | Sectiunea |
 |---|---|
@@ -30,13 +30,13 @@ Fiecare fisier este impartit in sectiuni. O sectiune incepe la un comentariu-tit
 | 201-208 | Boss |
 | 209-227 | Two mini-fights per level: one in the middle of the path, one at the nest |
 | 228-236 | Controls (keys and controller/keyboard are chosen in Setări). |
-| 237-250 | Run: press the left stick (L3) |
-| 251-255 | Sound |
-| 256-263 | The DualShock 4 speaker over a USB cable (2 December 2026, docs/06-sunet.md). On a Mac the controller's sound goes to its headphone |
-| 264-283 | The voices of Boon and Killer (T13): short recorded lines of two children playing dinosaurs (docs/26-limba-personajelor.md) |
-| 284-289 | Look |
-| 290-358 | The look of levels 7 - 12 and of the heroes (docs/24-sisteme-noi.md, S7) |
-| 359-435 | The second game, "Cea mai grea luptă" (invented by the children) |
+| 237-253 | Run: press the left stick (L3) |
+| 254-258 | Sound |
+| 259-266 | The DualShock 4 speaker over a USB cable (2 December 2026, docs/06-sunet.md). On a Mac the controller's sound goes to its headphone |
+| 267-286 | The voices of Boon and Killer (T13): short recorded lines of two children playing dinosaurs (docs/26-limba-personajelor.md) |
+| 287-292 | Look |
+| 293-361 | The look of levels 7 - 12 and of the heroes (docs/24-sisteme-noi.md, S7) |
+| 362-438 | The second game, "Cea mai grea luptă" (invented by the children) |
 
 ## 015-lang.js (291 linii)
 
@@ -222,7 +222,7 @@ Fiecare fisier este impartit in sectiuni. O sectiune incepe la un comentariu-tit
 | 616-642 | A power of hero h (spin or stomp; powerSweep calls this once per power id, and the spin every frame). |
 | 643-685 | Every frame: the wobble runs down, and a ball thrown by a hero counts once when it passes the cage. |
 
-## 07-play.js (1268 linii)
+## 07-play.js (1275 linii)
 
 | Liniile | Sectiunea |
 |---|---|
@@ -252,17 +252,17 @@ Fiecare fisier este impartit in sectiuni. O sectiune incepe la un comentariu-tit
 | 518-519 | The gloves shake the controller in three short beats (0, 0.28 and 0.56 s), so they feel different in the hand. |
 | 520-535 | A stomp (or the claws) next to the big tree, or next to George's throne, shakes it. |
 | 536-559 | This hero can throw again: everything of his is home, or his cooldown is over. |
-| 560-726 | A second press while his things are still out (inside the cooldown) calls back everything of HIS. The friend's stay out. |
-| 727-747 | The spin (claws, gloves, or Bubu's stomp) of one hero, on its own button. |
-| 748-776 | The throw (balls or bones) of one hero, on its own button. |
-| 777-924 | One ball in the air. Returns false when the ball has come home to Leo and can go. |
-| 925-925 | boss: Ciori in the tallest tree (first game), George on his stone throne (second game) |
-| 926-997 | Where the ball must land. Ciori: the nest in the tree. George: George himself, while he lies dizzy on the ground. |
-| 998-1060 | second game: big birds that pick a hero up and carry him a little way (it does not hurt) |
-| 1061-1225 | Thrown things (pinecones, mud balls) fly in an arc and land on a marked spot. |
-| 1226-1240 | The leash (CONFIG.camera): how far apart two heroes may be, in world units, so both always fit on the screen of the fixed camera. |
-| 1241-1245 | Is hero h at the edge of the leash, with his stick pointing away from his friend? |
-| 1246-1268 | Is hero h standing where his friend needs him (a plate, a pedestal, a crank)? Then he is never walked away from it. |
+| 560-733 | A second press while his things are still out (inside the cooldown) calls back everything of HIS. The friend's stay out. |
+| 734-754 | The spin (claws, gloves, or Bubu's stomp) of one hero, on its own button. |
+| 755-783 | The throw (balls or bones) of one hero, on its own button. |
+| 784-931 | One ball in the air. Returns false when the ball has come home to Leo and can go. |
+| 932-932 | boss: Ciori in the tallest tree (first game), George on his stone throne (second game) |
+| 933-1004 | Where the ball must land. Ciori: the nest in the tree. George: George himself, while he lies dizzy on the ground. |
+| 1005-1067 | second game: big birds that pick a hero up and carry him a little way (it does not hurt) |
+| 1068-1232 | Thrown things (pinecones, mud balls) fly in an arc and land on a marked spot. |
+| 1233-1247 | The leash (CONFIG.camera): how far apart two heroes may be, in world units, so both always fit on the screen of the fixed camera. |
+| 1248-1252 | Is hero h at the edge of the leash, with his stick pointing away from his friend? |
+| 1253-1275 | Is hero h standing where his friend needs him (a plate, a pedestal, a crank)? Then he is never walked away from it. |
 
 ## 075-duel.js (442 linii)
 

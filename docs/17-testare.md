@@ -220,6 +220,7 @@ Verificat ca poate sa pice: cu ajutorul mutat inapoi pe `cP`, testul scrie `NERE
 | 5 | Fuga in opt directii, din trei locuri, pe trei niveluri, cu `dt` fortat la 0.05: 7200 de cadre (1200 din ele mai lungi de o celula) si niciun punct al drumului nu cade intr-un perete sau in apa. | OK |
 | 5b | Un perete de **o singura celula**, construit anume de test, de sus pana jos, si viteza urcata la 2400: eroul nu trece prin el, din 12 pozitii de pornire. | OK |
 | 6 | Lovit in timpul fugii: `h.run` devine fals. | OK |
+| 7a - 7g | I9, pentru Boon si pentru Killer: L3 cu stick-ul impins putin (0.2); L3 apasat cu stick-ul in centru si impins dupa 0.25 s; fuga tinuta cu stick-ul impins usor (0.1); a doua apasare nu opreste fuga; L3 apasat cat se incarca aruncarea; fuga se opreste cand lasi stick-ul; o apasare mai veche de `armFor` nu porneste fuga. Pe codul vechi 7a, 7b, 7c si 7e pica la ambii eroi. | OK |
 
 Verificat ca poate sa pice: cu pasii mici scosi (`n = 1`), testul 5b scrie `NEREUSIT` (eroul ajunge dincolo de perete).
 

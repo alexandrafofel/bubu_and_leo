@@ -169,6 +169,65 @@ const boot = require('./common.js');
   check('5b. perete de o singura celula, la viteza de 2400 (proba grea): eroul nu trece prin el', thin.spot && thin.ran && !thin.through, { peretele: thin.wallX, celMaiDeparte: Math.round(thin.maxX || 0), fugea: thin.ran });
 
 
+  // ---- 7. I9: L3 works every time, for Boon (0) and for Killer (1). Each case is a way a press used to be lost.
+  const i9 = await page.evaluate(() => {
+    const G = __game, out = {};
+    go(0); step(10);
+    const P = G.P, L = P.L, S = G.CONFIG.sprint;
+    joined = [true, true]; G.CONFIG.camera.leash = false;
+    const free = () => {
+      for (let y = L.H / 2; y < L.H - 200; y += 40) for (let x = 200; x < L.W - 1500; x += 40) {
+        let ok = true;
+        for (let dx = 0; dx < 1400 && ok; dx += 20) { const g = L.grid[L.ci(x + dx, y)]; if (g >= 1) ok = false; }
+        for (const s of L.solids) if (ok && Math.abs(s.y - y) < s.r + 60 && s.x > x - 60 && s.x < x + 1440) ok = false;
+        if (ok) return { x, y };
+      }
+      return null;
+    };
+    const spot = free(); out.spot = !!spot; if (!spot) return out;
+    const tick = n => { for (let i = 0; i < n; i++) { G.Input.poll(1 / 60); G.update(1 / 60); } };
+    for (const k of [0, 1]) {
+      const h = P.heroes[k], o = P.heroes[1 - k], r = out[k] = {};
+      const reset = () => {
+        h.x = spot.x; h.y = spot.y; h.vx = h.vy = 0; h.run = false; h.runArm = 0; h.runIdle = 0; h.dizzy = 0; h.down = false; h.inv = 999; h.charging = false; h.charge = 0;
+        o.x = spot.x; o.y = spot.y - 120; inp[0] = { x: 0, y: 0 }; inp[1] = { x: 0, y: 0 }; tick(2);
+      };
+      // a. a small push (0.2 after the deadzone): the hero walks, and L3 must make him run
+      reset(); inp[k] = { x: 0.2, y: 0 }; tick(3); inp[k].runP = true; tick(3); r.smallPush = h.run;
+      // b. L3 pressed with the stick in the middle, the stick pushed a quarter of a second later
+      reset(); inp[k] = { x: 0, y: 0, runP: true }; tick(15); inp[k] = { x: 1, y: 0 }; tick(3); r.pressThenPush = h.run;
+      // c. running, then the stick held only a little (0.1): he still walks, so he still runs
+      reset(); inp[k] = { x: 1, y: 0 }; tick(2); inp[k].runP = true; tick(5); inp[k] = { x: 0.1, y: 0 }; tick(60); r.softHold = h.run;
+      // d. running, L3 pressed again (or a button that bounces): he keeps running
+      reset(); inp[k] = { x: 1, y: 0 }; tick(2); inp[k].runP = true; tick(5); inp[k].runP = true; tick(1); inp[k].runP = true; tick(10); r.secondPress = h.run;
+      // e. L3 pressed while charging a throw (bones for Boon on □, balls for Killer on ✕): he runs once the throw has left
+      const throwKey = G.CONFIG.lupta.heroes[k].power === 'throw' ? 'a' : 'c';
+      inp[k] = { x: 1, y: 0 }; inp[k][throwKey + 'P'] = true; inp[k][throwKey] = true; tick(4);
+      r.wasCharging = h.charging;
+      inp[k].runP = true; tick(4);
+      inp[k] = { x: 1, y: 0 }; inp[k][throwKey + 'R'] = true; tick(6); r.afterCharge = h.run;
+      // f. let go of the stick: the run ends (stopAfter)
+      inp[k] = { x: 0, y: 0 }; tick(Math.round((S.stopAfter + 0.1) * 60)); r.stopsOnRelease = !h.run;
+      // g. a press long ago (more than armFor) does not start a run by itself later
+      reset(); inp[k] = { x: 0, y: 0, runP: true }; tick(Math.round((S.armFor + 0.2) * 60)); inp[k] = { x: 1, y: 0 }; tick(3); r.oldPressForgotten = !h.run;
+      reset();
+    }
+    joined = [true, true];
+    return out;
+  });
+  console.log(JSON.stringify(i9));
+  for (const k of [0, 1]) {
+    const r = i9[k] || {}, n = k ? 'Killer' : 'Boon';
+    check('7a. ' + n + ': L3 cu stick-ul impins putin porneste fuga', r.smallPush === true);
+    check('7b. ' + n + ': L3 apasat cu stick-ul la mijloc, apoi impins: fuga porneste', r.pressThenPush === true);
+    check('7c. ' + n + ': fuga continua cu stick-ul tinut usor', r.softHold === true);
+    check('7d. ' + n + ': a doua apasare pe L3 nu opreste fuga', r.secondPress === true);
+    check('7e. ' + n + ': L3 apasat cat incarca aruncarea: fuga porneste dupa', r.wasCharging === true && r.afterCharge === true, { incarca: r.wasCharging, fuga: r.afterCharge });
+    check('7f. ' + n + ': cand lasa stick-ul, fuga se opreste', r.stopsOnRelease === true);
+    check('7g. ' + n + ': o apasare veche (peste armFor) nu porneste fuga mai tarziu', r.oldPressForgotten === true);
+  }
+
+
   if (bad.length) console.log('NEREUSIT: ' + bad.join(' | ')); else console.log('fuga OK');
   await done();
 })();

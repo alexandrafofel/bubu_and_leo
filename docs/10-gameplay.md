@@ -294,8 +294,9 @@ Cererea: "Stick-ul Stâng (L3) (...) poate fi apăsat ca un buton (L3) - cand il
 
 ### Pornire si oprire: `updateRun(h, s, ix, iy, dt)`, `canRun(h)`, `startRun(h)`, `stopRun(h)`
 
-- O apasare de L3 cu stick-ul inclinat peste 0.5 porneste fuga (`h.run`).
-- Fuga tine cat stick-ul e inclinat. Se opreste cand stick-ul sta in centru `CONFIG.sprint.stopAfter` (0.25 s), la o a doua apasare de L3, cand eroul e lovit, ametit, dus de o pasare, cand incarca o aruncare sau cand nivelul e terminat (toate intr-un singur loc, `canRun`).
+- O apasare de L3 cu stick-ul impins macar putin (`CONFIG.sprint.startTilt`, 0.12) porneste fuga (`h.run`). Din 3 decembrie 2026 (I9) apasarea nu se mai pierde: daca stick-ul e in centru sau eroul incarca o aruncare, ea e tinuta minte `armFor` (0.6 s) in `h.runArm` si fuga porneste indata ce se poate.
+- Fuga tine cat stick-ul e inclinat, oricat de putin. Se opreste cand stick-ul sta in centru `CONFIG.sprint.stopAfter` (0.25 s), cand eroul e lovit, ametit, dus de o pasare, cand incarca o aruncare sau cand nivelul e terminat (toate intr-un singur loc, `canRun`).
+- O a doua apasare de L3 nu mai opreste fuga (I9): o lasa sa continue. Un copil care apasa iar, crezand ca nu a mers, o oprea fara sa vrea.
 - Cu `mode: 'hold'` fuga tine doar cat L3 e apasat.
 - Un erou pe care nu-l joaca nimeni (merge dupa prieten) fuge cand prietenul fuge si e la mai mult de 300 de unitati.
 - Cu `max` diferit de 0, dupa atatea secunde eroul oboseste si se odihneste `rest` secunde.

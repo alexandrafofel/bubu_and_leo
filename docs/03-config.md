@@ -239,8 +239,11 @@ Butoanele de controller nu se regleaza. O salvare veche, fara `c`, `r` si `g`, p
 | `enabled` | `true` | `false` opreste fuga cu totul. |
 | `mult` | 3 | De cate ori mai repede. Cerere: "sa mearga mult mai repede (x3)". |
 | `maxSpeed` | 1100 | Viteza nu trece niciodata de atat, nici cu racheta. |
-| `mode` | `'click'` | `'click'`: o apasare, fuga tine pana lasi stick-ul. `'hold'`: numai cat L3 e apasat. |
+| `mode` | `'click'` | `'click'`: o apasare, fuga tine pana lasi stick-ul (o a doua apasare o lasa sa continue). `'hold'`: numai cat L3 e apasat. |
 | `stopAfter` | 0.25 | Secunde cu stick-ul in centru pana se opreste fuga. |
+| `startTilt` | 0.12 | Cat trebuie impins stick-ul (dupa zona moarta, 0 - 1) ca o apasare de L3 sa porneasca fuga. Inainte era 0.5 (I9). |
+| `idleTilt` | 0.02 | Sub atat stick-ul e "in centru" pentru `stopAfter`. Inainte era 0.25 (I9). |
+| `armFor` | 0.6 | Secunde cat o apasare de L3 e tinuta minte cand nu poate porni fuga inca (stick in centru, aruncare incarcata). Fuga porneste indata ce se poate (I9). |
 | `inDuel` | `true` | `false` = fara fuga in mini-lupte. |
 | `max` | 0 | Secunde de fuga pana e nevoie de odihna. 0 = fara limita. |
 | `rest` | 2 | Odihna, cand `max` nu e 0. |
