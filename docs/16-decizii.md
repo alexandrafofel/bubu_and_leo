@@ -745,3 +745,10 @@ Hotararea de proces: `balanseaza()` sta in `tests/common.js` si cheama `giveEgg`
 | Cristalele platite scad din `P.found`. | Asa George numara singur doar ce e disponibil (cerinta: "daca le-au consumat pe animale, nu vine încă"), fara un al doilea numar. Cota se numara la fel. |
 | Tastele `T` si `,` pentru L2 la tastatura, pagina "Alege tastele" cu randuri de 64. | Fiecare buton are o tasta (regula 8). Cu 12 randuri de 70 cartonasul nu mai incapea pe ecran. |
 | `g2.pets` se salveaza in continuare cand se deschid cadourile. | Nu mai aduce animalele, dar ramane pentru `keep: true`. |
+
+## Ghetuta lui Boon, decupata din nou (I1, 3 decembrie 2026)
+
+| Decizia | Motivul |
+|---|---|
+| `boot_b` se decupeaza din nou din `art/krea-ref/ghetute-boon.jpg`, cu manseta alba, cu un script in repo (`tools/animale/ghetuta-boon.py`). | Mansheta de blana era crem ca fundalul si se pierduse la decupare: din ghetuta se vedea doar pasla verde. Scriptul face imaginea la fel de fiecare data. |
+| Se deseneaza la 120 in loc de 88. | Imaginea e acum mai inalta (are si manseta); pasla ramane cat era. |

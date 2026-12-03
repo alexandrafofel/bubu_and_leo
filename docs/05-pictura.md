@@ -337,6 +337,8 @@ Planul din fata (`paintFront`) isi ia culoarea din lumina nivelului (`levelAmbie
 
 Imaginile sunt decupate din imaginile Krea aprobate de proprietara (`art/krea-ref/caine-3d.jpg`, `lola-3d.jpg`, `pui-lola-3d.jpg`, `brad-craciun.jpg`, `cadouri-1-impachetate.jpg`, `ghetute-killer.jpg`, `ghetute-boon.jpg`): `pet_dog`, `pet_lola`, `xmas_tree`, `gift_k`, `gift_b`, `boots_k`, `boot_b`. Fotografiile reale ale animalelor (`art/krea-ref/caine/`, `art/krea-ref/lola/`) au fost doar referinte pentru Krea; cele cu oameni nu au fost trimise. Lola are blana liliachie-cafenie, nu gri. Desenul e in `drawPetThing` (fara gradienti), lumina cadourilor in `collectLights`.
 
+Din 3 decembrie 2026 (I1) `boot_b` are si manseta alba de blana. Prima decupare o pierduse: e crem ca fundalul pozei, deci fusese luata drept fundal. Imaginea se face acum cu `tools/animale/ghetuta-boon.py` (OpenCV GrabCut: pasla turcoaz e sigur ghetuta, marginile pozei sunt sigur fundal, manseta ramane pentru ca e lipita de ghetuta; umbra bej de sub talpa se scoate). E inalta de 240 si se deseneaza la 120 (era 88 fara manseta), ca pasla sa fie cat inainte.
+
 ## Update 1 decembrie 2026: miscarile filmate ale Lolei si ale lui Câine (`anim_*`)
 
 - Fiecare miscare e o foaie de cadre: `art/krea/anim_<animal>_<miscare>.png` (`dog`, `lola`; `idle`, `walk`, `run`, `say0`, `say1`). Cadrele sunt celule egale, rand dupa rand (cel mult 8000 de pixeli pe rand). Celula cainelui are 340 x 236, a Lolei 300 x 200. In orice celula animalul care sta are aceeasi inaltime (`stand`: 168, 140) si are `floor` pixeli sub labe.
