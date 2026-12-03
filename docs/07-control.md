@@ -17,7 +17,7 @@ Cererea: Gamepad API, "standard mapping". Cu aceasta mapare, butoanele DualShock
 | △ | 3 | Schimba personajele pe ecranul de start |
 | L3 (apasarea stick-ului stang) | 10 | **Fuga** (`run`, `runP`). Vezi `10-gameplay.md`, "Fuga". |
 | L1 | 4 | **Da un ou prietenului** (`g`, `gP`). Din T14.3 se aprinde la apasare; ce face e T14.4. |
-| L2 | 6 | **Cheama animalul** (`p`, `pP`), din nivelul 2, pentru 10 cristale (I10, `buyPet`). |
+| L2 | 6 | **Cheama animalul** (`p`, `pP`), din nivelul 2, pentru 2 cristale (`CONFIG.pets.buy.cost`; 10 pana pe 3 decembrie 2026) (I10, `buyPet`). |
 | OPTIONS | 9 | Pauza, deschide sau inchide Setari |
 | D-pad sus, jos, stanga, dreapta | 12, 13, 14, 15 | Mers, navigare |
 | Stick stanga | axele 0 si 1 | Mers, navigare |

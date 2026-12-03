@@ -4410,7 +4410,7 @@ const CONFIG = {
     keep: false,               // true = once out, they come with the heroes on every level after (saved: g2.pets). I10 (3 December 2026): false, from level 2 they are bought with L2
     buy: {                     // I10 (3 December 2026): from level 2 a hero calls his pet with L2 (Boon: Lola, Killer: Câine). On level 1 they stay free, from the gifts
       on: true,
-      cost: 10,                // crystals the hero pays from his own. They are gone: George comes only when the team has 15 (and 30) it still holds
+      cost: 2,                 // crystals the hero pays from his own (2 from 3 December 2026, asked by the owner; was 10). They are gone: George comes only when the team has 15 (and 30) it still holds
       time: 45,                // seconds the pet stays, then it goes. After that it can be called again. I12 (3 December 2026): 45, was 30 (too short)
       warn: 5,                 // the last seconds: the pet blinks and its ring is almost empty
       hint: true               // the first time on a level a hero has enough crystals and no pet, the card at the top tells him L2
@@ -10988,7 +10988,7 @@ function updateHero(h, dt) {
   h.wasDizzy = h.dizzy > 0;
   h.hugT = Math.max(0, h.hugT - dt); h.reachHint = Math.max(0, h.reachHint - dt); h.tooFarT = Math.max(0, h.tooFarT - dt); h.giveT = Math.max(0, h.giveT - dt); h.numT = Math.max(0, h.numT - dt); h.noT = Math.max(0, h.noT - dt);
   if (quotaOn() && (s.gP || (s.g && h.giveT <= 0))) { h.giveT = CONFIG.quota.giveEvery; giveEgg(h.k); }        // L1: give an egg to the friend (held down: again every giveEvery)
-  if (s.pP) buyPet(h.k);                                                                                    // L2: call the pet for 10 crystals (I10)
+  if (s.pP) buyPet(h.k);                                                                                    // L2: call the pet for buy.cost crystals (I10)
   h.small += ((h.down && isLupta() ? CONFIG.lupta.shrink : 1) - h.small) * Math.min(1, dt * 7);        // second game: a hero who was hit is tiny until the friend helps
   if (h.down) {                          // hit: waits for the friend. Nothing can hit a hero who is down.
     const RS = CONFIG.rescue;

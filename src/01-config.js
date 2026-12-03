@@ -143,7 +143,7 @@ const CONFIG = {
     keep: false,               // true = once out, they come with the heroes on every level after (saved: g2.pets). I10 (3 December 2026): false, from level 2 they are bought with L2
     buy: {                     // I10 (3 December 2026): from level 2 a hero calls his pet with L2 (Boon: Lola, Killer: Câine). On level 1 they stay free, from the gifts
       on: true,
-      cost: 10,                // crystals the hero pays from his own. They are gone: George comes only when the team has 15 (and 30) it still holds
+      cost: 2,                 // crystals the hero pays from his own (2 from 3 December 2026, asked by the owner; was 10). They are gone: George comes only when the team has 15 (and 30) it still holds
       time: 45,                // seconds the pet stays, then it goes. After that it can be called again. I12 (3 December 2026): 45, was 30 (too short)
       warn: 5,                 // the last seconds: the pet blinks and its ring is almost empty
       hint: true               // the first time on a level a hero has enough crystals and no pet, the card at the top tells him L2

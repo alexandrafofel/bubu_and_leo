@@ -253,4 +253,4 @@ Codul e in `src/07-play.js` (`teamNeed`, `teamFound`, `updateGeorge`, `dropGems`
 
 ## Update 3 decembrie 2026: cristalele date pe animale (I10)
 
-Din nivelul 2 un erou isi poate chema animalul cu L2, pentru 10 cristale (`10-gameplay.md`). Cristalele platite scad din `P.found`, deci `teamFound` le scoate singur: George vine la 15 si la 30 de cristale **disponibile**. Testul e in `tests/animale-l2.js`.
+Din nivelul 2 un erou isi poate chema animalul cu L2, pentru 2 cristale (10 pana pe 3 decembrie 2026, `10-gameplay.md`). Cristalele platite scad din `P.found`, deci `teamFound` le scoate singur: George vine la 15 si la 30 de cristale **disponibile**. Testul e in `tests/animale-l2.js`.
