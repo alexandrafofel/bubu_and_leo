@@ -46,9 +46,10 @@ const boot = require('./common.js');
   check('Lola ajunge langa monstru, cu spatele la el, si monstrul sta pe loc', toFart >= 0 && pose.back && pose.gap < D.fartAt + 130 && pose.stun === 'stun', { toFart, pose });
   // 2. the tail goes up before anything comes out
   await run('lola.pt > C.pets.lola.turn + C.pets.lola.lift * 0.7', 120);
-  const up = await get('({ leg: fartParts(lola).leg, clouds: P.clouds.length, pt: lola.pt, st: lola.state })');
+  const up = await get("({ leg: fartParts(lola).leg, clouds: P.clouds.length, pt: lola.pt, st: lola.state, anim: lola.anim, f: petFrame(lola, 'fart'), art: artOk('anim_lola_fart') && artOk('anim_fart') })");
   await shot('part_1_coada.png', (await get('lola.x')) + 60, await get('lola.y'));
   check('ridica coada inainte sa iasa norul', up.leg > 0.6 && up.clouds === 0, up);
+  check('coada ridicata e filmata (banda Krea anim_lola_fart, pufurile anim_fart)', up.art && up.anim === 'fart' && up.f >= 3, up);
   // 3. the cloud leaves from under her tail and flies to the monster
   await run('P.clouds.length > 0 && P.clouds[0].t > C.pets.lola.blast * 0.55', 120);
   const fly = await get("(() => { const q = P.clouds[0]; return { behind: Math.sign(q.x0 - lola.x) === -lola.face, hit: q.hit, to: Math.round(dist(q.gx, q.gy, M[0].x, M[0].y)) }; })()");

@@ -92,7 +92,7 @@ Focul (google/nano-banana-2.1, 21:9, 2K, 44 de unitati), salvat ca `art/krea-ref
 
 ## Lola ridica coada si norul partului (I5, 3 decembrie 2026)
 
-De facut cand contul Krea are unitati (pe 3 decembrie 2026 avea 12; trebuie cam 430). Pana atunci jocul merge fara ele: Lola se apleaca pe labele din fata (`anim.lola.fart: null`) si norul e pictat din cercuri (`fartPuff`).
+Facute pe 3 decembrie 2026, dupa ce proprietara a cumparat unitati. Fara ele jocul merge tot: Lola se apleaca pe labele din fata (`anim.lola.fart: null`) si norul e pictat din cercuri (`fartPuff`).
 
 Clipul `lola_fart` (Seedance 2.5, 480p, 5 s, 16:9, referinta `lola-3d.jpg`, 380 de unitati): `{CAT}`, apoi
 
@@ -101,8 +101,8 @@ Clipul `lola_fart` (Seedance 2.5, 480p, 5 s, 16:9, referinta `lola-3d.jpg`, 380 
 si `{END}` cu "cat", "Audio: NO MUSIC, silence." si "nothing on the floor". Nu se cere nimic despre nor: norul il deseneaza jocul.
 
     python3 tools/animale/cadre.py RAW/lola_fart.mp4 OUT/lola_fart
-    python3 tools/animale/banda.py lola fart OUT/lola_fart --frames <0 - 6: coada urca, 6 - 15: sta sus, 16 - 23: coboara>
-    # apoi in src/01-config.js: anim.lola.fart = { n: 24, up: [0, 6], down: [16, 23], fps: 8 }
+    python3 tools/animale/banda.py lola fart OUT/lola_fart --frames 20,22,24,26,28,30,32,40,48,56,64,72,80,88,96,102,104,106,108,110,112,114,116,120
+    # in src/01-config.js: anim.lola.fart = { n: 24, up: [0, 6], down: [16, 23], fps: 8 } (scara masurata: 0.376)
 
 Norul (google/nano-banana-2.1, 21:9, 2K, 44 de unitati), salvat ca `art/krea-ref/nor-krea.png`:
 

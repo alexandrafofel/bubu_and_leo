@@ -11,7 +11,7 @@
 | Texte (romana) | 261 |
 | Texte (engleza) | 260 |
 | Efecte sonore | 49 |
-| Valori in CONFIG | 500 |
+| Valori in CONFIG | 503 |
 
 ## Linii pe fisier
 

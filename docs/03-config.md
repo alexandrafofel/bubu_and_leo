@@ -489,7 +489,7 @@ Chei noi in `CONFIG.mech`:
 | `lola.cloudR` | 150 | I5: tot ce e la cel mult atat de locul unde ajunge norul se face cenusa (pe verticala norul e mai turtit). |
 | `lola.ashTint`, `ashHold`, `ashFall` | 0.4, 0.3, 1.3 | I5: secundele cenusii: ia culoarea cenusii, sta si crapa, se sfarama (atunci cad diamantele). |
 | `lola.slow` | on true, scale 0.22, time 1.5, in 0.08, out 0.45, gap 4, zoom 0.07 | I5: slow motion cand loveste norul: jocul merge la `scale` din viteza, `time` secunde reale (intra in `in`, iese lin in `out`), camera se apropie cu `zoom`. Cel mult o data la `gap` secunde reale. |
-| `anim.lola.fart` | null | I5: banda Krea `anim_lola_fart` (coada sus, ca `anim.dog.pee`). Cat e `null`, Lola se apleaca pe labele din fata. |
+| `anim.lola.fart` | n 24, up [0, 6], down [16, 23], fps 8 | I5: banda Krea `anim_lola_fart`: coada urca (cadrele 0 - 6), sta sus si Lola se uita inapoi (6 - 15, dus-intors), coboara (16 - 23). Cu `null` Lola se apleaca pe labele din fata. |
 | `dog` | reach 40, cool 0.25, run 950, giveUp 3, size 104 | Câine fuge la tinta. Dupa `giveUp` secunde de alergat o lasa. `reach` = cat de aproape de locul lui se opreste. `slip` si `pee` au fost scoase. |
 | `dog.peeAt` | 150 | I6: cat de departe de monstru se opreste, cu spatele la el (jetul se vede). |
 | `dog.turn`, `lift`, `jet`, `flow`, `drain`, `lower` | 0.2, 0.5, 0.4, 1.9, 0.35, 0.5 | I6: secundele pipi-ului: se intoarce, ridica piciorul, jetul zboara pana la monstru, curge, se termina, pune piciorul jos. In total 3.45 s (era 0.3). |

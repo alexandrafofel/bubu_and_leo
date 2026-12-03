@@ -188,7 +188,10 @@ Valorile asa cum sunt acum in src/01-config.js. Explicatia fiecarei valori si mo
 | `pets.anim.lola.say.0.fps` | `12` |  |
 | `pets.anim.lola.say.1.n` | `12` |  |
 | `pets.anim.lola.say.1.fps` | `12` |  |
-| `pets.anim.lola.fart` | `null` |  |
+| `pets.anim.lola.fart.n` | `24` |  |
+| `pets.anim.lola.fart.up` | `[0,6]` |  |
+| `pets.anim.lola.fart.down` | `[16,23]` |  |
+| `pets.anim.lola.fart.fps` | `8` |  |
 | `pets.speed` | `560` | Little George: follows the nearest hero (within `near`), never hits |
 | `pets.far` | `900` |  |
 | `pets.guard` | `325` |  |

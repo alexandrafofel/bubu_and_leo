@@ -166,7 +166,7 @@ const CONFIG = {
       dog: { cell: [340, 236], stand: 168, floor: 10, idle: { n: 48, fps: 12 }, walk: { n: 19, stride: 150 }, run: { n: 13, stride: 270 }, say: [{ n: 20, fps: 12 }, { n: 8, fps: 12 }],
              pee: { n: 24, up: [0, 6], down: [16, 23], fps: 8 } },      // I6: the hind leg goes up (frames 0 - 6), stays up (6 - 15, there and back, fps), comes down (16 - 23)
       lola: { cell: [300, 200], stand: 140, floor: 8, idle: { n: 48, fps: 12 }, walk: { n: 23, stride: 120 }, run: { n: 20, stride: 200 }, say: [{ n: 13, fps: 12 }, { n: 12, fps: 12 }],
-             fart: null }      // I5: the tail goes up, stays, comes down (anim_lola_fart, like the dog's pee); null = no strip yet: the idle frame, tilted
+             fart: { n: 24, up: [0, 6], down: [16, 23], fps: 8 } }      // I5: the tail goes up (frames 0 - 6), stays up and she looks back (6 - 15, there and back), comes down (16 - 23); null = the idle frame, tilted
     },
     speed: 560,                // ... at most this fast (a hero runs about 420)
     far: 900,                  // further than this from their hero (or on the other side of a gate) they hop back next to him

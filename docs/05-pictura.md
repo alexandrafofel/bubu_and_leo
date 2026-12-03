@@ -347,7 +347,7 @@ Din 3 decembrie 2026 (I1) `boot_b` are si manseta alba de blana. Prima decupare 
 - Cainele: respira 48 de cadre (dus-intors), mers 19, fuga 13, latrat 20 si 8. Lola: 48, 23, 20, miaunat 13 si 12. In total 3,3 MB de imagini in fisier (cu tot cu celelalte).
 - Ca toate imaginile, trec prin `pack-art.py`: fara gri si fara negru (nasul cainelui e violet inchis, blana Lolei are putina culoare).
 
-## Puii Lolei: ghem si salt (2 decembrie 2026)
+## Puii Lolei: ghem si salt (2 decembrie 2026, scosi pe 3 decembrie 2026, I5)
 
 Puii vechi (`pet_kit0` - `pet_kit4`, care stateau in fund) au fost inlocuiti. Fiecare din cei cinci pui are acum doua imagini: `pet_kitball<n>` (strans ghem) si `pet_kitleap<n>` (intins in salt, spre dreapta). Doua foi Krea (`google/nano-banana-2.1`, cu `art/krea-ref/pui-lola-3d.jpg` ca referinta), fundalul scos cu Krea (Photoroom), puii decupati cu `tools/animale/pui.py`. Foile sunt in `art/krea-ref/pui-lola-ghem.jpg` si `pui-lola-salt.jpg`; prompturile in `tools/animale/prompturi.md`.
 
@@ -360,3 +360,10 @@ In zbor, ghemul se stinge si saltul creste din el (`drawPetThing`, `q.open`). Sa
 - In joc flacarile sunt colorate o singura data pentru fiecare culoare (`fireSheet`, `filter: hue-rotate`), intr-o panza a lor, apoi doar copiate. Fara gradienti si fara umbre pe cadru (`tests/stil-grafic.js`: `drawPeeJet`, `drawDrops`, `drawWet`, `drawFire`, `peeBead`, `peeDropPath`, `petLights`).
 - Jetul, stropii, picaturile si semnul cu doua picaturi sunt pictate pe canvas, in aurii calde (`#EDB93A`, `#FFE79A`, `#FFFBE6`), fara contur negru.
 - In 3D: `pet_jet`, `pet_fire`, `pet_fireBack`, `pet_wet` in `CONFIG.look.view3dBox`.
+
+## Partul Lolei: coada ridicata si pufurile (I5, 3 decembrie 2026)
+
+- `anim_lola_fart` (24 de cadre, celula 300 x 200): Lola ridica coada si fundul si se uita inapoi, smechera. Din clipul Krea `lola_fart` (Seedance 2.5, referinta `lola-3d.jpg`), taiat cu `cadre.py` si `banda.py` (`tools/animale/prompturi.md`).
+- `anim_fart` (8 pufuri, celula 160 x 160): pufurile verzi ale norului, din imaginea Krea `art/krea-ref/nor-krea.png` (pe negru), facute transparente cu `tools/animale/nor.py` (alfa = canalul cel mai luminos, ca la foc).
+- Cenusa nu are imagine a ei: e chiar desenul monstrului, pictat o data intr-o panza (`ashMake`), trecut in culoarea cenusii (`'color'`), cu pete si crapaturi, apoi taiat in graunte.
+- Puii (`pet_kitball0` - `4`, `pet_kitleap0` - `4`) au fost scosi din `art/krea/`.
