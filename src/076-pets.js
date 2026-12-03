@@ -292,7 +292,7 @@ function drawPetThing(c, o, t) {
       if (Math.sin(t * 6 + k * 2) > 0.6) { c.fillStyle = rgba('#FFF6D0', 0.8); c.beginPath(); c.arc(q.x + Math.sin(t * 3 + k) * 40, q.y - 120 + Math.cos(t * 2) * 10, 5, 0, TAU); c.fill(); }
     } else {
       if (k === 1) { if (A && artOk('boots_k')) drawArt(c, 'boots_k', q.x, q.y + 8, 96, 0.5); }
-      else if (A && artOk('boot_b')) { drawArt(c, 'boot_b', q.x - 34, q.y + 6, 88, 0.5); drawArt(c, 'boot_b', q.x + 34, q.y + 10, 88, 0.5); }
+      else if (A && artOk('boot_b')) { drawArt(c, 'boot_b', q.x - 36, q.y + 6, 120, 0.5); drawArt(c, 'boot_b', q.x + 36, q.y + 10, 120, 0.5); }      // I1: the picture has the white fur cuff now (120 tall, the felt part as big as before)
       if (q.t < 1) {                                                    // the lid flies up and the ribbons fall
         const u = q.t; c.globalAlpha = 1 - u; c.fillStyle = k === 1 ? '#5A8AE0' : '#3FC8B8';
         c.save(); c.translate(q.x + (k ? -1 : 1) * u * 60, q.y - 110 - u * 140); c.rotate(u * 3 * (k ? -1 : 1)); c.fillRect(-34, -10, 68, 20); c.fillStyle = k === 1 ? '#E0504A' : '#F2C04A'; c.fillRect(-6, -10, 12, 20); c.restore();
