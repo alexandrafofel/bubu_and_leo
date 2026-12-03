@@ -403,3 +403,21 @@ Motivul: jocul e deschis din fisier (`file://`). Pentru o astfel de pagina Chrom
 Acum (`listOutputs`, `setSink`, `release`, `keepHeld`): fluxul ramane deschis cat se citesc difuzoarele si cat se alege unul (`setSinkId`), apoi se inchide singur dupa `CONFIG.padSpeaker.hold` secunde (20) de la ultima folosire. Nimeni nu citeste fluxul: nu se inregistreaza nimic. Cat e deschis, Mac-ul arata punctul portocaliu de microfon.
 
 Tot de aici: dupa "Pornește difuzorul din controller", jocul cauta singur si difuzorul controllerului (`findSpeakers`). Nu mai trebuie apasat al doilea rand.
+
+## Update 3 decembrie 2026: fiecare erou doar in controllerul lui (I7)
+
+Cererea: sunetele lui Boon si ale Lolei doar din controllerul lui Boon, ale lui Killer si ale lui Câine doar din al lui Killer, si la cartonasul de inceput. Cine joaca la tastatura (sau n-are controller) se aude din calculator.
+
+Cauzele gasite in cod:
+1. **Doua controllere au acelasi nume** ("Wireless Controller (054c:09cc)"). Difuzorul era tinut minte doar dupa nume (`Opt.sink`). La pornire (`restoreSpeakers`) amandoi eroii primeau primul controller cu acel nume: sunetele amandurora ieseau din acelasi controller.
+2. **Un singur difuzor de controller gasit**: `speakersFound` il dadea si celui de-al doilea erou (`pads[Math.min(k, ...)]`). Acelasi rezultat.
+3. **Sunete fara erou**: "nu" (`no`), cadoul si chemarea animalului (`gift`), pipi-ul lui Câine (`psst`) si norul cand pleaca un animal (`pop`) mergeau mereu in calculator, chiar daca stiau al cui sunt.
+4. **Tastatura**: un erou jucat la tastatura ramanea pe difuzorul ales candva pentru controller.
+
+Ce s-a schimbat:
+- `Opt.sinkId[k]`: id-ul difuzorului in Chrome, salvat langa nume. `sinkOf(list, k, skip)` (`09-screens.js`) gaseste difuzorul unui erou dupa id, apoi dupa nume, dar niciodata pe al celuilalt erou. O salvare veche (doar nume) da tot doua controllere diferite.
+- In lista, al doilea difuzor cu acelasi nume se numeste "... (2)" (`readOutputs`).
+- Un difuzor de controller e al unui singur erou. `speakersFound` alege doar un controller pe care nu-l are celalalt. Daca nu mai e niciunul, ecranul spune „Difuzorul controllerului e deja al lui Boon. Leagă cu cablu și celălalt controller.” (`spk.taken`). Daca un erou alege cu stanga / dreapta controllerul celuilalt, cei doi fac schimb (controllerele erau invers).
+- `heroOut(k)` (`03-audio.js`): iesirea unui erou, sau calculatorul cand eroul e jucat la tastatura. Toate sunetele unui erou trec pe aici: efectele (`play`, prin `busFor`), cuvintele, vocea de pe cartonasul de inceput, latratul si miorlaitul inregistrate.
+- `OWN` (`no`, `gift`, `psst`, `pop`): cu un erou, merg unde merg sunetele lui. Sunetele lumii (mecanisme, placi, poduri) raman in calculator.
+- `Snd.route(name, k)` spune unde ar merge un sunet (pentru teste): `'hero0'`, `'hero1'`, `'chr'` sau `'amb'` (calculatorul).

@@ -74,7 +74,7 @@ const Save = {
   write() {
     const d = this.data || {};
     d.v = 4; d.game = GAME; d.diff = Game.diff; if (d.g2) d.g2.order = chapters('lupta').map(chapterId);      // the order of the chapters this save was made with d.vol = { music: Snd.vol.music, amb: Snd.vol.amb, chr: Snd.vol.chr };
-    d.opt = { lang: Opt.lang, fullscreen: Opt.fullscreen, vibration: Opt.vibration, swap: Opt.swap, ctrl: Opt.ctrl, keys: Opt.keys, guide: Opt.guide, sink: Opt.sink, words: Opt.words, view3d: Opt.view3d };
+    d.opt = { lang: Opt.lang, fullscreen: Opt.fullscreen, vibration: Opt.vibration, swap: Opt.swap, ctrl: Opt.ctrl, keys: Opt.keys, guide: Opt.guide, sink: Opt.sink, sinkId: Opt.sinkId, words: Opt.words, view3d: Opt.view3d };
     this.data = d;
     try { localStorage.setItem(CONFIG.saveKey, JSON.stringify(d)); } catch (e) { /* private mode */ }
   },
@@ -95,6 +95,7 @@ const Save = {
       if (o.ctrl && (o.ctrl[k] === 'kb' || o.ctrl[k] === 'pad')) Opt.ctrl[k] = o.ctrl[k];
       if (o.guide && typeof o.guide[k] === 'boolean') Opt.guide[k] = o.guide[k];
       if (o.sink && typeof o.sink[k] === 'string') Opt.sink[k] = o.sink[k];
+      if (o.sinkId && typeof o.sinkId[k] === 'string') Opt.sinkId[k] = o.sinkId[k];
       const ks = o.keys && o.keys[k];
       if (ks) for (const f of KEY_FIELDS) if (typeof ks[f] === 'string' && ks[f] && !Input.RESERVED[ks[f]]) Opt.keys[k][f] = ks[f];
     }
@@ -129,7 +130,7 @@ function fitText(c, str, x, y, size, maxW, col, o) {
 /* The two players trade heroes. Controllers, keys, difficulty and the helper arrow stay with the players. */
 function swapHeroes() {
   Opt.swap = !Opt.swap; Input.swap(); Snd.swapOuts();
-  for (const a of [Opt.ctrl, Opt.keys, Opt.guide, Opt.sink, Game.diff, UI.seen, UI.ready]) { const t = a[0]; a[0] = a[1]; a[1] = t; }
+  for (const a of [Opt.ctrl, Opt.keys, Opt.guide, Opt.sink, Opt.sinkId, Game.diff, UI.seen, UI.ready]) { const t = a[0]; a[0] = a[1]; a[1] = t; }
   Snd.play('ui'); Save.write();
 }
 function cycleDiff(k, d) { Game.diff[k] = DIFFS[(DIFFS.indexOf(Game.diff[k]) + d + DIFFS.length) % DIFFS.length]; Snd.play('ui'); Save.write(); }
@@ -704,11 +705,21 @@ function findSpeakers(k) {
    speaker needs a USB cable (over Bluetooth the Mac does not show it). */
 const isPadSpeaker = label => /controller|dualshock|dualsense|gamepad|ds4/i.test(label || '');
 function speakersFound(k) {
-  const sp = UI.set.spk, cur = sp.list.findIndex(d => d.label === Opt.sink[k]);
+  const sp = UI.set.spk, other = sinkOf(sp.list, 1 - k), cur = sp.list.indexOf(sinkOf(sp.list, k, other));
   sp.i[k] = cur;
-  const pads = []; sp.list.forEach((dv, i) => { if (isPadSpeaker(dv.label)) pads.push(i); });
+  // I7: a controller's speaker belongs to one hero only. The first one nobody has goes to this hero; none left: the screen says whose it is
+  const pads = []; sp.list.forEach((dv, i) => { if (isPadSpeaker(dv.label) && dv !== other) pads.push(i); });
   if (pads.length && !(cur >= 0 && isPadSpeaker(sp.list[cur].label))) { sp.i[k] = pads[Math.min(k, pads.length - 1)] - 1; pickSpeaker(k, 1); return; }
-  setMsg(pads.length ? T('spk.pick') : T('spk.noPad', sp.list.map(d => d.label).join(', ')));
+  if (cur < 0 && other && isPadSpeaker(other.label)) { setMsg(T('spk.taken', CONFIG.heroes[1 - k].name)); return; }
+  setMsg(pads.length || cur >= 0 ? T('spk.pick') : T('spk.noPad', sp.list.map(d => d.label).join(', ')));
+}
+/* I7: the speaker of hero k in a list: by its id first, else by its name (an old save, or Chrome gave it a new id), but never the one of the
+   other hero (skip) - two controllers have the same name. null = the computer. */
+function sinkOf(list, k, skip) {
+  if (!list) return null;
+  if (Opt.sinkId[k]) { const d = list.find(x => x.id === Opt.sinkId[k]); if (d && d !== skip) return d; }
+  if (!Opt.sink[k]) return null;
+  return list.find(x => x !== skip && (x.label === Opt.sink[k] || x.label.replace(/ \(\d+\)$/, '') === Opt.sink[k].replace(/ \(\d+\)$/, ''))) || null;
 }
 /* "Pornește difuzorul din controller": Chrome's chooser of controllers (WebHID), then the command that turns the DualShock 4 speaker on.
    The chooser opens only after a click or a key: a controller button is not enough for Chrome. */
@@ -738,10 +749,13 @@ function pickSpeaker(k, d) {
   const sp = UI.set.spk, name = CONFIG.heroes[k].name;
   if (!sp.list || !sp.list.length) { findSpeakers(k); return; }
   const n = sp.list.length + 1; let i = sp.i[k]; i = ((i + 1 + d + n) % n) - 1; sp.i[k] = i;
-  const dev = i < 0 ? null : sp.list[i];
+  const dev = i < 0 ? null : sp.list[i], mine = sinkOf(sp.list, k, sinkOf(sp.list, 1 - k));
+  // I7: the other hero's speaker: the two trade (two controllers the wrong way round), so a sound never plays in both controllers
+  const trade = dev && sinkOf(sp.list, 1 - k) === dev;
   Snd.setSink(k, dev).then(ok => {
-    if (!ok) { Opt.sink[k] = ''; sp.i[k] = -1; setMsg(T('spk.fail')); return; }
-    Opt.sink[k] = dev ? dev.label : ''; Save.write();
+    if (!ok) { Opt.sink[k] = ''; Opt.sinkId[k] = ''; sp.i[k] = -1; setMsg(T('spk.fail')); return; }
+    if (trade) { Snd.setSink(1 - k, mine); Opt.sink[1 - k] = mine ? mine.label : ''; Opt.sinkId[1 - k] = mine ? mine.id : ''; sp.i[1 - k] = mine ? sp.list.indexOf(mine) : -1; }
+    Opt.sink[k] = dev ? dev.label : ''; Opt.sinkId[k] = dev ? dev.id : ''; Save.write();
     if (dev && isPadSpeaker(dev.label)) PadHid.wakeAll();      // its speaker on (when Chrome was already allowed to talk to the controller)
     setMsg(T('spk.ok', name, dev ? dev.label : T('set.spkMain')));
     Snd.talk(k, 'ready'); Snd.play('egg', 3, k);
@@ -800,7 +814,7 @@ function settingsRows() {
     rows.push(s.spk.list && s.spk.list.length ? { kind: 'opt', label: T('set.spk', cfg.name), value: i >= 0 && s.spk.list[i] ? s.spk.list[i].label : cur, chg: d => pickSpeaker(k, d) }
       : { kind: 'go', label: T('set.spkFind'), ok: () => findSpeakers(k) });
     if (PadHid.can()) rows.push({ kind: 'go', label: T('spk.hid'), ok: () => padSpeakerOn(k) });      // the DualShock 4 speaker (WebHID)
-    rows.push({ kind: 'go', label: T('pad.other'), ok: () => { Input.unbind(k); Snd.setSink(k, null); Opt.sink[k] = ''; Snd.play('ui'); } });
+    rows.push({ kind: 'go', label: T('pad.other'), ok: () => { Input.unbind(k); Snd.setSink(k, null); Opt.sink[k] = ''; Opt.sinkId[k] = ''; Snd.play('ui'); } });
   }
   rows.push({ kind: 'go', label: T('set.back'), ok: settingsBack });
   return rows;
@@ -883,14 +897,15 @@ function drawSettings(c, t) {
    (ask = true). If the speaker is still not there, the start screen says so: the sounds are then on the computer. */
 function restoreSpeakers(ask, quiet) {      // quiet: a controller was plugged in or out. Nothing is asked: a lost speaker sends its sounds to the computer until it is back
   hookSpeakerChanges(); PadHid.hook(); PadHid.wakeAll();
-  if (!(Opt.sink[0] || Opt.sink[1]) || !Snd.canSink()) return;
+  if (!(Opt.sink[0] || Opt.sink[1] || Opt.sinkId[0] || Opt.sinkId[1]) || !Snd.canSink()) return;
   Snd.listOutputs(!!ask).then(res => {
     if (!res) return;
     let missing = -1;
+    const d0 = sinkOf(res.list, 0), devs = [d0, sinkOf(res.list, 1, d0)];      // I7: by id; never the same speaker for both heroes
     for (let k = 0; k < 2; k++) {
-      if (!Opt.sink[k]) continue;
-      const dev = res.list.find(d => d.label === Opt.sink[k]);
-      if (dev) Snd.setSink(k, dev); else { missing = k; if (quiet) Snd.setSink(k, null); }
+      if (!Opt.sink[k] && !Opt.sinkId[k]) continue;
+      const dev = devs[k];
+      if (dev) { Snd.setSink(k, dev); Opt.sinkId[k] = dev.id; } else { missing = k; if (quiet) Snd.setSink(k, null); }
     }
     if (quiet) return;
     if (missing >= 0 && !ask) restoreSpeakers(true);

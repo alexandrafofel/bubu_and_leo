@@ -4,7 +4,7 @@
 
 Fiecare functie, functie sageata si metoda din cod, in ordinea din fisier. Coloana "Comentariul din cod" este textul scris chiar langa functie. Explicatiile pe larg sunt in capitolele din docs/.
 
-Total: 832 intrari.
+Total: 835 intrari.
 
 ## 01-config.js
 
@@ -17,12 +17,12 @@ Nicio functie.
 | 8 | `isLupta()` | functie sageata |  |
 | 12 | `applyGameConfig()` | functie | Puts the chosen game's own heroes, villain and boss values into CONFIG. |
 | 15 | `TG(id, k, ...a)` | functie | A text of one of the two games, whichever game is being played (for the screen where the game is chosen). |
-| 28 | `playerOf(k)` | functie sageata | which player (0 or 1) plays hero k |
-| 271 | `T(k, a, b)` | functie | T('key') gives the text in the chosen language. {0} and {1} are filled in from the extra arguments. In the second game a text with the key 'L:key' takes the place of 'key' (its own title, its own words for crystals...). |
-| 279 | `lvlName(def)` | functie sageata |  |
-| 281 | `lvlTalk(def)` | functie sageata | {0} = how many goals the boss needs |
-| 282 | `eggWord(n)` | functie sageata |  |
-| 284 | `keyName(code)` | functie | Readable name of a keyboard key, for the "choose the keys" screen. |
+| 29 | `playerOf(k)` | functie sageata | which player (0 or 1) plays hero k |
+| 272 | `T(k, a, b)` | functie | T('key') gives the text in the chosen language. {0} and {1} are filled in from the extra arguments. In the second game a text with the key 'L:key' takes the place of 'key' (its own title, its own words for crystals...). |
+| 280 | `lvlName(def)` | functie sageata |  |
+| 282 | `lvlTalk(def)` | functie sageata | {0} = how many goals the boss needs |
+| 283 | `eggWord(n)` | functie sageata |  |
+| 285 | `keyName(code)` | functie | Readable name of a keyboard key, for the "choose the keys" screen. |
 
 ## 02-core.js
 
@@ -236,28 +236,30 @@ Nicio functie.
 | 602 | `click(b, t)` | metoda | a mechanism clicks before it moves (T6.9): a short soft wooden "tic" with a spark of air |
 | 604 | `gateOpen(b, t)` | metoda | a gate opens for the first time (T7.1): a warm rising marimba arpeggio of four notes, a soft breath of air and one high bell |
 | 605 | `retry(b, t)` | metoda |  |
-| 612 | `play(name, arg, k, vol)` | functie | play('egg', 3, k): k = the hero who made the sound. Their sounds go to their own speaker when one was chosen. |
-| 624 | `canSink()` | functie sageata | ---- the controller's own speaker (only when the system shows it as an audio output) ---- |
-| 629 | `readOutputs()` | functie | Chrome only tells the names of the speakers after a permission (ask = true asks for it). onAsk() runs just before a question appears, so the screen can say why. (2 December 2026) Nothing is asked when the names are already visible. A browser with a speaker chooser (selectAudioOutput) asks about speakers; otherwise Chrome asks about the microphone: any microphone is fine, the stream is stopped at once and nothing is recorded. picked = the speaker chosen in the chooser. |
-| 639 | `release()` | functie |  |
-| 640 | `keepHeld()` | functie |  |
-| 641 | `listOutputs(ask, onAsk)` | functie |  |
-| 665 | `setSink(k, dev)` | functie | dev = { id, label } or null for the computer's speakers |
-| 686 | `swapOuts()` | functie |  |
-| 693 | `setVol(k, v)` | metoda |  |
-| 694 | `setDuck(d)` | metoda |  |
-| 704 | `PadHid(()` | functie sageata | The DualShock 4 speaker (2 December 2026). On a Mac a DualShock 4 on a USB cable is a sound card, but what it gets goes to its headphone jack: its speaker stays silent (macOS itself cannot play anything in it). Over WebHID the game sends it what the console sends: the speaker volume (output report 0x05: flag 0x80 in byte 1, the volume in byte 22) and the route (feature report 0xE0: 00 03 = the right channel to the speaker). Found by a PadForge user on a wired second-model DS4 (054C:09CC); not tried here on real hardware. Chrome shows its controller chooser once (ask, after a click or a key); afterwards every time the controller comes back the command is sent again by itself (wakeAll, the 'connect' event). Over Bluetooth it does nothing: there the speaker cannot be reached. |
-| 706 | `can()` | functie sageata |  |
-| 707 | `isDs4(d)` | functie sageata |  |
-| 708 | `onCable(d)` | functie sageata | over Bluetooth the output report has another number |
-| 709 | `wake(d)` | functie |  |
-| 721 | `wakeAll()` | functie |  |
-| 728 | `ask()` | functie | Chrome's chooser of controllers. It opens only right after a click or a key (not a controller button). |
-| 739 | `hook()` | functie |  |
-| 749 | `init()` | metoda |  |
-| 754 | `pick()` | metoda |  |
-| 760 | `say(txt, keep)` | metoda |  |
-| 775 | `stop()` | metoda |  |
+| 615 | `heroOut(k)` | functie | Where hero k's own sounds go: his chosen speaker (his controller), or null = the computer. A player on the keyboard is always heard from the computer (I7), whatever speaker was chosen before for that hero. |
+| 621 | `busFor(name, k)` | functie | Which bus a sound goes to (also for the tests): name = a sound of fx / fx2, or null for the voice of the hero (talk, words, intro). |
+| 628 | `play(name, arg, k, vol)` | functie | play('egg', 3, k): k = the hero who made the sound. Their sounds go to their own speaker when one was chosen. |
+| 640 | `canSink()` | functie sageata | ---- the controller's own speaker (only when the system shows it as an audio output) ---- |
+| 645 | `readOutputs()` | functie | Chrome only tells the names of the speakers after a permission (ask = true asks for it). onAsk() runs just before a question appears, so the screen can say why. (2 December 2026) Nothing is asked when the names are already visible. A browser with a speaker chooser (selectAudioOutput) asks about speakers; otherwise Chrome asks about the microphone: any microphone is fine, the stream is stopped at once and nothing is recorded. picked = the speaker chosen in the chooser. |
+| 657 | `release()` | functie |  |
+| 658 | `keepHeld()` | functie |  |
+| 659 | `listOutputs(ask, onAsk)` | functie |  |
+| 683 | `setSink(k, dev)` | functie | dev = { id, label } or null for the computer's speakers |
+| 704 | `swapOuts()` | functie |  |
+| 711 | `setVol(k, v)` | metoda |  |
+| 712 | `setDuck(d)` | metoda |  |
+| 722 | `PadHid(()` | functie sageata | The DualShock 4 speaker (2 December 2026). On a Mac a DualShock 4 on a USB cable is a sound card, but what it gets goes to its headphone jack: its speaker stays silent (macOS itself cannot play anything in it). Over WebHID the game sends it what the console sends: the speaker volume (output report 0x05: flag 0x80 in byte 1, the volume in byte 22) and the route (feature report 0xE0: 00 03 = the right channel to the speaker). Found by a PadForge user on a wired second-model DS4 (054C:09CC); not tried here on real hardware. Chrome shows its controller chooser once (ask, after a click or a key); afterwards every time the controller comes back the command is sent again by itself (wakeAll, the 'connect' event). Over Bluetooth it does nothing: there the speaker cannot be reached. |
+| 724 | `can()` | functie sageata |  |
+| 725 | `isDs4(d)` | functie sageata |  |
+| 726 | `onCable(d)` | functie sageata | over Bluetooth the output report has another number |
+| 727 | `wake(d)` | functie |  |
+| 739 | `wakeAll()` | functie |  |
+| 746 | `ask()` | functie | Chrome's chooser of controllers. It opens only right after a click or a key (not a controller button). |
+| 757 | `hook()` | functie |  |
+| 767 | `init()` | metoda |  |
+| 772 | `pick()` | metoda |  |
+| 778 | `say(txt, keep)` | metoda |  |
+| 793 | `stop()` | metoda |  |
 
 ## 04-input.js
 
@@ -809,94 +811,95 @@ Nicio functie.
 | 63 | `finish(i, r)` | metoda | Chapter i is over with result r. The chapter keeps its best result, "Continue" moves on only if this was the chapter it pointed at, and the chapters up to the next one open. |
 | 74 | `write()` | metoda |  |
 | 82 | `apply()` | metoda | Puts the saved settings back: language, volumes, difficulty, keys, who plays whom. |
-| 102 | `hasProgress(id)` | metoda |  |
-| 104 | `maxOpen(id)` | metoda | the furthest chapter open on the Chapters screen (-1: no chapter was ever finished, the button is not shown) |
-| 109 | `hitAdd(x, y, w, h, id, v, act, val)` | functie | Mouse: every clickable thing adds a rectangle while it is drawn. |
-| 110 | `hitFind(p)` | functie |  |
-| 116 | `pressedGo()` | functie sageata | Any "go on" press: ✕ on any controller, Enter, Space, a player's power key or a mouse click. |
-| 118 | `pressText()` | functie | What to press to go on: ✕ when a controller plays, otherwise the power key of a keyboard player. |
-| 124 | `fitText(c, str, x, y, size, maxW, col, o)` | functie |  |
-| 130 | `swapHeroes()` | functie | The two players trade heroes. Controllers, keys, difficulty and the helper arrow stay with the players. |
-| 135 | `cycleDiff(k, d)` | functie |  |
-| 136 | `setLanguage(l)` | functie |  |
-| 142 | `paintMeadowScene(skyT, horizon, seed)` | functie |  |
-| 161 | `paintJungleScene(horizon, seed)` | functie | The backdrop of the second game: the jungle at night, under the moon and the northern lights. |
-| 179 | `titleBackdrop(id)` | functie | The start-screen backdrop of each game is painted once, the first time it is needed. |
-| 184 | `setGame(id)` | functie | Sets up the game (the second game is the only one now): its heroes, villain and boss values, its texts, pictures, music and progress. |
-| 191 | `initScreens()` | functie |  |
-| 194 | `drawBackdrop(c, cv)` | functie |  |
-| 195 | `prompt(c, str, x, y, size, t)` | functie |  |
-| 199 | `drawBoot(c, t)` | functie | ---------- boot + title ---------- |
-| 208 | `titleMenu()` | functie | The buttons under the heroes: "Continue: ...", "Chapters", "New game". At the very first start only one, and it says "Start!". |
-| 217 | `titleGo()` | functie | What the chosen button does, once every player who joined is "Ready!". |
-| 227 | `askYesNo(title, sub, yes, ok)` | functie | A small yes / no question over the start screen or the pause. "No" is the one shown first, so a child who keeps pressing ✕ cannot erase anything by chance. ○ or Backspace also say no. |
-| 228 | `askRows()` | functie |  |
-| 229 | `updateAsk()` | functie |  |
-| 230 | `drawAsk(c, t)` | functie |  |
-| 231 | `updateTitle(dt)` | functie |  |
-| 258 | `drawGear(c, x, y, r, col, t)` | functie |  |
-| 265 | `drawTitle(c, t)` | functie |  |
-| 329 | `chapterLayout()` | functie |  |
-| 339 | `Game.toChapters()` | functie |  |
-| 346 | `updateChapters(dt)` | functie |  |
-| 351 | `move(row, col)` | functie sageata |  |
-| 364 | `chapterPic(i, ch)` | functie | the little picture at the top of a card: the level's sky and ground and the three pictures of its story card. Painted once. |
-| 377 | `drawCrownIcon(c, x, y, s)` | functie |  |
-| 386 | `drawPadlock(c, x, y, s)` | functie |  |
-| 395 | `drawChapterCard(c, i, ch, p, t, open)` | functie |  |
-| 425 | `drawChapters(c, t)` | functie |  |
-| 437 | `drawIntroIcon(c, kind, x, y, t, Lx)` | functie | ---------- level story card ---------- |
-| 458 | `drawIntroIconL(c, kind, x, y, t, Lx)` | functie | The pictures on the story card of the second game. Returns false for a picture that is the same in both games. |
-| 487 | `drawDim(c, a)` | functie |  |
-| 488 | `drawIntro(c, t)` | functie |  |
-| 505 | `drawIntroTalk(c, talk, def, x, y, cw, t)` | functie | The start card as a talk: the three pictures, smaller, then the heroes' lines, each with the hero's name in his color. The line the heroes are saying now (Snd.introLine) is full; the others are a little paler. |
-| 522 | `drawLoading(c, t)` | functie |  |
-| 529 | `levelMedals()` | functie | Three little medals give the bigger player something extra to aim for. |
-| 530 | `drawMedal(c, i, x, y, got, t)` | functie |  |
-| 545 | `drawLevelEnd(c, t)` | functie |  |
-| 584 | `menuNav(o, key, rows)` | functie | ---------- menus: pause and settings ---------- A menu is a list of rows. A row is one of: go { label, ok() } a button opt { label, value, chg(dir) } a choice, changed with left / right (or OK) slide { label, v, chg(dir), set(v) } a volume slider, 0 to 1 text { label } a line of text, cannot be chosen |
-| 599 | `drawMenu(c, t, title, rows, sel, o)` | functie |  |
-| 639 | `pauseRows()` | functie | ---------- pause ---------- |
-| 640 | `leave(go)` | functie sageata |  |
-| 650 | `resumeGame()` | functie |  |
-| 651 | `updatePause()` | functie |  |
-| 657 | `drawPause(c, t)` | functie |  |
-| 664 | `openSettings()` | functie | ---------- settings ---------- |
-| 668 | `closeSettings()` | functie |  |
-| 672 | `setMsg(m)` | functie |  |
-| 673 | `setPage(page, p)` | functie |  |
-| 674 | `settingsBack()` | functie |  |
-| 678 | `toggleFullscreen()` | functie |  |
-| 686 | `findSpeakers(k)` | functie |  |
-| 705 | `isPadSpeaker(label)` | functie sageata | The list of speakers is known. A speaker that calls itself a controller is chosen at once (unless the hero's speaker is already one in the list): the first one for the first hero, the second one for the second hero. Left / right still changes it (two controllers have the same name: only the ear can tell which is which). No controller: the screen says what was found, and that the controller speaker needs a USB cable (over Bluetooth the Mac does not show it). |
-| 706 | `speakersFound(k)` | functie |  |
-| 715 | `padSpeakerOn(k)` | functie | "Pornește difuzorul din controller": Chrome's chooser of controllers (WebHID), then the command that turns the DualShock 4 speaker on. The chooser opens only after a click or a key: a controller button is not enough for Chrome. |
-| 728 | `hookSpeakerChanges()` | functie |  |
-| 737 | `pickSpeaker(k, d)` | functie |  |
-| 750 | `captureKey(k, f)` | functie |  |
-| 763 | `settingsRows()` | functie |  |
-| 765 | `vol(label, id, test)` | functie sageata |  |
-| 808 | `updateSettings(dt)` | functie |  |
-| 821 | `drawPadTester(c, x, y, g, t)` | functie |  |
-| 823 | `b(n)` | functie sageata |  |
-| 851 | `drawPadBody(c, x, y, cw, k, t)` | functie |  |
-| 853 | `step(n, yy, done, label, w)` | functie sageata |  |
-| 858 | `small(str, yy, col)` | functie sageata |  |
-| 871 | `drawSettings(c, t)` | functie |  |
-| 884 | `restoreSpeakers(ask, quiet)` | functie | quiet: a controller was plugged in or out. Nothing is asked: a lost speaker sends its sounds to the computer until it is back |
-| 902 | `startEnding()` | functie | ---------- the Sunset Festival ---------- |
-| 931 | `updateEnding(dt)` | functie |  |
-| 950 | `drawEndingL(c, t)` | functie | The end of the second game: the Rainbow Party. The crystals are the present, the heroes get medals, and little stars fly in and hug them. |
-| 955 | `bob(k)` | functie sageata |  |
-| 1009 | `drawEnding(c, t)` | functie |  |
-| 1015 | `bob(k)` | functie sageata |  |
-| 1049 | `dictList(k)` | functie |  |
-| 1050 | `openDict()` | functie |  |
-| 1054 | `closeDict()` | functie |  |
-| 1055 | `dictSay(k, i)` | functie |  |
-| 1059 | `updateDict(dt)` | functie |  |
-| 1063 | `setK(k)` | functie sageata |  |
-| 1079 | `drawDict(c, t)` | functie |  |
+| 103 | `hasProgress(id)` | metoda |  |
+| 105 | `maxOpen(id)` | metoda | the furthest chapter open on the Chapters screen (-1: no chapter was ever finished, the button is not shown) |
+| 110 | `hitAdd(x, y, w, h, id, v, act, val)` | functie | Mouse: every clickable thing adds a rectangle while it is drawn. |
+| 111 | `hitFind(p)` | functie |  |
+| 117 | `pressedGo()` | functie sageata | Any "go on" press: ✕ on any controller, Enter, Space, a player's power key or a mouse click. |
+| 119 | `pressText()` | functie | What to press to go on: ✕ when a controller plays, otherwise the power key of a keyboard player. |
+| 125 | `fitText(c, str, x, y, size, maxW, col, o)` | functie |  |
+| 131 | `swapHeroes()` | functie | The two players trade heroes. Controllers, keys, difficulty and the helper arrow stay with the players. |
+| 136 | `cycleDiff(k, d)` | functie |  |
+| 137 | `setLanguage(l)` | functie |  |
+| 143 | `paintMeadowScene(skyT, horizon, seed)` | functie |  |
+| 162 | `paintJungleScene(horizon, seed)` | functie | The backdrop of the second game: the jungle at night, under the moon and the northern lights. |
+| 180 | `titleBackdrop(id)` | functie | The start-screen backdrop of each game is painted once, the first time it is needed. |
+| 185 | `setGame(id)` | functie | Sets up the game (the second game is the only one now): its heroes, villain and boss values, its texts, pictures, music and progress. |
+| 192 | `initScreens()` | functie |  |
+| 195 | `drawBackdrop(c, cv)` | functie |  |
+| 196 | `prompt(c, str, x, y, size, t)` | functie |  |
+| 200 | `drawBoot(c, t)` | functie | ---------- boot + title ---------- |
+| 209 | `titleMenu()` | functie | The buttons under the heroes: "Continue: ...", "Chapters", "New game". At the very first start only one, and it says "Start!". |
+| 218 | `titleGo()` | functie | What the chosen button does, once every player who joined is "Ready!". |
+| 228 | `askYesNo(title, sub, yes, ok)` | functie | A small yes / no question over the start screen or the pause. "No" is the one shown first, so a child who keeps pressing ✕ cannot erase anything by chance. ○ or Backspace also say no. |
+| 229 | `askRows()` | functie |  |
+| 230 | `updateAsk()` | functie |  |
+| 231 | `drawAsk(c, t)` | functie |  |
+| 232 | `updateTitle(dt)` | functie |  |
+| 259 | `drawGear(c, x, y, r, col, t)` | functie |  |
+| 266 | `drawTitle(c, t)` | functie |  |
+| 330 | `chapterLayout()` | functie |  |
+| 340 | `Game.toChapters()` | functie |  |
+| 347 | `updateChapters(dt)` | functie |  |
+| 352 | `move(row, col)` | functie sageata |  |
+| 365 | `chapterPic(i, ch)` | functie | the little picture at the top of a card: the level's sky and ground and the three pictures of its story card. Painted once. |
+| 378 | `drawCrownIcon(c, x, y, s)` | functie |  |
+| 387 | `drawPadlock(c, x, y, s)` | functie |  |
+| 396 | `drawChapterCard(c, i, ch, p, t, open)` | functie |  |
+| 426 | `drawChapters(c, t)` | functie |  |
+| 438 | `drawIntroIcon(c, kind, x, y, t, Lx)` | functie | ---------- level story card ---------- |
+| 459 | `drawIntroIconL(c, kind, x, y, t, Lx)` | functie | The pictures on the story card of the second game. Returns false for a picture that is the same in both games. |
+| 488 | `drawDim(c, a)` | functie |  |
+| 489 | `drawIntro(c, t)` | functie |  |
+| 506 | `drawIntroTalk(c, talk, def, x, y, cw, t)` | functie | The start card as a talk: the three pictures, smaller, then the heroes' lines, each with the hero's name in his color. The line the heroes are saying now (Snd.introLine) is full; the others are a little paler. |
+| 523 | `drawLoading(c, t)` | functie |  |
+| 530 | `levelMedals()` | functie | Three little medals give the bigger player something extra to aim for. |
+| 531 | `drawMedal(c, i, x, y, got, t)` | functie |  |
+| 546 | `drawLevelEnd(c, t)` | functie |  |
+| 585 | `menuNav(o, key, rows)` | functie | ---------- menus: pause and settings ---------- A menu is a list of rows. A row is one of: go { label, ok() } a button opt { label, value, chg(dir) } a choice, changed with left / right (or OK) slide { label, v, chg(dir), set(v) } a volume slider, 0 to 1 text { label } a line of text, cannot be chosen |
+| 600 | `drawMenu(c, t, title, rows, sel, o)` | functie |  |
+| 640 | `pauseRows()` | functie | ---------- pause ---------- |
+| 641 | `leave(go)` | functie sageata |  |
+| 651 | `resumeGame()` | functie |  |
+| 652 | `updatePause()` | functie |  |
+| 658 | `drawPause(c, t)` | functie |  |
+| 665 | `openSettings()` | functie | ---------- settings ---------- |
+| 669 | `closeSettings()` | functie |  |
+| 673 | `setMsg(m)` | functie |  |
+| 674 | `setPage(page, p)` | functie |  |
+| 675 | `settingsBack()` | functie |  |
+| 679 | `toggleFullscreen()` | functie |  |
+| 687 | `findSpeakers(k)` | functie |  |
+| 706 | `isPadSpeaker(label)` | functie sageata | The list of speakers is known. A speaker that calls itself a controller is chosen at once (unless the hero's speaker is already one in the list): the first one for the first hero, the second one for the second hero. Left / right still changes it (two controllers have the same name: only the ear can tell which is which). No controller: the screen says what was found, and that the controller speaker needs a USB cable (over Bluetooth the Mac does not show it). |
+| 707 | `speakersFound(k)` | functie |  |
+| 718 | `sinkOf(list, k, skip)` | functie | I7: the speaker of hero k in a list: by its id first, else by its name (an old save, or Chrome gave it a new id), but never the one of the other hero (skip) - two controllers have the same name. null = the computer. |
+| 726 | `padSpeakerOn(k)` | functie | "Pornește difuzorul din controller": Chrome's chooser of controllers (WebHID), then the command that turns the DualShock 4 speaker on. The chooser opens only after a click or a key: a controller button is not enough for Chrome. |
+| 739 | `hookSpeakerChanges()` | functie |  |
+| 748 | `pickSpeaker(k, d)` | functie |  |
+| 764 | `captureKey(k, f)` | functie |  |
+| 777 | `settingsRows()` | functie |  |
+| 779 | `vol(label, id, test)` | functie sageata |  |
+| 822 | `updateSettings(dt)` | functie |  |
+| 835 | `drawPadTester(c, x, y, g, t)` | functie |  |
+| 837 | `b(n)` | functie sageata |  |
+| 865 | `drawPadBody(c, x, y, cw, k, t)` | functie |  |
+| 867 | `step(n, yy, done, label, w)` | functie sageata |  |
+| 872 | `small(str, yy, col)` | functie sageata |  |
+| 885 | `drawSettings(c, t)` | functie |  |
+| 898 | `restoreSpeakers(ask, quiet)` | functie | quiet: a controller was plugged in or out. Nothing is asked: a lost speaker sends its sounds to the computer until it is back |
+| 917 | `startEnding()` | functie | ---------- the Sunset Festival ---------- |
+| 946 | `updateEnding(dt)` | functie |  |
+| 965 | `drawEndingL(c, t)` | functie | The end of the second game: the Rainbow Party. The crystals are the present, the heroes get medals, and little stars fly in and hug them. |
+| 970 | `bob(k)` | functie sageata |  |
+| 1024 | `drawEnding(c, t)` | functie |  |
+| 1030 | `bob(k)` | functie sageata |  |
+| 1064 | `dictList(k)` | functie |  |
+| 1065 | `openDict()` | functie |  |
+| 1069 | `closeDict()` | functie |  |
+| 1070 | `dictSay(k, i)` | functie |  |
+| 1074 | `updateDict(dt)` | functie |  |
+| 1078 | `setK(k)` | functie sageata |  |
+| 1094 | `drawDict(c, t)` | functie |  |
 
 ## 10-main.js
 

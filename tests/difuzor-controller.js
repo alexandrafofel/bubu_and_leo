@@ -159,6 +159,42 @@ const find = async (page, k) => { await page.evaluate(k => { const G = __game; G
   check('7d. dupa cateva secunde fluxul se inchide singur, iar controllerul ramane difuzorul eroului', after7.live === 0 && !after7.held && after7.out === 'running', after7);
   errs.push(...e1); await ctx.close();
 
+  // 8. I7 (3 December 2026): two DualShock 4 on cables have the same name. Each hero gets his own controller, never both the same one;
+  //    each hero's sounds (and his pet's) go only to his controller; a player on the keyboard is heard from the computer.
+  ({ page, ctx, errs: e1 } = await open(browser, true));
+  const ids8 = await page.evaluate(async () => (await navigator.mediaDevices.enumerateDevices()).filter(d => d.kind === 'audiooutput' && d.deviceId !== 'default' && d.deviceId !== 'communications').map(d => d.deviceId));
+  const PADN = 'Wireless Controller (054c:09cc)';
+  await page.evaluate(([a, b, n]) => { window.__ren[a] = n; window.__ren[b] = n; }, [ids8[0], ids8[1], PADN]);
+  const who = () => page.evaluate(() => { const G = __game, d = G.Snd.debug(); return { id: G.Opt.sinkId.slice(), sink: G.Opt.sink.slice(), out: [0, 1].map(k => Object.keys(d.sinks).find(id => d.outs[k] && d.sinks[id].bus === d.outs[k]) || null), msg: G.UI.set ? G.UI.set.msg : null }; });
+  await find(page, 0); s = await find(page, 1);
+  let w = await who();
+  check('8a. doua controllere cu acelasi nume: fiecare erou are controllerul lui', w.out[0] && w.out[1] && w.out[0] !== w.out[1] && w.id[0] === w.out[0] && w.id[1] === w.out[1], w);
+  check('8b. in lista se deosebesc: al doilea e "(2)"', s.list && s.list.includes(PADN) && s.list.includes(PADN + ' (2)'), s.list);
+  const r8 = await page.evaluate(() => { const S = __game.Snd; return { step: [S.route('step', 0), S.route('step', 1)], voice: [S.route(null, 0), S.route(null, 1)], pet: [S.route('woof', 1), S.route('meow', 0), S.route('psst', 1), S.route('pop', 0), S.route('gift', 1)], no: S.route('no', 0), world: [S.route('click', 0), S.route('plate', 1), S.route('pop')] }; });
+  check('8c. sunetele lui Boon doar in controllerul lui, ale lui Killer doar in al lui (si vocea)', r8.step.join() === 'hero0,hero1' && r8.voice.join() === 'hero0,hero1', r8);
+  check('8d. sunetele animalelor: Lola la Boon, Caine la Killer', r8.pet.join() === 'hero1,hero0,hero1,hero0,hero1' && r8.no === 'hero0', r8);
+  check('8e. sunetele lumii (mecanisme) raman in calculator', r8.world.join() === 'amb,amb,amb', r8.world);
+  const kb8 = await page.evaluate(() => { const G = __game, S = G.Snd, was = G.Opt.ctrl[0]; G.Opt.ctrl[0] = 'kb'; const r = [S.route('step', 0), S.route(null, 0), S.route('psst', 0), S.route('step', 1)]; G.Opt.ctrl[0] = was; return r; });
+  check('8f. Boon la tastatura: sunetele lui si ale Lolei in calculator; ale lui Killer tot in controllerul lui', kb8.join() === 'chr,chr,amb,hero1', kb8);
+  // saved and started again: each hero back on his own controller (by id); an old save with only the name: still two different ones
+  await page.evaluate(() => { const G = __game; G.Save.write(); G.Snd.setSink(0, null); G.Snd.setSink(1, null); G.restoreSpeakers(); }); await page.waitForTimeout(1200);
+  const w2 = await who();
+  check('8g. dupa pornire: fiecare pe controllerul lui (dupa id)', w2.out[0] === w.out[0] && w2.out[1] === w.out[1], w2);
+  await page.evaluate(n => { const G = __game; G.Opt.sinkId[0] = G.Opt.sinkId[1] = ''; G.Opt.sink[0] = G.Opt.sink[1] = n; G.Snd.setSink(0, null); G.Snd.setSink(1, null); G.restoreSpeakers(); }, PADN); await page.waitForTimeout(1200);
+  const w3 = await who();
+  check('8h. salvare veche (doar numele): tot doua controllere diferite', w3.out[0] && w3.out[1] && w3.out[0] !== w3.out[1], w3);
+  // the two the wrong way round: Boon picks Killer's controller, they trade
+  await page.evaluate(() => { const G = __game; G.openSettings(); G.UI.set.page = 'pad'; G.UI.set.p = 0; }); await find(page, 0);
+  const before = await who();
+  await page.evaluate(() => { const G = __game, sp = G.UI.set.spk, j = sp.list.findIndex(d => d.id === G.Opt.sinkId[1]); sp.i[0] = j - 1; pickSpeaker(0, 1); }); await page.waitForTimeout(1200);
+  const tr = await who();
+  check('8i. Boon alege controllerul lui Killer: fac schimb, niciodata acelasi in amandoua', tr.out[0] === before.out[1] && tr.out[1] === before.out[0] && tr.out[0] !== tr.out[1], { before, tr });
+  // only one controller left: Killer does not get Boon's, the screen says whose it is
+  await page.evaluate(id => { window.__hide[id] = true; navigator.mediaDevices.dispatchEvent(new Event('devicechange')); }, tr.out[1]); await page.waitForTimeout(1500);
+  s = await find(page, 1); const w4 = await who(), takenMsg = await page.evaluate(() => __game.T('spk.taken', __game.CONFIG.heroes[0].name));
+  check('8j. un singur controller: Killer nu-l ia pe al lui Boon, ecranul spune al cui e', w4.out[0] && !w4.out[1] && w4.msg === takenMsg, w4);
+  errs.push(...e1); await ctx.close();
+
   console.log(bad ? 'NEREUSIT' : 'difuzor-controller OK');
   console.log('errors', errs.length); errs.slice(0, 6).forEach(e => console.log(e));
   await browser.close();

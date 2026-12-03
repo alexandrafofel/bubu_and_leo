@@ -38,16 +38,16 @@ Fiecare fisier este impartit in sectiuni. O sectiune incepe la un comentariu-tit
 | 302-370 | The look of levels 7 - 12 and of the heroes (docs/24-sisteme-noi.md, S7) |
 | 371-447 | The second game, "Cea mai grea luptă" (invented by the children) |
 
-## 015-lang.js (291 linii)
+## 015-lang.js (292 linii)
 
 | Liniile | Sectiunea |
 |---|---|
 | 2-10 | SETTINGS chosen in the game's "Setări" menu (saved on this computer) and |
 | 11-13 | Puts the chosen game's own heroes, villain and boss values into CONFIG. |
-| 14-107 | A text of one of the two games, whichever game is being played (for the screen where the game is chosen). |
-| 108-279 | the second game, "Cea mai grea luptă". A key that starts with L: takes the place of the same key without it. |
-| 280-282 | The start card as a talk between the heroes (tools/voci/intro.py): [{ w: 0 Boon / 1 Killer, text }], or null for a chapter without one. |
-| 283-291 | Readable name of a keyboard key, for the "choose the keys" screen. |
+| 14-108 | A text of one of the two games, whichever game is being played (for the screen where the game is chosen). |
+| 109-280 | the second game, "Cea mai grea luptă". A key that starts with L: takes the place of the same key without it. |
+| 281-283 | The start card as a talk between the heroes (tools/voci/intro.py): [{ w: 0 Boon / 1 Killer, text }], or null for a chapter without one. |
+| 284-292 | Readable name of a keyboard key, for the "choose the keys" screen. |
 
 ## 02-core.js (824 linii)
 
@@ -78,7 +78,7 @@ Fiecare fisier este impartit in sectiuni. O sectiune incepe la un comentariu-tit
 | 749-750 | A painted card (panel) used by menus and story screens. |
 | 751-824 | Things that never change are painted once and then stamped: much faster per frame. |
 
-## 03-audio.js (777 linii)
+## 03-audio.js (795 linii)
 
 | Liniile | Sectiunea |
 |---|---|
@@ -96,11 +96,12 @@ Fiecare fisier este impartit in sectiuni. O sectiune incepe la un comentariu-tit
 | 498-499 | Every effect gets: b = the bus to play on, t = the time now on that bus, x = an optional value. |
 | 500-515 | the heroes' own sounds (volume "Sunete personaje"; they can play in the controller) |
 | 516-606 | the world (volume "Sunete ambientale") |
-| 607-610 | Running (L3) in the first game too: the same short soft whoosh. |
-| 611-622 | play('egg', 3, k): k = the hero who made the sound. Their sounds go to their own speaker when one was chosen. |
-| 623-726 | the controller's own speaker (only when the system shows it as an audio output) |
-| 727-745 | Chrome's chooser of controllers. It opens only right after a click or a key (not a controller button). |
-| 746-777 | Voice-over with a system voice in the chosen language, when one is installed. |
+| 607-619 | Running (L3) in the first game too: the same short soft whoosh. |
+| 620-626 | Which bus a sound goes to (also for the tests): name = a sound of fx / fx2, or null for the voice of the hero (talk, words, intro). |
+| 627-638 | play('egg', 3, k): k = the hero who made the sound. Their sounds go to their own speaker when one was chosen. |
+| 639-744 | the controller's own speaker (only when the system shows it as an audio output) |
+| 745-763 | Chrome's chooser of controllers. It opens only right after a click or a key (not a controller button). |
+| 764-795 | Voice-over with a system voice in the chosen language, when one is installed. |
 
 ## 04-input.js (169 linii)
 
@@ -352,7 +353,7 @@ Fiecare fisier este impartit in sectiuni. O sectiune incepe la un comentariu-tit
 | 1034-1049 | The moving decor on screen (snails, ladybugs), every frame. All other decor is already in the level picture. |
 | 1050-1074 | George's arena (the last level of the second game) |
 
-## 09-screens.js (1113 linii)
+## 09-screens.js (1128 linii)
 
 | Liniile | Sectiunea |
 |---|---|
@@ -361,29 +362,29 @@ Fiecare fisier este impartit in sectiuni. O sectiune incepe la un comentariu-tit
 | 53-54 | the progress of the chosen game, made if it is not there yet |
 | 55-58 | The dictionary (T13): the words each hero has said, by id. Lives in the slot of the game, in the field lex: { '0': [ids], '1': [ids] }. A save without it has no words yet. |
 | 59-80 | "New game": the progress of the chosen game is erased. The other game and the settings stay. |
-| 81-102 | Puts the saved settings back: language, volumes, difficulty, keys, who plays whom. |
-| 103-107 | the furthest chapter open on the Chapters screen (-1: no chapter was ever finished, the button is not shown) |
-| 108-114 | Mouse: every clickable thing adds a rectangle while it is drawn. |
-| 115-116 | Any "go on" press: ✕ on any controller, Enter, Space, a player's power key or a mouse click. |
-| 117-128 | What to press to go on: ✕ when a controller plays, otherwise the power key of a keyboard player. |
-| 129-159 | The two players trade heroes. Controllers, keys, difficulty and the helper arrow stay with the players. |
-| 160-177 | The backdrop of the second game: the jungle at night, under the moon and the northern lights. |
-| 178-182 | The start-screen backdrop of each game is painted once, the first time it is needed. |
-| 183-197 | Sets up the game (the second game is the only one now): its heroes, villain and boss values, its texts, pictures, music and progress. |
-| 198-206 | boot + title |
-| 207-215 | The buttons under the heroes: "Continue: ...", "Chapters", "New game". At the very first start only one, and it says "Start!". |
-| 216-362 | What the chosen button does, once every player who joined is "Ready!". |
-| 363-435 | the little picture at the top of a card: the level's sky and ground and the three pictures of its story card. Painted once. |
-| 436-456 | level story card |
-| 457-526 | The pictures on the story card of the second game. Returns false for a picture that is the same in both games. |
-| 527-527 | level end |
-| 528-637 | Three little medals give the bigger player something extra to aim for. |
-| 638-662 | pause |
-| 663-725 | settings |
-| 726-879 | A controller plugged in (or out) while the game is open: the Settings list is read again, and a hero whose speaker comes back gets it again. |
-| 880-900 | After a restart: send each hero's sounds to the speaker chosen last time, if Chrome still shows it. |
-| 901-1044 | the Sunset Festival |
-| 1045-1113 | the dictionary (T13, docs/26-limba-personajelor.md) |
+| 81-103 | Puts the saved settings back: language, volumes, difficulty, keys, who plays whom. |
+| 104-108 | the furthest chapter open on the Chapters screen (-1: no chapter was ever finished, the button is not shown) |
+| 109-115 | Mouse: every clickable thing adds a rectangle while it is drawn. |
+| 116-117 | Any "go on" press: ✕ on any controller, Enter, Space, a player's power key or a mouse click. |
+| 118-129 | What to press to go on: ✕ when a controller plays, otherwise the power key of a keyboard player. |
+| 130-160 | The two players trade heroes. Controllers, keys, difficulty and the helper arrow stay with the players. |
+| 161-178 | The backdrop of the second game: the jungle at night, under the moon and the northern lights. |
+| 179-183 | The start-screen backdrop of each game is painted once, the first time it is needed. |
+| 184-198 | Sets up the game (the second game is the only one now): its heroes, villain and boss values, its texts, pictures, music and progress. |
+| 199-207 | boot + title |
+| 208-216 | The buttons under the heroes: "Continue: ...", "Chapters", "New game". At the very first start only one, and it says "Start!". |
+| 217-363 | What the chosen button does, once every player who joined is "Ready!". |
+| 364-436 | the little picture at the top of a card: the level's sky and ground and the three pictures of its story card. Painted once. |
+| 437-457 | level story card |
+| 458-527 | The pictures on the story card of the second game. Returns false for a picture that is the same in both games. |
+| 528-528 | level end |
+| 529-638 | Three little medals give the bigger player something extra to aim for. |
+| 639-663 | pause |
+| 664-736 | settings |
+| 737-893 | A controller plugged in (or out) while the game is open: the Settings list is read again, and a hero whose speaker comes back gets it again. |
+| 894-915 | After a restart: send each hero's sounds to the speaker chosen last time, if Chrome still shows it. |
+| 916-1059 | the Sunset Festival |
+| 1060-1128 | the dictionary (T13, docs/26-limba-personajelor.md) |
 
 ## 10-main.js (138 linii)
 
