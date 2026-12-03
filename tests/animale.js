@@ -129,19 +129,19 @@ const boot = require('./common.js');
     const P = G.P, L = P.L, [b0, b1] = P.heroes; out.level = n;
     for (const b of L.beetles) { b.state = 'dead'; b.t = 999; } for (const c of L.cones) { c.state = 'gone'; c.t = 999; } for (const bd of L.birds) { bd.state = 'gone'; bd.t = 999; }
     // the two heroes stand together on free ground, the pets next to them
-    const free = (x, y) => L.grid[L.ci(x, y)] === 0 && L.reach[L.ci(x, y)];
-    let cx = 0, cy = 0; for (const c of L.reachCells(b0.x, b0.y, 0, 1600, 0)) { let ok = true; for (const [dx, dy] of [[-560, 0], [560, 0], [0, -330], [0, 330], [-400, 250], [400, -250], [950, 0], [-950, 0]]) if (!free(c.x + dx, c.y + dy) || bandSide(L, c.x + dx, c.y + dy) !== bandSide(L, c.x, c.y)) { ok = false; break; } if (ok) { cx = c.x; cy = c.y; break; } }
+    const free = (x, y) => L.grid[L.ci(x, y)] === 0 && L.reach[L.ci(x, y)], R = C.pets.guard;      // every place below is a part of the circle (I3: the circle can change)
+    let cx = 0, cy = 0; for (const c of L.reachCells(b0.x, b0.y, 0, 1600, 0)) { let ok = true; for (const [dx, dy] of [[-0.86 * R, 0], [0.86 * R, 0], [0, -0.5 * R], [0, 0.5 * R], [-0.66 * R, 0.4 * R], [0.62 * R, -0.38 * R], [1.6 * R, 0], [-1.6 * R, 0]]) if (!free(c.x + dx, c.y + dy) || bandSide(L, c.x + dx, c.y + dy) !== bandSide(L, c.x, c.y)) { ok = false; break; } if (ok) { cx = c.x; cy = c.y; break; } }
     out.spot = !!cx; b0.x = cx - 60; b0.y = cy; b1.x = cx + 60; b1.y = cy; b0.inv = b1.inv = 999;
     for (const p of P.pets) { p.x = cx + (p.k ? 90 : -90); p.y = cy + 40; p.state = 'follow'; p.target = null; p.cool = 0; }
     step(2);
     const kid = L.beetles.filter(b => !b.thrown)[0], kidB = L.beetles.filter(b => !b.thrown)[1], far = L.beetles.filter(b => !b.thrown)[2];
     const put = (b, dx, dy, o) => Object.assign(b, { x: cx + dx, y: cy + dy, hx: cx + dx, hy: cy + dy, vx: 0, vy: 0, t: 30, cool: 99 }, o);
-    put(kid, 520, 0, { state: 'chase', hp: 5, maxHp: 5 });                                  // an awake monster with 5 hearts
-    put(kidB, -430, 260, { state: 'sleep', hp: 3, maxHp: 3 });                              // a sleeping one
-    addSnail(cx, cy - 300, 0); const snail = L.beetles[L.beetles.length - 1];             // a snail out of a tree
-    put(far, 950, 0, { state: 'sleep', hp: 3, maxHp: 3 });                                  // far outside the circle: left alone
-    const cone = L.cones[0]; Object.assign(cone, { x: cx - 300, y: cy - 250, state: 'roll', hp: 2, fade: 1, lane: { x: cx - 300, y0: cy - 600, y1: cy + 2000 } });
-    const bird = L.birds[0]; Object.assign(bird, { x: cx + 380, y: cy - 200, state: 'fly', dir: -1, hp: 2, rest: 99, grab: null });
+    put(kid, 0.8 * R, 0, { state: 'chase', hp: 5, maxHp: 5 });                                  // an awake monster with 5 hearts
+    put(kidB, -0.66 * R, 0.4 * R, { state: 'sleep', hp: 3, maxHp: 3 });                              // a sleeping one
+    addSnail(cx, cy - 0.46 * R, 0); const snail = L.beetles[L.beetles.length - 1];             // a snail out of a tree
+    put(far, 1.6 * R, 0, { state: 'sleep', hp: 3, maxHp: 3 });                                  // far outside the circle: left alone
+    const cone = L.cones[0]; Object.assign(cone, { x: cx - 0.46 * R, y: cy - 0.38 * R, state: 'roll', hp: 2, fade: 1, lane: { x: cx - 0.46 * R, y0: cy - 600, y1: cy + 2000 } });
+    const bird = L.birds[0]; Object.assign(bird, { x: cx + 0.58 * R, y: cy - 0.31 * R, state: 'fly', dir: -1, hp: 2, rest: 99, grab: null });
     const foes = [kid, kidB, snail, cone, bird], eggs0 = P.eggs.length, found0 = P.found[0] + P.found[1];
     let t = 0; for (; t < 360 && foes.some(e => petAlive(e)); t++) { b0.x = cx - 60; b0.y = cy; b1.x = cx + 60; b1.y = cy; step(1); }
     out.secs = +(t / 60).toFixed(2); out.alive = foes.map(e => petAlive(e)); out.far = far.state;
@@ -161,8 +161,8 @@ const boot = require('./common.js');
       Save.own().pets = false; go(chIdx('level', 0)); step(5); for (const g of G.P.xmas.gifts) openGift(g); step(150);
       const Q = G.P, L = Q.L, h = Q.heroes[0], lola = Q.pets.find(p => p.kind === 'lola'); h.inv = 99; Q.heroes[1].inv = 99;
       for (const b of L.beetles) { b.state = 'dead'; b.t = 999; } for (const c of L.cones) { c.state = 'gone'; c.t = 999; } if (L.birds) for (const bd of L.birds) { bd.state = 'gone'; bd.t = 999; }
-      Q.kits.length = 0; const m = L.beetles.find(b => !b.thrown) || L.beetles[0]; let x = lola.x + 420, y = lola.y;
-      outer: for (const dx of [420, 380, 340, -420, -380]) for (const dy of [0, 60, -60]) if (L.grid[L.ci(lola.x + dx, lola.y + dy)] === 0) { x = lola.x + dx; y = lola.y + dy; break outer; }
+      Q.kits.length = 0; const m = L.beetles.find(b => !b.thrown) || L.beetles[0]; let x = lola.x + 260, y = lola.y;
+      outer: for (const dx of [260, 230, 200, -260, -230]) for (const dy of [0, 60, -60]) if (L.grid[L.ci(lola.x + dx, lola.y + dy)] === 0) { x = lola.x + dx; y = lola.y + dy; break outer; }
       Object.assign(m, { x, y, hx: x, hy: y, state: 'sleep', cool: 99, t: 30, hp: 9, maxHp: 9, vx: 0, vy: 0 }); window.__kitM = m;
       window.__kitSp = G.CONFIG.pets.lola.kitSpeed; G.CONFIG.pets.lola.kitSpeed = 300;      // slower only here, so the pictures catch each part of the flight
       const dogP = Q.pets.find(p => p.kind === 'dog'); lola.cool = 0; for (let f = 0; f < 120 && !Q.kits.length; f++) { dogP.cool = 99; step(1); }     // only Lola here: Câine waits

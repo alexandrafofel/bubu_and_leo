@@ -728,3 +728,10 @@ Hotararea de proces: `balanseaza()` sta in `tests/common.js` si cheama `giveEgg`
 | O apasare care nu poate porni fuga e tinuta minte 0.6 s (`armFor`). | Copiii apasa des L3 si abia apoi imping stick-ul, sau apasa in timp ce incarca o aruncare. Apasarea se pierdea. |
 | Fuga se opreste doar cand stick-ul e chiar in centru (sub 0.02), nu sub 0.25. | Cu stick-ul impins usor eroul mergea mai departe, dar fuga se oprea dupa 0.25 s. |
 | A doua apasare de L3 nu mai opreste fuga. | Un copil care apasa iar, crezand ca nu a mers, o oprea. Fuga se opreste lasand stick-ul. |
+
+## Cercul pazit de animale, injumatatit (I3, 3 decembrie 2026)
+
+| Decizia | Motivul |
+|---|---|
+| `CONFIG.pets.guard` scade de la 650 la 325. | Ceruta de proprietara: Lola si Caine plecau dupa monstri prea departe de erou si faceau ei toata treaba. |
+| `tests/animale.js` pune monstrii din proba de paza ca parti din `guard`, nu la distante fixe. | Asa testul ramane bun daca cercul se mai schimba. Monstrul "din afara cercului" sta la 1.6 x 325 = 520, care era inauntrul cercului vechi: testul arata ca cercul chiar e mai mic. |
