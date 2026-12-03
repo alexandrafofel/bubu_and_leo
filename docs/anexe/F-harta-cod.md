@@ -10,7 +10,7 @@ Fiecare fisier este impartit in sectiuni. O sectiune incepe la un comentariu-tit
 |---|---|
 | 1-16 | tot fisierul |
 
-## 01-config.js (438 linii)
+## 01-config.js (445 linii)
 
 | Liniile | Sectiunea |
 |---|---|
@@ -24,19 +24,19 @@ Fiecare fisier este impartit in sectiuni. O sectiune incepe la un comentariu-tit
 | 87-125 | Co-op mechanisms of levels 7 - 12 (T7): bands cut the map, each crossing opens only when both heroes do their part. |
 | 126-130 | The help comes from ANYWHERE on the level (2 December 2026): Boon sends a bone, Killer sends a ball. Nobody has to come close. |
 | 131-136 | The ten seconds, then "together": nobody leaves the spot and there is no restart. After the ten seconds, or when both |
-| 137-184 | Small enemies: beetles and pinecones (robots, snails and birds in the second game) |
-| 185-193 | Obstacles |
-| 194-200 | Helpers |
-| 201-208 | Boss |
-| 209-227 | Two mini-fights per level: one in the middle of the path, one at the nest |
-| 228-236 | Controls (keys and controller/keyboard are chosen in Setări). |
-| 237-253 | Run: press the left stick (L3) |
-| 254-258 | Sound |
-| 259-266 | The DualShock 4 speaker over a USB cable (2 December 2026, docs/06-sunet.md). On a Mac the controller's sound goes to its headphone |
-| 267-286 | The voices of Boon and Killer (T13): short recorded lines of two children playing dinosaurs (docs/26-limba-personajelor.md) |
-| 287-292 | Look |
-| 293-361 | The look of levels 7 - 12 and of the heroes (docs/24-sisteme-noi.md, S7) |
-| 362-438 | The second game, "Cea mai grea luptă" (invented by the children) |
+| 137-191 | Small enemies: beetles and pinecones (robots, snails and birds in the second game) |
+| 192-200 | Obstacles |
+| 201-207 | Helpers |
+| 208-215 | Boss |
+| 216-234 | Two mini-fights per level: one in the middle of the path, one at the nest |
+| 235-243 | Controls (keys and controller/keyboard are chosen in Setări). |
+| 244-260 | Run: press the left stick (L3) |
+| 261-265 | Sound |
+| 266-273 | The DualShock 4 speaker over a USB cable (2 December 2026, docs/06-sunet.md). On a Mac the controller's sound goes to its headphone |
+| 274-293 | The voices of Boon and Killer (T13): short recorded lines of two children playing dinosaurs (docs/26-limba-personajelor.md) |
+| 294-299 | Look |
+| 300-368 | The look of levels 7 - 12 and of the heroes (docs/24-sisteme-noi.md, S7) |
+| 369-445 | The second game, "Cea mai grea luptă" (invented by the children) |
 
 ## 015-lang.js (291 linii)
 
@@ -49,7 +49,7 @@ Fiecare fisier este impartit in sectiuni. O sectiune incepe la un comentariu-tit
 | 280-282 | The start card as a talk between the heroes (tools/voci/intro.py): [{ w: 0 Boon / 1 Killer, text }], or null for a chapter without one. |
 | 283-291 | Readable name of a keyboard key, for the "choose the keys" screen. |
 
-## 02-core.js (822 linii)
+## 02-core.js (824 linii)
 
 | Liniile | Sectiunea |
 |---|---|
@@ -69,13 +69,14 @@ Fiecare fisier este impartit in sectiuni. O sectiune incepe la un comentariu-tit
 | 641-668 | Text. No black outlines: a soft cream halo and a warm shadow instead. |
 | 669-678 | The ✕ button as a painted icon (blue cross on a cream disc). |
 | 679-688 | The □ button as a painted icon (pink square on a cream disc): help the friend. |
-| 689-698 | L1: give an egg to the friend. A cream disc with a lilac rim and the letters L1 (the shoulder button). |
-| 699-699 | Text that may contain ✕ or □, drawn with the painted icons. Returns nothing. |
-| 700-709 | ○: help the friend. Same shape as ✕ and □, in the warm coral of the ○ button. |
-| 710-722 | L3: the cap of the left stick with the letter L and a little arrow pressing it down. |
-| 723-746 | The four button signs that can stand inside a text: ✕ □ ○ and ◉ (= L3, pressing the left stick). |
-| 747-748 | A painted card (panel) used by menus and story screens. |
-| 749-822 | Things that never change are painted once and then stamped: much faster per frame. |
+| 689-698 | L1: give an egg to the friend. A cream disc with a lilac rim and the letters L1 (the shoulder button). label: another shoulder button (iconL2). |
+| 699-700 | L2: call the pet (I10). The same disc as L1. |
+| 701-701 | Text that may contain ✕ or □, drawn with the painted icons. Returns nothing. |
+| 702-711 | ○: help the friend. Same shape as ✕ and □, in the warm coral of the ○ button. |
+| 712-724 | L3: the cap of the left stick with the letter L and a little arrow pressing it down. |
+| 725-748 | The four button signs that can stand inside a text: ✕ □ ○ and ◉ (= L3, pressing the left stick). |
+| 749-750 | A painted card (panel) used by menus and story screens. |
+| 751-824 | Things that never change are painted once and then stamped: much faster per frame. |
 
 ## 03-audio.js (777 linii)
 
@@ -101,12 +102,12 @@ Fiecare fisier este impartit in sectiuni. O sectiune incepe la un comentariu-tit
 | 727-745 | Chrome's chooser of controllers. It opens only right after a click or a key (not a controller button). |
 | 746-777 | Voice-over with a system voice in the chosen language, when one is installed. |
 
-## 04-input.js (166 linii)
+## 04-input.js (169 linii)
 
 | Liniile | Sectiunea |
 |---|---|
-| 2-145 | INPUT: two DualShock 4 controllers through the Gamepad API (standard mapping) |
-| 146-166 | Settings: play hero k with a controller or with the keyboard. |
+| 2-148 | INPUT: two DualShock 4 controllers through the Gamepad API (standard mapping) |
+| 149-169 | Settings: play hero k with a controller or with the keyboard. |
 
 ## 05-chars.js (360 linii)
 
@@ -222,7 +223,7 @@ Fiecare fisier este impartit in sectiuni. O sectiune incepe la un comentariu-tit
 | 616-642 | A power of hero h (spin or stomp; powerSweep calls this once per power id, and the spin every frame). |
 | 643-685 | Every frame: the wobble runs down, and a ball thrown by a hero counts once when it passes the cage. |
 
-## 07-play.js (1275 linii)
+## 07-play.js (1276 linii)
 
 | Liniile | Sectiunea |
 |---|---|
@@ -252,17 +253,17 @@ Fiecare fisier este impartit in sectiuni. O sectiune incepe la un comentariu-tit
 | 518-519 | The gloves shake the controller in three short beats (0, 0.28 and 0.56 s), so they feel different in the hand. |
 | 520-535 | A stomp (or the claws) next to the big tree, or next to George's throne, shakes it. |
 | 536-559 | This hero can throw again: everything of his is home, or his cooldown is over. |
-| 560-733 | A second press while his things are still out (inside the cooldown) calls back everything of HIS. The friend's stay out. |
-| 734-754 | The spin (claws, gloves, or Bubu's stomp) of one hero, on its own button. |
-| 755-783 | The throw (balls or bones) of one hero, on its own button. |
-| 784-931 | One ball in the air. Returns false when the ball has come home to Leo and can go. |
-| 932-932 | boss: Ciori in the tallest tree (first game), George on his stone throne (second game) |
-| 933-1004 | Where the ball must land. Ciori: the nest in the tree. George: George himself, while he lies dizzy on the ground. |
-| 1005-1067 | second game: big birds that pick a hero up and carry him a little way (it does not hurt) |
-| 1068-1232 | Thrown things (pinecones, mud balls) fly in an arc and land on a marked spot. |
-| 1233-1247 | The leash (CONFIG.camera): how far apart two heroes may be, in world units, so both always fit on the screen of the fixed camera. |
-| 1248-1252 | Is hero h at the edge of the leash, with his stick pointing away from his friend? |
-| 1253-1275 | Is hero h standing where his friend needs him (a plate, a pedestal, a crank)? Then he is never walked away from it. |
+| 560-734 | A second press while his things are still out (inside the cooldown) calls back everything of HIS. The friend's stay out. |
+| 735-755 | The spin (claws, gloves, or Bubu's stomp) of one hero, on its own button. |
+| 756-784 | The throw (balls or bones) of one hero, on its own button. |
+| 785-932 | One ball in the air. Returns false when the ball has come home to Leo and can go. |
+| 933-933 | boss: Ciori in the tallest tree (first game), George on his stone throne (second game) |
+| 934-1005 | Where the ball must land. Ciori: the nest in the tree. George: George himself, while he lies dizzy on the ground. |
+| 1006-1068 | second game: big birds that pick a hero up and carry him a little way (it does not hurt) |
+| 1069-1233 | Thrown things (pinecones, mud balls) fly in an arc and land on a marked spot. |
+| 1234-1248 | The leash (CONFIG.camera): how far apart two heroes may be, in world units, so both always fit on the screen of the fixed camera. |
+| 1249-1253 | Is hero h at the edge of the leash, with his stick pointing away from his friend? |
+| 1254-1276 | Is hero h standing where his friend needs him (a plate, a pedestal, a crank)? Then he is never walked away from it. |
 
 ## 075-duel.js (442 linii)
 
@@ -285,23 +286,25 @@ Fiecare fisier este impartit in sectiuni. O sectiune incepe la un comentariu-tit
 | 405-418 | Things on the ground during a mini-fight: where the next attack will land, shadows. (The shelter ring is in drawNestShelter.) |
 | 419-442 | Things above everything: flying guardians, thrown pinecones, leaves, hearts. |
 
-## 076-pets.js (304 linii)
+## 076-pets.js (349 linii)
 
 | Liniile | Sectiunea |
 |---|---|
-| 24-39 | At the start of a level (and again after "Încă o dată!"). |
-| 40-40 | the filmed movement (CONFIG.pets.anim, art/krea/anim_*) |
-| 41-48 | Which move a pet shows: running or walking by its real speed, barking or meowing while it says something and stands, else standing and breathing. |
-| 49-50 | The numbers of a move: frames, and stride or frames per second. 'say0', 'say1'... are the moves with the open mouth. |
-| 51-69 | The frame of the move it shows now. Walking and running go with the ground covered (p.phase), so the feet do not slide. |
-| 70-80 | Câine barks, Lola meows: the recorded sound (or the soft made one), and the move with the open mouth while standing. |
-| 81-108 | A power close to a gift opens it (powerSweep). |
-| 109-121 | Already taken: another pet runs to it, or a kitten is on its way to it. |
-| 122-130 | One hit and it is gone: it leaves its diamonds (hurtSmall), for Boon and Killer to pick up. A bird lets go of a hero first. |
-| 131-132 | They do not meow or bark at every hit: at most once every quiet seconds. |
-| 133-145 | ease: he closes the gap softly (speed = distance x followGain, up to sp): walking behind a walking hero, not darting and stopping. |
-| 146-228 | One pet, one frame: out of the gift, behind his hero, or after a monster. |
-| 229-304 | drawing |
+| 27-42 | At the start of a level (and again after "Încă o dată!"). |
+| 43-43 | the filmed movement (CONFIG.pets.anim, art/krea/anim_*) |
+| 44-51 | Which move a pet shows: running or walking by its real speed, barking or meowing while it says something and stands, else standing and breathing. |
+| 52-53 | The numbers of a move: frames, and stride or frames per second. 'say0', 'say1'... are the moves with the open mouth. |
+| 54-72 | The frame of the move it shows now. Walking and running go with the ground covered (p.phase), so the feet do not slide. |
+| 73-83 | Câine barks, Lola meows: the recorded sound (or the soft made one), and the move with the open mouth while standing. |
+| 84-101 | I10: a level where L2 calls a pet: from level 2 on (not the level with the gifts, not the big fight), with the crystal quota on. |
+| 102-110 | The first time on a level a hero holds enough crystals and has no pet: the card at the top tells him which button calls it. |
+| 111-138 | A power close to a gift opens it (powerSweep). |
+| 139-151 | Already taken: another pet runs to it, or a kitten is on its way to it. |
+| 152-160 | One hit and it is gone: it leaves its diamonds (hurtSmall), for Boon and Killer to pick up. A bird lets go of a hero first. |
+| 161-162 | They do not meow or bark at every hit: at most once every quiet seconds. |
+| 163-175 | ease: he closes the gap softly (speed = distance x followGain, up to sp): walking behind a walking hero, not darting and stopping. |
+| 176-265 | One pet, one frame: out of the gift, behind his hero, or after a monster. |
+| 266-349 | drawing |
 
 ## 085-draw3d.js (202 linii)
 
@@ -324,7 +327,7 @@ Fiecare fisier este impartit in sectiuni. O sectiune incepe la un comentariu-tit
 | 144-199 | Draws the 3D world for this frame. v: the view of worldView (left, top, zoom). |
 | 200-202 | Hides the 3D canvas when the world is drawn in 2D (other screens, option off, a 2D level). |
 
-## 08-draw.js (1065 linii)
+## 08-draw.js (1074 linii)
 
 | Liniile | Sectiunea |
 |---|---|
@@ -342,12 +345,12 @@ Fiecare fisier este impartit in sectiuni. O sectiune incepe la un comentariu-tit
 | 663-684 | The corner badge: portrait, name, difficulty and, when the level has a quota, "found / quota" in green (done) or red (still missing). 300 x 108, inside the band (16 to 124). |
 | 685-685 | "We wait for X in the nest": it used to be written in the world, over the nest. Now it is a banner in the band. |
 | 686-700 | "Ajută-l pe Boon! ○" while a friend is down and the seconds are running. It comes before any other banner. |
-| 701-796 | The card in the middle, with what a banner says when there is one. A banner never comes down over the world. |
-| 797-1006 | A little four-pointed sparkle (the rocket's shine). |
-| 1007-1016 | The last three seconds: the edge of the screen breathes in the fallen hero's own color. Never red-dark, never black. |
-| 1017-1024 | The shelter ring around the nest. It is there on every level: lighter when a hero stands inside, stronger during a mini-fight. |
-| 1025-1040 | The moving decor on screen (snails, ladybugs), every frame. All other decor is already in the level picture. |
-| 1041-1065 | George's arena (the last level of the second game) |
+| 701-805 | The card in the middle, with what a banner says when there is one. A banner never comes down over the world. |
+| 806-1015 | A little four-pointed sparkle (the rocket's shine). |
+| 1016-1025 | The last three seconds: the edge of the screen breathes in the fallen hero's own color. Never red-dark, never black. |
+| 1026-1033 | The shelter ring around the nest. It is there on every level: lighter when a hero stands inside, stronger during a mini-fight. |
+| 1034-1049 | The moving decor on screen (snails, ladybugs), every frame. All other decor is already in the level picture. |
+| 1050-1074 | George's arena (the last level of the second game) |
 
 ## 09-screens.js (1113 linii)
 

@@ -19,15 +19,15 @@ const boot = require('./common.js');
   const check = async (lbl, ok, extra) => { const s = await state(); let good = false; try { good = !!ok(s); } catch (e) { good = false; } console.log((good ? 'ok   ' : 'GRESIT ') + lbl + ' ' + JSON.stringify(extra ? extra(s) : s)); if (!good) bad.push(lbl); return s; };
   const state = () => page.evaluate(() => { const G = __game, P = G.P, S = G.Input.slots;
     return { st: G.Game.state, down: P ? P.heroes.map(h => h.down) : null, run: P ? P.heroes.map(h => h.run) : null,
-      c: S.map(s => !!s.c), cP: window.seen ? seen.cP : null, runP: window.seen ? seen.runP : null, hP: window.seen ? seen.hP : null,
+      c: S.map(s => !!s.c), cP: window.seen ? seen.cP : null, runP: window.seen ? seen.runP : null, pP: window.seen ? seen.pP : null, hP: window.seen ? seen.hP : null,
       keys: G.Opt.keys.map(k => [k.a, k.b, k.c, k.r]), page: G.UI.set ? G.UI.set.page : null }; });
 
   // two fake controllers join
   await page.evaluate(() => { fakePads[0] = mkPad(0); fakePads[1] = mkPad(1); });
   await press(0, 0); await press(1, 0); await fr(300);
   await page.evaluate(() => { const G = __game, I = G.Input, orig = I.poll;      // remember which edges were seen, they last one frame only
-    window.seen = { cP: 0, runP: 0, hP: 0 };
-    I.poll = function (dt) { orig(dt); for (const s of I.slots) { if (s.cP) seen.cP++; if (s.runP) seen.runP++; if (s.hP) seen.hP++; } };
+    window.seen = { cP: 0, runP: 0, hP: 0, pP: 0 };
+    I.poll = function (dt) { orig(dt); for (const s of I.slots) { if (s.cP) seen.cP++; if (s.runP) seen.runP++; if (s.hP) seen.hP++; if (s.pP) seen.pP++; } };
     G.Input.slots[0].joined = G.Input.slots[1].joined = true;
   });
   // both ready, into the level
@@ -51,6 +51,10 @@ const boot = require('./common.js');
   const b2 = await page.evaluate(() => seen.runP);
   await press(1, 10, 260);
   await check('6. L3 (butonul 10) da un singur runP pe apasare', s => s.runP === b2 + 1, s => ({ runP: s.runP, inainte: b2 }));
+  // I10: L2 (button 6) gives one pP per press (call the pet)
+  const b5 = await page.evaluate(() => seen.pP);
+  await press(1, 6, 260);
+  await check('6b. L2 (butonul 6) da un singur pP pe apasare (cheama animalul)', s => s.pP === b5 + 1, s => ({ pP: s.pP, inainte: b5 }));
 
   // 4. the keyboard: KeyE helps, KeyQ gives cP, ShiftLeft gives runP
   await page.evaluate(() => { const G = __game; G.Input.setCtrl(0, 'kb'); G.Input.slots[0].pad = null; G.Input.slots[1].joined = true; });
@@ -64,6 +68,9 @@ const boot = require('./common.js');
   await check('9. tastatura: Q da cP (a doua putere)', s => s.cP > b3, s => ({ cP: s.cP, inainte: b3 }));
   await key('ShiftLeft');
   await check('10. tastatura: Shift stanga da runP (fuga)', s => s.runP > b4, s => ({ runP: s.runP, inainte: b4 }));
+  const b6 = await page.evaluate(() => seen.pP);
+  await key('KeyT');
+  await check('10b. tastatura: T da pP (cheama animalul, I10)', s => s.pP > b6, s => ({ pP: s.pP, inainte: b6 }));
 
   // 5. an old save without c and r: the keys from CONFIG stay
   await page.evaluate(() => {
@@ -74,7 +81,7 @@ const boot = require('./common.js');
   await page.reload(); await page.waitForTimeout(900); await page.mouse.click(900, 500); await page.waitForTimeout(600);
   await check('11. salvare veche fara c si r: tastele din CONFIG', s => s.keys[0][2] === 'KeyQ' && s.keys[0][3] === 'ShiftLeft' && s.keys[1][2] === 'Slash' && s.keys[1][3] === 'AltRight' && s.keys[0][1] === 'KeyE', s => ({ keys: s.keys }));
 
-  // 6. the "choose the keys" page: 8 keys + two buttons, all inside the card
+  // 6. the "choose the keys" page: 10 keys + two buttons, all inside the card
   const rows = await page.evaluate(() => {
     const G = __game;
     G.Input.setCtrl(0, 'kb');
@@ -84,12 +91,12 @@ const boot = require('./common.js');
   });
   await page.screenshot({ path: 'c_taste.png' });
   const fit = await page.evaluate(() => {
-    const G = __game, rows = G.settingsRows(), rh = 70, head = 150, ch = head + rows.length * rh + 126;
+    const G = __game, rows = G.settingsRows(), rh = 64, head = 150, ch = head + rows.length * rh + 126;
     return { ch, y: Math.round(Math.max(16, (1080 - ch) / 2)), fits: ch <= 1080 - 32 };
   });
   console.log('pagina tastelor: ' + rows.n + ' randuri (' + rows.fields.join(', ') + '), inaltime ' + fit.ch);
-  if (!(rows.n === 11 && fit.fits)) { console.log('GRESIT 12. pagina "Alege tastele" nu incape'); bad.push('12'); }
-  else console.log('ok   12. pagina "Alege tastele": 9 taste + 2 butoane, incape pe ecran');
+  if (!(rows.n === 12 && fit.fits)) { console.log('GRESIT 12. pagina "Alege tastele" nu incape'); bad.push('12'); }
+  else console.log('ok   12. pagina "Alege tastele": 10 taste + 2 butoane, incape pe ecran');
 
   if (bad.length) console.log('NEREUSIT: ' + bad.join(' | ')); else console.log('control-nou OK');
   await done();

@@ -140,7 +140,12 @@ Valorile asa cum sunt acum in src/01-config.js. Explicatia fiecarei valori si mo
 | `rescue.together` | `1.2` |  |
 | `pets.on` | `true` |  |
 | `pets.giftLevel` | `"glade"` |  |
-| `pets.keep` | `true` |  |
+| `pets.keep` | `false` |  |
+| `pets.buy.on` | `true` |  |
+| `pets.buy.cost` | `10` |  |
+| `pets.buy.time` | `30` |  |
+| `pets.buy.warn` | `5` |  |
+| `pets.buy.hint` | `true` |  |
 | `pets.follow` | `120` |  |
 | `pets.runSpeed` | `1050` |  |
 | `pets.followGain` | `5` |  |
@@ -263,6 +268,7 @@ Valorile asa cum sunt acum in src/01-config.js. Explicatia fiecarei valori si mo
 | `keys.0.c` | `"KeyQ"` |  |
 | `keys.0.r` | `"ShiftLeft"` |  |
 | `keys.0.g` | `"KeyR"` |  |
+| `keys.0.p` | `"KeyT"` |  |
 | `keys.1.up` | `"ArrowUp"` |  |
 | `keys.1.down` | `"ArrowDown"` |  |
 | `keys.1.left` | `"ArrowLeft"` |  |
@@ -272,6 +278,7 @@ Valorile asa cum sunt acum in src/01-config.js. Explicatia fiecarei valori si mo
 | `keys.1.c` | `"Slash"` |  |
 | `keys.1.r` | `"AltRight"` |  |
 | `keys.1.g` | `"Period"` |  |
+| `keys.1.p` | `"Comma"` |  |
 | `sprint.enabled` | `true` |  |
 | `sprint.mult` | `3` |  |
 | `sprint.maxSpeed` | `1100` |  |

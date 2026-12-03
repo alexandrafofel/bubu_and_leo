@@ -4,7 +4,7 @@
 
 Fiecare functie, functie sageata si metoda din cod, in ordinea din fisier. Coloana "Comentariul din cod" este textul scris chiar langa functie. Explicatiile pe larg sunt in capitolele din docs/.
 
-Total: 828 intrari.
+Total: 832 intrari.
 
 ## 01-config.js
 
@@ -87,21 +87,22 @@ Nicio functie.
 | 658 | `wrapLines(c, str, maxW, size, title)` | functie |  |
 | 670 | `iconX(c, x, y, r, pulse)` | functie | The ✕ button as a painted icon (blue cross on a cream disc). |
 | 680 | `iconSq(c, x, y, r, pulse)` | functie | The □ button as a painted icon (pink square on a cream disc): help the friend. |
-| 690 | `iconL1(c, x, y, r, pulse)` | functie | L1: give an egg to the friend. A cream disc with a lilac rim and the letters L1 (the shoulder button). |
-| 701 | `iconO(c, x, y, r, pulse)` | functie | ○: help the friend. Same shape as ✕ and □, in the warm coral of the ○ button. |
-| 711 | `iconL3(c, x, y, r, t)` | functie | L3: the cap of the left stick with the letter L and a little arrow pressing it down. |
-| 725 | `richText(c, str, x, y, size, col, o)` | functie |  |
-| 739 | `starPath(c, x, y, r, rot)` | functie |  |
-| 750 | `sprite(key, w, h, paint)` | functie | Things that never change are painted once and then stamped: much faster per frame. |
-| 755 | `card(c, x, y, w, h, col, seed)` | functie |  |
-| 760 | `paintCard(c, x, y, w, h, col, seed)` | functie |  |
-| 763 | `p(dx, dy, sc, fill, a)` | functie sageata |  |
-| 789 | `artOk(n)` | functie sageata |  |
-| 790 | `artOn()` | functie sageata |  |
-| 791 | `artReady()` | functie sageata |  |
-| 794 | `drawArt(c, n, x, y, h, ax, flip)` | functie | A picture standing on (x, y): its bottom at y, ax = where its foot is across its width (0.5 = the middle). h = how tall it is drawn. flip = -1 mirrors it. |
-| 802 | `drawArtFrame(c, name, i, cw, ch, x, y, h, stand, floor, flip, alpha)` | functie | One frame of a filmed movement (art/krea/anim_*): the picture is a sheet of cells cw x ch pixels, row after row; frame i has its ground point at (x, y). In a cell the standing animal is `stand` pixels tall and has `floor` pixels under its feet; h = how tall the standing animal is in the world. |
-| 811 | `drawArtChar(c, n, x, y, o, h, ax)` | functie | A character as a Krea picture, with simple movement: a little hop and a sway while walking, breathing while still, squash and stretch, and a wobble when dizzy. o = the same options the painted heroes get (heroOpts). |
+| 690 | `iconL1(c, x, y, r, pulse, label)` | functie | L1: give an egg to the friend. A cream disc with a lilac rim and the letters L1 (the shoulder button). label: another shoulder button (iconL2). |
+| 700 | `iconL2(c, x, y, r, pulse)` | functie | L2: call the pet (I10). The same disc as L1. |
+| 703 | `iconO(c, x, y, r, pulse)` | functie | ○: help the friend. Same shape as ✕ and □, in the warm coral of the ○ button. |
+| 713 | `iconL3(c, x, y, r, t)` | functie | L3: the cap of the left stick with the letter L and a little arrow pressing it down. |
+| 727 | `richText(c, str, x, y, size, col, o)` | functie |  |
+| 741 | `starPath(c, x, y, r, rot)` | functie |  |
+| 752 | `sprite(key, w, h, paint)` | functie | Things that never change are painted once and then stamped: much faster per frame. |
+| 757 | `card(c, x, y, w, h, col, seed)` | functie |  |
+| 762 | `paintCard(c, x, y, w, h, col, seed)` | functie |  |
+| 765 | `p(dx, dy, sc, fill, a)` | functie sageata |  |
+| 791 | `artOk(n)` | functie sageata |  |
+| 792 | `artOn()` | functie sageata |  |
+| 793 | `artReady()` | functie sageata |  |
+| 796 | `drawArt(c, n, x, y, h, ax, flip)` | functie | A picture standing on (x, y): its bottom at y, ax = where its foot is across its width (0.5 = the middle). h = how tall it is drawn. flip = -1 mirrors it. |
+| 804 | `drawArtFrame(c, name, i, cw, ch, x, y, h, stand, floor, flip, alpha)` | functie | One frame of a filmed movement (art/krea/anim_*): the picture is a sheet of cells cw x ch pixels, row after row; frame i has its ground point at (x, y). In a cell the standing animal is `stand` pixels tall and has `floor` pixels under its feet; h = how tall the standing animal is in the world. |
+| 813 | `drawArtChar(c, n, x, y, o, h, ax)` | functie | A character as a Krea picture, with simple movement: a little hop and a sway while walking, breathing while still, squash and stretch, and a wobble when dizzy. o = the same options the painted heroes get (heroOpts). |
 
 ## 03-audio.js
 
@@ -262,23 +263,23 @@ Nicio functie.
 
 | Linia | Nume si parametri | Tip | Comentariul din cod |
 |---|---|---|---|
-| 10 | `Input(()` | functie sageata | INPUT: two DualShock 4 controllers through the Gamepad API (standard mapping) or the keyboard. ✕ (button 0) = first power, ○ (button 1) = help the friend, □ (button 2) = second power, L3 (button 10, pressing the left stick) = run. Each hero is played with what was chosen in Setări: a controller ('pad') or the keyboard ('kb') with its own keys. Menus listen to everything: every controller, the arrow keys, Enter, Space, Backspace and the players' own keys. |
+| 10 | `Input(()` | functie sageata | INPUT: two DualShock 4 controllers through the Gamepad API (standard mapping) or the keyboard. ✕ (button 0) = first power, ○ (button 1) = help the friend, □ (button 2) = second power, L3 (button 10, pressing the left stick) = run, L1 (button 4) = give a crystal, L2 (button 6) = call the pet. Each hero is played with what was chosen in Setări: a controller ('pad') or the keyboard ('kb') with its own keys. Menus listen to everything: every controller, the arrow keys, Enter, Space, Backspace and the players' own keys. |
 | 12 | `kd(code)` | functie sageata |  |
 | 13 | `mk()` | functie sageata |  |
-| 36 | `pads()` | functie |  |
-| 41 | `assigned(i)` | functie |  |
-| 42 | `freeSlot()` | functie | the hero a newly pressed controller will play |
-| 49 | `poll(dt)` | functie |  |
-| 56 | `b(n)` | functie sageata |  |
-| 77 | `b(n)` | functie sageata |  |
-| 134 | `rumble(k, strong, weak, ms, force)` | functie | returns false when this controller cannot vibrate |
-| 147 | `setCtrl(k, kind)` | functie | Settings: play hero k with a controller or with the keyboard. |
-| 152 | `unbind(k)` | functie |  |
-| 153 | `swap()` | functie | the two players trade heroes: controllers go with the players |
-| 160 | `capture(f)` | metoda |  |
-| 161 | `muteHeld()` | metoda |  |
-| 162 | `any(f)` | metoda |  |
-| 163 | `padCount()` | metoda |  |
+| 37 | `pads()` | functie |  |
+| 42 | `assigned(i)` | functie |  |
+| 43 | `freeSlot()` | functie | the hero a newly pressed controller will play |
+| 50 | `poll(dt)` | functie |  |
+| 57 | `b(n)` | functie sageata |  |
+| 78 | `b(n)` | functie sageata |  |
+| 137 | `rumble(k, strong, weak, ms, force)` | functie | returns false when this controller cannot vibrate |
+| 150 | `setCtrl(k, kind)` | functie | Settings: play hero k with a controller or with the keyboard. |
+| 155 | `unbind(k)` | functie |  |
+| 156 | `swap()` | functie | the two players trade heroes: controllers go with the players |
+| 163 | `capture(f)` | metoda |  |
+| 164 | `muteHeld()` | metoda |  |
+| 165 | `any(f)` | metoda |  |
+| 166 | `padCount()` | metoda |  |
 
 ## 05-chars.js
 
@@ -602,30 +603,30 @@ Nicio functie.
 | 593 | `stopRun(h)` | functie |  |
 | 594 | `updateRun(h, s, ix, iy, dt)` | functie |  |
 | 618 | `updateHero(h, dt)` | functie |  |
-| 735 | `updateSpin(h, dt, pressed)` | functie | The spin (claws, gloves, or Bubu's stomp) of one hero, on its own button. |
-| 756 | `updateThrow(h, dt, pressed, released, held)` | functie | The throw (balls or bones) of one hero, on its own button. |
-| 770 | `updateBall(dt)` | functie |  |
-| 785 | `stepFlyBall(b, dt)` | functie | One ball in the air. Returns false when the ball has come home to Leo and can go. |
-| 835 | `updateEggs(dt)` | functie |  |
-| 863 | `enemyMul(x, y)` | functie | enemies slow down near a player on "Ușor" |
-| 868 | `updateEnemies(dt)` | functie |  |
-| 934 | `bossGoal()` | functie | Where the ball must land. Ciori: the nest in the tree. George: George himself, while he lies dizzy on the ground. |
-| 938 | `bossBall(b)` | functie |  |
-| 953 | `updateBoss(dt)` | functie |  |
-| 1008 | `rocketKill(e)` | functie | The rocket (butterflyTime seconds, both heroes): a hero who touches a small enemy turns it into a diamond on the spot, and a hero who touches George takes one heart from him (once in CONFIG.rocketGeorgeCd seconds). |
-| 1009 | `updateRocketTouch(dt)` | functie |  |
-| 1024 | `hitBird(bd)` | functie |  |
-| 1029 | `dropHero(bd)` | functie |  |
-| 1045 | `updateBirds(dt)` | functie |  |
-| 1069 | `stepProj(list, dt, spare)` | functie | Thrown things (pinecones, mud balls) fly in an arc and land on a marked spot. |
-| 1085 | `updateDecor(dt)` | functie | The reacting decor. Grass, clover, daisies, reeds, dandelions and leaves send up a little puff of leaves, petals or seeds and rustle when a hero walks past (a stomp makes the dandelions and leaves jump). Snails pull in and a ladybug flies off and comes back. Only what is near a hero or a ball reacts. |
-| 1112 | `updatePlay(dt)` | functie |  |
-| 1234 | `leashBox()` | functie | The leash (CONFIG.camera): how far apart two heroes may be, in world units, so both always fit on the screen of the fixed camera. |
-| 1238 | `leashOn()` | functie |  |
-| 1241 | `leashStep(h, L)` | functie | One small step of hero h: if it took him farther from his friend than the leash, that part of the step is taken back, as at a wall (only back to where he just was: never through a wall or across a band). |
-| 1249 | `leashPush(h, ix, iy)` | functie | Is hero h at the edge of the leash, with his stick pointing away from his friend? |
-| 1254 | `onMechInput(h)` | functie | Is hero h standing where his friend needs him (a plate, a pedestal, a crank)? Then he is never walked away from it. |
-| 1262 | `camTarget(L, a, b)` | functie | Where the camera wants to be for two heroes: no side effects, so a test can ask the game itself. Rules: both heroes on screen; nothing of a hero (name included) above the band at the top (HUD_TOP, 08-draw.js); the camera may look up to HUD_TOP + 20 screen pixels above the top edge of the world, and that strip is painted sky. |
+| 736 | `updateSpin(h, dt, pressed)` | functie | The spin (claws, gloves, or Bubu's stomp) of one hero, on its own button. |
+| 757 | `updateThrow(h, dt, pressed, released, held)` | functie | The throw (balls or bones) of one hero, on its own button. |
+| 771 | `updateBall(dt)` | functie |  |
+| 786 | `stepFlyBall(b, dt)` | functie | One ball in the air. Returns false when the ball has come home to Leo and can go. |
+| 836 | `updateEggs(dt)` | functie |  |
+| 864 | `enemyMul(x, y)` | functie | enemies slow down near a player on "Ușor" |
+| 869 | `updateEnemies(dt)` | functie |  |
+| 935 | `bossGoal()` | functie | Where the ball must land. Ciori: the nest in the tree. George: George himself, while he lies dizzy on the ground. |
+| 939 | `bossBall(b)` | functie |  |
+| 954 | `updateBoss(dt)` | functie |  |
+| 1009 | `rocketKill(e)` | functie | The rocket (butterflyTime seconds, both heroes): a hero who touches a small enemy turns it into a diamond on the spot, and a hero who touches George takes one heart from him (once in CONFIG.rocketGeorgeCd seconds). |
+| 1010 | `updateRocketTouch(dt)` | functie |  |
+| 1025 | `hitBird(bd)` | functie |  |
+| 1030 | `dropHero(bd)` | functie |  |
+| 1046 | `updateBirds(dt)` | functie |  |
+| 1070 | `stepProj(list, dt, spare)` | functie | Thrown things (pinecones, mud balls) fly in an arc and land on a marked spot. |
+| 1086 | `updateDecor(dt)` | functie | The reacting decor. Grass, clover, daisies, reeds, dandelions and leaves send up a little puff of leaves, petals or seeds and rustle when a hero walks past (a stomp makes the dandelions and leaves jump). Snails pull in and a ladybug flies off and comes back. Only what is near a hero or a ball reacts. |
+| 1113 | `updatePlay(dt)` | functie |  |
+| 1235 | `leashBox()` | functie | The leash (CONFIG.camera): how far apart two heroes may be, in world units, so both always fit on the screen of the fixed camera. |
+| 1239 | `leashOn()` | functie |  |
+| 1242 | `leashStep(h, L)` | functie | One small step of hero h: if it took him farther from his friend than the leash, that part of the step is taken back, as at a wall (only back to where he just was: never through a wall or across a band). |
+| 1250 | `leashPush(h, ix, iy)` | functie | Is hero h at the edge of the leash, with his stick pointing away from his friend? |
+| 1255 | `onMechInput(h)` | functie | Is hero h standing where his friend needs him (a plate, a pedestal, a crank)? Then he is never walked away from it. |
+| 1263 | `camTarget(L, a, b)` | functie | Where the camera wants to be for two heroes: no side effects, so a test can ask the game itself. Rules: both heroes on screen; nothing of a hero (name included) above the band at the top (HUD_TOP, 08-draw.js); the camera may look up to HUD_TOP + 20 screen pixels above the top edge of the world, and that strip is painted sky. |
 
 ## 075-duel.js
 
@@ -674,30 +675,33 @@ Nicio functie.
 
 | Linia | Nume si parametri | Tip | Comentariul din cod |
 |---|---|---|---|
-| 12 | `petsOn()` | functie |  |
-| 13 | `petsSaved()` | functie |  |
-| 14 | `petFree(L, x, y, r)` | functie |  |
-| 25 | `petsStart()` | functie | At the start of a level (and again after "Încă o dată!"). |
-| 42 | `petAnimOf(p)` | functie | Which move a pet shows: running or walking by its real speed, barking or meowing while it says something and stands, else standing and breathing. |
-| 50 | `petAnimDef(kind, a)` | functie | The numbers of a move: frames, and stride or frames per second. 'say0', 'say1'... are the moves with the open mouth. |
-| 52 | `petFrame(p, a)` | functie | The frame of the move it shows now. Walking and running go with the ground covered (p.phase), so the feet do not slide. |
-| 60 | `petAnimStep(p, dt, ox, oy)` | functie |  |
-| 71 | `petSay(p, pitch)` | functie | Câine barks, Lola meows: the recorded sound (or the soft made one), and the move with the open mouth while standing. |
-| 77 | `addPet(k, x, y, pop)` | functie |  |
-| 80 | `petOwner(p)` | functie sageata |  |
-| 82 | `giftSwing(h, id)` | functie | A power close to a gift opens it (powerSweep). |
-| 86 | `openGift(g)` | functie |  |
-| 96 | `petAlive(e)` | functie | Everything that can hurt a hero on a level (2 December 2026): every small enemy (robots, snails, the children's monsters, George's thrown ones, Little George), asleep or awake, the rolling pinecones and the big birds. George himself is not one: he is the heroes' fight. |
-| 102 | `petFoes()` | functie |  |
-| 110 | `petClaimed(e, p)` | functie sageata | Already taken: another pet runs to it, or a kitten is on its way to it. |
-| 113 | `petTarget(p, h)` | functie | The closest foe inside the circle around the hero (guard), on the hero's side of every band (G4/G5). Lola picks the one closest to her hero (the first danger); Câine the one closest to himself (the shortest run). The diamonds stay on the ground. |
-| 123 | `petKill(e)` | functie | One hit and it is gone: it leaves its diamonds (hurtSmall), for Boon and Killer to pick up. A bird lets go of a hero first. |
-| 132 | `petSayCalm(p, pitch)` | functie | They do not meow or bark at every hit: at most once every quiet seconds. |
-| 134 | `petMove(p, tx, ty, sp, dt, ease)` | functie | ease: he closes the gap softly (speed = distance x followGain, up to sp): walking behind a walking hero, not darting and stopping. |
-| 147 | `petStep(p, dt)` | functie | One pet, one frame: out of the gift, behind his hero, or after a monster. |
-| 198 | `updatePets(dt)` | functie |  |
-| 230 | `petsSort(list)` | functie | ---------- drawing ---------- |
-| 237 | `drawPetThing(c, o, t)` | functie |  |
+| 15 | `petsOn()` | functie |  |
+| 16 | `petsSaved()` | functie |  |
+| 17 | `petFree(L, x, y, r)` | functie |  |
+| 28 | `petsStart()` | functie | At the start of a level (and again after "Încă o dată!"). |
+| 45 | `petAnimOf(p)` | functie | Which move a pet shows: running or walking by its real speed, barking or meowing while it says something and stands, else standing and breathing. |
+| 53 | `petAnimDef(kind, a)` | functie | The numbers of a move: frames, and stride or frames per second. 'say0', 'say1'... are the moves with the open mouth. |
+| 55 | `petFrame(p, a)` | functie | The frame of the move it shows now. Walking and running go with the ground covered (p.phase), so the feet do not slide. |
+| 63 | `petAnimStep(p, dt, ox, oy)` | functie |  |
+| 74 | `petSay(p, pitch)` | functie | Câine barks, Lola meows: the recorded sound (or the soft made one), and the move with the open mouth while standing. |
+| 80 | `addPet(k, x, y, pop)` | functie |  |
+| 83 | `petOwner(p)` | functie sageata |  |
+| 85 | `petBuyLevel()` | functie | I10: a level where L2 calls a pet: from level 2 on (not the level with the gifts, not the big fight), with the crystal quota on. |
+| 88 | `buyPet(k)` | functie | L2: hero k calls his pet (Boon: Lola, Killer: Câine) for buy.cost of his own crystals. Not while it is still with him. Returns true when the pet came. Too few crystals, or the pet is already here: the "no" sound and the number shakes (like L1). |
+| 103 | `updatePetHint()` | functie | The first time on a level a hero holds enough crystals and has no pet: the card at the top tells him which button calls it. |
+| 112 | `giftSwing(h, id)` | functie | A power close to a gift opens it (powerSweep). |
+| 116 | `openGift(g)` | functie |  |
+| 126 | `petAlive(e)` | functie | Everything that can hurt a hero on a level (2 December 2026): every small enemy (robots, snails, the children's monsters, George's thrown ones, Little George), asleep or awake, the rolling pinecones and the big birds. George himself is not one: he is the heroes' fight. |
+| 132 | `petFoes()` | functie |  |
+| 140 | `petClaimed(e, p)` | functie sageata | Already taken: another pet runs to it, or a kitten is on its way to it. |
+| 143 | `petTarget(p, h)` | functie | The closest foe inside the circle around the hero (guard), on the hero's side of every band (G4/G5). Lola picks the one closest to her hero (the first danger); Câine the one closest to himself (the shortest run). The diamonds stay on the ground. |
+| 153 | `petKill(e)` | functie | One hit and it is gone: it leaves its diamonds (hurtSmall), for Boon and Killer to pick up. A bird lets go of a hero first. |
+| 162 | `petSayCalm(p, pitch)` | functie | They do not meow or bark at every hit: at most once every quiet seconds. |
+| 164 | `petMove(p, tx, ty, sp, dt, ease)` | functie | ease: he closes the gap softly (speed = distance x followGain, up to sp): walking behind a walking hero, not darting and stopping. |
+| 177 | `petStep(p, dt)` | functie | One pet, one frame: out of the gift, behind his hero, or after a monster. |
+| 228 | `updatePets(dt)` | functie |  |
+| 267 | `petsSort(list)` | functie | ---------- drawing ---------- |
+| 274 | `drawPetThing(c, o, t)` | functie |  |
 
 ## 085-draw3d.js
 
@@ -761,30 +765,30 @@ Nicio functie.
 | 687 | `downBanner()` | functie | "Ajută-l pe Boon! ○" while a friend is down and the seconds are running. It comes before any other banner. |
 | 691 | `waitBanner()` | functie |  |
 | 702 | `drawMidCard(c, ban)` | functie | The card in the middle, with what a banner says when there is one. A banner never comes down over the world. |
-| 771 | `drawHUD(c)` | functie |  |
-| 786 | `lightSprite(col)` | functie |  |
-| 793 | `addLight(x, y, r, col, a, glow)` | functie |  |
-| 798 | `drawStarSpark(c, x, y, r, a)` | functie | A little four-pointed sparkle (the rocket's shine). |
-| 803 | `collectLights(L)` | functie |  |
-| 829 | `drawLightMap(c, v)` | functie |  |
-| 857 | `waterSpark()` | functie |  |
-| 864 | `drawWater(c, L, t, l, tp, vw, vh)` | functie |  |
-| 882 | `moteKind(L)` | functie |  |
-| 884 | `moteSprite(col)` | functie |  |
-| 890 | `moteInit(L)` | functie |  |
-| 898 | `drawMotes(c, v)` | functie |  |
-| 925 | `heroScreenBox(h, v)` | functie |  |
-| 929 | `frontOffset(L, v)` | functie |  |
-| 933 | `updateFront(L, v)` | functie | the alphas: called while drawing, from the time that passed in the game |
-| 950 | `drawFront(c, v)` | functie |  |
-| 963 | `drawWordBubbles(c, v)` | functie | The balloon with the meaning of the word a hero just said (T13): the word as he said it, and under it what it means. One balloon per hero. It sits over his head, in his color; if there is no room above (the band at the top), it goes under him. It never covers a hero and never goes over the band. |
-| 990 | `drawPlay(c)` | functie |  |
-| 1008 | `drawEdgePulse(c)` | functie | The last three seconds: the edge of the screen breathes in the fallen hero's own color. Never red-dark, never black. |
-| 1018 | `drawNestShelter(c)` | functie | The shelter ring around the nest. It is there on every level: lighter when a hero stands inside, stronger during a mini-fight. |
-| 1026 | `drawDecor(c, l, tp, vw, vh)` | functie | The moving decor on screen (snails, ladybugs), every frame. All other decor is already in the level picture. |
-| 1042 | `drawArenaBack(c)` | functie | the torches of fire around the arena |
-| 1046 | `drawThrone(c)` | functie |  |
-| 1053 | `drawGeorgeBoss(c, o, t)` | functie |  |
+| 780 | `drawHUD(c)` | functie |  |
+| 795 | `lightSprite(col)` | functie |  |
+| 802 | `addLight(x, y, r, col, a, glow)` | functie |  |
+| 807 | `drawStarSpark(c, x, y, r, a)` | functie | A little four-pointed sparkle (the rocket's shine). |
+| 812 | `collectLights(L)` | functie |  |
+| 838 | `drawLightMap(c, v)` | functie |  |
+| 866 | `waterSpark()` | functie |  |
+| 873 | `drawWater(c, L, t, l, tp, vw, vh)` | functie |  |
+| 891 | `moteKind(L)` | functie |  |
+| 893 | `moteSprite(col)` | functie |  |
+| 899 | `moteInit(L)` | functie |  |
+| 907 | `drawMotes(c, v)` | functie |  |
+| 934 | `heroScreenBox(h, v)` | functie |  |
+| 938 | `frontOffset(L, v)` | functie |  |
+| 942 | `updateFront(L, v)` | functie | the alphas: called while drawing, from the time that passed in the game |
+| 959 | `drawFront(c, v)` | functie |  |
+| 972 | `drawWordBubbles(c, v)` | functie | The balloon with the meaning of the word a hero just said (T13): the word as he said it, and under it what it means. One balloon per hero. It sits over his head, in his color; if there is no room above (the band at the top), it goes under him. It never covers a hero and never goes over the band. |
+| 999 | `drawPlay(c)` | functie |  |
+| 1017 | `drawEdgePulse(c)` | functie | The last three seconds: the edge of the screen breathes in the fallen hero's own color. Never red-dark, never black. |
+| 1027 | `drawNestShelter(c)` | functie | The shelter ring around the nest. It is there on every level: lighter when a hero stands inside, stronger during a mini-fight. |
+| 1035 | `drawDecor(c, l, tp, vw, vh)` | functie | The moving decor on screen (snails, ladybugs), every frame. All other decor is already in the level picture. |
+| 1051 | `drawArenaBack(c)` | functie | the torches of fire around the arena |
+| 1055 | `drawThrone(c)` | functie |  |
+| 1062 | `drawGeorgeBoss(c, o, t)` | functie |  |
 
 ## 09-screens.js
 
