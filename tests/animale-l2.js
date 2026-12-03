@@ -1,4 +1,4 @@
-// I10 (3 decembrie 2026): din nivelul 2, Lola si Caine se cheama cu L2, pentru 10 cristale ale eroului.
+// I10 (3 decembrie 2026): din nivelul 2, Lola si Caine se cheama cu L2, pentru CONFIG.pets.buy.cost (2) cristale ale eroului.
 // Stau 30 de secunde, apoi pleaca, si pot fi chemati din nou. Pe nivelul 1 raman gratis, din cadouri.
 // George vine doar cand echipa are 15 (si 30) de cristale pe care inca le tine: cele date pe animale nu se pun.
 // Scrie "animale-l2 OK" sau "NEREUSIT". Captura: animale_l2_banda.png (cartonasul de sus cu L2).
@@ -46,13 +46,13 @@ const boot = require('./common.js');
     lvl2(); P = G.P; P.found[1] = B.cost; step(2);
     out.hint = P.banner ? { kind: P.banner.kind, k: P.banner.k } : null;
     G.draw();
-    // 9. George: the team holds 16, but 10 went on Lola. With 6 he does not come, with 15 again he does
+    // 9. George: the team holds 14 + the price, and the price went on Lola. With 14 he does not come, with 15 again he does
     lvl2(); P = G.P; P.found = [0, 0]; P.banner = null;
-    P.found[0] = 16; step(2); press(0);
+    P.found[0] = 14 + B.cost; step(2); press(0);
     out.spent = P.found[0];
     P.time = C.lupta.george.minT + 2; for (let i = 0; i < 30; i++) { safe(); step(1); }
     out.georgeAt6 = !!P.midFought;
-    P.found[1] = 9; for (let i = 0; i < 30; i++) { safe(); step(1); }
+    P.found[1] = 1; for (let i = 0; i < 30; i++) { safe(); step(1); }
     out.georgeAt15 = !!P.midFought;
     return out;
   });
@@ -66,7 +66,7 @@ const boot = require('./common.js');
   check('dupa ' + r.time + ' de secunde pleaca', r.before === 2 && r.after === 0, [r.before, r.after]);
   check('si pot fi chemati din nou', r.again, r);
   check('cartonasul de sus ii spune lui Killer de L2', r.hint && r.hint.kind === 'petBuy' && r.hint.k === 1, r.hint);
-  check('George nu vine cu cristalele date pe animal (6 din 16)', r.spent === 6 && !r.georgeAt6, r);
+  check('George nu vine cu cristalele date pe animal (14 ramase)', r.spent === 14 && !r.georgeAt6, r);
   check('George vine cand echipa are iar 15', r.georgeAt15, r);
   await page.screenshot({ path: 'animale_l2_banda.png', clip: { x: 360, y: 0, width: 1200, height: 140 } }).catch(() => {});
   // the card, drawn on its own (step 8 is past now): one more time, then the picture

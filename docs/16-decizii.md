@@ -741,6 +741,7 @@ Hotararea de proces: `balanseaza()` sta in `tests/common.js` si cheama `giveEgg`
 | Decizia | Motivul |
 |---|---|
 | Din nivelul 2 animalele nu mai vin singure: L2 le cheama pentru 10 cristale, 30 de secunde (`CONFIG.pets.buy`, `keep: false`). | Ceruta de proprietara. Pe nivelul 1 raman gratis, din cadouri (decis de ea pe 3 decembrie 2026). |
+| Pretul scade la 2 cristale (3 decembrie 2026, seara). | Ceruta de proprietara: copiii sa poata chema animalele des. George tot vine doar la cristalele disponibile. |
 | Plateste eroul care apasa, din cristalele lui, si isi cheama doar animalul lui. | L2 e pe controllerul lui; asa fiecare copil hotaraste pentru el. |
 | Cristalele platite scad din `P.found`. | Asa George numara singur doar ce e disponibil (cerinta: "daca le-au consumat pe animale, nu vine încă"), fara un al doilea numar. Cota se numara la fel. |
 | Tastele `T` si `,` pentru L2 la tastatura, pagina "Alege tastele" cu randuri de 64. | Fiecare buton are o tasta (regula 8). Cu 12 randuri de 70 cartonasul nu mai incapea pe ecran. |

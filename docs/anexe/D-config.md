@@ -144,7 +144,7 @@ Valorile asa cum sunt acum in src/01-config.js. Explicatia fiecarei valori si mo
 | `pets.giftLevel` | `"glade"` |  |
 | `pets.keep` | `false` |  |
 | `pets.buy.on` | `true` |  |
-| `pets.buy.cost` | `10` |  |
+| `pets.buy.cost` | `2` |  |
 | `pets.buy.time` | `45` |  |
 | `pets.buy.warn` | `5` |  |
 | `pets.buy.hint` | `true` |  |
