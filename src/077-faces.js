@@ -11,9 +11,11 @@
      George, the friend), and now and then they glance around;
    - the mouth moves with the voice: the loudness of the clip that is playing, 40 times a second (Snd.mouth);
    - an expression (happy, angry, scared, sad, dizzy; George: laugh, angry, hurt, dizzy) takes both, from what happens.
-   The body: the picture is drawn in horizontal strips (drawLiving). The chest breathes (the strips above it go up and down with it),
-   the body leans into the walk, the head is on a spring: it stays behind when the body starts or stops, then catches up; the neck
-   sways a little while standing. Everything is on the character's own object (o.who._fs), so two Georges never share a face. */
+   The body: standing, the picture is drawn in horizontal strips and the chest breathes (the strips above it go up and down with it).
+   Walking, it is a frame of a walk filmed with Krea (tools/expresii/mers.py, CONFIG.look.face.walk): legs one in front of the
+   other, arms swinging; then the face is the one of the film. (A first try bent the whole picture while walking: it looked like a
+   sheet of paper in the wind, 4 December 2026.) Everything is on the character's own object (o.who._fs), so two Georges never
+   share a face. */
 
 const FACE_NAMES = ['boon', 'killer', 'george'];
 const faceOk = n => !!(CONFIG.look.face && CONFIG.look.face.on && typeof FACE_DATA !== 'undefined' && FACE_DATA[n] && artOk('face_' + n));
@@ -22,7 +24,7 @@ function faceOf(o, n) {
   const w = o.who || (_faceLoose[n] = _faceLoose[n] || {});
   return w._fs || (w._fs = { n, t: null, blinkAt: 1 + Math.random() * 2, blinkT: 0, look: 'base', want: 'base', wantT: 0, lookT: 9,
     glanceAt: 2 + Math.random() * 2, glance: null, glanceT: 0, ev: null, evT: 0, chompAt: 2 + Math.random() * 3, chompT: 0,
-    hx: 0, hv: 0, hy: 0, hvy: 0, lvx: 0, lvy: 0, lx: null, ly: null, vx: 0, vy: 0, key: '', cv: null, eyes: 'base', mouth: 'base' });
+    lx: null, ly: null, vx: 0, vy: 0, key: '', cv: null, eyes: 'base', mouth: 'base' });
 }
 /* Something happened to a character: a face for a while (happy, scared, laugh, hurt...). who = the hero, the duel, the boss. */
 function faceEvent(who, name, dur) {
@@ -113,8 +115,7 @@ function faceCanvas(fs, n) {
   fs.key = key;
   return fs.cv;
 }
-const smooth01 = (a, b, x) => { const u = clamp((x - a) / (b - a), 0, 1); return u * u * (3 - 2 * u); };
-/* A character as a living Krea picture (instead of drawArtChar): face, breath, lean, a head on a spring.
+/* A character as a living Krea picture (instead of drawArtChar): the face, the breath, the filmed walk.
    The same options as drawArtChar, plus (all optional): who (the object it belongs to), talk (the hero whose voice it is),
    lookAt (a thing with x, y), expr (an expression), live (true when it is the real one, not a trail ghost), roar (George). */
 function drawLiving(c, n, x, y, o, h, ax) {
@@ -124,13 +125,14 @@ function drawLiving(c, n, x, y, o, h, ax) {
   if (live) {
     dt = fs.t == null ? 0 : clamp(t - fs.t, 0, 0.1); fs.t = t;
     const w = o.who;
-    if (w && w.x != null && dt > 0) {                  // how fast it goes, and how fast that changes (for the spring of the head)
+    if (w && w.x != null && dt > 0) {                  // how fast it goes (where it looks)
       let vx = w.vx != null ? w.vx : (fs.lx == null ? 0 : (w.x - fs.lx) / dt), vy = w.vy != null ? w.vy : (fs.ly == null ? 0 : (w.y - fs.ly) / dt);
       if (Math.abs(vx) > 3000 || Math.abs(vy) > 3000) vx = vy = 0;      // jumped (a new level, a teleport): no whiplash
-      fs.ax = (vx - fs.vx) / dt; fs.ay = (vy - fs.vy) / dt; fs.vx += (vx - fs.vx) * Math.min(1, dt * 14); fs.vy += (vy - fs.vy) * Math.min(1, dt * 14);
+      fs.vx += (vx - fs.vx) * Math.min(1, dt * 14); fs.vy += (vy - fs.vy) * Math.min(1, dt * 14);
+      if (o.moving) { const W = walkOf(n, o), sp = Math.hypot(vx, vy) / ((W ? W.stride : 120) * (o.scale || 1));      // cycles a second: the filmed steps follow
+        fs.ph = (fs.ph || 0) + Math.min(sp, F.walkMaxHz) * dt; }                                                       // the distance walked (no sliding feet)
       fs.lx = w.x; fs.ly = w.y;
     }
-    else fs.ax = fs.ay = 0;
     // where it looks, on the picture as drawn (the picture is mirrored by f)
     let gx = 0, gy = 0;
     const sp = Math.hypot(fs.vx, fs.vy);
@@ -138,42 +140,49 @@ function drawLiving(c, n, x, y, o, h, ax) {
     else if (o.lookAt && w) { const dx = o.lookAt.x - w.x, dy = (o.lookAt.y - w.y) * 1.3, d = Math.hypot(dx, dy); if (d > 30) { gx = dx / d; gy = dy / d; } }
     gx *= f * (o.mirror || 1);
     if (faceOk(n)) faceStep(fs, n, o, dt, gx, gy, o.moving && sp > 40);
-    // the head on its spring: pushed back by the acceleration, pulled to its place
-    if (dt > 0) {
-      const ka = clamp(-(fs.ax || 0) * F.headLag, -22, 22), kay = clamp(-(fs.ay || 0) * F.headLag * 0.5, -12, 12);
-      fs.hv += (F.headK * (ka - fs.hx) - F.headD * fs.hv) * dt; fs.hx += fs.hv * dt;
-      fs.hvy += (F.headK * (kay - fs.hy) - F.headD * fs.hvy) * dt; fs.hy += fs.hvy * dt;
-    }
   }
+  // walking: a frame of the walk filmed with Krea (legs one in front of the other, arms swinging, the face of the film)
+  const WK = walkOf(n, o);
+  if (o.moving && WK) return drawWalkFrame(c, WK, n, x, y, o, h, f, s, fs, ax);
   const cv = faceOk(n) ? faceCanvas(fs, n) : im;
-  // the moves of drawArtChar (hop, tilt, squash), without its old breathing
-  const step = o.moving ? Math.sin(o.walk || 0) : 0, hop = o.moving ? Math.abs(step) * 7 : 0, sq = o.squash || 0;
-  const tilt = (o.moving ? step * 0.05 : 0) + (o.dizzy ? Math.sin(t * 7) * 0.12 : 0) + (o.run ? 0.06 : 0) + (o.kick > 0 ? -0.12 * o.kick : 0);
+  // standing: the moves of drawArtChar (tilt when dizzy or kicking, squash), and the chest that breathes
+  const sq = o.squash || 0, tilt = (o.dizzy ? Math.sin(t * 7) * 0.12 : 0) + (o.kick > 0 ? -0.12 * o.kick : 0);
   const iw = cv.width, ih = cv.height, w = h * iw / ih, a = ax == null ? 0.5 : ax;
   c.save(); c.translate(x, y - (o.z || 0) * s); c.scale(s * f, s);
-  c.translate(0, -hop); c.rotate(tilt); c.scale(1 + sq, 1 - sq);
+  c.rotate(tilt); c.scale(1 + sq, 1 - sq);
   if (!F.body) { c.drawImage(cv, -a * w, -h, w, h); c.restore(); return; }
-  // the strips: from the feet up, each one placed on top of the one below. Each strip is sheared so that its bottom edge sits
-  // exactly on the top edge of the one below: the body bends smoothly, without steps. The head rising (hy) stretches the strips
-  // of the neck a little, so nothing comes apart.
-  const N = F.strips, hf = F.headFrom[n] || 0.6, ch = F.chest[n] || [0.3, 0.6];
-  const br = F.breathAmp * (0.5 + 0.5 * Math.sin(t * TAU / F.breathPeriod + (n === 'killer' ? 1.3 : 0))) * (o.moving ? F.breathMove : 1);
-  const fm = f * (o.mirror || 1);                                                // local x is mirrored by f (and by a mirror outside, o.mirror)
-  const lean = F.lean * h * clamp(fs.vx / 420, -1, 1) * fm;                      // into the walk
-  const sway = (F.sway[n] || 0) * h * (o.moving ? 0.3 : 1) * Math.sin(t * 1.25 + (n === 'george' ? 2 : 0));
-  const hx = fs.hx * fm, hy = fs.hy;
-  const headAt = v => smooth01(hf - 0.12, hf + 0.18, v), dxAt = v => lean * Math.pow(v, 1.6) + (hx + sway) * headAt(v);
+  // the strips, from the feet up, each one on top of the one below: the ones of the chest are a little taller when it breathes in,
+  // so the shoulders and the head go up and down with the breath. Nothing bends.
+  const N = F.strips, ch = F.chest[n] || [0.3, 0.6];
+  const br = F.breathAmp * (0.5 + 0.5 * Math.sin(t * TAU / F.breathPeriod + (n === 'killer' ? 1.3 : 0)));
   let yb = 0;
   for (let i = N - 1; i >= 0; i--) {
-    const v0 = 1 - (i + 1) / N, v1 = 1 - i / N, vm = (v0 + v1) / 2;
-    const bell = vm > ch[0] && vm < ch[1] ? Math.sin((vm - ch[0]) / (ch[1] - ch[0]) * Math.PI) : 0;
-    const dh = Math.max(0.5, h / N * (1 + br * bell) - hy * (headAt(v1) - headAt(v0)));
-    const d0 = dxAt(v0), d1 = dxAt(v1);
-    const sy = i * ih / N, shh = ih / N, ov = i < N - 1 ? Math.min(1, ih - sy - shh) : 0;      // 1 px more below, over the strip under it: no seam
-    c.save(); c.translate(d0, yb); c.transform(1, 0, -(d1 - d0) / dh, 1, 0, 0);
-    c.drawImage(cv, 0, sy, iw, shh + ov, -a * w, -dh, w, dh * (shh + ov) / shh);
-    c.restore();
+    const vm = 1 - (i + 0.5) / N, bell = vm > ch[0] && vm < ch[1] ? Math.sin((vm - ch[0]) / (ch[1] - ch[0]) * Math.PI) : 0;
+    const dh = h / N * (1 + br * bell), sy = i * ih / N, shh = ih / N, ov = i < N - 1 ? Math.min(1, ih - sy - shh) : 0;      // 1 px more below: no seam
+    c.drawImage(cv, 0, sy, iw, shh + ov, -a * w, yb - dh, w, dh * (shh + ov) / shh);
     yb -= dh;
   }
+  c.restore();
+}
+/* The walk sheet of a character, if there is one (Killer: one for each way, he is never mirrored). */
+function walkOf(n, o) {
+  const F = CONFIG.look.face, key = n === 'killer' ? ((o.dir || 1) < 0 ? 'killer_l' : 'killer_r') : n, W = F.walk && F.walk[key];
+  return W && W.sheet && artOn() && artOk(W.sheet) ? W : null;
+}
+/* One frame of the filmed walk. The cycle follows the distance walked (one whole cycle, two steps, every W.stride world units:
+   the feet do not slide; never more than walkMaxHz cycles a second); without it (a ghost of the run), the phase of the steps (o.walk). The feet stay on (x, y).
+   The frames are at the scale of the game picture: its height h is ART[n].naturalHeight pixels. */
+function drawWalkFrame(c, W, n, x, y, o, h, f, s, fs, ax) {
+  const F = CONFIG.look.face, im = ART[W.sheet], [cw, chh] = W.cell, sc = h / ART[n].naturalHeight;
+  const ph = fs && fs.ph != null && (o.live !== false || o.walk == null) ? fs.ph : (o.walk || 0) / (F.walkPer || TAU);      // a ghost of the run has its own o.walk
+  const i = Math.floor(((ph % 1) + 1) % 1 * W.n) % W.n, sq = o.squash || 0;
+  c.save(); c.translate(x, y - (o.z || 0) * s); c.scale(s * (n === 'killer' ? 1 : f), s);
+  if (o.run) c.rotate(0.05); c.scale(1 + sq, 1 - sq);
+  if (W.tail && artOk(n + '_tail')) {           // George: in the films his long tail hides behind him; the one of his picture, behind, swinging
+    const tm = ART[n + '_tail'], P0 = ART[n], tx = (-(ax == null ? 0.5 : ax) * P0.naturalWidth + W.tail[0]) * sc, ty = (-P0.naturalHeight + W.tail[1]) * sc;
+    const px = tx + 6 * sc, py = ty + tm.naturalHeight * 0.8 * sc, sw = Math.sin(ph * TAU * 2) * 0.06;
+    c.save(); c.translate(px, py); c.rotate(sw); c.drawImage(tm, -6 * sc, -tm.naturalHeight * 0.8 * sc, tm.naturalWidth * sc, tm.naturalHeight * sc); c.restore();
+  }
+  c.drawImage(im, i * cw, 0, cw, chh, (-cw / 2 + (W.cx || 0)) * sc, -(chh - W.floor) * sc, cw * sc, chh * sc);
   c.restore();
 }
