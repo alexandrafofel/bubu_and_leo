@@ -10,7 +10,7 @@ Fiecare fisier este impartit in sectiuni. O sectiune incepe la un comentariu-tit
 |---|---|
 | 1-16 | tot fisierul |
 
-## 01-config.js (506 linii)
+## 01-config.js (524 linii)
 
 | Liniile | Sectiunea |
 |---|---|
@@ -35,8 +35,8 @@ Fiecare fisier este impartit in sectiuni. O sectiune incepe la un comentariu-tit
 | 285-292 | The DualShock 4 speaker over a USB cable (2 December 2026, docs/06-sunet.md). On a Mac the controller's sound goes to its headphone |
 | 293-312 | The voices of Boon and Killer (T13): short recorded lines of two children playing dinosaurs (docs/26-limba-personajelor.md) |
 | 313-318 | Look |
-| 319-429 | The look of levels 7 - 12 and of the heroes (docs/24-sisteme-noi.md, S7) |
-| 430-506 | The second game, "Cea mai grea luptă" (invented by the children) |
+| 319-447 | The look of levels 7 - 12 and of the heroes (docs/24-sisteme-noi.md, S7) |
+| 448-524 | The second game, "Cea mai grea luptă" (invented by the children) |
 
 ## 015-lang.js (292 linii)
 
@@ -129,7 +129,7 @@ Fiecare fisier este impartit in sectiuni. O sectiune incepe la un comentariu-tit
 | 341-346 | The small enemy that comes down a lane: a rolling pinecone, or a sticky snail. |
 | 347-360 | A big gear that rolls down its lane (T8): painted tin, a ring of teeth that turns with the rolling, a bright hub. |
 
-## 055-lupta.js (901 linii)
+## 055-lupta.js (928 linii)
 
 | Liniile | Sectiunea |
 |---|---|
@@ -152,13 +152,13 @@ Fiecare fisier este impartit in sectiuni. O sectiune incepe la un comentariu-tit
 | 688-722 | The sliding door of a tin wall (T8): a panel with chevrons that goes up when the gate opens. Behind it the floor of the crossing. |
 | 723-750 | The arrows that run on a conveyor belt (T8). |
 | 751-784 | The crystal a hero carries: above his head, held up. |
-| 785-816 | The stone door of the cave: violet slabs with the sign of the crystal that opens it. It sinks into the ground when the gate opens. |
-| 817-830 | The helper of the second game: a little rocket. Whoever touches it makes both heroes fast. |
-| 831-843 | Things thrown in the second game: a glowing rock (George) and a spear (his soldiers). |
-| 844-870 | One of George's soldiers: a small lizard with a helmet and a spear. They stand around the arena. throwT > 0 = it just threw. |
-| 871-883 | One goalkeeper glove: red, white palm, a blue star in the palm. sd = which side it points to. |
-| 884-896 | Boon's boomerang bone: two round ends and a shaft, cream amber, with a small crack. |
-| 897-901 | What a thrown thing looks like: Killer's and Leo's ball, or Boon's bone. |
+| 785-843 | The stone door of the cave: violet slabs with the sign of the crystal that opens it. It sinks into the ground when the gate opens. |
+| 844-857 | The helper of the second game: a little rocket. Whoever touches it makes both heroes fast. |
+| 858-870 | Things thrown in the second game: a glowing rock (George) and a spear (his soldiers). |
+| 871-897 | One of George's soldiers: a small lizard with a helmet and a spear. They stand around the arena. throwT > 0 = it just threw. |
+| 898-910 | One goalkeeper glove: red, white palm, a blue star in the palm. sd = which side it points to. |
+| 911-923 | Boon's boomerang bone: two round ends and a shaft, cream amber, with a small crack. |
+| 924-928 | What a thrown thing looks like: Killer's and Leo's ball, or Boon's bone. |
 
 ## 06-level.js (1463 linii)
 
@@ -355,30 +355,30 @@ Fiecare fisier este impartit in sectiuni. O sectiune incepe la un comentariu-tit
 | 144-199 | Draws the 3D world for this frame. v: the view of worldView (left, top, zoom). |
 | 200-202 | Hides the 3D canvas when the world is drawn in 2D (other screens, option off, a 2D level). |
 
-## 08-draw.js (1078 linii)
+## 08-draw.js (1081 linii)
 
 | Liniile | Sectiunea |
 |---|---|
 | 2-43 | DRAWING THE GAME: world, heroes, effects, HUD |
 | 44-202 | Boon's claws while they spin: rainbow slashes that run around him, on a soft shield. |
 | 203-238 | Small enemies show how many hits they still take, once they were hit. |
-| 239-307 | What part of the world the screen shows this frame: left, top and zoom. The 2D world and the 3D world (draw3D) use the same. |
-| 308-387 | Everything that stands up, sorted by depth, into _sorted: {y, k, o}. drawStanding draws one of them. |
-| 388-438 | What flies over everything that stands: George's throws, the magic ball, the birds, the waterfall, the particles. |
-| 439-462 | Wind streaks, in screen space. |
-| 463-588 | The helper arrow: a soft arrow next to a hero that shows where to go and, in a small bubble, what waits there. |
-| 589-642 | How far the level is: eggs in groups, then the guardian, then the nest. |
-| 643-654 | The round picture of a hero (the one painted after the children's drawings) in a ring of his color; r = the radius of the ring. |
-| 655-664 | A round green tick, painted: the quota is found. |
-| 665-686 | The corner badge: portrait, name, difficulty and, when the level has a quota, "found / quota" in green (done) or red (still missing). 300 x 108, inside the band (16 to 124). |
-| 687-687 | "We wait for X in the nest": it used to be written in the world, over the nest. Now it is a banner in the band. |
-| 688-702 | "Ajută-l pe Boon! ○" while a friend is down and the seconds are running. It comes before any other banner. |
-| 703-807 | The card in the middle, with what a banner says when there is one. A banner never comes down over the world. |
-| 808-1018 | A little four-pointed sparkle (the rocket's shine). |
-| 1019-1028 | The last three seconds: the edge of the screen breathes in the fallen hero's own color. Never red-dark, never black. |
-| 1029-1036 | The shelter ring around the nest. It is there on every level: lighter when a hero stands inside, stronger during a mini-fight. |
-| 1037-1052 | The moving decor on screen (snails, ladybugs), every frame. All other decor is already in the level picture. |
-| 1053-1078 | George's arena (the last level of the second game) |
+| 239-308 | What part of the world the screen shows this frame: left, top and zoom. The 2D world and the 3D world (draw3D) use the same. |
+| 309-388 | Everything that stands up, sorted by depth, into _sorted: {y, k, o}. drawStanding draws one of them. |
+| 389-439 | What flies over everything that stands: George's throws, the magic ball, the birds, the waterfall, the particles. |
+| 440-463 | Wind streaks, in screen space. |
+| 464-589 | The helper arrow: a soft arrow next to a hero that shows where to go and, in a small bubble, what waits there. |
+| 590-643 | How far the level is: eggs in groups, then the guardian, then the nest. |
+| 644-655 | The round picture of a hero (the one painted after the children's drawings) in a ring of his color; r = the radius of the ring. |
+| 656-665 | A round green tick, painted: the quota is found. |
+| 666-687 | The corner badge: portrait, name, difficulty and, when the level has a quota, "found / quota" in green (done) or red (still missing). 300 x 108, inside the band (16 to 124). |
+| 688-688 | "We wait for X in the nest": it used to be written in the world, over the nest. Now it is a banner in the band. |
+| 689-703 | "Ajută-l pe Boon! ○" while a friend is down and the seconds are running. It comes before any other banner. |
+| 704-808 | The card in the middle, with what a banner says when there is one. A banner never comes down over the world. |
+| 809-1021 | A little four-pointed sparkle (the rocket's shine). |
+| 1022-1031 | The last three seconds: the edge of the screen breathes in the fallen hero's own color. Never red-dark, never black. |
+| 1032-1039 | The shelter ring around the nest. It is there on every level: lighter when a hero stands inside, stronger during a mini-fight. |
+| 1040-1055 | The moving decor on screen (snails, ladybugs), every frame. All other decor is already in the level picture. |
+| 1056-1081 | George's arena (the last level of the second game) |
 
 ## 09-screens.js (1128 linii)
 

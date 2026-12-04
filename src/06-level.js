@@ -65,7 +65,7 @@ const LEVEL_DEFS_L = [
   // Level 10 (T9): the Echo Cave. Dark: only what gives light is seen. The children's monsters are shadows here, they never step into light.
   // Two stone walls: the Sun Crystal opens the first (one carries it, the other guards; then one holds it on its pedestal while the other crosses),
   // two small crystals the second (Boon carries the turquoise one, Killer the blue one). Mushroom lanterns light up when a power hits them.
-  { key: 'cave', music: 'l1', pal: 'cave', night: true, look: 'diorama', ambient: '#3A2E6A', dark: true, icons: ['orb', 'shade', 'lantern'],
+  { key: 'cave', music: 'l1', pal: 'cave', night: true, look: 'diorama', ambient: '#C8C0F0', dark: true, icons: ['orb', 'shade', 'lantern'],
     trees: 20, rocks: 34, beetles: [3, 4, 5], sleeper: 'shade', lanes: [0, 0, 0], mud: [0, 1, 1], slowKind: 'slime', sparkle: [1, 1, 2], lanterns: true, pond: true,
     bands: [{ at: 0.335, kind: 'wall', w: 160, mech: 'orb1' }, { at: 0.665, kind: 'wall', w: 160, mech: 'orb2' }],
     stars: ['islet', 'nook', 'chime'], toy: 'chimes' }

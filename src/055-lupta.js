@@ -739,7 +739,7 @@ function drawBelts(c, t) {
 const ORB_ART = { sun: 'cave_sun', turq: 'cave_chime0', blue: 'cave_chime1' }, ORB_COL = { sun: '#FFD84A', turq: '#3FD0C0', blue: '#4A78E0' };
 function drawOrb(c, o, x, y, h, t) {
   const n = ORB_ART[o.kind], bob = Math.sin(t * 2.4 + o.id) * 4, wob = o.wobT > 0 ? Math.sin(t * 40) * 6 * o.wobT : 0;
-  if (artOn() && artOk(n)) drawArt(c, n, x + wob, y + bob, h, 0.5);
+  if (artOn() && artOk(n)) { if (liveOf(n)) drawLiveArt(c, n, x + wob, y + bob, h, livePhase(0, o.id * 0.3)); else drawArt(c, n, x + wob, y + bob, h, 0.5); }      // the Sun Crystal: its Krea film (078-cave-live.js)
   else { c.fillStyle = ORB_COL[o.kind]; c.beginPath(); c.arc(x + wob, y + bob - h * 0.45, h * 0.4, 0, TAU); c.fill(); }
 }
 function drawOrbGround(c, o, t) {
@@ -766,7 +766,7 @@ function drawPedestal(c, p, t) {
 function drawShroomLantern(c, ln, t) {
   const k = ln.lit || 0;
   c.fillStyle = rgba(SHADOW, 0.25); c.beginPath(); c.ellipse(ln.x + 3, ln.y + 6, 30, 10, 0, 0, TAU); c.fill();
-  if (artOn() && artOk('cave_shroom')) { c.globalAlpha = 0.6 + 0.4 * k; drawArt(c, 'cave_shroom', ln.x, ln.y + 8, 70 + 6 * k, 0.5); c.globalAlpha = 1; }
+  if (artOn() && artOk('cave_shroom')) { c.globalAlpha = 0.6 + 0.4 * k; if (liveOf('cave_shroom')) drawLiveArt(c, 'cave_shroom', ln.x, ln.y + 8, 70 + 6 * k, k > 0.05 ? livePhase(ln.x * 0.5) : 0); else drawArt(c, 'cave_shroom', ln.x, ln.y + 8, 70 + 6 * k, 0.5); c.globalAlpha = 1; }      // lit: it breathes (its Krea film); out: it stands still
   else { c.fillStyle = '#EDE6FF'; c.fillRect(ln.x - 6, ln.y - 26, 12, 30); c.fillStyle = mix('#7A5AB8', '#D8B0FF', k); c.beginPath(); c.ellipse(ln.x, ln.y - 30, 30, 18, 0, Math.PI, 0); c.fill(); }
   if (ln.litT > 0 && ln.litT < 4 && Math.sin(t * 12) > 0.3) { c.fillStyle = rgba('#FFF3C0', 0.35); c.beginPath(); c.arc(ln.x, ln.y - 34, 22, 0, TAU); c.fill(); }     // it is about to go out: it flickers
 }
@@ -783,19 +783,46 @@ function drawChimes(c, ch, t) {
   }
 }
 /* The stone door of the cave: violet slabs with the sign of the crystal that opens it. It sinks into the ground when the gate opens. */
+/* The stone doors of the cave (T9; repainted 4 December 2026). Painted once per size (sprite): a slab of rounded violet
+   blocks with a light top edge, and, when it is open, the floor of the doorway as a soft wash of the path colour. */
+function stoneDoorSprites(w, hh) {
+  const W = P.L.pal.wall || ['#5A4A90', '#7A6AB0', '#B8A8E8', '#3A2E6A'], path = P.L.pal.path || '#B8B0E8', key = 'sdoor-' + w + 'x' + hh;
+  const slab = sprite(key + '-slab', w, hh, c => {
+    c.fillStyle = W[0]; c.beginPath(); c.roundRect(0, 0, w, hh, 14); c.fill();
+    const cols = 3, rows = Math.max(1, Math.round(hh / 70)), bw = (w - 12) / cols, bh = (hh - 12) / rows;
+    for (let r = 0; r < rows; r++) for (let k = 0; k < cols; k++) {
+      const off = r % 2 ? bw * 0.5 : 0, x = 6 + ((k * bw + off) % (w - 12)), y = 6 + r * bh, ww = Math.min(bw - 6, w - 6 - x);
+      if (ww < 12) continue;
+      c.fillStyle = mix(W[1], W[0], ((r + k) % 3) * 0.18); c.beginPath(); c.roundRect(x, y, ww, bh - 6, 9); c.fill();
+      c.fillStyle = rgba(W[2], 0.55); c.beginPath(); c.roundRect(x + 3, y + 2, ww - 6, 5, 3); c.fill();        // the light top edge of each block
+      c.fillStyle = rgba(SHADOW, 0.22); c.beginPath(); c.roundRect(x + 3, y + bh - 12, ww - 6, 5, 3); c.fill();
+    }
+    c.fillStyle = rgba(W[2], 0.5); c.beginPath(); c.roundRect(0, 0, w, 7, 4); c.fill();
+    c.strokeStyle = rgba(W[3], 0.5); c.lineWidth = 2; c.lineCap = 'round';                                     // two small cracks
+    c.beginPath(); c.moveTo(w * 0.22, hh * 0.3); c.lineTo(w * 0.3, hh * 0.45); c.lineTo(w * 0.26, hh * 0.6); c.stroke();
+    c.beginPath(); c.moveTo(w * 0.78, hh * 0.55); c.lineTo(w * 0.7, hh * 0.7); c.stroke();
+  });
+  const open = sprite(key + '-open', w + 40, hh + 24, c => {
+    wash(c, (w + 40) / 2, (hh + 24) / 2, w / 2 + 14, hh / 2 + 6, path, { a: 1, seed: w + hh, wob: 0.08, n: 16, edgeA: 0.2 });
+    for (let i = 0; i < 6; i++) wash(c, 20 + ((i * 37) % w), 12 + ((i * 53) % hh), 9, 6, mix(path, W[1], 0.4), { a: 0.5, seed: i + 3, edge: 0 });
+  });
+  return { slab, open };
+}
 function drawStoneDoor(c, g, t) {
-  const v = clamp(g.vis || 0, 0, 1), x0 = g.x - g.half - 8, w = g.half * 2 + 16, y0 = g.y - g.h / 2 + 4, hh = g.h - 8, W = P.L.pal.wall || ['#5A4A90', '#7A6AB0', '#B8A8E8', '#3A2E6A'];
-  if (v > 0.02) { c.fillStyle = P.L.pal.path; c.fillRect(x0, y0, w, hh); c.fillStyle = rgba(SHADOW, 0.22); c.fillRect(x0, y0, w, 10); }
+  const v = clamp(g.vis || 0, 0, 1), x0 = g.x - g.half - 8, w = Math.round(g.half * 2 + 16), y0 = g.y - g.h / 2 + 4, hh = Math.round(g.h - 8);
+  const sp = stoneDoorSprites(w, hh);
+  if (v > 0.02) { c.globalAlpha = Math.min(1, v * 1.5); c.drawImage(sp.open, x0 - 20, y0 - 12, w + 40, hh + 24); c.globalAlpha = 1; }
   const ph = hh * (1 - v); if (ph < 2) return;
-  const y1 = y0 + hh - ph;                                    // it sinks: the top comes down
-  c.fillStyle = W[3]; c.fillRect(x0, y1, w, ph);
-  c.fillStyle = W[0]; c.fillRect(x0 + 5, y1 + 5, w - 10, ph - 10);
-  c.fillStyle = rgba(W[1], 0.8); for (let k = 0; k < 3; k++) c.fillRect(x0 + 10 + k * (w - 20) / 3, y1 + 10, (w - 20) / 3 - 6, Math.max(0, ph - 20));
+  const y1 = y0 + hh - ph;                                    // it sinks: the top part stays in sight and comes down
+  c.fillStyle = rgba(SHADOW, 0.25); c.beginPath(); c.ellipse(g.x, y0 + hh + 2, w * 0.55, 10, 0, 0, TAU); c.fill();
+  c.drawImage(sp.slab, 0, 0, sp.slab.width, sp.slab.height * ph / hh, x0, y1, w, ph);
   const gi = P.L.gates.indexOf(g), want = (P.L.orbs || []).filter(o => o.gate === gi);
   want.forEach((o, i) => {                                    // the sign of each crystal it waits for: lit when that crystal is on its pedestal
     const cx = g.x + (i - (want.length - 1) / 2) * 44, cy = y1 + ph / 2;
     if (cy < y1 + 16) return;
-    c.fillStyle = o.put ? ORB_COL[o.kind] : rgba(ORB_COL[o.kind], 0.35); c.beginPath(); c.arc(cx, cy, 15, 0, TAU); c.fill();
+    c.fillStyle = rgba(SHADOW, 0.3); c.beginPath(); c.arc(cx, cy + 2, 17, 0, TAU); c.fill();
+    c.fillStyle = o.put ? ORB_COL[o.kind] : rgba(ORB_COL[o.kind], 0.4); c.beginPath(); c.arc(cx, cy, 15, 0, TAU); c.fill();
+    c.fillStyle = rgba('#FFFFFF', o.put ? 0.6 : 0.25); c.beginPath(); c.arc(cx - 5, cy - 5, 5, 0, TAU); c.fill();
     if (o.put) { c.strokeStyle = rgba('#FFFFFF', 0.6 + 0.3 * Math.sin(t * 4)); c.lineWidth = 3; c.beginPath(); c.arc(cx, cy, 20, 0, TAU); c.stroke(); }
   });
 }

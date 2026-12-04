@@ -383,6 +383,24 @@ const CONFIG = {
     art: true,             // true = heroes, enemies and the things of levels 1 - 6 and the arena are the Krea pictures. false = the painted ones
     artSize: { boon: 150, killer: 132, george: 270, mini: 92, robot: 74, snail: 70, bird: 92, soldier: 120 },   // how tall each picture is drawn, in world units (George: at scale 1)
     calm: true,            // true = the ground of levels 1 - 6 is calm (few small things, the colors of the Krea maps)
+    // The living cave (level 10, 4 December 2026, src/078-cave-live.js, docs/05-pictura.md): the crystals, the mushroom lanterns and
+    // the Sun Crystal move, as short loops filmed with Krea (art/krea/anim_cave_*, tools/pestera/). A wave of light goes through the
+    // crystals of the cave from left to right; each crystal gives light while it flares.
+    caveLive: {
+      on: true,            // false = the still pictures, as before
+      period: 4,           // seconds of one loop (the length of the film)
+      wave: 2400,          // world units the wave of light goes in one loop (the crystals to the right flare later)
+      light: 0.35,         // how strong the light of a crystal at its brightest (light map)
+      sparkle: 0.7,        // from this brightness up, little white stars sparkle on the crystal
+      rays: 0.12,          // how strong the shafts of light from the roof of the cave (0 = none)
+      // the films: written by tools/pestera/cadre.py. glow = how bright each frame is (0 - 1), col = the colour of its light
+      items: {
+        cave_tree1: { sheet: 'anim_cave_tree1', n: 32, cell: [238, 280], pad: [0, 0], col: '#BFF2FF', glow: [0.01, 0.02, 0.05, 0.13, 0.19, 0.27, 0.34, 0.42, 0.45, 0.46, 0.47, 0.64, 0.8, 0.91, 0.94, 1.0, 0.98, 0.97, 0.96, 0.96, 0.95, 0.93, 0.91, 0.88, 0.82, 0.63, 0.35, 0.13, 0.03, 0.0, 0.0, 0.01] },
+        cave_spark: { sheet: 'anim_cave_spark', n: 32, cell: [210, 233], pad: [0, 0], col: '#F2C8FF', glow: [0.01, 0.04, 0.1, 0.19, 0.38, 0.47, 0.63, 0.72, 0.79, 0.8, 0.78, 0.84, 1.0, 1.0, 0.92, 0.86, 0.85, 0.83, 0.81, 0.79, 0.75, 0.72, 0.76, 0.8, 0.8, 0.72, 0.61, 0.47, 0.28, 0.18, 0.03, 0.0] },
+        cave_shroom: { sheet: 'anim_cave_shroom', n: 32, cell: [121, 175], pad: [20, 29], col: '#FFE9A0', glow: [0.1, 0.11, 0.09, 0.07, 0.05, 0.03, 0.03, 0.03, 0.03, 0.02, 0.0, 0.01, 0.01, 0.01, 0.09, 0.44, 0.59, 0.88, 1.0, 1.0, 1.0, 1.0, 0.99, 0.99, 0.89, 0.77, 0.62, 0.45, 0.24, 0.13, 0.09, 0.12] },
+        cave_sun: { sheet: 'anim_cave_sun', n: 32, cell: [168, 231], pad: [0, 0], col: '#FFE7A0', glow: [0.32, 0.28, 0.53, 0.79, 0.85, 0.64, 0.0, 0.48, 0.83, 0.84, 0.51, 0.09, 0.88, 0.99, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.99, 0.99, 0.94, 0.82, 0.72, 0.62, 0.52, 0.41, 0.32, 0.29, 0.27] },
+      },
+    },
     // I13 (4 December 2026): faces and living bodies for Boon, Killer and George (src/077-faces.js, docs/05-pictura.md).
     // The faces are Krea variants of each picture (art/krea/face_<name>.png, tools/expresii/): eyes and mouth are pasted on separately,
     // so any eyes go with any mouth. Standing, the chest breathes (the picture in horizontal strips). Walking, they are the frames of

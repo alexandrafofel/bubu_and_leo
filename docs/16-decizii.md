@@ -808,3 +808,14 @@ Hotararea de proces: `balanseaza()` sta in `tests/common.js` si cheama `giveEgg`
 | In mers fata nu se schimba (e cea din film). | Fetele vii sunt lipite pe imaginea jocului; pe cadrele filmate nu se potrivesc. Mersul tine putin; cand se opreste, fata revine. |
 | Doua variante Krea (Killer: stanga, dreapta) au fost refacute cu un prompt mai apasat. | La prima incercare pupilele nu s-au miscat. |
 | Fetele doar se deseneaza: nu schimba nicio regula. | Ca lumea 3D: fata poate fi oprita (`CONFIG.look.face.on`) fara alt efect. |
+
+## Pestera vie (nivelul 10, 4 decembrie 2026)
+
+| Decizia | Motivul |
+|---|---|
+| Pestera are ambianta `#C8C0F0` (era `#3A2E6A`). | Proprietara: "e prea inchis la culoare si nu se vede nimic". Lumina medie a ecranului era 36 din 255; acum 84, aproape de harta aprobata (98). |
+| Filmele Krea sunt lucruri miscate in nivel (cristale, ciuperca-felinar, Cristalul-Soare), nu un film la inceput sau la sfarsit. | Alegerea proprietarei, din trei variante. Creditul Krea ajungea pentru patru clipuri scurte. |
+| Fiecare film porneste si se termina pe imaginea jocului (`start_image` = `end_image`). | Bucla se reia fara salt, si primul cadru e chiar imaginea de pe nivel. |
+| Cristalele sunt taiate cu conturul imaginii jocului, nu dupa verde. | Cristalele au si turcoaz si verde-albastru; conturul fix nu lasa margini verzi si nu se misca. Haloul din film ramane pe dinafara: il face harta de lumina. |
+| Luminile cristalelor nu intra in `darkLights`. | Ele pulseaza la 4 secunde; daca ar conta pentru umbre, monstrii ar fugi incolo si incoace la fiecare unda. Sunt decor, ca lumina slaba din jurul eroului. |
+| Razele din tavan sunt o fasie pictata o data, nu un film. | Ieftin (patru `drawImage`), si nu acopera eroii. |

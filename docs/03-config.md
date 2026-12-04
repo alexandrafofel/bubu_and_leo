@@ -544,3 +544,15 @@ Detalii: `docs/06-sunet.md`.
 | `happyTime`, `hurtTime`, `laughTime` | 0.9, 0.6, 1.0 | Cat tine o fata dupa un diamant, dupa o lovitura, rasul lui George. |
 | `scaredNear` | 330 | Un erou care nu ataca pare speriat cand George e mai aproape de atat. |
 | `looks` | pe personaj | Ce celula de ochi inseamna stanga, dreapta, sus, jos pe imaginea desenata (null = ochii obisnuiti). |
+
+## Update 4 decembrie 2026: `CONFIG.look.caveLive` (pestera vie, nivelul 10)
+
+| Cheie | Valoare | Ce face |
+|---|---|---|
+| `on` | true | Filmele Krea ale pesterii si razele din tavan. false = imaginile nemiscate, ca inainte. |
+| `period` | 4 | Secunde intr-o bucla (cat tine filmul). |
+| `wave` | 2400 | Cate unitati de lume parcurge unda de lumina intr-o bucla: cristalele din dreapta se aprind mai tarziu. |
+| `light` | 0.55 | Cat de tare lumineaza un cristal la varf (harta de lumina). |
+| `sparkle` | 0.7 | De la aceasta stralucire in sus apar stelute albe pe cristal. |
+| `rays` | 0.16 | Cat de tari sunt razele din tavan (0 = deloc). |
+| `items` | pe imagine | Filmele: `sheet` (foaia `anim_cave_*`), `n` cadre, `cell` (pixelii unui cadru), `pad` (marginea din jurul imaginii), `col` (culoarea luminii), `glow` (cat de luminos e fiecare cadru, 0 - 1). Le scrie `tools/pestera/cadre.py`. |
