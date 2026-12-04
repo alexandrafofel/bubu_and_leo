@@ -385,10 +385,11 @@ const CONFIG = {
     calm: true,            // true = the ground of levels 1 - 6 is calm (few small things, the colors of the Krea maps)
     // I13 (4 December 2026): faces and living bodies for Boon, Killer and George (src/077-faces.js, docs/05-pictura.md).
     // The faces are Krea variants of each picture (art/krea/face_<name>.png, tools/expresii/): eyes and mouth are pasted on separately,
-    // so any eyes go with any mouth. The body is drawn in horizontal strips so it can bend, breathe and lean.
+    // so any eyes go with any mouth. Standing, the chest breathes (the picture in horizontal strips). Walking, they are the frames of
+    // a walk filmed with Krea (walk): legs one in front of the other, arms swinging (no more bending of the whole picture).
     face: {
       on: true,            // false = the pictures as they were (no faces, the old breathing)
-      body: true,          // false = no strips (the face still changes)
+      body: true,          // false = no strips: no breathing (the face still changes)
       blink: [2, 5.5],     // seconds between two blinks (at random in between); a blink lasts blinkTime; sometimes twice (double)
       blinkTime: 0.13, double: 0.2,
       lookHold: 0.3,       // the eyes go to a new place only after the wish lasted this long (no flicker) ...
@@ -401,12 +402,21 @@ const CONFIG = {
       talkHalf: 0.4,
       breathPeriod: 3.4,   // seconds of one breath; the chest grows by breathAmp (moving: breathMove of it)
       breathAmp: 0.045, breathMove: 0.35,
-      lean: 0.085,         // how much the body leans into the walk (of its height, at the top), at full speed
-      headFrom: { boon: 0.6, killer: 0.62, george: 0.52 },     // where the head (and the neck) starts, from the feet (0) to the top (1)
-      chest: { boon: [0.25, 0.6], killer: [0.3, 0.62], george: [0.2, 0.55] },   // the part that breathes
-      headK: 70, headD: 9, headLag: 0.012,   // the spring of the head: it stays behind when the body starts or stops, then catches up
-      sway: { boon: 0.035, killer: 0.01, george: 0.02 },        // the neck and the head sway gently while standing (of the height)
-      strips: 16,          // how many strips the body is drawn in
+      chest: { boon: [0.25, 0.6], killer: [0.3, 0.62], george: [0.2, 0.55] },   // the part that breathes (from the feet, 0, to the top, 1)
+      strips: 16,          // how many strips the standing body is drawn in
+      // walking: the filmed frames (tools/expresii/mers.py). sheet = the picture, n frames in a row of cells cell[0] x cell[1] pixels,
+      // the feet floor pixels above the bottom of a cell; the middle of the body in the middle of the cell, which is drawn cx pixels right
+      // of where the game puts the feet (the scale is the one of the game picture).
+      // stride = world units walked in one whole cycle (two steps): the feet do not slide. walkPer = the same in h.walk (the phase of
+      // the steps), for the ghosts of the run. Killer has a sheet for each way.
+      walkPer: 6.283,
+      walkMaxHz: 2.6,      // the legs never go faster than this many cycles a second (running, the steps just get longer)
+      walk: {
+        boon: { sheet: 'walk_boon', n: 12, cell: [410, 375], floor: 8, cx: -3.2, stride: 110 },
+        killer_r: { sheet: 'walk_killer_r', n: 12, cell: [224, 378], floor: 8, cx: 1.5, stride: 110 },
+        killer_l: { sheet: 'walk_killer_l', n: 12, cell: [220, 378], floor: 8, cx: 1.5, stride: 110 },
+        george: { sheet: 'walk_george', n: 12, cell: [482, 677], floor: 8, cx: -36.3, stride: 200, tail: [323, 222] }      // tail: art/krea/george_tail.png (tools/expresii/coada.py) sits there on his picture
+      },
       happyTime: 0.9,      // a diamond picked up, a gift received: a happy face this long
       hurtTime: 0.6,       // hit: scared (a hero), "ouch" (George), this long
       laughTime: 1.0,      // George laughs this long when he hits a hero

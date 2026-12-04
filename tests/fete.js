@@ -1,7 +1,7 @@
 // I13 (4 decembrie 2026): fetele si corpurile vii ale lui Boon, Killer si George (src/077-faces.js).
 // Verifica: foile de fete Krea; clipitul; privirea care urmeaza mersul si, pe loc, ce conteaza; gura care se misca dupa voce;
-// expresiile (amețit, căzut, dus de pasăre, atac, teamă de George, diamant luat, lovit; George: lovit, râde); respiratia, aplecarea
-// in mers si capul care ramane in urma. Scrie "fete OK" sau "NEREUSIT". Capturi: fete_eroi.png, fete_george.png, fete_corp.png.
+// expresiile (amețit, căzut, dus de pasăre, atac, teamă de George, diamant luat, lovit; George: lovit, râde); respiratia pe loc si
+// mersul filmat cu Krea (picioarele unul in fata celuilalt, mainile; foile walk_*). Scrie "fete OK" sau "NEREUSIT". Capturi: fete_eroi.png, fete_george.png, fete_corp.png.
 const boot = require('./common.js');
 (async () => {
   const { page, done } = await boot();
@@ -94,29 +94,34 @@ const boot = require('./common.js');
   });
   check('George: fata lui in lupta (lovit, rade cand loveste un erou)', geo.none || (geo.has && geo.hurt === 'hurt/hurt' && geo.laugh === 'laugh'), geo);
   await page.evaluate(() => { const P = __game.P; if (P.duel) { P.duel = null; } __park(); step(20); });
-  // 7. the body: it breathes standing (the top goes up and down), leans into the walk, the head stays behind when he starts
+  // 7. the body: it breathes standing (the top goes up and down); walking, it is the filmed walk (the legs move, the feet stay down)
   const body = await page.evaluate(() => {
-    const G = __game, P = G.P, h = P.heroes[1];
+    const G = __game, C = G.CONFIG, F = C.look.face, P = G.P, h = P.heroes[1];
     const cv = document.createElement('canvas'); cv.width = 300; cv.height = 300; const c = cv.getContext('2d');
-    const shot = (o) => { c.clearRect(0, 0, 300, 300); drawLiving(c, 'killer', 150, 260, Object.assign({ face: 1, t: 0, who: { x: 0, y: 0, _fs: null }, live: false }, o), 132, 0.5);
-      const d = c.getImageData(0, 0, 300, 300).data; let top = 300, sx = 0, n = 0;
-      for (let y = 0; y < 300; y++) for (let x = 0; x < 300; x++) if (d[(y * 300 + x) * 4 + 3] > 128) { if (y < top) top = y; if (y < 180) { sx += x; n++; } }
-      return { top, cx: sx / Math.max(1, n) }; };
-    // breathing: two moments half a breath apart
-    const T = G.CONFIG.look.face.breathPeriod;
-    const b0 = shot({ t: 0.25 * T - 1.3 / (Math.PI * 2) * T }), b1 = shot({ t: 0.75 * T - 1.3 / (Math.PI * 2) * T });
-    // leaning: the same state with a speed to the right and to the left
-    const w = { x: 0, y: 0 }; const lr = s => { const ww = { x: 0, y: 0, vx: s, vy: 0 }; const f = faceOf({ who: ww }, 'killer'); f.vx = s; return shot({ who: ww, moving: false }); };
-    const rgt = lr(400), lft = lr(-400);
-    // the head on its spring: a real hero starts to walk right; first it stays behind (its offset goes left), then it catches up
-    __park(); step(20); G.draw();
-    const hx = []; for (let i = 0; i < 40; i++) { __park(); h.vx = 400; h.moving = true; step(1); h.vx = 400; G.draw(); hx.push(+h._fs.hx.toFixed(2)); }
+    const shot = (n, o) => { c.clearRect(0, 0, 300, 300); drawLiving(c, n, 150, 260, Object.assign({ face: 1, t: 0, who: { x: 0, y: 0, _fs: null }, live: false }, o), n === 'boon' ? 150 : 132, n === 'boon' ? 0.62 : 0.5);
+      const d = c.getImageData(0, 0, 300, 300).data; let top = 300, bot = 0, low = 0, n2 = 0;
+      for (let y = 0; y < 300; y++) for (let x = 0; x < 300; x++) if (d[(y * 300 + x) * 4 + 3] > 128) { if (y < top) top = y; if (y > bot) bot = y; if (y > 225) { low += x; n2++; } }
+      return { top, bot, legs: n2 ? low / n2 : 0, sig: Array.from(d.filter((v, i) => i % 4 === 3 && v > 128)).length }; };
+    const T = F.breathPeriod;
+    const b0 = shot('killer', { t: 0.25 * T - 1.3 / (Math.PI * 2) * T }), b1 = shot('killer', { t: 0.75 * T - 1.3 / (Math.PI * 2) * T });
+    // the walk: four moments of the cycle, for each sheet
+    const walk = {};
+    for (const [n, dir, key] of [['boon', 1, 'boon'], ['killer', 1, 'killer_r'], ['killer', -1, 'killer_l']]) {
+      const fr = [0, 0.25, 0.5, 0.75].map(ph => { const who = { x: 0, y: 0, _fs: null }; const f = faceOf({ who }, n); f.ph = ph; return shot(n, { who, moving: true, dir, face: dir }); });
+      walk[key] = { sheet: !!walkOf(n, { dir }), legs: fr.map(q => Math.round(q.legs)), feet: fr.map(q => q.bot), sig: fr.map(q => q.sig) };
+    }
+    // a real hero who walks: his frames go round with the distance (not faster than walkMaxHz cycles a second)
+    __park(); step(10); const ph0 = (h._fs && h._fs.ph) || 0;
+    for (let i = 0; i < 60; i++) { __park(); h.vx = 300; h.moving = true; step(1); h.vx = 300; h.moving = true; G.draw(); }
+    const cycles = h._fs.ph - ph0;
     __park(); step(30);
-    return { breath: [b0.top, b1.top], lean: [+rgt.cx.toFixed(1), +lft.cx.toFixed(1)], head: { first: Math.min(...hx.slice(0, 10)), last: hx[hx.length - 1] } };
+    return { breath: [b0.top, b1.top], walk, cycles: +cycles.toFixed(2), max: F.walkMaxHz };
   });
   check('respira: crestetul urca si coboara', Math.abs(body.breath[0] - body.breath[1]) >= 1, body);
-  check('se apleaca in directia in care merge', body.lean[0] - body.lean[1] >= 3, body);
-  check('capul ramane in urma cand porneste, apoi il ajunge', body.head.first < -1 && Math.abs(body.head.last) < Math.abs(body.head.first), body);
+  const wk = Object.values(body.walk);
+  check('mersul filmat: Boon, Killer spre dreapta si spre stanga', wk.every(w => w.sheet), body.walk);
+  check('in mers picioarele se misca (cadre diferite), talpile raman pe pamant', wk.every(w => new Set(w.sig).size >= 3 && Math.max(...w.feet) - Math.min(...w.feet) <= 6), body.walk);
+  check('pasii merg dupa drumul facut, nu mai repede de walkMaxHz', body.cycles > 0.5 && body.cycles <= body.max * 1.01, body);
   // 8. pictures: every face of the three, and the body bending
   await page.evaluate(() => {
     const G = __game, D = FACE_DATA, cv = document.createElement('canvas'); cv.width = 1900; cv.height = 900; const c = cv.getContext('2d');

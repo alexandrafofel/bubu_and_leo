@@ -233,7 +233,7 @@ function drawBoon(c, x, y, o) {
 
 /* KILLER: the big one's hero. A footballer all in blue, number 10, big red boots, a round head with big eyes and a wide grin. */
 function drawKiller(c, x, y, o) {
-  if (artOn() && artOk('killer')) return (CONFIG.look.face.on ? drawLiving : drawArtChar)(c, 'killer', x, y, Object.assign({}, o, { face: 1 }), CONFIG.look.artSize.killer, 0.5);      // never mirrored: the 10 on his shirt would read 01
+  if (artOn() && artOk('killer')) return (CONFIG.look.face.on ? drawLiving : drawArtChar)(c, 'killer', x, y, Object.assign({}, o, { face: 1, dir: o.face }), CONFIG.look.artSize.killer, 0.5);      // never mirrored: the 10 on his shirt would read 01
   const s = o.scale || 1, f = o.face || 1, t = o.t || 0;
   _fl = f;
   const step = o.moving ? Math.sin(o.walk || 0) : 0, hop = o.moving ? Math.abs(step) * 6 : 0;

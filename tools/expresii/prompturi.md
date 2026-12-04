@@ -18,3 +18,19 @@ Textele exacte ale tuturor variantelor sunt in `tools/expresii/variante.json` (`
     # Krea: o imagine pe varianta, salvata ca art/krea-ref/fete/<nume>_<varianta>.jpg
     python3 tools/expresii/fete.py                           # art/krea/face_<nume>.png si src/0165-fete-data.js
     python3 tools/pack-art.py && ./build.sh
+
+# Mersul filmat (4 decembrie 2026)
+
+Model: `bytedance/seedance-2-5`, 480p, 5 s, cu imaginea jocului ca prima imagine (cam 380 de unitati un clip). Un clip pe personaj: Boon, Killer spre dreapta, Killer spre stanga (imaginea lui intoarsa, fara scrisul oglindit), George.
+
+Ideea prompturilor (textul exact nu s-a pastrat): personajul merge pe loc, vazut din profil, camera fixa, fond verde plin (chroma), un mers natural, picioarele trec unul prin fata celuilalt, bratele se leagana, capul sta drept, fara umbra pe jos, fara alte obiecte, aceeasi pictura si aceleasi culori. Pentru George o a doua incercare a cerut coada vizibila; a ascuns-o tot si a pus umbra: s-a pastrat primul clip.
+
+Pasii:
+
+    python3 tools/animale/cadre.py <clip.mp4> <dir>            # cadrele, fara verde
+    python3 tools/expresii/mers.py boon <dir> --n 12            # art/krea/walk_boon.png; scrie randul pentru CONFIG.look.face.walk
+    python3 tools/expresii/mers.py killer <dir> --n 12 --name walk_killer_r --olive
+    python3 tools/expresii/mers.py killer <dir> --n 12 --name walk_killer_l --olive
+    python3 tools/expresii/mers.py george <dir> --n 12 --ax 0.55 --olive
+    python3 tools/expresii/coada.py                            # art/krea/george_tail.png
+    python3 tools/pack-art.py && ./build.sh

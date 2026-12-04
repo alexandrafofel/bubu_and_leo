@@ -10,7 +10,7 @@ Fiecare fisier este impartit in sectiuni. O sectiune incepe la un comentariu-tit
 |---|---|
 | 1-16 | tot fisierul |
 
-## 01-config.js (496 linii)
+## 01-config.js (506 linii)
 
 | Liniile | Sectiunea |
 |---|---|
@@ -35,8 +35,8 @@ Fiecare fisier este impartit in sectiuni. O sectiune incepe la un comentariu-tit
 | 285-292 | The DualShock 4 speaker over a USB cable (2 December 2026, docs/06-sunet.md). On a Mac the controller's sound goes to its headphone |
 | 293-312 | The voices of Boon and Killer (T13): short recorded lines of two children playing dinosaurs (docs/26-limba-personajelor.md) |
 | 313-318 | Look |
-| 319-419 | The look of levels 7 - 12 and of the heroes (docs/24-sisteme-noi.md, S7) |
-| 420-496 | The second game, "Cea mai grea luptă" (invented by the children) |
+| 319-429 | The look of levels 7 - 12 and of the heroes (docs/24-sisteme-noi.md, S7) |
+| 430-506 | The second game, "Cea mai grea luptă" (invented by the children) |
 
 ## 015-lang.js (292 linii)
 

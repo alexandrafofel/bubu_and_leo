@@ -381,10 +381,13 @@ Boon, Killer si George erau imagini Krea care doar topaiau. Acum au fete care se
 - Pupila pictata din program a fost incercata si lasata deoparte: la Killer pupilele sunt prea mari fata de albul ochiului si golul ramas se vedea. Privirile sunt celule intregi, intre care ochii sar, ca ochii adevarati.
 - Imaginea de acum a unui personaj = imaginea lui + o celula de ochi + o celula de gura, pictate o data intr-o panza a lui (`faceCanvas`) cand se schimba perechea.
 
-**Corpul.** `drawLiving` deseneaza imaginea in `strips` (16) fasii orizontale, de la picioare in sus, fiecare asezata pe cea de dedesubt si inclinata (skew) ca marginea ei de jos sa cada exact pe marginea de sus a celei de dedesubt: corpul se indoaie lin, fara trepte.
-- Pieptul respira (`breathAmp`, `breathPeriod`, partea `chest`): fasiile de deasupra urca si coboara cu el, deci si capul.
-- Corpul se apleaca in mers (`lean`), mai mult sus decat jos.
-- Capul (de la `headFrom` in sus) sta pe un arc (`headK`, `headD`, `headLag`): cand corpul porneste sau se opreste, capul ramane putin in urma, apoi il ajunge din urma si trece putin de el.
-- Pe loc, gatul si capul se leagana usor (`sway`: Boon mai mult, are gatul lung).
+**Corpul pe loc.** `drawLiving` deseneaza imaginea in `strips` (16) fasii orizontale, de la picioare in sus. Pieptul respira (`breathAmp`, `breathPeriod`, partea `chest`): fasiile de deasupra urca si coboara cu el, deci si capul. Fasiile stau drepte.
+
+**Mersul (4 decembrie 2026).** Prima varianta indoia imaginea in mers (aplecare, cap pe arc, leganat). Proprietara: "arata ca si cand ar fi o foaie suflata de vant". Acum mersul e filmat, ca la Lola si Câine:
+- Krea (`bytedance/seedance-2-5`, 480p, 5 s) a filmat fiecare personaj mergand pe loc, din profil, pe fond verde, pornind de la imaginea jocului: Boon, Killer spre dreapta, Killer spre stanga (Killer nu se oglindeste: are scris pe el), George. Prompturile sunt in `tools/expresii/prompturi.md`.
+- `tools/animale/cadre.py` taie clipul in cadre si scoate verdele. `tools/expresii/mers.py` cauta un pas intreg (doua cadre la fel de departe, picioarele in aceeasi pozitie), alege 12 cadre din el si face `art/krea/walk_<nume>.png`. Celula e la fel de lata de o parte si de alta a mijlocului corpului; `cx` muta cadrul ca mijlocul lui sa cada pe mijlocul imaginii jocului. Pata deschisa de sub talpi (umbra filmului) e scoasa; `--olive` scoate si umbra verzuie (nu la Boon: are talpile galben-verzi).
+- In joc (`drawWalkFrame`) cadrul e ales dupa drumul facut: un pas intreg la `stride` unitati, dar nu mai repede de `walkMaxHz` pasi pe secunda. Picioarele nu aluneca pe jos. Cadrul are aceeasi inaltime si aceleasi talpi ca imaginea jocului.
+- George isi ascunde coada in film (si a doua incercare, cu coada ceruta in prompt, a ascuns-o, si a pus si o umbra pe jos). Coada lui e taiata din imaginea jocului (`tools/expresii/coada.py`, `art/krea/george_tail.png`) si se deseneaza in spatele cadrului, leganandu-se de doua ori la un pas.
+- In mers fata e cea din film: ochii si gura nu se schimba cat merge. Cand se opreste, fata vie revine.
 - Saritura, inclinarea, turtirea si ametirea din `drawArtChar` raman. `drawArtChar` ramane pentru restul imaginilor (inamici, animale).
-- Fara gradienti si fara `shadowBlur` (`tests/stil-grafic.js`). Costul: cadrul nivelului 6 e cu 12% peste cel vechi (`tests/performanta.js`, limita 20%).
+- Fara gradienti si fara `shadowBlur` (`tests/stil-grafic.js`, si `drawWalkFrame`). Costul: cadrul nivelului 6 e cu 12% peste cel vechi (`tests/performanta.js`, limita 20%).

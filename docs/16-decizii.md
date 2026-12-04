@@ -801,6 +801,10 @@ Hotararea de proces: `balanseaza()` sta in `tests/common.js` si cheama `giveEgg`
 | Fetele sunt variante Krea ale imaginilor jocului (doar fata schimbata), lipite inapoi pe imagine pe doua zone separate: ochi si gura. | Pastreaza exact pictura aprobata a personajelor. Zonele separate dau orice ochi cu orice gura (se uita si vorbeste in acelasi timp) din 34 de imagini, nu din sute. |
 | Privirea sare intre celule intregi (sus, jos, in laturi), nu o pupila mutata din program. | Pupila mutata din program a fost incercata: la Killer pupilele sunt mari si golul ramas se vedea. Si ochii adevarati sar, nu aluneca. |
 | Gura urmeaza cat de tare e clipul vocii, nu un ritm inventat. | Gura se deschide exact cand se aude ceva si se inchide in pauze, pentru orice clip, si pentru cele care vor veni. |
-| Corpul e desenat in fasii inclinate, nu in bucati taiate (brate, cap). | Imaginile Krea sunt dintr-o bucata; fasiile dau respiratie, aplecare si un cap pe arc fara sa taie imaginea, si fara trepte. |
+| Pe loc, corpul e desenat in fasii drepte, nu in bucati taiate (brate, cap). | Imaginile Krea sunt dintr-o bucata; fasiile dau respiratia fara sa taie imaginea. |
+| Mersul e filmat cu Krea (un clip pe personaj, Killer in ambele parti), nu imaginea indoita in fasii. | Proprietara: indoirea "arata ca si cand ar fi o foaie suflata de vant". Un mers adevarat cere picioare care trec unul prin fata celuilalt si brate care se misca: asta nu iese dintr-o singura imagine. La fel au fost facute Lola si Câine. |
+| Cadrul de mers e ales dupa drumul facut, cu o limita de pasi pe secunda. | Picioarele nu aluneca pe jos la nicio viteza, si nici nu tremura la fuga. |
+| Coada lui George se ia din imaginea jocului si se deseneaza in spatele cadrelor de mers. | In ambele clipuri Krea coada s-a ascuns in spatele corpului; al doilea a pus si o umbra pe jos. Primul clip e mai curat. |
+| In mers fata nu se schimba (e cea din film). | Fetele vii sunt lipite pe imaginea jocului; pe cadrele filmate nu se potrivesc. Mersul tine putin; cand se opreste, fata revine. |
 | Doua variante Krea (Killer: stanga, dreapta) au fost refacute cu un prompt mai apasat. | La prima incercare pupilele nu s-au miscat. |
 | Fetele doar se deseneaza: nu schimba nicio regula. | Ca lumea 3D: fata poate fi oprita (`CONFIG.look.face.on`) fara alt efect. |

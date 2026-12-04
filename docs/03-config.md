@@ -530,16 +530,16 @@ Detalii: `docs/06-sunet.md`.
 | Cheie | Valoare | Ce face |
 |---|---|---|
 | `on` | true | Fetele si corpurile vii ale lui Boon, Killer si George. false = imaginile ca inainte. |
-| `body` | true | Corpul in fasii (respira, se apleaca, capul pe arc). false = doar fata se schimba. |
+| `body` | true | Corpul in fasii pe loc (pieptul respira). false = doar fata se schimba. |
 | `blink`, `blinkTime`, `double` | [2, 5.5], 0.13, 0.2 | Secunde intre doua clipiri, cat tine o clipa, cat de des clipeste de doua ori. |
 | `lookHold`, `lookMin`, `lookDead` | 0.3, 0.4, 0.45 | Ochii trec la o privire noua dupa ce dorinta tine `lookHold`, stau acolo cel putin `lookMin`; o directie trebuie sa castige clar (`lookDead`). |
 | `lookAround`, `lookAroundTime` | [1.4, 3.6], 0.7 | Fara nimic de privit: o privire intr-o parte la atatea secunde, cat tine ea. |
 | `lookFar` | 520 | Pe loc, un erou se uita la un monstru treaz sau la George mai aproape de atat, altfel la prieten. |
 | `talkClosed`, `talkHalf` | 0.12, 0.4 | Cat de tare se aude vocea (0 - 1): sub prima gura inchisa, pana la a doua pe jumatate, peste larg deschisa. |
 | `breathPeriod`, `breathAmp`, `breathMove` | 3.4, 0.045, 0.35 | O respiratie: secunde, cat creste pieptul, cat din ea ramane in mers. |
-| `lean` | 0.085 | Cat se apleaca in mers (din inaltime, sus), la viteza mare. |
-| `headFrom`, `chest`, `sway` | pe personaj | De unde incepe capul (0 picioarele, 1 crestetul), partea care respira, cat se leagana gatul pe loc. |
-| `headK`, `headD`, `headLag` | 70, 9, 0.012 | Arcul capului: cat de tare il trage la loc, cat il franeaza, cat il impinge acceleratia. |
+| `chest` | pe personaj | Partea care respira (0 picioarele, 1 crestetul). |
+| `walk` | pe personaj | Foile de mers filmate (`walk_boon`, `walk_killer_r`, `walk_killer_l`, `walk_george`). `n`: cate cadre. `cell`: pixelii unui cadru. `floor`: pixelii de sub talpi. `cx`: cat se muta cadrul ca mijlocul corpului sa cada pe mijlocul imaginii. `stride`: cate unitati de lume face la un pas intreg. `tail` (George): unde e coada pe imaginea lui. Le scrie `tools/expresii/mers.py`. |
+| `walkPer`, `walkMaxHz` | 6.283, 2.6 | Cat creste `o.walk` la un pas (pentru urmele din fuga); cel mult atatia pasi pe secunda. |
 | `strips` | 16 | In cate fasii se deseneaza corpul. |
 | `happyTime`, `hurtTime`, `laughTime` | 0.9, 0.6, 1.0 | Cat tine o fata dupa un diamant, dupa o lovitura, rasul lui George. |
 | `scaredNear` | 330 | Un erou care nu ataca pare speriat cand George e mai aproape de atat. |
