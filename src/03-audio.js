@@ -456,11 +456,30 @@ const Snd = (() => {
     g.connect(lo); lo.connect(pk); pk.connect(b);
     return (b.voiceIn = g);
   }
+  /* I13: the mouth of a hero who talks (src/077-faces.js). speak[k] = what he is saying now: the clip (its loudness, 40 times a
+     second, worked out once per clip) or the syllables of the babble. mouth(k) = how open the mouth is now, 0 - 1. */
+  const speak = [null, null], envs = new WeakMap(), ENV_RATE = 40;
+  function envOf(buf) {
+    let e = envs.get(buf); if (e) return e;
+    const d = buf.getChannelData(0), n = Math.ceil(buf.duration * ENV_RATE), step = buf.sampleRate / ENV_RATE; e = new Float32Array(n); let mx = 1e-6;
+    for (let i = 0; i < n; i++) { let a = 0; const j0 = Math.floor(i * step), j1 = Math.min(d.length, Math.floor((i + 1) * step)); for (let j = j0; j < j1; j += 4) a += d[j] * d[j]; e[i] = Math.sqrt(a / Math.max(1, (j1 - j0) / 4)); if (e[i] > mx) mx = e[i]; }
+    for (let i = 0; i < n; i++) e[i] = Math.min(1, e[i] / mx * 1.15);
+    envs.set(buf, e); return e;
+  }
+  function mouth(k) {
+    const sp = speak[k]; if (!sp) return 0;
+    const now = sp.A.currentTime - sp.t0; if (now < 0) return 0;
+    if (now > sp.dur) { speak[k] = null; return 0; }
+    if (sp.env) return sp.env[Math.min(sp.env.length - 1, now * ENV_RATE | 0)] || 0;
+    for (const q of sp.syls) if (now >= q[0] && now < q[0] + q[1]) return 0.35 + 0.65 * Math.sin((now - q[0]) / q[1] * Math.PI);
+    return 0;
+  }
   function voiceSay(k, id, quiet) {
     const buf = voice.buf[k][id], b = heroOut(k) || chrBus; if (!buf) return -1;
     const A = b.context, src = A.createBufferSource(), g = A.createGain();
     src.buffer = voiceBufFor(A, buf); g.gain.value = (CONFIG.words.gain[k] || 1) * (quiet == null ? 1 : quiet);
     src.connect(g); g.connect(b === chrBus ? b : padVoiceIn(b)); src.start(A.currentTime + 0.01 + (b.lead || 0));
+    if (k === 0 || k === 1) speak[k] = { A, t0: A.currentTime + 0.01 + (b.lead || 0), dur: buf.duration, env: envOf(buf) };      // I13: the mouth follows it
     return id;
   }
   /* Talk(k, key): hero k says a line for this moment. Routed like the hero's other sounds (own speaker when one was chosen).
@@ -486,8 +505,9 @@ const Snd = (() => {
     let syls = w;
     if (Array.isArray(w[0][0])) { let i; do { i = Math.random() * w.length | 0; } while (w.length > 1 && i === tb.last); tb.last = i; syls = w[i]; }
     const b = heroOut(k) || chrBus, Vv = (VOICES[GAME] || VOICES.bubu)[k];
-    let t = b.context.currentTime + 0.01 + (b.lead || 0);
-    for (const s of syls) { syl(b, t, k, s, Vv); t += s[2] * 0.85; }
+    let t = b.context.currentTime + 0.01 + (b.lead || 0); const t0 = t, sl = [];
+    for (const s of syls) { syl(b, t, k, s, Vv); sl.push([t - t0, s[2] * 0.7]); t += s[2] * 0.85; }
+    speak[k] = { A: b.context, t0, dur: t - t0, syls: sl };      // I13: the mouth opens on each syllable
     tb.until = now + (t - b.context.currentTime); tb.prio = pr;
     return -1;
   }
@@ -720,7 +740,7 @@ const Snd = (() => {
 
   return {
     release, held: () => !!held,
-    init, play, talk, route: (name, k) => { const b = busFor(name, k); return b === chrBus ? 'chr' : b === ambBus ? 'amb' : b === outs[0] ? 'hero0' : b === outs[1] ? 'hero1' : '?'; }, voiceInfo, introHas, introSay, introStop, introLine: () => intro.idx, sayWord: (k, id) => voiceSay(k, id), voiceReady: () => voice.ready, voiceCount: k => voice.buf[k].filter(Boolean).length, pet: (name, i, pitch, k) => petSample(name, pitch, k, 1, i), petCount: name => (petSnd[name] || []).filter(Boolean).length, petPlayed: () => petPlays, music, ambience, canSink, listOutputs, setSink, swapOuts, names: () => Object.keys(fx), names2: () => Object.keys(fx2), words: id => BABBLE[id || GAME] || BABBLE.bubu, debug: () => ({ ac, master, outs, sinks, chrBus, ambBus }),
+    init, play, talk, route: (name, k) => { const b = busFor(name, k); return b === chrBus ? 'chr' : b === ambBus ? 'amb' : b === outs[0] ? 'hero0' : b === outs[1] ? 'hero1' : '?'; }, voiceInfo, mouth, introHas, introSay, introStop, introLine: () => intro.idx, sayWord: (k, id) => voiceSay(k, id), voiceReady: () => voice.ready, voiceCount: k => voice.buf[k].filter(Boolean).length, pet: (name, i, pitch, k) => petSample(name, pitch, k, 1, i), petCount: name => (petSnd[name] || []).filter(Boolean).length, petPlayed: () => petPlays, music, ambience, canSink, listOutputs, setSink, swapOuts, names: () => Object.keys(fx), names2: () => Object.keys(fx2), words: id => BABBLE[id || GAME] || BABBLE.bubu, debug: () => ({ ac, master, outs, sinks, chrBus, ambBus }),
     get ready() { return !!ac && ac.state === 'running'; },
     vol,
     setVol(k, v) { if (!(k in vol) || !isFinite(v)) return; vol[k] = clamp(Math.round(v * 10) / 10, 0, 1); applyVol(); },

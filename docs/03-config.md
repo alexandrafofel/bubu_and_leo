@@ -524,3 +524,23 @@ Chei noi in `CONFIG.mech`:
 | `hold` | `20` | Secunde cat fluxul de microfon ramane deschis dupa ce s-au citit sau ales difuzoarele (pagina deschisa din fisier le pierde cand fluxul se opreste). |
 
 Detalii: `docs/06-sunet.md`.
+
+## Update 4 decembrie 2026: `CONFIG.look.face` (I13)
+
+| Cheie | Valoare | Ce face |
+|---|---|---|
+| `on` | true | Fetele si corpurile vii ale lui Boon, Killer si George. false = imaginile ca inainte. |
+| `body` | true | Corpul in fasii (respira, se apleaca, capul pe arc). false = doar fata se schimba. |
+| `blink`, `blinkTime`, `double` | [2, 5.5], 0.13, 0.2 | Secunde intre doua clipiri, cat tine o clipa, cat de des clipeste de doua ori. |
+| `lookHold`, `lookMin`, `lookDead` | 0.3, 0.4, 0.45 | Ochii trec la o privire noua dupa ce dorinta tine `lookHold`, stau acolo cel putin `lookMin`; o directie trebuie sa castige clar (`lookDead`). |
+| `lookAround`, `lookAroundTime` | [1.4, 3.6], 0.7 | Fara nimic de privit: o privire intr-o parte la atatea secunde, cat tine ea. |
+| `lookFar` | 520 | Pe loc, un erou se uita la un monstru treaz sau la George mai aproape de atat, altfel la prieten. |
+| `talkClosed`, `talkHalf` | 0.12, 0.4 | Cat de tare se aude vocea (0 - 1): sub prima gura inchisa, pana la a doua pe jumatate, peste larg deschisa. |
+| `breathPeriod`, `breathAmp`, `breathMove` | 3.4, 0.045, 0.35 | O respiratie: secunde, cat creste pieptul, cat din ea ramane in mers. |
+| `lean` | 0.085 | Cat se apleaca in mers (din inaltime, sus), la viteza mare. |
+| `headFrom`, `chest`, `sway` | pe personaj | De unde incepe capul (0 picioarele, 1 crestetul), partea care respira, cat se leagana gatul pe loc. |
+| `headK`, `headD`, `headLag` | 70, 9, 0.012 | Arcul capului: cat de tare il trage la loc, cat il franeaza, cat il impinge acceleratia. |
+| `strips` | 16 | In cate fasii se deseneaza corpul. |
+| `happyTime`, `hurtTime`, `laughTime` | 0.9, 0.6, 1.0 | Cat tine o fata dupa un diamant, dupa o lovitura, rasul lui George. |
+| `scaredNear` | 330 | Un erou care nu ataca pare speriat cand George e mai aproape de atat. |
+| `looks` | pe personaj | Ce celula de ochi inseamna stanga, dreapta, sus, jos pe imaginea desenata (null = ochii obisnuiti). |

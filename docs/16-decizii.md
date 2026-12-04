@@ -793,3 +793,14 @@ Hotararea de proces: `balanseaza()` sta in `tests/common.js` si cheama `giveEgg`
 | Culoarea cenusii vine din culoarea focului (`PET_FIRE`), palida, niciodata gri; lucrurile mici (piulite, bule, stele, confetti, jaratic) sunt ale fiecarui fel de monstru. | "Fiecare diferit cum e și la Câine". O singura tabela pentru foc si cenusa: un monstru nou primeste amandoua deodata. Regula 4: fara gri. |
 | Coada ridicata e filmata cu Krea (`anim_lola_fart`, Seedance 2.5, ca `anim_dog_pee`), iar pufurile norului sunt o imagine Krea (`anim_fart`). Fara ele, Lola se apleaca pe labele din fata si norul e din cercuri. | Ceruta ("folosește Krea cu încredere"). Proprietara a cumparat 5000 de unitati; s-au folosit un clip (380) si o imagine (44). |
 | Proba de paza din `animale.js` are 10 s in loc de 5, iar slow motion-ul e oprit acolo. | Partul e un mic spectacol, mai lent decat puii. Slow motion-ul incetineste tot jocul, deci si numaratoarea cadrelor din test; e verificat separat in `animale-part.js`. |
+
+## Fete si corpuri vii (I13, 4 decembrie 2026)
+
+| Decizia | Motivul |
+|---|---|
+| Fetele sunt variante Krea ale imaginilor jocului (doar fata schimbata), lipite inapoi pe imagine pe doua zone separate: ochi si gura. | Pastreaza exact pictura aprobata a personajelor. Zonele separate dau orice ochi cu orice gura (se uita si vorbeste in acelasi timp) din 34 de imagini, nu din sute. |
+| Privirea sare intre celule intregi (sus, jos, in laturi), nu o pupila mutata din program. | Pupila mutata din program a fost incercata: la Killer pupilele sunt mari si golul ramas se vedea. Si ochii adevarati sar, nu aluneca. |
+| Gura urmeaza cat de tare e clipul vocii, nu un ritm inventat. | Gura se deschide exact cand se aude ceva si se inchide in pauze, pentru orice clip, si pentru cele care vor veni. |
+| Corpul e desenat in fasii inclinate, nu in bucati taiate (brate, cap). | Imaginile Krea sunt dintr-o bucata; fasiile dau respiratie, aplecare si un cap pe arc fara sa taie imaginea, si fara trepte. |
+| Doua variante Krea (Killer: stanga, dreapta) au fost refacute cu un prompt mai apasat. | La prima incercare pupilele nu s-au miscat. |
+| Fetele doar se deseneaza: nu schimba nicio regula. | Ca lumea 3D: fata poate fi oprita (`CONFIG.look.face.on`) fara alt efect. |

@@ -382,7 +382,39 @@ const CONFIG = {
     // the Krea pictures (docs/05-pictura.md, "Imaginile Krea"; CLAUDE.md, rule 1)
     art: true,             // true = heroes, enemies and the things of levels 1 - 6 and the arena are the Krea pictures. false = the painted ones
     artSize: { boon: 150, killer: 132, george: 270, mini: 92, robot: 74, snail: 70, bird: 92, soldier: 120 },   // how tall each picture is drawn, in world units (George: at scale 1)
-    calm: true             // true = the ground of levels 1 - 6 is calm (few small things, the colors of the Krea maps)
+    calm: true,            // true = the ground of levels 1 - 6 is calm (few small things, the colors of the Krea maps)
+    // I13 (4 December 2026): faces and living bodies for Boon, Killer and George (src/077-faces.js, docs/05-pictura.md).
+    // The faces are Krea variants of each picture (art/krea/face_<name>.png, tools/expresii/): eyes and mouth are pasted on separately,
+    // so any eyes go with any mouth. The body is drawn in horizontal strips so it can bend, breathe and lean.
+    face: {
+      on: true,            // false = the pictures as they were (no faces, the old breathing)
+      body: true,          // false = no strips (the face still changes)
+      blink: [2, 5.5],     // seconds between two blinks (at random in between); a blink lasts blinkTime; sometimes twice (double)
+      blinkTime: 0.13, double: 0.2,
+      lookHold: 0.3,       // the eyes go to a new place only after the wish lasted this long (no flicker) ...
+      lookMin: 0.4,        // ... and stay there at least this long
+      lookDead: 0.45,      // how clearly a direction must win (0 - 1) before the eyes turn to it
+      lookAround: [1.4, 3.6],   // standing with nothing to look at: a glance somewhere every this many seconds, for lookAroundTime
+      lookAroundTime: 0.7,
+      lookFar: 520,        // standing still, a hero looks at an awake monster or at George closer than this, else at his friend
+      talkClosed: 0.12,    // the loudness of the voice (0 - 1) under which the mouth is closed; under talkHalf half open; above wide (a, o)
+      talkHalf: 0.4,
+      breathPeriod: 3.4,   // seconds of one breath; the chest grows by breathAmp (moving: breathMove of it)
+      breathAmp: 0.045, breathMove: 0.35,
+      lean: 0.085,         // how much the body leans into the walk (of its height, at the top), at full speed
+      headFrom: { boon: 0.6, killer: 0.62, george: 0.52 },     // where the head (and the neck) starts, from the feet (0) to the top (1)
+      chest: { boon: [0.25, 0.6], killer: [0.3, 0.62], george: [0.2, 0.55] },   // the part that breathes
+      headK: 70, headD: 9, headLag: 0.012,   // the spring of the head: it stays behind when the body starts or stops, then catches up
+      sway: { boon: 0.035, killer: 0.01, george: 0.02 },        // the neck and the head sway gently while standing (of the height)
+      strips: 16,          // how many strips the body is drawn in
+      happyTime: 0.9,      // a diamond picked up, a gift received: a happy face this long
+      hurtTime: 0.6,       // hit: scared (a hero), "ouch" (George), this long
+      laughTime: 1.0,      // George laughs this long when he hits a hero
+      scaredNear: 330,     // a hero who is not fighting looks scared when George is closer than this
+      // which eye cell is "looking" which way, on the picture as it is drawn (for each, null = the plain eyes)
+      looks: { boon: { left: 'back', right: null, up: 'up', down: 'down' }, killer: { left: 'left', right: 'right', up: 'up', down: 'down' },
+               george: { left: null, right: null, up: 'up', down: 'down' } }
+    }
   },
 
   // ---- The second game, "Cea mai grea luptă" (invented by the children) ---------------------

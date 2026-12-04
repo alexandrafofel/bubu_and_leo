@@ -4,7 +4,7 @@
 
 Fiecare functie, functie sageata si metoda din cod, in ordinea din fisier. Coloana "Comentariul din cod" este textul scris chiar langa functie. Explicatiile pe larg sunt in capitolele din docs/.
 
-Total: 880 intrari.
+Total: 882 intrari.
 
 ## 01-config.js
 
@@ -146,125 +146,127 @@ Nicio functie.
 | 419 | `loadVoices()` | functie |  |
 | 435 | `voiceBufFor(A, buf)` | functie |  |
 | 450 | `padVoiceIn(b)` | functie | The speech chain of a small speaker: lift 1 - 4 kHz, where a tiny speaker is loud and words are understood, and make it louder. |
-| 459 | `voiceSay(k, id, quiet)` | functie |  |
-| 468 | `talk(k, key)` | functie | Talk(k, key): hero k says a line for this moment. Routed like the hero's other sounds (own speaker when one was chosen). Returns the id of the line that was said (so the game can show the balloon and fill the dictionary), or -1. |
-| 494 | `voiceInfo(k, id)` | functie sageata |  |
-| 501 | `egg(b, t, n)` | metoda | --- the heroes' own sounds (volume "Sunete personaje"; they can play in the controller) --- |
-| 502 | `give(b, t)` | metoda | an egg leaves: two warm marimba notes, going up |
-| 503 | `star(b, t)` | metoda |  |
-| 504 | `giant(b, t)` | metoda |  |
-| 505 | `stomp(b, t)` | metoda |  |
-| 506 | `kick(b, t, p)` | metoda |  |
-| 507 | `bounce(b, t)` | metoda |  |
-| 508 | `bonk(b, t)` | metoda |  |
-| 509 | `drop(b, t)` | metoda |  |
-| 510 | `squelch(b, t)` | metoda |  |
-| 511 | `step(b, t, x)` | metoda | x = hero * 2 + (left or right foot) |
-| 517 | `wake(b, t)` | metoda | --- the world (volume "Sunete ambientale") --- |
-| 518 | `stun(b, t)` | metoda |  |
-| 519 | `pop(b, t)` | metoda |  |
-| 520 | `rustle(b, t)` | metoda |  |
-| 521 | `butterfly(b, t)` | metoda |  |
-| 522 | `wave(b, t)` | metoda |  |
-| 523 | `win(b, t)` | metoda |  |
-| 524 | `caw(b, t)` | metoda |  |
-| 525 | `whoosh(b, t)` | metoda |  |
-| 526 | `swish(b, t)` | metoda |  |
-| 527 | `lantern(b, t)` | metoda |  |
-| 528 | `firework(b, t)` | metoda |  |
-| 529 | `ui(b, t)` | metoda |  |
-| 530 | `no(b, t)` | metoda |  |
-| 531 | `ok(b, t)` | metoda |  |
-| 532 | `thud(b, t)` | metoda |  |
-| 533 | `goal(b, t)` | metoda |  |
-| 534 | `crack(b, t)` | metoda |  |
-| 535 | `splash(b, t)` | metoda |  |
-| 536 | `tonk(b, t)` | metoda | the ball bounces off a guardian that is not tired yet |
-| 537 | `warn(b, t)` | metoda | a guardian gets ready to attack |
-| 538 | `squeak(b, t, p)` | metoda | a guardian got hit |
-| 539 | `tired(b, t)` | metoda |  |
-| 540 | `duel(b, t)` | metoda |  |
-| 541 | `flee(b, t)` | metoda |  |
-| 542 | `heal(b, t)` | metoda | a friend helped a hero up |
-| 543 | `grab(b, t)` | metoda | a bird picks a hero up |
-| 544 | `poof(b, t)` | metoda | a small enemy disappears |
-| 545 | `meow(b, t, p)` | metoda | Lola, or a kitten that is thrown (Lola and Câine, 1 December 2026) |
-| 546 | `woof(b, t)` | metoda | Câine, a soft bark |
-| 547 | `psst(b, t)` | metoda | Câine's little stream |
-| 549 | `pee(b, t, v)` | metoda | I6: Câine's real stream (v = seconds): a soft steady trickle, a little higher and lower like water, and a few bright drops on top |
-| 552 | `drip(b, t)` | metoda | a monster gets wet: two soft drops |
-| 554 | `fire(b, t)` | metoda | a monster catches fire: a warm soft "fwoomp" that rises, then a few cosy crackles (like a campfire, nothing that frightens) |
-| 557 | `fart(b, t)` | metoda | I5: Lola's fart: a soft low "pffrrt" - a warm triangle that wobbles and sinks, under a breath of filtered air. Funny, never rude-loud. |
-| 560 | `ash(b, t, v)` | metoda | I5: monsters turn to ash (v = how many): a deep soft "whuum" in slow motion, then the dry trickle of ash falling, with a few tiny bright grains |
-| 563 | `gift(b, t)` | metoda | a Christmas gift opens |
-| 564 | `bird(b, t)` | metoda | a big bird is coming |
-| 569 | `egg(b, t, n)` | metoda | a crystal rings like glass |
-| 570 | `star(b, t)` | metoda |  |
-| 571 | `giant(b, t)` | metoda |  |
-| 572 | `stomp(b, t)` | metoda | Boon's claws: three quick swishes |
-| 573 | `kick(b, t, p)` | metoda | Killer's kick: a springy "boing" |
-| 574 | `plate(b, t)` | metoda | a stone plate clicks, a little bell rings (T7.2) |
-| 575 | `bridge(b, t, n)` | metoda | a plank of light appears: one glass note of a scale (T7.4) |
-| 576 | `crank(b, t, n)` | metoda | four soft wooden clicks, a little higher each turn (T8) |
-| 577 | `raftGo(b, t)` | metoda | the raft moves: soft water |
-| 578 | `boing(b, t)` | metoda | a lily pad springs (T8) |
-| 579 | `plateOff(b, t)` | metoda | let go: the same bell, lower |
-| 580 | `cage(b, t)` | metoda | the lock clicks twice, then a happy arpeggio (T7.2) |
-| 581 | `bounce(b, t)` | metoda |  |
-| 582 | `bonk(b, t)` | metoda | a hero shrinks |
-| 583 | `heal(b, t)` | metoda | a hero grows back |
-| 584 | `drop(b, t)` | metoda |  |
-| 585 | `squelch(b, t)` | metoda |  |
-| 586 | `step(b, t, x)` | metoda |  |
-| 591 | `wake(b, t)` | metoda | a robot switches on: beep-beep |
-| 592 | `stun(b, t)` | metoda | a robot runs down |
-| 593 | `poof(b, t)` | metoda |  |
-| 594 | `caw(b, t)` | metoda | George's roar: low and warm, never harsh |
-| 595 | `pop(b, t)` | metoda |  |
-| 596 | `rustle(b, t)` | metoda |  |
-| 597 | `butterfly(b, t)` | metoda | the rocket |
-| 598 | `wave(b, t)` | metoda |  |
-| 599 | `win(b, t)` | metoda |  |
-| 600 | `lantern(b, t)` | metoda | a torch catches fire |
-| 601 | `warn(b, t)` | metoda |  |
-| 602 | `tonk(b, t)` | metoda |  |
-| 603 | `squeak(b, t, p)` | metoda | George got hit |
-| 604 | `tired(b, t)` | metoda |  |
-| 605 | `duel(b, t)` | metoda |  |
-| 606 | `flee(b, t)` | metoda |  |
-| 607 | `goal(b, t)` | metoda |  |
-| 608 | `dash(b, t)` | metoda | starting to run: a short soft "whoosh" going up |
-| 610 | `bone(b, t, v)` | metoda | Boon throws the bones: three low "fup-fup-fup" with a tremble, and the bones knocking on a wall: a warm wooden "tock" |
-| 611 | `tock(b, t)` | metoda |  |
-| 613 | `gloves(b, t)` | metoda | Killer's whirl gloves: two "fuip" going up and a soft rubbery squeak |
-| 615 | `tick(b, t, v)` | metoda | The ten seconds: a soft wooden knock every second (higher in the last three), and the three kind notes of "Încă o dată!" |
-| 617 | `click(b, t)` | metoda | a mechanism clicks before it moves (T6.9): a short soft wooden "tic" with a spark of air |
-| 619 | `gateOpen(b, t)` | metoda | a gate opens for the first time (T7.1): a warm rising marimba arpeggio of four notes, a soft breath of air and one high bell |
-| 620 | `retry(b, t)` | metoda |  |
-| 630 | `heroOut(k)` | functie | Where hero k's own sounds go: his chosen speaker (his controller), or null = the computer. A player on the keyboard is always heard from the computer (I7), whatever speaker was chosen before for that hero. |
-| 636 | `busFor(name, k)` | functie | Which bus a sound goes to (also for the tests): name = a sound of fx / fx2, or null for the voice of the hero (talk, words, intro). |
-| 643 | `play(name, arg, k, vol)` | functie | play('egg', 3, k): k = the hero who made the sound. Their sounds go to their own speaker when one was chosen. |
-| 655 | `canSink()` | functie sageata | ---- the controller's own speaker (only when the system shows it as an audio output) ---- |
-| 660 | `readOutputs()` | functie | Chrome only tells the names of the speakers after a permission (ask = true asks for it). onAsk() runs just before a question appears, so the screen can say why. (2 December 2026) Nothing is asked when the names are already visible. A browser with a speaker chooser (selectAudioOutput) asks about speakers; otherwise Chrome asks about the microphone: any microphone is fine, the stream is stopped at once and nothing is recorded. picked = the speaker chosen in the chooser. |
-| 672 | `release()` | functie |  |
-| 673 | `keepHeld()` | functie |  |
-| 674 | `listOutputs(ask, onAsk)` | functie |  |
-| 698 | `setSink(k, dev)` | functie | dev = { id, label } or null for the computer's speakers |
-| 719 | `swapOuts()` | functie |  |
-| 726 | `setVol(k, v)` | metoda |  |
-| 727 | `setDuck(d)` | metoda |  |
-| 737 | `PadHid(()` | functie sageata | The DualShock 4 speaker (2 December 2026). On a Mac a DualShock 4 on a USB cable is a sound card, but what it gets goes to its headphone jack: its speaker stays silent (macOS itself cannot play anything in it). Over WebHID the game sends it what the console sends: the speaker volume (output report 0x05: flag 0x80 in byte 1, the volume in byte 22) and the route (feature report 0xE0: 00 03 = the right channel to the speaker). Found by a PadForge user on a wired second-model DS4 (054C:09CC); not tried here on real hardware. Chrome shows its controller chooser once (ask, after a click or a key); afterwards every time the controller comes back the command is sent again by itself (wakeAll, the 'connect' event). Over Bluetooth it does nothing: there the speaker cannot be reached. |
-| 739 | `can()` | functie sageata |  |
-| 740 | `isDs4(d)` | functie sageata |  |
-| 741 | `onCable(d)` | functie sageata | over Bluetooth the output report has another number |
-| 742 | `wake(d)` | functie |  |
-| 754 | `wakeAll()` | functie |  |
-| 761 | `ask()` | functie | Chrome's chooser of controllers. It opens only right after a click or a key (not a controller button). |
-| 772 | `hook()` | functie |  |
-| 782 | `init()` | metoda |  |
-| 787 | `pick()` | metoda |  |
-| 793 | `say(txt, keep)` | metoda |  |
-| 808 | `stop()` | metoda |  |
+| 462 | `envOf(buf)` | functie |  |
+| 469 | `mouth(k)` | functie |  |
+| 477 | `voiceSay(k, id, quiet)` | functie |  |
+| 487 | `talk(k, key)` | functie | Talk(k, key): hero k says a line for this moment. Routed like the hero's other sounds (own speaker when one was chosen). Returns the id of the line that was said (so the game can show the balloon and fill the dictionary), or -1. |
+| 514 | `voiceInfo(k, id)` | functie sageata |  |
+| 521 | `egg(b, t, n)` | metoda | --- the heroes' own sounds (volume "Sunete personaje"; they can play in the controller) --- |
+| 522 | `give(b, t)` | metoda | an egg leaves: two warm marimba notes, going up |
+| 523 | `star(b, t)` | metoda |  |
+| 524 | `giant(b, t)` | metoda |  |
+| 525 | `stomp(b, t)` | metoda |  |
+| 526 | `kick(b, t, p)` | metoda |  |
+| 527 | `bounce(b, t)` | metoda |  |
+| 528 | `bonk(b, t)` | metoda |  |
+| 529 | `drop(b, t)` | metoda |  |
+| 530 | `squelch(b, t)` | metoda |  |
+| 531 | `step(b, t, x)` | metoda | x = hero * 2 + (left or right foot) |
+| 537 | `wake(b, t)` | metoda | --- the world (volume "Sunete ambientale") --- |
+| 538 | `stun(b, t)` | metoda |  |
+| 539 | `pop(b, t)` | metoda |  |
+| 540 | `rustle(b, t)` | metoda |  |
+| 541 | `butterfly(b, t)` | metoda |  |
+| 542 | `wave(b, t)` | metoda |  |
+| 543 | `win(b, t)` | metoda |  |
+| 544 | `caw(b, t)` | metoda |  |
+| 545 | `whoosh(b, t)` | metoda |  |
+| 546 | `swish(b, t)` | metoda |  |
+| 547 | `lantern(b, t)` | metoda |  |
+| 548 | `firework(b, t)` | metoda |  |
+| 549 | `ui(b, t)` | metoda |  |
+| 550 | `no(b, t)` | metoda |  |
+| 551 | `ok(b, t)` | metoda |  |
+| 552 | `thud(b, t)` | metoda |  |
+| 553 | `goal(b, t)` | metoda |  |
+| 554 | `crack(b, t)` | metoda |  |
+| 555 | `splash(b, t)` | metoda |  |
+| 556 | `tonk(b, t)` | metoda | the ball bounces off a guardian that is not tired yet |
+| 557 | `warn(b, t)` | metoda | a guardian gets ready to attack |
+| 558 | `squeak(b, t, p)` | metoda | a guardian got hit |
+| 559 | `tired(b, t)` | metoda |  |
+| 560 | `duel(b, t)` | metoda |  |
+| 561 | `flee(b, t)` | metoda |  |
+| 562 | `heal(b, t)` | metoda | a friend helped a hero up |
+| 563 | `grab(b, t)` | metoda | a bird picks a hero up |
+| 564 | `poof(b, t)` | metoda | a small enemy disappears |
+| 565 | `meow(b, t, p)` | metoda | Lola, or a kitten that is thrown (Lola and Câine, 1 December 2026) |
+| 566 | `woof(b, t)` | metoda | Câine, a soft bark |
+| 567 | `psst(b, t)` | metoda | Câine's little stream |
+| 569 | `pee(b, t, v)` | metoda | I6: Câine's real stream (v = seconds): a soft steady trickle, a little higher and lower like water, and a few bright drops on top |
+| 572 | `drip(b, t)` | metoda | a monster gets wet: two soft drops |
+| 574 | `fire(b, t)` | metoda | a monster catches fire: a warm soft "fwoomp" that rises, then a few cosy crackles (like a campfire, nothing that frightens) |
+| 577 | `fart(b, t)` | metoda | I5: Lola's fart: a soft low "pffrrt" - a warm triangle that wobbles and sinks, under a breath of filtered air. Funny, never rude-loud. |
+| 580 | `ash(b, t, v)` | metoda | I5: monsters turn to ash (v = how many): a deep soft "whuum" in slow motion, then the dry trickle of ash falling, with a few tiny bright grains |
+| 583 | `gift(b, t)` | metoda | a Christmas gift opens |
+| 584 | `bird(b, t)` | metoda | a big bird is coming |
+| 589 | `egg(b, t, n)` | metoda | a crystal rings like glass |
+| 590 | `star(b, t)` | metoda |  |
+| 591 | `giant(b, t)` | metoda |  |
+| 592 | `stomp(b, t)` | metoda | Boon's claws: three quick swishes |
+| 593 | `kick(b, t, p)` | metoda | Killer's kick: a springy "boing" |
+| 594 | `plate(b, t)` | metoda | a stone plate clicks, a little bell rings (T7.2) |
+| 595 | `bridge(b, t, n)` | metoda | a plank of light appears: one glass note of a scale (T7.4) |
+| 596 | `crank(b, t, n)` | metoda | four soft wooden clicks, a little higher each turn (T8) |
+| 597 | `raftGo(b, t)` | metoda | the raft moves: soft water |
+| 598 | `boing(b, t)` | metoda | a lily pad springs (T8) |
+| 599 | `plateOff(b, t)` | metoda | let go: the same bell, lower |
+| 600 | `cage(b, t)` | metoda | the lock clicks twice, then a happy arpeggio (T7.2) |
+| 601 | `bounce(b, t)` | metoda |  |
+| 602 | `bonk(b, t)` | metoda | a hero shrinks |
+| 603 | `heal(b, t)` | metoda | a hero grows back |
+| 604 | `drop(b, t)` | metoda |  |
+| 605 | `squelch(b, t)` | metoda |  |
+| 606 | `step(b, t, x)` | metoda |  |
+| 611 | `wake(b, t)` | metoda | a robot switches on: beep-beep |
+| 612 | `stun(b, t)` | metoda | a robot runs down |
+| 613 | `poof(b, t)` | metoda |  |
+| 614 | `caw(b, t)` | metoda | George's roar: low and warm, never harsh |
+| 615 | `pop(b, t)` | metoda |  |
+| 616 | `rustle(b, t)` | metoda |  |
+| 617 | `butterfly(b, t)` | metoda | the rocket |
+| 618 | `wave(b, t)` | metoda |  |
+| 619 | `win(b, t)` | metoda |  |
+| 620 | `lantern(b, t)` | metoda | a torch catches fire |
+| 621 | `warn(b, t)` | metoda |  |
+| 622 | `tonk(b, t)` | metoda |  |
+| 623 | `squeak(b, t, p)` | metoda | George got hit |
+| 624 | `tired(b, t)` | metoda |  |
+| 625 | `duel(b, t)` | metoda |  |
+| 626 | `flee(b, t)` | metoda |  |
+| 627 | `goal(b, t)` | metoda |  |
+| 628 | `dash(b, t)` | metoda | starting to run: a short soft "whoosh" going up |
+| 630 | `bone(b, t, v)` | metoda | Boon throws the bones: three low "fup-fup-fup" with a tremble, and the bones knocking on a wall: a warm wooden "tock" |
+| 631 | `tock(b, t)` | metoda |  |
+| 633 | `gloves(b, t)` | metoda | Killer's whirl gloves: two "fuip" going up and a soft rubbery squeak |
+| 635 | `tick(b, t, v)` | metoda | The ten seconds: a soft wooden knock every second (higher in the last three), and the three kind notes of "Încă o dată!" |
+| 637 | `click(b, t)` | metoda | a mechanism clicks before it moves (T6.9): a short soft wooden "tic" with a spark of air |
+| 639 | `gateOpen(b, t)` | metoda | a gate opens for the first time (T7.1): a warm rising marimba arpeggio of four notes, a soft breath of air and one high bell |
+| 640 | `retry(b, t)` | metoda |  |
+| 650 | `heroOut(k)` | functie | Where hero k's own sounds go: his chosen speaker (his controller), or null = the computer. A player on the keyboard is always heard from the computer (I7), whatever speaker was chosen before for that hero. |
+| 656 | `busFor(name, k)` | functie | Which bus a sound goes to (also for the tests): name = a sound of fx / fx2, or null for the voice of the hero (talk, words, intro). |
+| 663 | `play(name, arg, k, vol)` | functie | play('egg', 3, k): k = the hero who made the sound. Their sounds go to their own speaker when one was chosen. |
+| 675 | `canSink()` | functie sageata | ---- the controller's own speaker (only when the system shows it as an audio output) ---- |
+| 680 | `readOutputs()` | functie | Chrome only tells the names of the speakers after a permission (ask = true asks for it). onAsk() runs just before a question appears, so the screen can say why. (2 December 2026) Nothing is asked when the names are already visible. A browser with a speaker chooser (selectAudioOutput) asks about speakers; otherwise Chrome asks about the microphone: any microphone is fine, the stream is stopped at once and nothing is recorded. picked = the speaker chosen in the chooser. |
+| 692 | `release()` | functie |  |
+| 693 | `keepHeld()` | functie |  |
+| 694 | `listOutputs(ask, onAsk)` | functie |  |
+| 718 | `setSink(k, dev)` | functie | dev = { id, label } or null for the computer's speakers |
+| 739 | `swapOuts()` | functie |  |
+| 746 | `setVol(k, v)` | metoda |  |
+| 747 | `setDuck(d)` | metoda |  |
+| 757 | `PadHid(()` | functie sageata | The DualShock 4 speaker (2 December 2026). On a Mac a DualShock 4 on a USB cable is a sound card, but what it gets goes to its headphone jack: its speaker stays silent (macOS itself cannot play anything in it). Over WebHID the game sends it what the console sends: the speaker volume (output report 0x05: flag 0x80 in byte 1, the volume in byte 22) and the route (feature report 0xE0: 00 03 = the right channel to the speaker). Found by a PadForge user on a wired second-model DS4 (054C:09CC); not tried here on real hardware. Chrome shows its controller chooser once (ask, after a click or a key); afterwards every time the controller comes back the command is sent again by itself (wakeAll, the 'connect' event). Over Bluetooth it does nothing: there the speaker cannot be reached. |
+| 759 | `can()` | functie sageata |  |
+| 760 | `isDs4(d)` | functie sageata |  |
+| 761 | `onCable(d)` | functie sageata | over Bluetooth the output report has another number |
+| 762 | `wake(d)` | functie |  |
+| 774 | `wakeAll()` | functie |  |
+| 781 | `ask()` | functie | Chrome's chooser of controllers. It opens only right after a click or a key (not a controller button). |
+| 792 | `hook()` | functie |  |
+| 802 | `init()` | metoda |  |
+| 807 | `pick()` | metoda |  |
+| 813 | `say(txt, keep)` | metoda |  |
+| 828 | `stop()` | metoda |  |
 
 ## 04-input.js
 
@@ -590,50 +592,50 @@ Nicio functie.
 | 363 | `teamTogether()` | functie | Someone in the team is down and waits for the two presses together. |
 | 365 | `ringFight()` | functie | Is this a fight with George (the middle one, the one at the nest, or the arena)? Then the ring around each hero counts the hits. |
 | 370 | `hitHero(h, sx, sy)` | functie |  |
-| 409 | `getUp(h, by)` | functie |  |
-| 426 | `pressHelp(h)` | functie | ○ pressed. While the friend waits, the ten seconds are on: Boon sends a bone, Killer sends a ball, from ANYWHERE on the level (CONFIG.rescue.ballSpeed). Once the "together" rule is on (goTogether), ○ is only a press that must meet the other one's press. |
-| 438 | `togetherPress(h)` | functie | Both presses of "together": the second press must come within CONFIG.rescue.together seconds of the first one. Then both get up. Until then the press is kept: nobody can lose it, and nothing restarts. |
-| 450 | `updateRescue(dt)` | functie |  |
-| 462 | `hurtSmall(e, quiet)` | functie | A small enemy loses one of its hits. true = that was the last one: it disappears, another one comes later. |
-| 474 | `powerSweep(h, id)` | functie | What the first hero's power does to everything around him. id = this stomp (or this spin of the claws): every enemy, tree and guardian feels it once per id. |
-| 498 | `doStomp(h)` | functie |  |
-| 508 | `startSpin(h)` | functie | A hero starts his spin: Bubu jumps and stomps; Boon's claws and Killer's gloves grow and spin around him (a shield that also gathers crystals). Nothing starts while the other power of the same hero is running. |
-| 520 | `spinBeat(h)` | functie | The gloves shake the controller in three short beats (0, 0.28 and 0.56 s), so they feel different in the hand. |
-| 522 | `bossShake(h)` | functie | A stomp (or the claws) next to the big tree, or next to George's throne, shakes it. |
-| 534 | `newBall(x, y, vx, vy, power, life, kick, size, hop, owner, look)` | functie |  |
-| 538 | `throwReady(h)` | functie sageata | This hero can throw again: everything of his is home, or his cooldown is over. |
-| 541 | `throwRing(h, power, ax, ay)` | functie | One throw sends n things out in a circle, so the power goes in every direction. Stick direction = the first one. Killer and Leo throw balls, Boon throws boomerang bones: the same rules, their own numbers and their own look. |
-| 562 | `recallBalls(k)` | functie | A second press while his things are still out (inside the cooldown) calls back everything of HIS. The friend's stay out. |
-| 572 | `heroMotion(h, v, dt)` | functie | The weight of a hero (docs/24-sisteme-noi.md, S7.3, second part): a squash or a stretch when he starts, stops and lands, and the tail that lifts with the speed and comes after the body with a lag. Only numbers here: the painters read them (heroOpts). |
-| 580 | `canRun(h)` | functie |  |
-| 585 | `startRun(h)` | functie |  |
-| 594 | `stopRun(h)` | functie |  |
-| 595 | `updateRun(h, s, ix, iy, dt)` | functie |  |
-| 619 | `updateHero(h, dt)` | functie |  |
-| 737 | `updateSpin(h, dt, pressed)` | functie | The spin (claws, gloves, or Bubu's stomp) of one hero, on its own button. |
-| 758 | `updateThrow(h, dt, pressed, released, held)` | functie | The throw (balls or bones) of one hero, on its own button. |
-| 772 | `updateBall(dt)` | functie |  |
-| 787 | `stepFlyBall(b, dt)` | functie | One ball in the air. Returns false when the ball has come home to Leo and can go. |
-| 837 | `updateEggs(dt)` | functie |  |
-| 865 | `enemyMul(x, y)` | functie | enemies slow down near a player on "Ușor" |
-| 870 | `updateEnemies(dt)` | functie |  |
-| 936 | `bossGoal()` | functie | Where the ball must land. Ciori: the nest in the tree. George: George himself, while he lies dizzy on the ground. |
-| 940 | `bossBall(b)` | functie |  |
-| 955 | `updateBoss(dt)` | functie |  |
-| 1010 | `rocketKill(e, quiet)` | functie | The rocket (butterflyTime seconds, both heroes): a hero who touches a small enemy turns it into a diamond on the spot, and a hero who touches George takes one heart from him (once in CONFIG.rocketGeorgeCd seconds). |
-| 1011 | `updateRocketTouch(dt)` | functie |  |
-| 1026 | `hitBird(bd)` | functie |  |
-| 1031 | `dropHero(bd)` | functie |  |
-| 1047 | `updateBirds(dt)` | functie |  |
-| 1071 | `stepProj(list, dt, spare)` | functie | Thrown things (pinecones, mud balls) fly in an arc and land on a marked spot. |
-| 1087 | `updateDecor(dt)` | functie | The reacting decor. Grass, clover, daisies, reeds, dandelions and leaves send up a little puff of leaves, petals or seeds and rustle when a hero walks past (a stomp makes the dandelions and leaves jump). Snails pull in and a ladybug flies off and comes back. Only what is near a hero or a ball reacts. |
-| 1114 | `updatePlay(dt)` | functie |  |
-| 1236 | `leashBox()` | functie | The leash (CONFIG.camera): how far apart two heroes may be, in world units, so both always fit on the screen of the fixed camera. |
-| 1240 | `leashOn()` | functie |  |
-| 1243 | `leashStep(h, L)` | functie | One small step of hero h: if it took him farther from his friend than the leash, that part of the step is taken back, as at a wall (only back to where he just was: never through a wall or across a band). |
-| 1251 | `leashPush(h, ix, iy)` | functie | Is hero h at the edge of the leash, with his stick pointing away from his friend? |
-| 1256 | `onMechInput(h)` | functie | Is hero h standing where his friend needs him (a plate, a pedestal, a crank)? Then he is never walked away from it. |
-| 1264 | `camTarget(L, a, b)` | functie | Where the camera wants to be for two heroes: no side effects, so a test can ask the game itself. Rules: both heroes on screen; nothing of a hero (name included) above the band at the top (HUD_TOP, 08-draw.js); the camera may look up to HUD_TOP + 20 screen pixels above the top edge of the world, and that strip is painted sky. |
+| 411 | `getUp(h, by)` | functie |  |
+| 428 | `pressHelp(h)` | functie | ○ pressed. While the friend waits, the ten seconds are on: Boon sends a bone, Killer sends a ball, from ANYWHERE on the level (CONFIG.rescue.ballSpeed). Once the "together" rule is on (goTogether), ○ is only a press that must meet the other one's press. |
+| 440 | `togetherPress(h)` | functie | Both presses of "together": the second press must come within CONFIG.rescue.together seconds of the first one. Then both get up. Until then the press is kept: nobody can lose it, and nothing restarts. |
+| 452 | `updateRescue(dt)` | functie |  |
+| 464 | `hurtSmall(e, quiet)` | functie | A small enemy loses one of its hits. true = that was the last one: it disappears, another one comes later. |
+| 476 | `powerSweep(h, id)` | functie | What the first hero's power does to everything around him. id = this stomp (or this spin of the claws): every enemy, tree and guardian feels it once per id. |
+| 500 | `doStomp(h)` | functie |  |
+| 510 | `startSpin(h)` | functie | A hero starts his spin: Bubu jumps and stomps; Boon's claws and Killer's gloves grow and spin around him (a shield that also gathers crystals). Nothing starts while the other power of the same hero is running. |
+| 522 | `spinBeat(h)` | functie | The gloves shake the controller in three short beats (0, 0.28 and 0.56 s), so they feel different in the hand. |
+| 524 | `bossShake(h)` | functie | A stomp (or the claws) next to the big tree, or next to George's throne, shakes it. |
+| 536 | `newBall(x, y, vx, vy, power, life, kick, size, hop, owner, look)` | functie |  |
+| 540 | `throwReady(h)` | functie sageata | This hero can throw again: everything of his is home, or his cooldown is over. |
+| 543 | `throwRing(h, power, ax, ay)` | functie | One throw sends n things out in a circle, so the power goes in every direction. Stick direction = the first one. Killer and Leo throw balls, Boon throws boomerang bones: the same rules, their own numbers and their own look. |
+| 564 | `recallBalls(k)` | functie | A second press while his things are still out (inside the cooldown) calls back everything of HIS. The friend's stay out. |
+| 574 | `heroMotion(h, v, dt)` | functie | The weight of a hero (docs/24-sisteme-noi.md, S7.3, second part): a squash or a stretch when he starts, stops and lands, and the tail that lifts with the speed and comes after the body with a lag. Only numbers here: the painters read them (heroOpts). |
+| 582 | `canRun(h)` | functie |  |
+| 587 | `startRun(h)` | functie |  |
+| 596 | `stopRun(h)` | functie |  |
+| 597 | `updateRun(h, s, ix, iy, dt)` | functie |  |
+| 621 | `updateHero(h, dt)` | functie |  |
+| 739 | `updateSpin(h, dt, pressed)` | functie | The spin (claws, gloves, or Bubu's stomp) of one hero, on its own button. |
+| 760 | `updateThrow(h, dt, pressed, released, held)` | functie | The throw (balls or bones) of one hero, on its own button. |
+| 774 | `updateBall(dt)` | functie |  |
+| 789 | `stepFlyBall(b, dt)` | functie | One ball in the air. Returns false when the ball has come home to Leo and can go. |
+| 839 | `updateEggs(dt)` | functie |  |
+| 867 | `enemyMul(x, y)` | functie | enemies slow down near a player on "Ușor" |
+| 872 | `updateEnemies(dt)` | functie |  |
+| 938 | `bossGoal()` | functie | Where the ball must land. Ciori: the nest in the tree. George: George himself, while he lies dizzy on the ground. |
+| 942 | `bossBall(b)` | functie |  |
+| 957 | `updateBoss(dt)` | functie |  |
+| 1012 | `rocketKill(e, quiet)` | functie | The rocket (butterflyTime seconds, both heroes): a hero who touches a small enemy turns it into a diamond on the spot, and a hero who touches George takes one heart from him (once in CONFIG.rocketGeorgeCd seconds). |
+| 1013 | `updateRocketTouch(dt)` | functie |  |
+| 1028 | `hitBird(bd)` | functie |  |
+| 1033 | `dropHero(bd)` | functie |  |
+| 1049 | `updateBirds(dt)` | functie |  |
+| 1073 | `stepProj(list, dt, spare)` | functie | Thrown things (pinecones, mud balls) fly in an arc and land on a marked spot. |
+| 1089 | `updateDecor(dt)` | functie | The reacting decor. Grass, clover, daisies, reeds, dandelions and leaves send up a little puff of leaves, petals or seeds and rustle when a hero walks past (a stomp makes the dandelions and leaves jump). Snails pull in and a ladybug flies off and comes back. Only what is near a hero or a ball reacts. |
+| 1116 | `updatePlay(dt)` | functie |  |
+| 1238 | `leashBox()` | functie | The leash (CONFIG.camera): how far apart two heroes may be, in world units, so both always fit on the screen of the fixed camera. |
+| 1242 | `leashOn()` | functie |  |
+| 1245 | `leashStep(h, L)` | functie | One small step of hero h: if it took him farther from his friend than the leash, that part of the step is taken back, as at a wall (only back to where he just was: never through a wall or across a band). |
+| 1253 | `leashPush(h, ix, iy)` | functie | Is hero h at the edge of the leash, with his stick pointing away from his friend? |
+| 1258 | `onMechInput(h)` | functie | Is hero h standing where his friend needs him (a plate, a pedestal, a crank)? Then he is never walked away from it. |
+| 1266 | `camTarget(L, a, b)` | functie | Where the camera wants to be for two heroes: no side effects, so a test can ask the game itself. Rules: both heroes on screen; nothing of a hero (name included) above the band at the top (HUD_TOP, 08-draw.js); the camera may look up to HUD_TOP + 20 screen pixels above the top edge of the world, and that strip is painted sky. |
 
 ## 075-duel.js
 
@@ -673,10 +675,10 @@ Nicio functie.
 | 372 | `frog(c, d, t, mood)` | metoda |  |
 | 385 | `chick(c, d, t, mood)` | metoda | Ciorel, Ciori's little nephew |
 | 388 | `george(c, d, t, mood)` | metoda | George cel Rău (second game): the same painter as the boss, the size comes from the level |
-| 392 | `drawDuelBoss(c)` | functie |  |
-| 406 | `drawDuelGround(c)` | functie | Things on the ground during a mini-fight: where the next attack will land, shadows. (The shelter ring is in drawNestShelter.) |
-| 408 | `red(a)` | functie sageata |  |
-| 420 | `drawDuelTop(c)` | functie | Things above everything: flying guardians, thrown pinecones, leaves, hearts. |
+| 393 | `drawDuelBoss(c)` | functie |  |
+| 407 | `drawDuelGround(c)` | functie | Things on the ground during a mini-fight: where the next attack will land, shadows. (The shelter ring is in drawNestShelter.) |
+| 409 | `red(a)` | functie sageata |  |
+| 421 | `drawDuelTop(c)` | functie | Things above everything: flying guardians, thrown pinecones, leaves, hearts. |
 
 ## 076-pets.js
 
@@ -775,67 +777,67 @@ Nicio functie.
 | Linia | Nume si parametri | Tip | Comentariul din cod |
 |---|---|---|---|
 | 6 | `heroOpts(h)` | functie |  |
-| 12 | `heroTop(k)` | functie sageata | how tall each hero is: where the stars, the name and the ○ go |
-| 19 | `heroInWay(x, y, w, h, only)` | functie | Is a hero standing where we want to write? Used by the few texts that stay in the world, so they never cover anybody. only: check just this hero. The box is the painted body, without the name above it. |
-| 23 | `drawParts(c)` | functie |  |
-| 46 | `drawDownRing(c, h, by)` | functie | The ten seconds of a hero who is down: ten beads around him, one going out every second, and the number over his head. It pops at every second and grows coral in the last three. Nothing dark: it is a countdown, not a threat. |
-| 62 | `drawClawRing(c, h)` | functie |  |
-| 77 | `drawGloveRing(c, h)` | functie | The ring of Killer's whirl gloves: two gloves chasing each other, each with a ribbon behind (one blue, one white), and a dotted white circle on the ground, like the line in the middle of a pitch. It turns the other way than the claws. |
-| 96 | `ghostCanvas(h, g)` | functie |  |
-| 103 | `drawRunTrail(c, h)` | functie |  |
-| 125 | `drawHeroFull(c, h)` | functie |  |
-| 185 | `drawHeroRing(c, h, cfg)` | functie | The ring under a hero (the new look): a disc in his color, a ring around it, then a cream edge and a violet one. In a fight with George (ringFight) the ring is cut in CONFIG.ring.hits pieces and every hit makes one red (h.ringHits). When they are all red it pulses: the next hit makes him dizzy. A short red flash shows the piece that just turned. |
-| 203 | `drawSmallHp(c, e, x, y)` | functie | Small enemies show how many hits they still take, once they were hit. |
-| 207 | `drawBossTargets(c)` | functie |  |
-| 220 | `drawProjWarn(c, list)` | functie | the spot where a thrown pinecone will land |
-| 227 | `drawProjs(c, list)` | functie |  |
-| 239 | `worldView()` | functie | What part of the world the screen shows this frame: left, top and zoom. The 2D world and the 3D world (draw3D) use the same. |
-| 247 | `drawWorld(c)` | functie |  |
-| 262 | `drawWorldFlat(c, v)` | functie | What lies on the ground, under everything that stands: water, rings, the eggs and stars, the guides, the plates. c is already in world coordinates. The 3D world (085-draw3d.js) paints the same into a layer that lies on its ground. |
-| 308 | `collectStanding()` | functie | Everything that stands up, sorted by depth, into _sorted: {y, k, o}. drawStanding draws one of them. |
-| 322 | `drawStanding(c, it, t)` | functie |  |
-| 388 | `drawWorldTop(c, v)` | functie | What flies over everything that stands: George's throws, the magic ball, the birds, the waterfall, the particles. |
-| 439 | `drawWind(c, t)` | functie | Wind streaks, in screen space. |
-| 453 | `hintTarget()` | functie |  |
-| 463 | `nearestEgg(h, reqOnly, maxD)` | functie | The helper arrow: a soft arrow next to a hero that shows where to go and, in a small bubble, what waits there. |
-| 468 | `guideTarget(h)` | functie |  |
-| 492 | `drawGuides(c)` | functie |  |
-| 525 | `drawMechAct(c, k, act, x, y, r, t)` | functie |  |
-| 531 | `drawHints(c, v)` | functie |  |
-| 587 | `pressLabel(k)` | functie sageata |  |
-| 589 | `levelProgress()` | functie | How far the level is: eggs in groups, then the guardian, then the nest. |
-| 604 | `seg(k)` | functie sageata |  |
-| 613 | `drawProgress(c)` | functie |  |
-| 643 | `drawPort(c, k, cx, cy, r, dizzy)` | functie | The round picture of a hero (the one painted after the children's drawings) in a ring of his color; r = the radius of the ring. |
-| 655 | `drawTick(c, x, y, r)` | functie | A round green tick, painted: the quota is found. |
-| 665 | `drawBadge(c, k, x, y)` | functie | The corner badge: portrait, name, difficulty and, when the level has a quota, "found / quota" in green (done) or red (still missing). 300 x 108, inside the band (16 to 124). |
-| 688 | `downBanner()` | functie | "Ajută-l pe Boon! ○" while a friend is down and the seconds are running. It comes before any other banner. |
-| 692 | `waitBanner()` | functie |  |
-| 703 | `drawMidCard(c, ban)` | functie | The card in the middle, with what a banner says when there is one. A banner never comes down over the world. |
-| 781 | `drawHUD(c)` | functie |  |
-| 796 | `lightSprite(col)` | functie |  |
-| 803 | `addLight(x, y, r, col, a, glow)` | functie |  |
-| 808 | `drawStarSpark(c, x, y, r, a)` | functie | A little four-pointed sparkle (the rocket's shine). |
-| 813 | `collectLights(L)` | functie |  |
-| 840 | `drawLightMap(c, v)` | functie |  |
-| 868 | `waterSpark()` | functie |  |
-| 875 | `drawWater(c, L, t, l, tp, vw, vh)` | functie |  |
-| 893 | `moteKind(L)` | functie |  |
-| 895 | `moteSprite(col)` | functie |  |
-| 901 | `moteInit(L)` | functie |  |
-| 909 | `drawMotes(c, v)` | functie |  |
-| 936 | `heroScreenBox(h, v)` | functie |  |
-| 940 | `frontOffset(L, v)` | functie |  |
-| 944 | `updateFront(L, v)` | functie | the alphas: called while drawing, from the time that passed in the game |
-| 961 | `drawFront(c, v)` | functie |  |
-| 974 | `drawWordBubbles(c, v)` | functie | The balloon with the meaning of the word a hero just said (T13): the word as he said it, and under it what it means. One balloon per hero. It sits over his head, in his color; if there is no room above (the band at the top), it goes under him. It never covers a hero and never goes over the band. |
-| 1001 | `drawPlay(c)` | functie |  |
-| 1019 | `drawEdgePulse(c)` | functie | The last three seconds: the edge of the screen breathes in the fallen hero's own color. Never red-dark, never black. |
-| 1029 | `drawNestShelter(c)` | functie | The shelter ring around the nest. It is there on every level: lighter when a hero stands inside, stronger during a mini-fight. |
-| 1037 | `drawDecor(c, l, tp, vw, vh)` | functie | The moving decor on screen (snails, ladybugs), every frame. All other decor is already in the level picture. |
-| 1053 | `drawArenaBack(c)` | functie | the torches of fire around the arena |
-| 1057 | `drawThrone(c)` | functie |  |
-| 1064 | `drawGeorgeBoss(c, o, t)` | functie |  |
+| 13 | `heroTop(k)` | functie sageata | how tall each hero is: where the stars, the name and the ○ go |
+| 20 | `heroInWay(x, y, w, h, only)` | functie | Is a hero standing where we want to write? Used by the few texts that stay in the world, so they never cover anybody. only: check just this hero. The box is the painted body, without the name above it. |
+| 24 | `drawParts(c)` | functie |  |
+| 47 | `drawDownRing(c, h, by)` | functie | The ten seconds of a hero who is down: ten beads around him, one going out every second, and the number over his head. It pops at every second and grows coral in the last three. Nothing dark: it is a countdown, not a threat. |
+| 63 | `drawClawRing(c, h)` | functie |  |
+| 78 | `drawGloveRing(c, h)` | functie | The ring of Killer's whirl gloves: two gloves chasing each other, each with a ribbon behind (one blue, one white), and a dotted white circle on the ground, like the line in the middle of a pitch. It turns the other way than the claws. |
+| 97 | `ghostCanvas(h, g)` | functie |  |
+| 104 | `drawRunTrail(c, h)` | functie |  |
+| 126 | `drawHeroFull(c, h)` | functie |  |
+| 186 | `drawHeroRing(c, h, cfg)` | functie | The ring under a hero (the new look): a disc in his color, a ring around it, then a cream edge and a violet one. In a fight with George (ringFight) the ring is cut in CONFIG.ring.hits pieces and every hit makes one red (h.ringHits). When they are all red it pulses: the next hit makes him dizzy. A short red flash shows the piece that just turned. |
+| 204 | `drawSmallHp(c, e, x, y)` | functie | Small enemies show how many hits they still take, once they were hit. |
+| 208 | `drawBossTargets(c)` | functie |  |
+| 221 | `drawProjWarn(c, list)` | functie | the spot where a thrown pinecone will land |
+| 228 | `drawProjs(c, list)` | functie |  |
+| 240 | `worldView()` | functie | What part of the world the screen shows this frame: left, top and zoom. The 2D world and the 3D world (draw3D) use the same. |
+| 248 | `drawWorld(c)` | functie |  |
+| 263 | `drawWorldFlat(c, v)` | functie | What lies on the ground, under everything that stands: water, rings, the eggs and stars, the guides, the plates. c is already in world coordinates. The 3D world (085-draw3d.js) paints the same into a layer that lies on its ground. |
+| 309 | `collectStanding()` | functie | Everything that stands up, sorted by depth, into _sorted: {y, k, o}. drawStanding draws one of them. |
+| 323 | `drawStanding(c, it, t)` | functie |  |
+| 389 | `drawWorldTop(c, v)` | functie | What flies over everything that stands: George's throws, the magic ball, the birds, the waterfall, the particles. |
+| 440 | `drawWind(c, t)` | functie | Wind streaks, in screen space. |
+| 454 | `hintTarget()` | functie |  |
+| 464 | `nearestEgg(h, reqOnly, maxD)` | functie | The helper arrow: a soft arrow next to a hero that shows where to go and, in a small bubble, what waits there. |
+| 469 | `guideTarget(h)` | functie |  |
+| 493 | `drawGuides(c)` | functie |  |
+| 526 | `drawMechAct(c, k, act, x, y, r, t)` | functie |  |
+| 532 | `drawHints(c, v)` | functie |  |
+| 588 | `pressLabel(k)` | functie sageata |  |
+| 590 | `levelProgress()` | functie | How far the level is: eggs in groups, then the guardian, then the nest. |
+| 605 | `seg(k)` | functie sageata |  |
+| 614 | `drawProgress(c)` | functie |  |
+| 644 | `drawPort(c, k, cx, cy, r, dizzy)` | functie | The round picture of a hero (the one painted after the children's drawings) in a ring of his color; r = the radius of the ring. |
+| 656 | `drawTick(c, x, y, r)` | functie | A round green tick, painted: the quota is found. |
+| 666 | `drawBadge(c, k, x, y)` | functie | The corner badge: portrait, name, difficulty and, when the level has a quota, "found / quota" in green (done) or red (still missing). 300 x 108, inside the band (16 to 124). |
+| 689 | `downBanner()` | functie | "Ajută-l pe Boon! ○" while a friend is down and the seconds are running. It comes before any other banner. |
+| 693 | `waitBanner()` | functie |  |
+| 704 | `drawMidCard(c, ban)` | functie | The card in the middle, with what a banner says when there is one. A banner never comes down over the world. |
+| 782 | `drawHUD(c)` | functie |  |
+| 797 | `lightSprite(col)` | functie |  |
+| 804 | `addLight(x, y, r, col, a, glow)` | functie |  |
+| 809 | `drawStarSpark(c, x, y, r, a)` | functie | A little four-pointed sparkle (the rocket's shine). |
+| 814 | `collectLights(L)` | functie |  |
+| 841 | `drawLightMap(c, v)` | functie |  |
+| 869 | `waterSpark()` | functie |  |
+| 876 | `drawWater(c, L, t, l, tp, vw, vh)` | functie |  |
+| 894 | `moteKind(L)` | functie |  |
+| 896 | `moteSprite(col)` | functie |  |
+| 902 | `moteInit(L)` | functie |  |
+| 910 | `drawMotes(c, v)` | functie |  |
+| 937 | `heroScreenBox(h, v)` | functie |  |
+| 941 | `frontOffset(L, v)` | functie |  |
+| 945 | `updateFront(L, v)` | functie | the alphas: called while drawing, from the time that passed in the game |
+| 962 | `drawFront(c, v)` | functie |  |
+| 975 | `drawWordBubbles(c, v)` | functie | The balloon with the meaning of the word a hero just said (T13): the word as he said it, and under it what it means. One balloon per hero. It sits over his head, in his color; if there is no room above (the band at the top), it goes under him. It never covers a hero and never goes over the band. |
+| 1002 | `drawPlay(c)` | functie |  |
+| 1020 | `drawEdgePulse(c)` | functie | The last three seconds: the edge of the screen breathes in the fallen hero's own color. Never red-dark, never black. |
+| 1030 | `drawNestShelter(c)` | functie | The shelter ring around the nest. It is there on every level: lighter when a hero stands inside, stronger during a mini-fight. |
+| 1038 | `drawDecor(c, l, tp, vw, vh)` | functie | The moving decor on screen (snails, ladybugs), every frame. All other decor is already in the level picture. |
+| 1054 | `drawArenaBack(c)` | functie | the torches of fire around the arena |
+| 1058 | `drawThrone(c)` | functie |  |
+| 1065 | `drawGeorgeBoss(c, o, t)` | functie |  |
 
 ## 09-screens.js
 

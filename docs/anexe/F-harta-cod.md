@@ -10,7 +10,7 @@ Fiecare fisier este impartit in sectiuni. O sectiune incepe la un comentariu-tit
 |---|---|
 | 1-16 | tot fisierul |
 
-## 01-config.js (464 linii)
+## 01-config.js (496 linii)
 
 | Liniile | Sectiunea |
 |---|---|
@@ -35,8 +35,8 @@ Fiecare fisier este impartit in sectiuni. O sectiune incepe la un comentariu-tit
 | 285-292 | The DualShock 4 speaker over a USB cable (2 December 2026, docs/06-sunet.md). On a Mac the controller's sound goes to its headphone |
 | 293-312 | The voices of Boon and Killer (T13): short recorded lines of two children playing dinosaurs (docs/26-limba-personajelor.md) |
 | 313-318 | Look |
-| 319-387 | The look of levels 7 - 12 and of the heroes (docs/24-sisteme-noi.md, S7) |
-| 388-464 | The second game, "Cea mai grea luptă" (invented by the children) |
+| 319-419 | The look of levels 7 - 12 and of the heroes (docs/24-sisteme-noi.md, S7) |
+| 420-496 | The second game, "Cea mai grea luptă" (invented by the children) |
 
 ## 015-lang.js (292 linii)
 
@@ -78,7 +78,7 @@ Fiecare fisier este impartit in sectiuni. O sectiune incepe la un comentariu-tit
 | 749-750 | A painted card (panel) used by menus and story screens. |
 | 751-824 | Things that never change are painted once and then stamped: much faster per frame. |
 
-## 03-audio.js (810 linii)
+## 03-audio.js (830 linii)
 
 | Liniile | Sectiunea |
 |---|---|
@@ -91,17 +91,17 @@ Fiecare fisier este impartit in sectiuni. O sectiune incepe la un comentariu-tit
 | 146-239 | music: calm pentatonic patterns, a different one per level |
 | 240-430 | the heroes' own language: 33 invented words each |
 | 431-448 | A line of the voice. quiet = 0..1 (a hum or a puff is quieter). Returns the id of the line, or -1. |
-| 449-495 | The speech chain of a small speaker: lift 1 - 4 kHz, where a tiny speaker is loud and words are understood, and make it louder. |
-| 496-497 | sound effects |
-| 498-499 | Every effect gets: b = the bus to play on, t = the time now on that bus, x = an optional value. |
-| 500-515 | the heroes' own sounds (volume "Sunete personaje"; they can play in the controller) |
-| 516-621 | the world (volume "Sunete ambientale") |
-| 622-634 | Running (L3) in the first game too: the same short soft whoosh. |
-| 635-641 | Which bus a sound goes to (also for the tests): name = a sound of fx / fx2, or null for the voice of the hero (talk, words, intro). |
-| 642-653 | play('egg', 3, k): k = the hero who made the sound. Their sounds go to their own speaker when one was chosen. |
-| 654-759 | the controller's own speaker (only when the system shows it as an audio output) |
-| 760-778 | Chrome's chooser of controllers. It opens only right after a click or a key (not a controller button). |
-| 779-810 | Voice-over with a system voice in the chosen language, when one is installed. |
+| 449-515 | The speech chain of a small speaker: lift 1 - 4 kHz, where a tiny speaker is loud and words are understood, and make it louder. |
+| 516-517 | sound effects |
+| 518-519 | Every effect gets: b = the bus to play on, t = the time now on that bus, x = an optional value. |
+| 520-535 | the heroes' own sounds (volume "Sunete personaje"; they can play in the controller) |
+| 536-641 | the world (volume "Sunete ambientale") |
+| 642-654 | Running (L3) in the first game too: the same short soft whoosh. |
+| 655-661 | Which bus a sound goes to (also for the tests): name = a sound of fx / fx2, or null for the voice of the hero (talk, words, intro). |
+| 662-673 | play('egg', 3, k): k = the hero who made the sound. Their sounds go to their own speaker when one was chosen. |
+| 674-779 | the controller's own speaker (only when the system shows it as an audio output) |
+| 780-798 | Chrome's chooser of controllers. It opens only right after a click or a key (not a controller button). |
+| 799-830 | Voice-over with a system voice in the chosen language, when one is installed. |
 
 ## 04-input.js (169 linii)
 
@@ -224,7 +224,7 @@ Fiecare fisier este impartit in sectiuni. O sectiune incepe la un comentariu-tit
 | 616-642 | A power of hero h (spin or stomp; powerSweep calls this once per power id, and the spin every frame). |
 | 643-685 | Every frame: the wobble runs down, and a ball thrown by a hero counts once when it passes the cage. |
 
-## 07-play.js (1277 linii)
+## 07-play.js (1279 linii)
 
 | Liniile | Sectiunea |
 |---|---|
@@ -247,26 +247,26 @@ Fiecare fisier este impartit in sectiuni. O sectiune incepe la un comentariu-tit
 | 316-336 | A snail crawls out of a glowing tree. It is a small enemy like the robots: it chases, it can be beaten, it comes back after a while. |
 | 337-361 | How many seconds the friend has to help from anywhere (CONFIG.rescue.limit). |
 | 362-363 | Someone in the team is down and waits for the two presses together. |
-| 364-406 | Is this a fight with George (the middle one, the one at the nest, or the arena)? Then the ring around each hero counts the hits. |
-| 407-460 | rescue: the friend helps a hero who was hit |
-| 461-470 | A small enemy loses one of its hits. true = that was the last one: it disappears, another one comes later. |
-| 471-518 | powers |
-| 519-520 | The gloves shake the controller in three short beats (0, 0.28 and 0.56 s), so they feel different in the hand. |
-| 521-536 | A stomp (or the claws) next to the big tree, or next to George's throne, shakes it. |
-| 537-560 | This hero can throw again: everything of his is home, or his cooldown is over. |
-| 561-735 | A second press while his things are still out (inside the cooldown) calls back everything of HIS. The friend's stay out. |
-| 736-756 | The spin (claws, gloves, or Bubu's stomp) of one hero, on its own button. |
-| 757-785 | The throw (balls or bones) of one hero, on its own button. |
-| 786-933 | One ball in the air. Returns false when the ball has come home to Leo and can go. |
-| 934-934 | boss: Ciori in the tallest tree (first game), George on his stone throne (second game) |
-| 935-1006 | Where the ball must land. Ciori: the nest in the tree. George: George himself, while he lies dizzy on the ground. |
-| 1007-1069 | second game: big birds that pick a hero up and carry him a little way (it does not hurt) |
-| 1070-1234 | Thrown things (pinecones, mud balls) fly in an arc and land on a marked spot. |
-| 1235-1249 | The leash (CONFIG.camera): how far apart two heroes may be, in world units, so both always fit on the screen of the fixed camera. |
-| 1250-1254 | Is hero h at the edge of the leash, with his stick pointing away from his friend? |
-| 1255-1277 | Is hero h standing where his friend needs him (a plate, a pedestal, a crank)? Then he is never walked away from it. |
+| 364-408 | Is this a fight with George (the middle one, the one at the nest, or the arena)? Then the ring around each hero counts the hits. |
+| 409-462 | rescue: the friend helps a hero who was hit |
+| 463-472 | A small enemy loses one of its hits. true = that was the last one: it disappears, another one comes later. |
+| 473-520 | powers |
+| 521-522 | The gloves shake the controller in three short beats (0, 0.28 and 0.56 s), so they feel different in the hand. |
+| 523-538 | A stomp (or the claws) next to the big tree, or next to George's throne, shakes it. |
+| 539-562 | This hero can throw again: everything of his is home, or his cooldown is over. |
+| 563-737 | A second press while his things are still out (inside the cooldown) calls back everything of HIS. The friend's stay out. |
+| 738-758 | The spin (claws, gloves, or Bubu's stomp) of one hero, on its own button. |
+| 759-787 | The throw (balls or bones) of one hero, on its own button. |
+| 788-935 | One ball in the air. Returns false when the ball has come home to Leo and can go. |
+| 936-936 | boss: Ciori in the tallest tree (first game), George on his stone throne (second game) |
+| 937-1008 | Where the ball must land. Ciori: the nest in the tree. George: George himself, while he lies dizzy on the ground. |
+| 1009-1071 | second game: big birds that pick a hero up and carry him a little way (it does not hurt) |
+| 1072-1236 | Thrown things (pinecones, mud balls) fly in an arc and land on a marked spot. |
+| 1237-1251 | The leash (CONFIG.camera): how far apart two heroes may be, in world units, so both always fit on the screen of the fixed camera. |
+| 1252-1256 | Is hero h at the edge of the leash, with his stick pointing away from his friend? |
+| 1257-1279 | Is hero h standing where his friend needs him (a plate, a pedestal, a crank)? Then he is never walked away from it. |
 
-## 075-duel.js (442 linii)
+## 075-duel.js (443 linii)
 
 | Liniile | Sectiunea |
 |---|---|
@@ -283,9 +283,9 @@ Fiecare fisier este impartit in sectiuni. O sectiune incepe la un comentariu-tit
 | 163-170 | The nest fight (T15): what he throws depends on the hearts he has left. Called after every heart he loses. |
 | 171-247 | George is beaten: his thrown enemies go with him (each one in a puff of dust, without diamonds). |
 | 248-315 | the three attack patterns |
-| 316-404 | drawing the guardians |
-| 405-418 | Things on the ground during a mini-fight: where the next attack will land, shadows. (The shelter ring is in drawNestShelter.) |
-| 419-442 | Things above everything: flying guardians, thrown pinecones, leaves, hearts. |
+| 316-405 | drawing the guardians |
+| 406-419 | Things on the ground during a mini-fight: where the next attack will land, shadows. (The shelter ring is in drawNestShelter.) |
+| 420-443 | Things above everything: flying guardians, thrown pinecones, leaves, hearts. |
 
 ## 076-pets.js (797 linii)
 
@@ -355,30 +355,30 @@ Fiecare fisier este impartit in sectiuni. O sectiune incepe la un comentariu-tit
 | 144-199 | Draws the 3D world for this frame. v: the view of worldView (left, top, zoom). |
 | 200-202 | Hides the 3D canvas when the world is drawn in 2D (other screens, option off, a 2D level). |
 
-## 08-draw.js (1076 linii)
+## 08-draw.js (1078 linii)
 
 | Liniile | Sectiunea |
 |---|---|
-| 2-42 | DRAWING THE GAME: world, heroes, effects, HUD |
-| 43-201 | Boon's claws while they spin: rainbow slashes that run around him, on a soft shield. |
-| 202-237 | Small enemies show how many hits they still take, once they were hit. |
-| 238-306 | What part of the world the screen shows this frame: left, top and zoom. The 2D world and the 3D world (draw3D) use the same. |
-| 307-386 | Everything that stands up, sorted by depth, into _sorted: {y, k, o}. drawStanding draws one of them. |
-| 387-437 | What flies over everything that stands: George's throws, the magic ball, the birds, the waterfall, the particles. |
-| 438-461 | Wind streaks, in screen space. |
-| 462-587 | The helper arrow: a soft arrow next to a hero that shows where to go and, in a small bubble, what waits there. |
-| 588-641 | How far the level is: eggs in groups, then the guardian, then the nest. |
-| 642-653 | The round picture of a hero (the one painted after the children's drawings) in a ring of his color; r = the radius of the ring. |
-| 654-663 | A round green tick, painted: the quota is found. |
-| 664-685 | The corner badge: portrait, name, difficulty and, when the level has a quota, "found / quota" in green (done) or red (still missing). 300 x 108, inside the band (16 to 124). |
-| 686-686 | "We wait for X in the nest": it used to be written in the world, over the nest. Now it is a banner in the band. |
-| 687-701 | "Ajută-l pe Boon! ○" while a friend is down and the seconds are running. It comes before any other banner. |
-| 702-806 | The card in the middle, with what a banner says when there is one. A banner never comes down over the world. |
-| 807-1017 | A little four-pointed sparkle (the rocket's shine). |
-| 1018-1027 | The last three seconds: the edge of the screen breathes in the fallen hero's own color. Never red-dark, never black. |
-| 1028-1035 | The shelter ring around the nest. It is there on every level: lighter when a hero stands inside, stronger during a mini-fight. |
-| 1036-1051 | The moving decor on screen (snails, ladybugs), every frame. All other decor is already in the level picture. |
-| 1052-1076 | George's arena (the last level of the second game) |
+| 2-43 | DRAWING THE GAME: world, heroes, effects, HUD |
+| 44-202 | Boon's claws while they spin: rainbow slashes that run around him, on a soft shield. |
+| 203-238 | Small enemies show how many hits they still take, once they were hit. |
+| 239-307 | What part of the world the screen shows this frame: left, top and zoom. The 2D world and the 3D world (draw3D) use the same. |
+| 308-387 | Everything that stands up, sorted by depth, into _sorted: {y, k, o}. drawStanding draws one of them. |
+| 388-438 | What flies over everything that stands: George's throws, the magic ball, the birds, the waterfall, the particles. |
+| 439-462 | Wind streaks, in screen space. |
+| 463-588 | The helper arrow: a soft arrow next to a hero that shows where to go and, in a small bubble, what waits there. |
+| 589-642 | How far the level is: eggs in groups, then the guardian, then the nest. |
+| 643-654 | The round picture of a hero (the one painted after the children's drawings) in a ring of his color; r = the radius of the ring. |
+| 655-664 | A round green tick, painted: the quota is found. |
+| 665-686 | The corner badge: portrait, name, difficulty and, when the level has a quota, "found / quota" in green (done) or red (still missing). 300 x 108, inside the band (16 to 124). |
+| 687-687 | "We wait for X in the nest": it used to be written in the world, over the nest. Now it is a banner in the band. |
+| 688-702 | "Ajută-l pe Boon! ○" while a friend is down and the seconds are running. It comes before any other banner. |
+| 703-807 | The card in the middle, with what a banner says when there is one. A banner never comes down over the world. |
+| 808-1018 | A little four-pointed sparkle (the rocket's shine). |
+| 1019-1028 | The last three seconds: the edge of the screen breathes in the fallen hero's own color. Never red-dark, never black. |
+| 1029-1036 | The shelter ring around the nest. It is there on every level: lighter when a hero stands inside, stronger during a mini-fight. |
+| 1037-1052 | The moving decor on screen (snails, ladybugs), every frame. All other decor is already in the level picture. |
+| 1053-1078 | George's arena (the last level of the second game) |
 
 ## 09-screens.js (1128 linii)
 

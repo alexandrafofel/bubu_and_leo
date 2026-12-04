@@ -182,7 +182,7 @@ const TAIL0 = [0, 0, 0, 0], _tailPts = new Float32Array(8);
 /* BOON: the little one's hero. Round teal body, a dome of blue spikes on the back, long tan neck, small blue head,
    lime legs and a long lime tail. o.claw (0 to 1) = the claws are out and spinning. */
 function drawBoon(c, x, y, o) {
-  if (artOn() && artOk('boon')) return drawArtChar(c, 'boon', x, y, o, CONFIG.look.artSize.boon, 0.62);      // the Krea picture (CONFIG.look.art)
+  if (artOn() && artOk('boon')) return (CONFIG.look.face.on ? drawLiving : drawArtChar)(c, 'boon', x, y, o, CONFIG.look.artSize.boon, 0.62);      // the Krea picture (CONFIG.look.art), alive (I13)
   const s = o.scale || 1, f = o.face || 1, t = o.t || 0;
   _fl = f;
   const step = o.moving ? Math.sin(o.walk || 0) : 0, hop = o.moving ? Math.abs(step) * 6 : 0;
@@ -233,7 +233,7 @@ function drawBoon(c, x, y, o) {
 
 /* KILLER: the big one's hero. A footballer all in blue, number 10, big red boots, a round head with big eyes and a wide grin. */
 function drawKiller(c, x, y, o) {
-  if (artOn() && artOk('killer')) return drawArtChar(c, 'killer', x, y, Object.assign({}, o, { face: 1 }), CONFIG.look.artSize.killer, 0.5);      // never mirrored: the 10 on his shirt would read 01
+  if (artOn() && artOk('killer')) return (CONFIG.look.face.on ? drawLiving : drawArtChar)(c, 'killer', x, y, Object.assign({}, o, { face: 1 }), CONFIG.look.artSize.killer, 0.5);      // never mirrored: the 10 on his shirt would read 01
   const s = o.scale || 1, f = o.face || 1, t = o.t || 0;
   _fl = f;
   const step = o.moving ? Math.sin(o.walk || 0) : 0, hop = o.moving ? Math.abs(step) * 6 : 0;
@@ -307,7 +307,7 @@ function drawBallL(c, x, y, r, spin) {
 function drawGeorge(c, x, y, o) {
   if (artOn() && artOk('george') && artOk('george_bare')) {       // the Krea picture faces left: mirrored. Without the crown he looks scared
     const bare = !!o.noCrown, oo = Object.assign({}, o, { face: -(o.face || 1) });
-    return drawArtChar(c, bare ? 'george_bare' : 'george', x, y, oo, CONFIG.look.artSize.george * (bare ? 0.8 : 1), bare ? 0.6 : 0.55);
+    return (CONFIG.look.face.on ? drawLiving : drawArtChar)(c, bare ? 'george_bare' : 'george', x, y, oo, CONFIG.look.artSize.george * (bare ? 0.8 : 1), bare ? 0.6 : 0.55);
   }
   const s = o.scale || 1, f = o.face || 1, t = o.t || 0, mood = o.mood || 'calm';
   _fl = f;

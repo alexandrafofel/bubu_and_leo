@@ -367,3 +367,24 @@ In zbor, ghemul se stinge si saltul creste din el (`drawPetThing`, `q.open`). Sa
 - `anim_fart` (8 pufuri, celula 160 x 160): pufurile verzi ale norului, din imaginea Krea `art/krea-ref/nor-krea.png` (pe negru), facute transparente cu `tools/animale/nor.py` (alfa = canalul cel mai luminos, ca la foc).
 - Cenusa nu are imagine a ei: e chiar desenul monstrului, pictat o data intr-o panza (`ashMake`), trecut in culoarea cenusii (`'color'`), cu pete si crapaturi, apoi taiat in graunte.
 - Puii (`pet_kitball0` - `4`, `pet_kitleap0` - `4`) au fost scosi din `art/krea/`.
+
+## Fete si corpuri vii (I13, 4 decembrie 2026)
+
+Boon, Killer si George erau imagini Krea care doar topaiau. Acum au fete care se schimba si corpuri care respira. Codul e in `src/077-faces.js`, reglajele in `CONFIG.look.face`.
+
+**Fetele.** Krea (`google/nano-banana-2.1`) a pictat din nou fiecare imagine a jocului, schimband doar fata: 34 de variante (Boon 12, Killer 13, George 9). Intrarile si prompturile sunt in `tools/expresii/` (`pregatire.py`, `prompturi.md`), raspunsurile Krea in `art/krea-ref/fete/`.
+- `tools/expresii/fete.py` pune fiecare varianta exact peste imaginea jocului (OpenCV, ECC afin) si cauta ce s-a schimbat. Pixelii variantelor de privire si clipit fac miezul ochilor, ai variantelor de vorbit miezul gurii. Restul schimbarilor (sprancene, o falca mare) merg la miezul mai apropiat. Asa zona ochilor si zona gurii nu se ating niciodata, si orice ochi merg cu orice gura.
+- Culoarea fiecarui petic e potrivita cu inelul din jurul zonei (Krea schimba putin culorile). Unde varianta arata doar fundalul ei (cremul legat de margine), ramane imaginea jocului: fara margini crem.
+- Gaurile din contur (spatiile dintre dintii lui Killer) sunt umplute in zonele fetei.
+- Iese `art/krea/face_<nume>.png` (randul 1 ochii, randul 2 gurile) si `src/0165-fete-data.js` (`FACE_DATA`: unde sunt zonele si cum se numesc celulele). Nu se editeaza: se ruleaza din nou `fete.py`, apoi `pack-art.py`.
+- Ochii: `base`, `blink`, priviri (`up`, `down`, `back` la Boon; `left`, `right`, `up`, `down` la Killer; `up`, `down` la George) si expresiile. Gurile: `base`, trei forme de vorbit (`talk_a`, `talk_o`, `talk_e`; George: `shut`, `roar`) si expresiile. Expresiile: `happy`, `angry`, `scared`, `sad`, `dizzy` (George: `laugh`, `angry`, `hurt`, `dizzy`).
+- Pupila pictata din program a fost incercata si lasata deoparte: la Killer pupilele sunt prea mari fata de albul ochiului si golul ramas se vedea. Privirile sunt celule intregi, intre care ochii sar, ca ochii adevarati.
+- Imaginea de acum a unui personaj = imaginea lui + o celula de ochi + o celula de gura, pictate o data intr-o panza a lui (`faceCanvas`) cand se schimba perechea.
+
+**Corpul.** `drawLiving` deseneaza imaginea in `strips` (16) fasii orizontale, de la picioare in sus, fiecare asezata pe cea de dedesubt si inclinata (skew) ca marginea ei de jos sa cada exact pe marginea de sus a celei de dedesubt: corpul se indoaie lin, fara trepte.
+- Pieptul respira (`breathAmp`, `breathPeriod`, partea `chest`): fasiile de deasupra urca si coboara cu el, deci si capul.
+- Corpul se apleaca in mers (`lean`), mai mult sus decat jos.
+- Capul (de la `headFrom` in sus) sta pe un arc (`headK`, `headD`, `headLag`): cand corpul porneste sau se opreste, capul ramane putin in urma, apoi il ajunge din urma si trece putin de el.
+- Pe loc, gatul si capul se leagana usor (`sway`: Boon mai mult, are gatul lung).
+- Saritura, inclinarea, turtirea si ametirea din `drawArtChar` raman. `drawArtChar` ramane pentru restul imaginilor (inamici, animale).
+- Fara gradienti si fara `shadowBlur` (`tests/stil-grafic.js`). Costul: cadrul nivelului 6 e cu 12% peste cel vechi (`tests/performanta.js`, limita 20%).
