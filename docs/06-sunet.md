@@ -430,3 +430,8 @@ Ce s-a schimbat:
 - `fart` (I5, 3 decembrie 2026): partul Lolei, un "pffrrt" moale si jos: un triunghi care tremura (`trem`) si coboara, prin trece-jos, sub o suflare de aer filtrat. Amuzant, niciodata tare sau urat.
 - `ash` (I5; v = cati monstri): monstrii se fac cenusa, un "vuuum" adanc si moale (in slow motion), apoi susurul uscat al cenusii care cade, cu cateva graunte luminoase (sinus sus).
 - `pee`, `drip`, `fire` sunt ale eroului cainelui (`OWN`): se aud in controllerul lui Killer (I7). `fart` si `ash` sunt ale lui Boon (Lola): se aud in controllerul lui.
+
+## Update 4 decembrie 2026: gura dupa voce (I13)
+
+- `Snd.mouth(k)` spune cat de deschisa e acum gura eroului k (0 - 1). Cand un clip al vocii porneste (`voiceSay`), se tine minte unde si cand; cat de tare e clipul, de 40 de ori pe secunda, se calculeaza o data pe clip (`envOf`, impartit la maximul lui). Pentru vorbirea din silabe, gura se deschide pe fiecare silaba.
+- Fata (`src/077-faces.js`) alege gura dupa numarul asta (`CONFIG.look.face.talkClosed`, `talkHalf`).

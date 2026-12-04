@@ -1,0 +1,5 @@
+/* I13 (4 December 2026): where the eyes and the mouth of Boon, Killer and George are on their Krea pictures.
+   MADE BY tools/expresii/fete.py - do not edit (art/krea/face_<name>.png is made with it). In the pixels of the game picture:
+   eyes / mouth = [x, y, w, h] of the zone (one cell of the sheet each; row 1 eyes, row 2 mouths), e / m = the names of the cells,
+   w, h = the size of the game picture. */
+const FACE_DATA = {"boon":{"eyes":[230,0,41,42],"mouth":[250,9,50,52],"e":["base","blink","up","down","back","happy","angry","scared","sad","dizzy"],"m":["base","talk_a","talk_o","talk_e","happy","angry","scared","sad","dizzy"],"w":300,"h":279},"killer":{"eyes":[57,9,74,98],"mouth":[56,58,79,64],"e":["base","blink","left","right","up","down","happy","angry","scared","sad","dizzy"],"m":["base","talk_a","talk_o","talk_e","happy","angry","scared","sad","dizzy"],"w":141,"h":280},"george":{"eyes":[73,117,127,105],"mouth":[0,110,173,213],"e":["base","blink","up","down","laugh","angry","hurt","dizzy"],"m":["base","shut","roar","laugh","angry","hurt","dizzy"],"w":426,"h":520}};

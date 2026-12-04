@@ -727,3 +727,15 @@ Cererea: "Lola nu arunca pui ci trage pârțuri care transformă inamicii în ce
   Cat se face cenusa, monstrul nu se misca, nu loveste, nu mai e tinta (`e.ashT`, `petAlive`) si se deseneaza doar cenusa lui (`drawStanding`). O pasare lasa intai eroul pe care il tine, cade pe loc cu diamantele, iar cenusa ei se sfarama sus, in aer. Un monstru lovit de un erou in timpul asta moare ca de obicei.
 - **Cenusa e alta pentru fiecare fel de monstru** (`ashStyle`), dupa culoarea focului lui (`PET_FIRE`): robotii au cenusa albastruie si scapa piulite care sar pe jos; melcii verzuie, cu bule; Micul George violet, cu stele; conurile maro cald, cu jaratic; fiecare din cei zece monstri ai copiilor are culoarea lui si confetti, bule, stele sau jaratic. Cenusa nu e niciodata gri (regula 4).
 - **Sunetele** (`docs/06-sunet.md`): `fart` si `ash` sunt ale lui Boon: ies din difuzorul controllerului lui, daca e ales (I7).
+
+## Update 4 decembrie 2026: fetele si corpurile personajelor (I13)
+
+Cererea: "expresii ale fetelor la personaje, sa își miște gura când vorbesc, sa își miște corpul natural, sa se uite in zona in care merg, sa respire". Cum sunt facute imaginile: `docs/05-pictura.md`, "Fete si corpuri vii (I13)". Aici: cand se schimba fata (`src/077-faces.js`).
+
+- **Clipitul**: la 2 - 5.5 secunde (`blink`), cate o clipa (`blinkTime` 0.13 s), uneori de doua ori (`double`). Nu clipeste cand expresia are ochii ei.
+- **Privirea**: cand merge, se uita incotro merge (sus, jos, in laturi). Pe loc, un erou se uita la un monstru treaz sau la George mai aproape de `lookFar` (520), altfel la prietenul lui; George se uita la eroul cel mai apropiat. Cand n-are la ce, arunca din cand in cand o privire intr-o parte (`lookAround`). Ochii sar la o privire noua doar dupa ce dorinta a tinut `lookHold` (0.3 s) si stau acolo cel putin `lookMin` (0.4 s): nu clipocesc.
+- **Gura**: cand eroul vorbeste (vocea lui, `say`), gura urmeaza cat de tare se aude clipul, de 40 de ori pe secunda (`Snd.mouth`): sub `talkClosed` inchisa, pana la `talkHalf` pe jumatate, peste larg deschisa (a sau o). Pentru vorbirea fara clipuri (silabele), gura se deschide pe fiecare silaba. George isi deschide falcile (`roar`) cand ocheste si clantane din cand in cand din dinti.
+- **Expresiile eroilor**, in ordine: cazut (asteapta prietenul): trist; ametit: ametit; dus de pasare: speriat; nivelul castigat: fericit; ataca (gheare, manusi, aruncare, lovitura): furios; George mai aproape de `scaredNear` (330) si nu ataca: speriat. Altfel ce s-a intamplat de curand: un diamant luat sau primit (fericit, `happyTime` 0.9 s), lovit (speriat, `hurtTime` 0.6 s).
+- **Expresiile lui George**: lovit (`hurt`), ametit sau obosit (`dizzy`), cand ataca (`angry`); rade (`laugh`, `laughTime` 1 s) cand loveste un erou. Fara coroana (lupta mare castigata) ramane imaginea lui speriata, fara alte fete.
+- **Corpul**: respira, se apleaca in mers, capul ramane in urma cand porneste sau se opreste, gatul se leagana pe loc.
+- Fata si corpul doar se deseneaza: nu schimba nimic in reguli.

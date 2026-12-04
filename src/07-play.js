@@ -84,7 +84,7 @@ function updateGifts(dt) {
     if (u < 1) continue;
     P.gifts.splice(i, 1);
     P.found[g.to]++; f.numT = 0.3;                      // nothing is lost: the egg arrives even if the giver was hit on the way
-    Snd.play('egg', 0, g.to); Input.rumble(g.to, 0, 0.4, 80); say(g.to, 'thanks');
+    Snd.play('egg', 0, g.to); Input.rumble(g.to, 0, 0.4, 80); say(g.to, 'thanks'); faceEvent(P.heroes[g.to], 'happy', CONFIG.look.face.happyTime);
     burst(f.x, f.y - 50, 8, { speed: 130, life: 0.6, up: 40 });
   }
 }
@@ -256,7 +256,7 @@ function collectEgg(e, k) {
     Snd.play('giant', 0, k); say(k, 'giant'); burst(e.x, e.y - 30, 70, { speed: 320, life: 1.6, size: 12, up: 80 }); burst(e.x, e.y - 30, 30, { kind: 'petal', cols: PETALS, speed: 220, life: 2, g: 60 });
     P.banner = { kind: 'giant', t: 4.5 }; Input.rumble(0, 0.6, 0.8, 400); Input.rumble(1, 0.6, 0.8, 400);
   } else {
-    Snd.play('egg', P.combo, k);
+    Snd.play('egg', P.combo, k); faceEvent(P.heroes[k], 'happy', CONFIG.look.face.happyTime);
     if (e.dropped) say(k, 'regain'); else if (P.combo === 4) say(k, 'eggs5'); else if (Math.random() < 1 / 3) say(k, 'egg');
     burst(e.x, e.y - 14, 9, { speed: 150, life: 0.6, up: 50 });
     for (let j = 0; j < 4; j++) part(e.x + (Math.random() - 0.5) * 20, e.y - 14, { vy: -30 - Math.random() * 40, vx: (Math.random() - 0.5) * 40, life: 1, max: 1, size: 4, col: '#FFF3C0', kind: 'dot', g: -10 });
@@ -370,6 +370,8 @@ function ringFight() {
 function hitHero(h, sx, sy) {
   if (h.down || h.dizzy > 0 || h.inv > 0 || h.boost > 0 || P.done || h.safe || h.shield || h.carried) return;      // the rocket: nothing hurts
   if (!Input.slots[h.k].joined) return;          // a hero nobody controls cannot lose eggs
+  faceEvent(h, 'scared', CONFIG.look.face.hurtTime);                       // I13: "ouch" on his face; George laughs
+  if (P.duel) faceEvent(P.duel, 'laugh', CONFIG.look.face.laughTime);
   if (ringFight() && (h.ringHits || 0) < CONFIG.ring.hits) {      // the ring: one piece turns red. No egg falls, he stays on his feet
     const R = CONFIG.ring; h.ringHits = (h.ringHits || 0) + 1; h.ringFlash = 0.4; P.hits++;
     if (P.duel && !P.duel.over) P.duel.downs = (P.duel.downs || 0) + 1;

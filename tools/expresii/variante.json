@@ -1,0 +1,44 @@
+{
+ "prefix": "Edit this exact picture. Keep everything else exactly identical: the same character, the same pose, the same position and size in the frame, the same colours, the same painted texture, the same lighting, the same flat cream background, the same framing. Change ONLY the face: ",
+ "suffix": " Nothing else changes.",
+ "boon": {
+  "up": "his pupil now looks up, toward the top of the picture. Same eye, same size, only the pupil moves up.",
+  "down": "his pupil now looks down, toward his feet. Same eye, same size, only the pupil moves down.",
+  "back": "his pupil now looks back over his shoulder, to the left side of the picture. Same eye, same size, only the pupil moves left.",
+  "talk_a": "his mouth is now wide open as if he is saying 'AAH', a dark plum mouth inside with a pink tongue. The eye stays exactly as it is.",
+  "talk_o": "his mouth is now a small round open 'O', as if he is saying 'OOH'. The eye stays exactly as it is.",
+  "talk_e": "his mouth is now half open while he talks, showing a little pink tongue. The eye stays exactly as it is.",
+  "happy": "a big happy open smile with a pink tongue, and his eye squints happily into an upward curved arc, like a laughing closed eye.",
+  "angry": "a determined angry face: a thick lowered eyebrow over the eye slanting down toward the snout, a narrowed eye, and a tight grimace showing small white teeth.",
+  "scared": "a scared face: the eye wide open with a small pupil, a worried raised eyebrow above it, the mouth a small wobbly open oval.",
+  "sad": "a sad face: a droopy half-closed eyelid, a sad eyebrow tilted up, the mouth a small downturned frown.",
+  "dizzy": "a dizzy face: a swirly spiral drawn in the eye instead of the pupil, the mouth a crooked wavy open line with the tip of the tongue out.",
+  "blink": "his big eye is now gently closed - a soft curved closed eyelid in the same blue as his head, with a few short eyelashes, relaxed, like a blink."
+ },
+ "killer": {
+  "blink": "both eyes are now gently closed: two soft curved closed eyelids in his skin colour, relaxed, like a blink. The mouth stays exactly as it is.",
+  "left": "the pupils: he is now looking sideways, far to the LEFT side of the picture. In BOTH big white googly eyes the dark pupil moves all the way to the left edge of the white, touching it, so a big crescent of white shows on the right side of each pupil. The eye whites keep their shape and size.",
+  "right": "the pupils: he is now looking sideways, far to the RIGHT side of the picture. In BOTH big white googly eyes the dark pupil moves all the way to the right edge of the white, touching it, so a big crescent of white shows on the left side of each pupil. The eye whites keep their shape and size.",
+  "up": "both pupils now look up, toward the top of the picture. Same eyes, same size, only the pupils move up. The mouth stays exactly as it is.",
+  "down": "both pupils now look down, toward his shoes. Same eyes, same size, only the pupils move down. The mouth stays exactly as it is.",
+  "talk_a": "his mouth is now wide open as if he is saying 'AAH': an open dark plum mouth, the top row of his white grid teeth, and a pink tongue. The eyes stay exactly as they are.",
+  "talk_o": "his mouth is now a small round open 'O', as if he is saying 'OOH'. The eyes stay exactly as they are.",
+  "talk_e": "his mouth is now half open while he talks, his white grid teeth slightly apart. The eyes stay exactly as they are.",
+  "happy": "a big happy laughing face: both eyes squint happily into upward curved arcs, and a huge open laughing grin with his white grid teeth and a pink tongue.",
+  "angry": "a determined angry face: two thick lowered eyebrows slanting down toward the middle, narrowed eyes, and his white grid teeth gritted together in a tight grimace.",
+  "scared": "a scared face: both eyes wide open with tiny pupils, worried raised eyebrows, and a small wobbly open mouth.",
+  "sad": "a sad face: droopy half-closed eyelids, sad eyebrows tilted up in the middle, and a small downturned frown.",
+  "dizzy": "a dizzy face: swirly spirals drawn in both eyes instead of the pupils, and a crooked wavy open mouth with the tip of the tongue out."
+ },
+ "george": {
+  "blink": "his eye is now closed: a soft curved closed eyelid, the eyebrow stays. The mouth stays exactly as it is.",
+  "up": "his pupil now looks up, toward the top of the picture. Same eye, only the pupil moves. The mouth stays exactly as it is.",
+  "down": "his pupil now looks down, toward the ground. Same eye, only the pupil moves. The mouth stays exactly as it is.",
+  "shut": "his jaws are now closed, the white teeth of the top and bottom jaw meeting in a tight toothy grin. The eye stays exactly as it is.",
+  "roar": "his jaws are now wide open as if he roars, showing all his white teeth and a pink tongue. The eye stays exactly as it is.",
+  "laugh": "a mean laughing face: his eye squints in a smug upward curve, the eyebrow raised, his jaws wide open laughing with all his white teeth.",
+  "angry": "a furious face: a thick eyebrow pulled down hard, a narrowed glaring eye, his jaws snarling with all the teeth showing.",
+  "hurt": "an 'ouch' face: his eye squeezed shut in pain, the eyebrow crumpled, his jaws open in a wobbly 'ow'.",
+  "dizzy": "a dizzy face: a swirly spiral drawn in his eye instead of the pupil, his jaws hanging open crooked with the tongue out."
+ }
+}
