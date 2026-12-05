@@ -263,14 +263,14 @@ Ce mai stie nivelul 7 (T7.5):
 
 ### Nivelul 10: Peștera Ecoului (`cave`) (T9, 28 noiembrie 2026)
 
-- Definitia: `LEVEL_DEFS_L[9]`. Muzica `l1`, paleta `cave` (noapte), `look: 'diorama'`, `ambient: '#3A2E6A'`, `dark: true`.
+- Definitia: `LEVEL_DEFS_L[9]`. Muzica `l1`, paleta `cave` (noapte), `look: 'diorama'`, `ambient: '#C8C0F0'` (era `#3A2E6A` pana pe 4 decembrie 2026: prea intunecat), `dark: true`.
 - Doua benzi `wall` (cod 3), late de 160: `orb1` si `orb2`. Zidul e din pietre violet (`paintWall`, ramura `L.def.dark`); usa e o lespede de piatra care coboara in pamant (`drawStoneDoor`), cu semnul cristalelor pe care le asteapta.
 - Cristalele de purtat sunt in `L.orbs` (`placeOrbs`, `src/065-mech.js`): Cristalul-Soare (`sun`, oricine) in prima treime, departe de cararea principala; cristalul turcoaz (al lui Boon) in jumatatea de sus a treimii din mijloc, cel albastru (al lui Killer) in jumatatea de jos.
 - Piedestalele sunt intrari `kind: 'pedestal'`. Piedestalul Cristalului-Soare sta pe carare, la `CONFIG.mech.plateGap` (700) de trecere, ca prima placa de la nivelul 7.
 - Ciupercile-felinar iau locul felinarelor (`lanterns: true`, `L.lanterns`). Nu se mai picteaza in fundal: se deseneaza la fiecare cadru (`drawShroomLantern`), pentru ca se aprind si se sting.
 - Jucaria nivelului: cinci cristale cantatoare in peretele de sus, intre cele doua ziduri (`L.chimes`). Sunt `solids` de tip `chime`. Steaua `chime` sta ascunsa sub ele pana canta toate cinci.
 - Steaua `islet` e pe un lac subteran (`pond: true`), steaua `nook` intr-un cerc de pietre.
-- Imaginile sunt decupate din harta aprobata (`art/krea-ref/nivel10-harta.jpg`): `cave_tree1` (cristale), `cave_tree2` (stalagmite), `cave_spark`, `cave_rock`, `cave_bush`, `cave_flowers` (ciuperci mici), `cave_shroom` (ciuperca-felinar), `cave_sun` (Cristalul-Soare), `cave_ped` (piedestalul, recolorat in violet), `cave_chime0` - `cave_chime4` (cristalele cantatoare; primele doua sunt si cristalele mici de purtat). Nu s-au facut imagini Krea noi pentru acest nivel.
+- Imaginile sunt decupate din harta aprobata (`art/krea-ref/nivel10-harta.jpg`): `cave_tree1` (cristale), `cave_tree2` (stalagmite), `cave_spark`, `cave_rock`, `cave_bush`, `cave_flowers` (ciuperci mici), `cave_shroom` (ciuperca-felinar), `cave_sun` (Cristalul-Soare), `cave_ped` (piedestalul, recolorat in violet), `cave_chime0` - `cave_chime4` (cristalele cantatoare; primele doua sunt si cristalele mici de purtat). Nu s-au facut imagini Krea noi pentru acest nivel. Din 4 decembrie 2026 cristalele, ciuperca-felinar si Cristalul-Soare au filme Krea (`anim_cave_*`, `docs/05-pictura.md`, "Pestera vie").
 - Diferente fata de `25-niveluri-7-12.md`: umbrele nu sunt un inamic nou, sunt monstrii copiilor care se poarta ca niste umbre; Cristalul-Soare nu sta la 700 de zid, ci departe de carare, iar piedestalul lui sta la 700 de trecere; muzica e `l1`, nu `l9` (nu exista).
 
 ## Update 1 decembrie 2026: ce sta in picioare in 3D (`L.stand3d`, `L.ground3d`)

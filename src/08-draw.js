@@ -276,6 +276,7 @@ function drawWorldFlat(c, v) {
   }
   if (L.cave && L.cave.reveal < 0.99) { c.globalAlpha = 1 - L.cave.reveal * 0.96; c.drawImage(L.coverCv, L.cover.x, L.cover.y); c.globalAlpha = 1; }
   if (P.nestOpen && !L.boss) { const gl = 0.6 + 0.4 * Math.sin(t * 4); const g = c.createRadialGradient(L.nest.x, L.nest.y, 40, L.nest.x, L.nest.y, 260); g.addColorStop(0, 'rgba(255,226,140,' + 0.55 * gl + ')'); g.addColorStop(1, 'rgba(255,226,140,0)'); c.fillStyle = g; c.beginPath(); c.arc(L.nest.x, L.nest.y, 260, 0, TAU); c.fill(); }
+  drawCaveLive(c, v);                                            // level 10: the crystals flare, one after another (078-cave-live.js)
   if (L.arena) drawArenaBack(c);
   for (const r of P.rings) {
     const u = r.t / 0.55, rad = r.max * easeOut(u);
@@ -353,7 +354,7 @@ function drawStanding(c, it, t) {
     for (const h of P.heroes) if (h.y < o.y && h.y > o.y - hh - 40 && Math.abs(h.x - r.x) < hw + 30) c.globalAlpha = 0.4;
     if (o.kind === 'tree') {
       const sh = Math.sin(t * 34) * r.shake * 0.07, w = r.sprite.width;
-      c.save(); c.translate(r.x, r.y + r.R * 1.1); c.rotate(sh); c.drawImage(r.sprite, -w / 2, -r.R * 2.45); c.restore();
+      c.save(); c.translate(r.x, r.y + r.R * 1.1); c.rotate(sh); c.drawImage(r.sprite, -w / 2, -r.R * 2.45); drawLiveTree(c, r); c.restore();      // level 10: the crystal's Krea film over it
       if (r.starTree && r.starTree.hidden) { c.globalAlpha *= 0.55 + 0.35 * Math.sin(t * 3); c.fillStyle = '#FFE9C8'; starPath(c, r.x + r.R * 0.2, r.y - r.R * 0.25, 15, t * 0.5); c.fill(); }
     } else { c.drawImage(r.sprite, r.x - 80, r.y - 280); if (L.night) drawPinwheel(c, r.x, r.y - 206, r.ang); else drawMillBlades(c, r.x, r.y - 202, r.ang); }      // second game: a totem with a rainbow pinwheel
     c.globalAlpha = 1;
@@ -813,11 +814,12 @@ function drawStarSpark(c, x, y, r, a) {
 }
 function collectLights(L) {
   _lights.length = 0;
-  for (const h of P.heroes) addLight(h.x, h.y - 70, L.def.dark ? 190 : 150, mix(CONFIG.heroes[h.k].color, '#FFF6E0', 0.5), L.def.dark ? 0.6 : 0.45);      // in the dark cave a little more: the children must always see their hero
+  for (const h of P.heroes) addLight(h.x, h.y - 70, 150, mix(CONFIG.heroes[h.k].color, '#FFF6E0', 0.5), 0.45);      // the cave is light enough since 4 December 2026: the same as elsewhere (more washed the hero out)
   for (const h of P.heroes) if (h.boost > 0) addLight(h.x, h.y - 60, 200, '#FFE9A8', 0.45, true);                  // the rocket: a big warm light around the shining hero
   for (const p of L.inputs || []) if (p.kind === 'plate' && p.on) addLight(p.x, p.y, 110, '#FFF0C0', 0.5);      // a pressed plate glows (T7.2)
   for (const g of L.gates || []) if (g.kind === 'chasm' && g.vis > 0.2) addLight(g.x, g.y, 170, '#FFF2D8', 0.45 * Math.min(1, g.vis), true);   // the bridge of light shines (T7.4)
   if (L.cage && L.cage.done) addLight(L.cage.x, L.cage.y - 90, 150, '#FFE9A8', 0.6, true);                      // the open cage shines
+  caveLiveLights(L);                                                                                              // level 10: a crystal gives light while it flares
   petLights();                                                                                                    // I6: a burning monster lights up around it
   for (const e of P.eggs) if (e.delay <= 0 && e.state === 'idle' && !(e.big && L.cave && L.cave.reveal < 0.05)) addLight(e.x, e.y, 50, '#FFE6A8', 0.7);
   for (const s of P.stars) if (!s.got && !s.hidden) addLight(s.x, s.y, 60, '#FFF0B8', 0.7, true);
@@ -1009,6 +1011,7 @@ function drawPlay(c) {
   hide3D();
   const v = drawWorld(c);
   drawLightMap(c, v);
+  drawCaveRays(c, v);                           // level 10: shafts of light from the roof of the cave (078-cave-live.js)
   drawMotes(c, v);
   drawFront(c, v);
   drawHints(c, v);

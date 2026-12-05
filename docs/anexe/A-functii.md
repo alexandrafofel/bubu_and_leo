@@ -4,7 +4,7 @@
 
 Fiecare functie, functie sageata si metoda din cod, in ordinea din fisier. Coloana "Comentariul din cod" este textul scris chiar langa functie. Explicatiile pe larg sunt in capitolele din docs/.
 
-Total: 882 intrari.
+Total: 883 intrari.
 
 ## 01-config.js
 
@@ -374,15 +374,16 @@ Nicio functie.
 | 753 | `drawPedestal(c, p, t)` | functie |  |
 | 766 | `drawShroomLantern(c, ln, t)` | functie |  |
 | 773 | `drawChimes(c, ch, t)` | functie |  |
-| 786 | `drawStoneDoor(c, g, t)` | functie | The stone door of the cave: violet slabs with the sign of the crystal that opens it. It sinks into the ground when the gate opens. |
-| 802 | `drawMechs(c, t)` | functie |  |
-| 818 | `drawRocket(c, x, y, t, s)` | functie | The helper of the second game: a little rocket. Whoever touches it makes both heroes fast. |
-| 832 | `drawRockProj(c, x, y, rot, r)` | functie | Things thrown in the second game: a glowing rock (George) and a spear (his soldiers). |
-| 837 | `drawSpear(c, x, y, ang, s)` | functie |  |
-| 845 | `drawSoldier(c, so, t)` | functie | One of George's soldiers: a small lizard with a helmet and a spear. They stand around the arena. throwT > 0 = it just threw. |
-| 872 | `drawGlove(c, x, y, r, sd, t)` | functie | One goalkeeper glove: red, white palm, a blue star in the palm. sd = which side it points to. |
-| 885 | `drawBone(c, x, y, r, spin)` | functie | Boon's boomerang bone: two round ends and a shaft, cream amber, with a small crack. |
-| 898 | `drawThrown(c, x, y, r, spin, look)` | functie | What a thrown thing looks like: Killer's and Leo's ball, or Boon's bone. |
+| 788 | `stoneDoorSprites(w, hh)` | functie | The stone doors of the cave (T9; repainted 4 December 2026). Painted once per size (sprite): a slab of rounded violet blocks with a light top edge, and, when it is open, the floor of the doorway as a soft wash of the path colour. |
+| 811 | `drawStoneDoor(c, g, t)` | functie |  |
+| 829 | `drawMechs(c, t)` | functie |  |
+| 845 | `drawRocket(c, x, y, t, s)` | functie | The helper of the second game: a little rocket. Whoever touches it makes both heroes fast. |
+| 859 | `drawRockProj(c, x, y, rot, r)` | functie | Things thrown in the second game: a glowing rock (George) and a spear (his soldiers). |
+| 864 | `drawSpear(c, x, y, ang, s)` | functie |  |
+| 872 | `drawSoldier(c, so, t)` | functie | One of George's soldiers: a small lizard with a helmet and a spear. They stand around the arena. throwT > 0 = it just threw. |
+| 899 | `drawGlove(c, x, y, r, sd, t)` | functie | One goalkeeper glove: red, white palm, a blue star in the palm. sd = which side it points to. |
+| 912 | `drawBone(c, x, y, r, spin)` | functie | Boon's boomerang bone: two round ends and a shaft, cream amber, with a small crack. |
+| 925 | `drawThrown(c, x, y, r, spin, look)` | functie | What a thrown thing looks like: Killer's and Leo's ball, or Boon's bone. |
 
 ## 06-level.js
 
@@ -794,50 +795,50 @@ Nicio functie.
 | 240 | `worldView()` | functie | What part of the world the screen shows this frame: left, top and zoom. The 2D world and the 3D world (draw3D) use the same. |
 | 248 | `drawWorld(c)` | functie |  |
 | 263 | `drawWorldFlat(c, v)` | functie | What lies on the ground, under everything that stands: water, rings, the eggs and stars, the guides, the plates. c is already in world coordinates. The 3D world (085-draw3d.js) paints the same into a layer that lies on its ground. |
-| 309 | `collectStanding()` | functie | Everything that stands up, sorted by depth, into _sorted: {y, k, o}. drawStanding draws one of them. |
-| 323 | `drawStanding(c, it, t)` | functie |  |
-| 389 | `drawWorldTop(c, v)` | functie | What flies over everything that stands: George's throws, the magic ball, the birds, the waterfall, the particles. |
-| 440 | `drawWind(c, t)` | functie | Wind streaks, in screen space. |
-| 454 | `hintTarget()` | functie |  |
-| 464 | `nearestEgg(h, reqOnly, maxD)` | functie | The helper arrow: a soft arrow next to a hero that shows where to go and, in a small bubble, what waits there. |
-| 469 | `guideTarget(h)` | functie |  |
-| 493 | `drawGuides(c)` | functie |  |
-| 526 | `drawMechAct(c, k, act, x, y, r, t)` | functie |  |
-| 532 | `drawHints(c, v)` | functie |  |
-| 588 | `pressLabel(k)` | functie sageata |  |
-| 590 | `levelProgress()` | functie | How far the level is: eggs in groups, then the guardian, then the nest. |
-| 605 | `seg(k)` | functie sageata |  |
-| 614 | `drawProgress(c)` | functie |  |
-| 644 | `drawPort(c, k, cx, cy, r, dizzy)` | functie | The round picture of a hero (the one painted after the children's drawings) in a ring of his color; r = the radius of the ring. |
-| 656 | `drawTick(c, x, y, r)` | functie | A round green tick, painted: the quota is found. |
-| 666 | `drawBadge(c, k, x, y)` | functie | The corner badge: portrait, name, difficulty and, when the level has a quota, "found / quota" in green (done) or red (still missing). 300 x 108, inside the band (16 to 124). |
-| 689 | `downBanner()` | functie | "Ajută-l pe Boon! ○" while a friend is down and the seconds are running. It comes before any other banner. |
-| 693 | `waitBanner()` | functie |  |
-| 704 | `drawMidCard(c, ban)` | functie | The card in the middle, with what a banner says when there is one. A banner never comes down over the world. |
-| 782 | `drawHUD(c)` | functie |  |
-| 797 | `lightSprite(col)` | functie |  |
-| 804 | `addLight(x, y, r, col, a, glow)` | functie |  |
-| 809 | `drawStarSpark(c, x, y, r, a)` | functie | A little four-pointed sparkle (the rocket's shine). |
-| 814 | `collectLights(L)` | functie |  |
-| 841 | `drawLightMap(c, v)` | functie |  |
-| 869 | `waterSpark()` | functie |  |
-| 876 | `drawWater(c, L, t, l, tp, vw, vh)` | functie |  |
-| 894 | `moteKind(L)` | functie |  |
-| 896 | `moteSprite(col)` | functie |  |
-| 902 | `moteInit(L)` | functie |  |
-| 910 | `drawMotes(c, v)` | functie |  |
-| 937 | `heroScreenBox(h, v)` | functie |  |
-| 941 | `frontOffset(L, v)` | functie |  |
-| 945 | `updateFront(L, v)` | functie | the alphas: called while drawing, from the time that passed in the game |
-| 962 | `drawFront(c, v)` | functie |  |
-| 975 | `drawWordBubbles(c, v)` | functie | The balloon with the meaning of the word a hero just said (T13): the word as he said it, and under it what it means. One balloon per hero. It sits over his head, in his color; if there is no room above (the band at the top), it goes under him. It never covers a hero and never goes over the band. |
-| 1002 | `drawPlay(c)` | functie |  |
-| 1020 | `drawEdgePulse(c)` | functie | The last three seconds: the edge of the screen breathes in the fallen hero's own color. Never red-dark, never black. |
-| 1030 | `drawNestShelter(c)` | functie | The shelter ring around the nest. It is there on every level: lighter when a hero stands inside, stronger during a mini-fight. |
-| 1038 | `drawDecor(c, l, tp, vw, vh)` | functie | The moving decor on screen (snails, ladybugs), every frame. All other decor is already in the level picture. |
-| 1054 | `drawArenaBack(c)` | functie | the torches of fire around the arena |
-| 1058 | `drawThrone(c)` | functie |  |
-| 1065 | `drawGeorgeBoss(c, o, t)` | functie |  |
+| 310 | `collectStanding()` | functie | Everything that stands up, sorted by depth, into _sorted: {y, k, o}. drawStanding draws one of them. |
+| 324 | `drawStanding(c, it, t)` | functie |  |
+| 390 | `drawWorldTop(c, v)` | functie | What flies over everything that stands: George's throws, the magic ball, the birds, the waterfall, the particles. |
+| 441 | `drawWind(c, t)` | functie | Wind streaks, in screen space. |
+| 455 | `hintTarget()` | functie |  |
+| 465 | `nearestEgg(h, reqOnly, maxD)` | functie | The helper arrow: a soft arrow next to a hero that shows where to go and, in a small bubble, what waits there. |
+| 470 | `guideTarget(h)` | functie |  |
+| 494 | `drawGuides(c)` | functie |  |
+| 527 | `drawMechAct(c, k, act, x, y, r, t)` | functie |  |
+| 533 | `drawHints(c, v)` | functie |  |
+| 589 | `pressLabel(k)` | functie sageata |  |
+| 591 | `levelProgress()` | functie | How far the level is: eggs in groups, then the guardian, then the nest. |
+| 606 | `seg(k)` | functie sageata |  |
+| 615 | `drawProgress(c)` | functie |  |
+| 645 | `drawPort(c, k, cx, cy, r, dizzy)` | functie | The round picture of a hero (the one painted after the children's drawings) in a ring of his color; r = the radius of the ring. |
+| 657 | `drawTick(c, x, y, r)` | functie | A round green tick, painted: the quota is found. |
+| 667 | `drawBadge(c, k, x, y)` | functie | The corner badge: portrait, name, difficulty and, when the level has a quota, "found / quota" in green (done) or red (still missing). 300 x 108, inside the band (16 to 124). |
+| 690 | `downBanner()` | functie | "Ajută-l pe Boon! ○" while a friend is down and the seconds are running. It comes before any other banner. |
+| 694 | `waitBanner()` | functie |  |
+| 705 | `drawMidCard(c, ban)` | functie | The card in the middle, with what a banner says when there is one. A banner never comes down over the world. |
+| 783 | `drawHUD(c)` | functie |  |
+| 798 | `lightSprite(col)` | functie |  |
+| 805 | `addLight(x, y, r, col, a, glow)` | functie |  |
+| 810 | `drawStarSpark(c, x, y, r, a)` | functie | A little four-pointed sparkle (the rocket's shine). |
+| 815 | `collectLights(L)` | functie |  |
+| 843 | `drawLightMap(c, v)` | functie |  |
+| 871 | `waterSpark()` | functie |  |
+| 878 | `drawWater(c, L, t, l, tp, vw, vh)` | functie |  |
+| 896 | `moteKind(L)` | functie |  |
+| 898 | `moteSprite(col)` | functie |  |
+| 904 | `moteInit(L)` | functie |  |
+| 912 | `drawMotes(c, v)` | functie |  |
+| 939 | `heroScreenBox(h, v)` | functie |  |
+| 943 | `frontOffset(L, v)` | functie |  |
+| 947 | `updateFront(L, v)` | functie | the alphas: called while drawing, from the time that passed in the game |
+| 964 | `drawFront(c, v)` | functie |  |
+| 977 | `drawWordBubbles(c, v)` | functie | The balloon with the meaning of the word a hero just said (T13): the word as he said it, and under it what it means. One balloon per hero. It sits over his head, in his color; if there is no room above (the band at the top), it goes under him. It never covers a hero and never goes over the band. |
+| 1004 | `drawPlay(c)` | functie |  |
+| 1023 | `drawEdgePulse(c)` | functie | The last three seconds: the edge of the screen breathes in the fallen hero's own color. Never red-dark, never black. |
+| 1033 | `drawNestShelter(c)` | functie | The shelter ring around the nest. It is there on every level: lighter when a hero stands inside, stronger during a mini-fight. |
+| 1041 | `drawDecor(c, l, tp, vw, vh)` | functie | The moving decor on screen (snails, ladybugs), every frame. All other decor is already in the level picture. |
+| 1057 | `drawArenaBack(c)` | functie | the torches of fire around the arena |
+| 1061 | `drawThrone(c)` | functie |  |
+| 1068 | `drawGeorgeBoss(c, o, t)` | functie |  |
 
 ## 09-screens.js
 

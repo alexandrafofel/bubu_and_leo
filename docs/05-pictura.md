@@ -330,7 +330,7 @@ Planul din fata (`paintFront`) isi ia culoarea din lumina nivelului (`levelAmbie
 ## Update 28 noiembrie 2026: imaginile pesterii (nivelul 10)
 
 - Imaginile nivelului 10 (`cave_*`, `PALS_ART.cave`) sunt decupate din harta aprobata `art/krea-ref/nivel10-harta.jpg`, nu generate din nou: contul Krea nu mai avea credit. Decuparea s-a facut cu GrabCut (OpenCV) pe un dreptunghi in jurul fiecarui lucru; piedestalul era gri si a fost recolorat in violet.
-- Pestera e intunecata: harta de lumina (`drawLightMap`) are ambianta `#3A2E6A`. Se vad bine doar locurile luminate (cristalele, ciupercile aprinse, cuibul). In jurul eroilor lumina e mai mare decat pe alte niveluri (190 in loc de 150), ca un copil sa isi vada mereu eroul.
+- Pestera era intunecata: harta de lumina (`drawLightMap`) avea ambianta `#3A2E6A`. Din 4 decembrie 2026 e mai luminoasa (vezi mai jos, "Pestera vie").
 - Monstrii sunt putin transparenti in pestera (umbre), si mai transparenti si mai mici la marginea luminii.
 
 ## Update 1 decembrie 2026: Lola, Câine, bradul si cadourile
@@ -391,3 +391,24 @@ Boon, Killer si George erau imagini Krea care doar topaiau. Acum au fete care se
 - In mers fata e cea din film: ochii si gura nu se schimba cat merge. Cand se opreste, fata vie revine.
 - Saritura, inclinarea, turtirea si ametirea din `drawArtChar` raman. `drawArtChar` ramane pentru restul imaginilor (inamici, animale).
 - Fara gradienti si fara `shadowBlur` (`tests/stil-grafic.js`, si `drawWalkFrame`). Costul: cadrul nivelului 6 e cu 12% peste cel vechi (`tests/performanta.js`, limita 20%).
+
+## Pestera vie (nivelul 10, 4 decembrie 2026)
+
+Proprietara: nivelul "e prea inchis la culoare si nu se vede nimic"; si "niste video-uri cu krea sa arate mai dramatic, cinematic", ca lucruri miscate in nivel.
+
+**Lumina.** Ambianta pesterii e acum `#C8C0F0` (era `#3A2E6A`). Lumina medie a ecranului a crescut de la 36 la 84 (din 255); harta aprobata are 98. Lumina din jurul eroilor e ca pe celelalte niveluri, 150 / 0.45 (era 190 / 0.6): pe o ambianta deschisa, lumina adaugata ii albea.
+
+**Filmele Krea.** Patru bucle de 4 secunde (`bytedance/seedance-2-5`, 480p, 1:1), facute din imaginile nivelului, cu aceeasi imagine ca prim si ultim cadru: bucla se reia fara salt.
+- `cave_tree1` (cristalele mari) si `cave_spark` (cristalele albastre cu cel roz): o unda de lumina urca prin cristale, fatetele se aprind, apoi se sting. Taiate cu conturul imaginii jocului (`--mode mask`): forma nu se schimba, doar lumina din ele.
+- `cave_shroom` (ciuperca-felinar): palaria se umfla si se leagana, petele se aprind aurii. Taiata dupa verde (`--mode key`, cu margine `pad`, ca palaria sa incapa).
+- `cave_sun` (Cristalul-Soare): pulseaza auriu.
+- `tools/pestera/pregatire.py` pune imaginea pe fundal verde (960 x 960); `tools/pestera/cadre.py` scoate 32 de cadre si face `art/krea/anim_<nume>.png`, cu `glow` (cat de luminos e fiecare cadru) pentru `CONFIG.look.caveLive.items`.
+
+**In joc** (`src/078-cave-live.js`):
+- Cristalele sunt pictate o data in pamant. Filmul lor se deseneaza peste ele, in acelasi loc (`drawCaveLive`, din `drawWorldFlat`), cu 8 cadre pe secunda si trecere lina intre doua cadre (`drawLiveArt`).
+- Un val de lumina trece prin pestera de la stanga la dreapta (`wave`): cristalele nu se aprind toate deodata.
+- Cat straluceste, un cristal lumineaza in jur (`caveLiveLights`, in `collectLights`), in pas cu filmul (`glow`). La varf, cateva stelute albe pe varfuri (`sparkle`).
+- Ciuperca stinsa sta (primul cadru). Aprinsa, respira.
+- Raze din tavan (`drawCaveRays`, dupa harta de lumina): patru fasii lungi, pictate o data (`caveRaySprite`), care respira si se leagana putin.
+- Portile de piatra (`drawStoneDoor`) sunt pictate o data (`stoneDoorSprites`): blocuri rotunjite cu muchia de sus luminata; poarta deschisa lasa pe jos o pata in culoarea drumului.
+- Fara gradienti pe cadru (`tests/stil-grafic.js`). In lumea 3D (nivelul 10 nu e inca in 3D) filmele nu se vad.
