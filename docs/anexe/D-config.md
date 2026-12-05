@@ -138,6 +138,67 @@ Valorile asa cum sunt acum in src/01-config.js. Explicatia fiecarei valori si mo
 | `rescue.callEvery` | `5` |  |
 | `rescue.limit` | `10` |  |
 | `rescue.together` | `1.2` |  |
+| `winter.on` | `true` |  |
+| `winter.level` | `"glade"` | bones and balls George throws in the middle fight, per level: they daze, like pinecones |
+| `winter.flakes` | `150` |  |
+| `winter.fall` | `[45,110]` |  |
+| `winter.flake` | `[3,8]` |  |
+| `winter.sway` | `26` |  |
+| `winter.prints.life` | `6` |  |
+| `winter.prints.max` | `160` |  |
+| `winter.ice.n` | `4` |  |
+| `winter.ice.r` | `[100,150]` |  |
+| `winter.ice.keep` | `420` |  |
+| `winter.ice.grip` | `2.2` |  |
+| `winter.ice.gripRun` | `1.3` |  |
+| `winter.snowball.ice` | `80` |  |
+| `winter.snowball.melt` | `20` |  |
+| `winter.snowball.meltEasy` | `12` |  |
+| `winter.slip.time` | `1.1` |  |
+| `winter.slip.timeEasy` | `0.75` |  |
+| `winter.slip.slide` | `0.35` |  |
+| `winter.slip.safe` | `2` |  |
+| `winter.slip.monster` | `2` |  |
+| `winter.gear.skate` | `3` |  |
+| `winter.gear.ski` | `3` |  |
+| `winter.gear.skateLooks` | `["kid_penguin","kid_bat"]` |  |
+| `winter.gear.skiLooks` | `["kid_boy","kid_cyclops"]` |  |
+| `winter.gear.skateSpeed` | `235` |  |
+| `winter.gear.skateTurn` | `1.7` |  |
+| `winter.gear.iceBoost` | `1.35` |  |
+| `winter.gear.crash` | `120` |  |
+| `winter.gear.crashStun` | `2` |  |
+| `winter.gear.skiSpeed` | `200` |  |
+| `winter.gear.skiZig` | `0.9` |  |
+| `winter.gear.skiAngle` | `0.6` |  |
+| `winter.gear.skiSlow` | `0.25` |  |
+| `winter.throwLead` | `1.05` |  |
+| `winter.films.anim_skate_penguin.n` | `16` |  |
+| `winter.films.anim_skate_penguin.cell` | `[250,268]` |  |
+| `winter.films.anim_skate_penguin.floor` | `8` |  |
+| `winter.films.anim_skate_penguin.stride` | `380` |  |
+| `winter.films.anim_skate_bat.n` | `16` |  |
+| `winter.films.anim_skate_bat.cell` | `[282,247]` |  |
+| `winter.films.anim_skate_bat.floor` | `8` |  |
+| `winter.films.anim_skate_bat.stride` | `380` |  |
+| `winter.films.anim_ski_boy.n` | `16` |  |
+| `winter.films.anim_ski_boy.cell` | `[218,310]` |  |
+| `winter.films.anim_ski_boy.floor` | `8` |  |
+| `winter.films.anim_ski_boy.stride` | `320` |  |
+| `winter.films.anim_ski_cyclops.n` | `16` |  |
+| `winter.films.anim_ski_cyclops.cell` | `[262,269]` |  |
+| `winter.films.anim_ski_cyclops.floor` | `8` |  |
+| `winter.films.anim_ski_cyclops.stride` | `320` |  |
+| `winter.films.fall_boon.n` | `20` |  |
+| `winter.films.fall_boon.cell` | `[534,355]` |  |
+| `winter.films.fall_boon.floor` | `8` |  |
+| `winter.films.fall_killer.n` | `20` |  |
+| `winter.films.fall_killer.cell` | `[324,392]` |  |
+| `winter.films.fall_killer.floor` | `8` |  |
+| `winter.films.throw_george.n` | `20` |  |
+| `winter.films.throw_george.cell` | `[696,577]` |  |
+| `winter.films.throw_george.floor` | `8` |  |
+| `winter.films.throw_george.dur` | `1.4` |  |
 | `pets.on` | `true` |  |
 | `pets.bootSize` | `96` |  |
 | `pets.bootSee` | `0.4` |  |
@@ -192,7 +253,7 @@ Valorile asa cum sunt acum in src/01-config.js. Explicatia fiecarei valori si mo
 | `pets.anim.lola.fart.up` | `[0,6]` |  |
 | `pets.anim.lola.fart.down` | `[16,23]` |  |
 | `pets.anim.lola.fart.fps` | `8` |  |
-| `pets.speed` | `560` | Little George: follows the nearest hero (within `near`), never hits |
+| `pets.speed` | `560` |  |
 | `pets.far` | `900` |  |
 | `pets.guard` | `325` |  |
 | `pets.quiet` | `2.5` |  |
@@ -278,7 +339,7 @@ Valorile asa cum sunt acum in src/01-config.js. Explicatia fiecarei valori si mo
 | `boss.roarRadius` | `520` |  |
 | `boss.roarPush` | `1500` |  |
 | `duel.enabled` | `true` |  |
-| `duel.hp` | `[3,3,4,4,4,5]` | Little George: follows the nearest hero (within `near`), never hits |
+| `duel.hp` | `[3,3,4,4,4,5]` |  |
 | `duel.tiredTime` | `2.4` |  |
 | `duel.eggsPerHit` | `4` |  |
 | `duel.eggsAtEnd` | `8` |  |
@@ -589,7 +650,7 @@ Valorile asa cum sunt acum in src/01-config.js. Explicatia fiecarei valori si mo
 | `lupta.miniGeorge.speed` | `110` |  |
 | `lupta.miniGeorge.near` | `640` |  |
 | `lupta.miniGeorge.drop` | `1` |  |
-| `lupta.george.minT` | `20` | the middle fight never starts in the first seconds of a level |
+| `lupta.george.minT` | `20` |  |
 | `lupta.george.midThrows` | `[2,3,3,4,4,5,5,5,5,5]` | bones and balls George throws in the middle fight, per level: they daze, like pinecones |
 | `lupta.george.nestEnemies` | `[2,4,5,6,8,10,10,11,11,11]` | small enemies he throws in the nest fight, in all, per level (half at half his hearts, the rest at his last heart) |
 | `lupta.george.enemyHp` | `[2,2,3,3,3,3,3,3,3,3]` | hearts of a thrown enemy, per level |

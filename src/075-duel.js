@@ -116,24 +116,26 @@ function duelStomp(h) {
   return true;                                               // it was close enough: this stomp (or this spin of the claws) is used up
 }
 function duelLob(n, slow) {                                  // throws n pinecones: the first where the target is going, the rest around
-  const d = P.duel, L = P.L, tg = d.target >= 0 ? P.heroes[d.target] : null; if (!tg) return;
+  const d = P.duel, L = P.L, tg = d.target >= 0 ? P.heroes[d.target] : null, n0 = d.proj.length; if (!tg) return;
   for (let i = 0; i < n; i++) {
     const ox = i === 0 ? tg.vx * 0.6 : (Math.random() - 0.5) * 380, oy = i === 0 ? tg.vy * 0.6 : (Math.random() - 0.5) * 300;
-    d.proj.push({ sx: d.x, sy: d.y - 40 - d.z, tx: clamp(tg.x + ox, 60, L.W - 60), ty: clamp(tg.y + oy, L.top + 50, L.H - 50), t: -i * 0.3, dur: 1.45 * slow, rot: 0, kind: isLupta() ? 'rock' : 'cone' });
+    d.proj.push({ sx: d.x, sy: d.y - 40 - d.z, tx: clamp(tg.x + ox, 60, L.W - 60), ty: clamp(tg.y + oy, L.top + 50, L.H - 50), t: -i * 0.3, dur: 1.45 * slow, rot: 0, kind: snowKind(isLupta() ? 'rock' : 'cone') });
   }
+  georgeSnowThrow(d, n0);                                    // winter: his throwing film, the snowballs leave his hand with it
   Snd.play('pop');
 }
 /* ---------- T15: what George throws (docs/28-t15-george-de-doua-ori.md, section 4) ---------- */
 function lvlOf(arr) { const a = arr || [0]; return a[Math.min(a.length - 1, P.L.idx)]; }
 /* n bones and balls, at the heroes: they land in a red circle and daze, like the pinecones. */
 function georgeBones(n) {
-  const d = P.duel, L = P.L, hs = P.heroes.filter((h, k) => isJoined(k) && !h.down);
+  const d = P.duel, L = P.L, hs = P.heroes.filter((h, k) => isJoined(k) && !h.down), n0 = d.proj.length;
   if (!hs.length) return;
   for (let i = 0; i < n; i++) {
     const tg = hs[i % hs.length], a = Math.random() * TAU, rr = i < hs.length ? 0 : 90 + Math.random() * 140;
     d.proj.push({ sx: d.x, sy: d.y - 40 - d.z, tx: clamp(tg.x + tg.vx * 0.5 + Math.cos(a) * rr, 60, L.W - 60), ty: clamp(tg.y + tg.vy * 0.5 + Math.sin(a) * rr * 0.7, L.top + 50, L.H - 50),
-      t: -i * 0.35, dur: CONFIG.lupta.george.flight * 1.4, rot: 0, kind: i % 2 ? 'ball' : 'bone' });
+      t: -i * 0.35, dur: CONFIG.lupta.george.flight * 1.4, rot: 0, kind: snowKind(i % 2 ? 'ball' : 'bone') });
   }
+  georgeSnowThrow(d, n0);
   Snd.play('pop');
 }
 /* n small enemies, thrown near the heroes. follow = the ones of his last heart: they keep after Boon and Killer and never give up. */
@@ -386,6 +388,7 @@ const DUEL_PAINT = {
     drawCiori(c, 0, 0, { scale: 1.25, t: t, fly: d.z > 30, mood: mood === 'dizzy' ? 'dizzy' : 'cheeky', body: '#4F7387', dark: '#3B596B', light: '#86AEBE', belly: '#A9C7D2' });
   },
   george(c, d, t, mood) {                                    // George cel Rău (second game): the same painter as the boss, the size comes from the level
+    if (drawGeorgeThrow(c, d, 1.15)) return;                 // winter: the Krea film of him throwing a snowball (079-winter.js)
     drawGeorge(c, 0, 0, { tail: tailFollow(d, d.x, t, 260), scale: 1.15, t: t, mood: mood, moving: d.state === 'move' || d.state === 'dash', walk: t * 12, squash: d.state === 'aim' ? 0.12 : d.z > 20 ? -0.12 : 0,
       who: d, mirror: d.face, live: true, lookAt: georgeLookAt(d), roar: d.state === 'aim' || d.state === 'lob', expr: d.state === 'hurt' ? 'hurt' : mood === 'dizzy' ? 'dizzy' : mood === 'angry' ? 'angry' : null });      // I13: his face
   }

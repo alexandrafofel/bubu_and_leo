@@ -739,3 +739,17 @@ Cererea: "expresii ale fetelor la personaje, sa își miște gura când vorbesc,
 - **Expresiile lui George**: lovit (`hurt`), ametit sau obosit (`dizzy`), cand ataca (`angry`); rade (`laugh`, `laughTime` 1 s) cand loveste un erou. Fara coroana (lupta mare castigata) ramane imaginea lui speriata, fara alte fete.
 - **Corpul**: respira pe loc. In mers (4 decembrie 2026) fiecare personaj are un mers filmat cu Krea: picioarele trec unul prin fata celuilalt, bratele se misca. Pasii merg dupa drumul facut (`stride`), cel mult `walkMaxHz` pe secunda. Killer are un film pentru fiecare parte.
 - Fata si corpul doar se deseneaza: nu schimba nimic in reguli.
+
+## Update 5 decembrie 2026: iarna pe nivelul 1
+
+Cererea proprietarei: "la level 1 fa sa ninga, sa fie zapada si sa si alunece unde e gheata ... la niste monstri sa le pui patine si schiuri si george cel rau sa arunce in ei cu zapada, iar daca nu ii nimeresc, unde a aruncat sa se faca gheata si ei sa cada". Mecanicile au fost aprobate inainte (caderea scurta; si monstrii fara patine cad pe gheata lui George). Codul: `src/079-winter.js`, reglajele: `CONFIG.winter` (`docs/03-config.md`), imaginile si filmele: `docs/05-pictura.md`.
+
+- **Zapada.** Ninge pe tot ecranul (si in Lumea 3D). Copacii, pietrele, tufele si florile sunt cu zapada; pamantul e alb-lila, drumul e zapada calcata. Lacul are o margine de zapada si gheata. Pasii lasa urme care se sterg dupa 6 secunde. Regulile nivelului nu se schimba: aceleasi locuri, aceleasi stele, aceeasi cota.
+- **Baltile inghetate** (`P.iceFixed`, 4 pe drum, nu langa start, cuib sau brad, nu sub un copac). Pe ele eroul alunecă: isi pastreaza viteza si se intoarce greu (`ice.grip`); in fuga alunecă si mai departe. Pe ele nu cade niciodata.
+- **Bulgarii lui George.** Pe nivelul 1 tot ce arunca George (in lupta de la jumatate si in cea de la cuib) sunt bulgari (`snowKind`). Cercul de pe jos arata unde cad, ca inainte. Un bulgare care nimereste un erou il loveste ca oasele. Unul care nu nimereste pe nimeni face acolo o pata rotunda de gheata noua (`P.ice`), care se topeste dupa 20 de secunde (pe "Ușor" 12). In cuib, pe apa sau langa un erou nu se face gheata.
+- **Caderea.** Un erou care calca pe gheata noua alunecă putin, cade pe fund si se ridica singur dupa 1.1 secunde (pe "Ușor" 0.75): filmul Krea al caderii lui. Nu pierde nimic, nu cere ajutor, nu are numaratoare. Cat sta jos nu poate fi lovit si nu are puteri; inca 2 secunde dupa ce se ridica nu mai poate cadea. Un erou cazut (care asteapta ajutorul), dus de pasare sau in racheta nu cade. Un erou pe care nu-l tine nimeni nu cade.
+- **Patinatorii** (3: pinguinul si liliacul). Merg repede (235), in curbe largi: se intorc greu, asa ca un copil le poate iesi din cale. Pe gheata merg si mai repede. Daca intra intr-un copac sau o piatra in viteza, cad si stau ametiti 2 secunde: atunci se bat usor.
+- **Schiorii** (3: baiatul si ciclopul). Merg in zigzag spre erou si lasa doua dare in zapada. La fiecare intoarcere incetinesc: momentul sa fie loviti.
+- **Monstrii fara patine** (melcii copacilor, cei aruncati de George, Micul George) cad si ei pe gheata noua si stau ametiti 2 secunde. Copiii ii pot atrage pe gheata.
+- Patinatorii si schiorii au aceleasi inimi si lasa aceleasi diamante. Pe nivelul 1 sunt doar 6 monstri la inceput, deci toti 6 au patine sau schiuri; ceilalti vin din copacii care lumineaza si de la George.
+- Celelalte niveluri raman ca inainte.

@@ -435,3 +435,11 @@ Ce s-a schimbat:
 
 - `Snd.mouth(k)` spune cat de deschisa e acum gura eroului k (0 - 1). Cand un clip al vocii porneste (`voiceSay`), se tine minte unde si cand; cat de tare e clipul, de 40 de ori pe secunda, se calculeaza o data pe clip (`envOf`, impartit la maximul lui). Pentru vorbirea din silabe, gura se deschide pe fiecare silaba.
 - Fata (`src/077-faces.js`) alege gura dupa numarul asta (`CONFIG.look.face.talkClosed`, `talkHalf`).
+
+## Update 5 decembrie 2026: iarna (nivelul 1)
+
+- `snowStep` (al eroului): pe zapada pasii sunt un scartait moale (zgomot prin trece-jos si un sinus scurt), in loc de `step`.
+- `snowPuff`: un bulgare cade, "puf" (zgomot moale si un sinus jos).
+- `slip` (al eroului): alunecă si cade, un fasait care coboara, apoi o bufnitura moale de marimba.
+- `slide` (al eroului): intra in viteza pe gheata, un susur scurt.
+- Ale eroului (`CHR`): `snowStep`, `slip`, `slide` se aud in controllerul lui.

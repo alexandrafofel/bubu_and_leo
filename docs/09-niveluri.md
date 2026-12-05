@@ -278,3 +278,7 @@ Ce mai stie nivelul 7 (T7.5):
 `paintLevel` noteaza in `L.stand3d` fiecare imagine Krea care sta in picioare: copacii (`treeArt`), pietrele si tufisurile (`L.solids`), tortele, cele trei randuri de copaci de sus si tufisurile de pe margini (`drawArtStand`). Fiecare are `{ n, x, y, h }`: numele imaginii, piciorul si inaltimea.
 
 Pe nivelurile din `CONFIG.look.view3dLevels`, `paintLevel` face si `L.ground3d`: o copie a picturii facuta dupa decor si inainte de umbrele lucrurilor solide, la care se adauga cuibul, culoarea benzii de sus si granulatia hartiei. E pamantul lumii 3D. `L.bg` ramane neschimbat: 2D-ul il foloseste ca inainte.
+
+## Update 5 decembrie 2026: nivelul 1 e iarna
+
+Nivelul 1 (`glade`) e acelasi nivel (aceeasi grila, aceleasi locuri), cu culorile `PALS_WINTER.glade` si imaginile `l1w_*` (`palOf`). Lacul are o margine de zapada (`P.winter` in pictura fundalului). La inceputul nivelului (`winterStart`, dupa brad) se pun 4 balti inghetate pe drum, cu loc liber in jur (`iceRoom`: fara apa, fara copaci sau pietre peste ele), si monstrii primesc patine sau schiuri (`gearAssign`). Jocul: `docs/10-gameplay.md`.

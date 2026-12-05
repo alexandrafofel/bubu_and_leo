@@ -154,8 +154,20 @@ const PALS_ART = {
             tree: ['cave_tree1', 'cave_tree2'], spark: 'cave_spark', rock: 'cave_rock', bush: 'cave_bush', flowers2: 'cave_flowers', band: '#2E2660',
             water: ['#24306E', '#3A5AA8', '#5A8AD0', '#CFE6FF'], wall: ['#5A4A90', '#7A6AB0', '#B8A8E8', '#3A2E6A'] }
 };
-/* The palette of a level: PALS, with the calm Krea colors over it when the new look is on. */
-function palOf(def) { const base = PALS[def.pal], a = artOn() && CONFIG.look.calm && PALS_ART[def.pal]; return a ? Object.assign({}, base, a, { art: true }) : base; }
+/* Winter (5 December 2026, 079-winter.js): the snowy colors and the snowy Krea pictures of level 1 (art/krea/l1w_*, tools/iarna/decor.py). */
+const PALS_WINTER = {
+  glade: { g0: '#D4D0F0', g1: '#C6C0EA', tints: ['#DEDAF6', '#CCC6EE', '#D6D0F2'], path: '#B2AADE', lane: '#F2A8D8', canopy: ['#8E96D2', '#9CA4DC', '#AAB2E4'], flowers: ['#FFFFFF', '#E8E0FF', '#C8D8FF'],
+           tree: ['l1w_tree1', 'l1w_tree2'], spark: 'l1w_spark', rock: 'l1w_rock', bush: 'l1w_bush', flowers2: 'l1w_flowers', band: '#8E88C4', winter: true }
+};
+/* The level that is in winter (CONFIG.winter.level). */
+const isWinter = def => !!(CONFIG.winter && CONFIG.winter.on && def && def.key === CONFIG.winter.level);
+/* The palette of a level: PALS, with the calm Krea colors over it when the new look is on (and the snowy ones in winter). */
+function palOf(def) {
+  const base = PALS[def.pal], a = artOn() && CONFIG.look.calm && PALS_ART[def.pal];
+  if (!a) return base;
+  const w = isWinter(def) && PALS_WINTER[def.pal] && PALS_WINTER[def.pal].tree.every(n => !!ART[n]) ? PALS_WINTER[def.pal] : null;
+  return Object.assign({}, base, a, w || {}, { art: true });
+}
 const HERO_R = 27;                       // collision radius of the heroes
 const levelCount = id => clamp(((id || GAME) === 'lupta' ? CONFIG.lupta.levels : CONFIG.levels) | 0, 1, 12);
 const levelDefs = () => isLupta() ? LEVEL_DEFS_L : LEVEL_DEFS;
@@ -1026,6 +1038,7 @@ function paintLevel(L) {
   if (L.waterCells.length) {
     // water by day; at night (second game) deep blue water, or a pit: dark, with a glowing rim and far little lights
     const pit = !!L.def.pit, WC = pit ? ['#B09AFF', '#2E2862', '#3C3480', '#7A6AC8'] : A && P.water ? P.water : N ? ['#27306E', '#3F74C4', '#62A0E4', '#BFE0FF'] : [mix(P.g1, '#7A6A52', 0.4), '#82B5AE', '#9CCBC0', '#CDE8DA'];
+    if (P.winter) { cellBlobs(c, L, 2, 52, '#F6F4FF', 0.95, 46, 14); cellBlobs(c, L, 2, 44, '#D6E2FF', 0.9, 47, 12); WC[0] = '#A8B8F0'; WC[3] = '#E6F0FF'; }      // winter: a rim of snow and ice around the water
     cellBlobs(c, L, 2, 35, WC[0], pit ? 0.5 : 0.3, 41, 12); cellBlobs(c, L, 2, 29, WC[1], 1, 42, 9); cellBlobs(c, L, 2, 21, WC[2], 0.45, 43, 14);
     for (const i of L.waterCells) {
       const x = (i % L.cols + 0.5) * CS, y = ((i / L.cols | 0) + 0.5) * CS;

@@ -435,10 +435,13 @@ function drawKidEnemy(c, b, t) {
   c.fillStyle = rgba(SHADOW, 0.24); c.beginPath(); c.ellipse(b.x, b.y + 2, 32, 10, 0, 0, TAU); c.fill();
   c.save(); c.translate(b.x, b.y);
   if (b.state === 'knock') { c.translate(0, -h / 2); c.rotate(t * 9); c.translate(0, h / 2); }
+  else if (b.slipT > 0) { c.translate(0, -h * 0.15); c.rotate(-f * 1.25); c.translate(0, h * 0.35); }      // winter: fallen on the ice or after a crash, on its back
   if (sl) c.globalAlpha = 0.92;
   if (P.L && P.L.def.dark && !b.thrown) { c.globalAlpha *= b.shy > 0 ? 0.6 : 0.88; }      // T9: in the cave the monsters are shadows, a little see-through
-  drawArtChar(c, n, 0, 0, { face: f, t: t + (b.seed || 0), moving: b.dance || b.state === 'chase' || b.state === 'return', walk: t * (b.dance ? 20 : 12) + (b.seed || 0), squash: sl ? 0.08 : 0 }, h, 0.5);
+  if (!(b.gear && drawGearMonster(c, b, f, t)))                                 // winter: a skater or a skier (079-winter.js)
+    drawArtChar(c, n, 0, 0, { face: f, t: t + (b.seed || 0), moving: b.dance || b.state === 'chase' || b.state === 'return', walk: t * (b.dance ? 20 : 12) + (b.seed || 0), squash: sl ? 0.08 : 0 }, h, 0.5);
   c.globalAlpha = 1; c.restore();
+  if (b.slipT > 0) drawDizzyStars(c, b.x, b.y - h * 0.7, t);
   if (sl) {
     const zs = sprite('zzzL', 30, 34, cc => { text(cc, 'z', 15, 17, 28, '#C4BEF0', { halo: 0, shadow: 0, weight: 'bold' }); }), fz = b.face || 1;
     for (let i = 0; i < 3; i++) { const p = ((t * 0.5 + i * 0.33 + b.seed) % 1), k = 0.6 + p * 0.6; c.globalAlpha = 0.9 * (1 - p); c.drawImage(zs, b.x + 20 * fz + p * 26 - 15 * k, b.y - h - p * 44 - 17 * k, 30 * k, 34 * k); }
