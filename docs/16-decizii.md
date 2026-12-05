@@ -819,3 +819,17 @@ Hotararea de proces: `balanseaza()` sta in `tests/common.js` si cheama `giveEgg`
 | Cristalele sunt taiate cu conturul imaginii jocului, nu dupa verde. | Cristalele au si turcoaz si verde-albastru; conturul fix nu lasa margini verzi si nu se misca. Haloul din film ramane pe dinafara: il face harta de lumina. |
 | Luminile cristalelor nu intra in `darkLights`. | Ele pulseaza la 4 secunde; daca ar conta pentru umbre, monstrii ar fugi incolo si incoace la fiecare unda. Sunt decor, ca lumina slaba din jurul eroului. |
 | Razele din tavan sunt o fasie pictata o data, nu un film. | Ieftin (patru `drawImage`), si nu acopera eroii. |
+
+## Iarna pe nivelul 1 (5 decembrie 2026)
+
+| Decizia | Motivul |
+|---|---|
+| Mecanicile au fost propuse si aprobate inainte de cod. | Cererea proprietarei: "da-mi sa aprob mecanicile pe care analizezi inainte sa le implementezi". |
+| Caderea pe gheata e scurta (1.1 s) si nu costa nimic. | Alegerea proprietarei. Primul nivel, un copil de 6 ani: o cadere care scapa un diamant ar fi prea aspra. Regula 6 ramane: nimeni nu ramane blocat. |
+| Baltile de pe drum doar alunecă; doar gheata lui George face sa cazi. | Gheata de pe nivel e mereu acolo: daca ar trânti, drumul ar deveni o pacoste. Gheata lui George e rara, se vede cum se face si se topeste. |
+| Si monstrii fara patine cad pe gheata lui George. | Alegerea proprietarei: o mica tactica in doi (atragi monstrul pe gheata). |
+| Toti 6 monstri de la inceput au patine sau schiuri. | Propunerea spunea 3 + 3 din 12; nivelul 1 incepe cu 6 monstri, restul vin din copaci si de la George. 3 + 3 s-a pastrat. |
+| 4 balti, nu 5. | Drumul dintre start si cuib, departe de brad, are loc pentru 4 balti care nu se ating si nu stau sub copaci (propunerea spunea 4 - 6). |
+| Pinguinul si liliacul au patine, baiatul si ciclopul schiuri. | Pe fond verde se taie bine (dragonul, broasca si regele sunt verzi). Pinguinul pe patine e cel mai usor de recunoscut. |
+| Filmele Krea la 720p (Seedance 2.5), cu imaginea jocului ca prim si ultim cadru. | Proprietara a adaugat credite: "sa faci maximum". Bucla se inchide fara salt. |
+| Killer cade cu fata la noi, intr-un singur film. | Fata spre camera nu are stanga si dreapta, deci scrisul de pe tricou nu se oglindeste niciodata. |

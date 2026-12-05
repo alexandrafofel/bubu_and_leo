@@ -592,6 +592,11 @@ const Snd = (() => {
     stomp(b, t) { for (let i = 0; i < 3; i++) noise(b, t + i * 0.09, 0.24, 0.015, 0.1, 'bandpass', 900, 2800, 1.4); osc(b, 'sine', 150, t, 0.4, 0.01, 0.4, { f2: 95, gt: 0.35 }); chime(b, mtof(88), t + 0.05, 0.05); },   // Boon's claws: three quick swishes
     kick(b, t, p) { const f = 250 + (p || 0) * 70; osc(b, 'sine', f, t, 0.45, 0.004, 0.2, { f2: f * 2.1, gt: 0.12 }); osc(b, 'triangle', f * 1.5, t + 0.02, 0.14, 0.003, 0.08, { lp: 2000 }); },                        // Killer's kick: a springy "boing"
     plate(b, t) { noise(b, t, 0.2, 0.004, 0.05, 'bandpass', 1400, 3200, 1.2); chime(b, mtof(91), t + 0.03, 0.07); },     // a stone plate clicks, a little bell rings (T7.2)
+    // winter (079-winter.js): soft, never sharp
+    snowStep(b, t, x) { const alt = x & 1 ? 1.1 : 0.92; noise(b, t, 0.09, 0.01, 0.09, 'lowpass', 900 * alt, 500, 0.7); osc(b, 'sine', (x >> 1 ? 210 : 140) * alt, t, 0.05, 0.004, 0.05, { f2: 100 }); },   // a foot in the snow: a soft crunch
+    snowPuff(b, t) { noise(b, t, 0.28, 0.01, 0.3, 'lowpass', 1200, 300, 0.6); osc(b, 'sine', 180, t, 0.12, 0.006, 0.16, { f2: 90 }); },                                                  // a snowball lands: "puf"
+    slip(b, t) { noise(b, t, 0.2, 0.02, 0.35, 'bandpass', 1800, 700, 0.9); osc(b, 'sine', 520, t, 0.16, 0.01, 0.3, { f2: 180, gt: 0.25 }); marimba(b, mtof(55), t + 0.32, 0.25); },   // he slips: a soft whoosh down, then a soft bump
+    slide(b, t) { noise(b, t, 0.12, 0.04, 0.4, 'bandpass', 2400, 1800, 1.2); },                                                                                                          // on the ice: a soft hiss
     bridge(b, t, n) { const d = [0, 2, 4, 5, 7, 9, 11][(n || 0) % 7]; chime(b, mtof(79 + d), t, 0.07); osc(b, 'sine', mtof(91 + d), t, 0.02, 0.003, 0.25); },   // a plank of light appears: one glass note of a scale (T7.4)
     crank(b, t, n) { const d = [0, 2, 4, 7][(n || 0) % 4]; for (let i = 0; i < 3; i++) noise(b, t + i * 0.07, 0.1, 0.004, 0.05, 'bandpass', 700 + d * 60, 1800, 1.6); chime(b, mtof(74 + d), t + 0.1, 0.06); },   // four soft wooden clicks, a little higher each turn (T8)
     raftGo(b, t) { noise(b, t, 0.5, 0.05, 0.06, 'bandpass', 420, 640, 0.8); },                                              // the raft moves: soft water
@@ -641,7 +646,7 @@ const Snd = (() => {
   };
   /* Running (L3) in the first game too: the same short soft whoosh. */
   fx.dash = fx2.dash; fx.tick = fx2.tick; fx.retry = fx2.retry;
-  const CHR = { give: 1, egg: 1, star: 1, giant: 1, stomp: 1, kick: 1, bounce: 1, bonk: 1, drop: 1, squelch: 1, step: 1, swish: 1, heal: 1, grab: 1, dash: 1, bone: 1, tock: 1, gloves: 1, woof: 1, meow: 1 };
+  const CHR = { give: 1, egg: 1, star: 1, giant: 1, stomp: 1, kick: 1, bounce: 1, bonk: 1, drop: 1, squelch: 1, step: 1, snowStep: 1, slip: 1, slide: 1, swish: 1, heal: 1, grab: 1, dash: 1, bone: 1, tock: 1, gloves: 1, woof: 1, meow: 1 };
   /* I7 (3 December 2026): sounds that are not the characters' own, but that belong to one hero when he makes them: his "no", his pet
      coming out of a gift or called with L2, Câine's pee, the puff of a pet that leaves. With a hero, they go where his sounds go. */
   const OWN = { no: 1, gift: 1, psst: 1, pop: 1, pee: 1, drip: 1, fire: 1, fart: 1, ash: 1 };

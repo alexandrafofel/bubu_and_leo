@@ -412,3 +412,19 @@ Proprietara: nivelul "e prea inchis la culoare si nu se vede nimic"; si "niste v
 - Raze din tavan (`drawCaveRays`, dupa harta de lumina): patru fasii lungi, pictate o data (`caveRaySprite`), care respira si se leagana putin.
 - Portile de piatra (`drawStoneDoor`) sunt pictate o data (`stoneDoorSprites`): blocuri rotunjite cu muchia de sus luminata; poarta deschisa lasa pe jos o pata in culoarea drumului.
 - Fara gradienti pe cadru (`tests/stil-grafic.js`). In lumea 3D (nivelul 10 nu e inca in 3D) filmele nu se vad.
+
+## Iarna pe nivelul 1 (5 decembrie 2026)
+
+Cum se joaca: `docs/10-gameplay.md`, "Iarna pe nivelul 1". Cum s-au facut imaginile: `tools/iarna/prompturi.md`.
+
+- **Culorile** (`PALS_WINTER.glade`, `src/06-level.js`): pamant alb-lila (`#D4D0F0`), drum de zapada calcata (`#B2AADE`), fara gri. `palOf` le pune peste `PALS_ART` doar pe nivelul din `CONFIG.winter.level` si doar daca imaginile de iarna exista.
+- **Imaginile de iarna** (`art/krea/l1w_*`): aceiasi copaci, piatra, tufa si floarea care lumineaza, cu caciuli de zapada; ghiocei in locul florilor. Facute cu Krea dintr-o foaie cu imaginile de vara (`art/krea-ref/iarna-decor.png`), taiate cu `tools/iarna/decor.py`, la fel de late ca cele de vara.
+- **Lacul**: o margine de zapada si una de gheata in jurul apei, pictate o data in fundal.
+- **Gheata** (`iceSprite`): o pata albastru-pal cu margine moale si doua sclipiri albe, pictata o data pe marime. Gheata noua are si un inel de zapada. Se topeste disparand incet.
+- **Urmele** (`printSprite`): mici scobituri lila, pictate o data. Schiorii lasa doua linii.
+- **Ninsoarea** (`drawSnowfall`): 150 de fulgi crem pictati o data (trei cercuri), pe ecran; cei mari sunt "aproape" si se misca mai mult cu camera si cu vantul.
+- **Bulgarii** (`drawSnowball`): un bulgare alb cu umbra violet, pictat o data.
+- **Monstrii cu patine si schiuri** (`art/krea/kid_<nume>_skate.png`, `_ski.png`, din `art/krea-ref/iarna-monstri.png`, `tools/iarna/monstri.py`): pinguinul cu patine albe si fular, liliacul cu patine roz, baiatul cu schiuri rosii, bete si caciula, ciclopul cu schiuri lila. In miscare, filmele lor (`anim_skate_*`, `anim_ski_*`), 16 cadre in bucla; cadrul merge dupa drumul facut (`stride`).
+- **Caderea** (`fall_boon`, `fall_killer`): filmul Krea al alunecarii si al caderii pe fund, cu steluțe, apoi ridicarea. Se joaca pe timpul caderii (1.1 s). Killer cade cu fata la noi: nu se oglindeste.
+- **George arunca** (`throw_george`): filmul aruncarii unui bulgare, cat tine `dur`.
+- Toate desenele noi folosesc imagini pictate o data: niciun gradient pe cadru (`tests/stil-grafic.js`).

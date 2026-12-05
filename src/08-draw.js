@@ -154,11 +154,11 @@ function drawHeroFull(c, h) {
   if (h.run) drawRunTrail(c, h);           // running: three ghosts behind, then the speed lines
   if (h.inv > 0 && h.dizzy <= 0) c.globalAlpha = 0.55 + Math.sin(P.time * 22) * 0.25;
   if (h.run) { c.save(); c.translate(h.x, h.y); c.rotate(0.14 * h.face); c.translate(-h.x, -h.y); }      // leaning into the run
-  drawHero(c, h.k, h.x, h.y, Object.assign(heroOpts(h), { live: true }));
+  if (!(h.slipT > 0 && drawHeroSlip(c, h))) drawHero(c, h.k, h.x, h.y, Object.assign(heroOpts(h), { live: true }));      // winter: a fall on fresh ice (079-winter.js)
   if (h.run) c.restore();
   c.globalAlpha = 1;
   if (h.carried) return;
-  if (h.dizzy > 0) drawDizzyStars(c, h.x + (h.k === 0 && !isLupta() ? 30 * h.face : 0), h.y - top, P.time);
+  if (h.dizzy > 0 && !(h.slipT > 0 && WINTER_FILM(h.k === 0 ? 'fall_boon' : 'fall_killer'))) drawDizzyStars(c, h.x + (h.k === 0 && !isLupta() ? 30 * h.face : 0), h.y - top, P.time);      // the fall films have their own stars
   if (h.down) {                            // ○ and a dot in the friend's color: "friend, press ○ for me"
     const by = h.y - top - 52 + Math.sin(t * 5) * 5;
     if (h.downLeft > 0) drawDownRing(c, h, by);        // the ten seconds: the beads and the number
@@ -229,6 +229,7 @@ function drawProjs(c, list) {
   for (const p of list) {
     if (p.t < 0) continue; const u = p.t / p.dur, x = lerp(p.sx, p.tx, u), y = lerp(p.sy, p.ty, u) - Math.sin(u * Math.PI) * 260 + 26;
     if (p.kind === 'rock') drawRockProj(c, x, y, p.rot, 24);
+    else if (p.kind === 'snow') drawSnowball(c, x, y, 20);                                   // winter: George's snowballs (079-winter.js)
     else if (p.kind === 'bone' || p.kind === 'ball') drawThrown(c, x, y, 20, p.rot, p.kind);          // T15: George's bones and balls
     else if (p.kind === 'enemy') drawRobot(c, { x, y: y + 30, face: 1, state: 'knock', seed: 0 }, p.rot * 0.15);   // T15: a small enemy, curled up in the air
     else if (p.kind === 'spear') drawSpear(c, x, y - 26, Math.atan2((p.ty - p.sy) - Math.cos(u * Math.PI) * 260 * Math.PI, p.tx - p.sx), 1);
@@ -292,6 +293,7 @@ function drawWorldFlat(c, v) {
     c.restore();
     drawBossTargets(c);
   }
+  drawWinterGround(c);                                           // winter: the ice and the footprints in the snow (079-winter.js)
   drawDecor(c, l, tp, vw, vh);
   drawNestShelter(c);
   if (P.duel) drawDuelGround(c);
@@ -1004,7 +1006,7 @@ function drawWordBubbles(c, v) {
 function drawPlay(c) {
   if (view3dOn()) {                            // the 3D world (docs/29-plan-3d.md): the 2D canvas keeps only what lies over the world
     const v = worldView(); c.clearRect(0, 0, W, H); draw3D(v);
-    c.save(); c.scale(v.z, v.z); c.translate(-v.l, -v.tp); drawWorldTop(c, v); c.restore(); drawWind(c, P.time);      // what flies over the world stays in 2D, on top
+    c.save(); c.scale(v.z, v.z); c.translate(-v.l, -v.tp); drawWorldTop(c, v); c.restore(); drawWind(c, P.time); drawSnowfall(c, v);      // what flies over the world stays in 2D, on top (and the snow)
     drawHints(c, v); drawWordBubbles(c, v); drawEdgePulse(c); drawHUD(c);
     return;
   }
@@ -1013,6 +1015,7 @@ function drawPlay(c) {
   drawLightMap(c, v);
   drawCaveRays(c, v);                           // level 10: shafts of light from the roof of the cave (078-cave-live.js)
   drawMotes(c, v);
+  drawSnowfall(c, v);                           // winter: the snow falling over the screen (079-winter.js)
   drawFront(c, v);
   drawHints(c, v);
   drawWordBubbles(c, v);

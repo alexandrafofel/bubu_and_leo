@@ -31,7 +31,7 @@ function buildLevel(idx) {
 function makeHero(k, x, y) {
   return { k, x, y, px: x, py: y, vx: 0, vy: 0, face: 1, ax: 1, ay: 0, walk: 0, moving: false, dizzy: 0, inv: 0, boost: 0, squash: 0, z: 0, cd: 0,
     stompT: -1, charge: 0, charging: false, kickT: 0, inMud: false, mudT: 0, tagT: 5, t: Math.random() * 5,
-    down: false, downT: 0, downLeft: 0, downTick: null, hurried: false, together: false, pressT: null, callT: 0, small: 1, spinT: -1, spinNo: 0, shield: false, carried: null, hugT: 0, reachHint: 0, tooFarT: 0, giveT: 0, numT: 0, noT: 0,
+    down: false, downT: 0, downLeft: 0, downTick: null, hurried: false, together: false, pressT: null, callT: 0, small: 1, slipT: 0, spinT: -1, spinNo: 0, shield: false, carried: null, hugT: 0, reachHint: 0, tooFarT: 0, giveT: 0, numT: 0, noT: 0,
     run: false, runIdle: 0, runT: 0, runRest: 0, runArm: 0, runWord: -99, ghosts: [], ghostT: 0,         // run (L3): ghosts = the trail left behind
     throwCd: 0, homeState: 'held', home: { x, y, z: 0, spin: 0 }, chargeHold: 0,               // the thrown things (balls or bones): cooldown, whether they are all home, and the one kept at hand
     spinBeat: 0, spinLook: null, duelSweep: 0, bossSweep: 0,                                    // the spin (claws or gloves)
@@ -148,6 +148,7 @@ function startPlay(L) {
     P.cam.x = L.W / 2; P.cam.y = L.H / 2;
   } else startWave(0);
   petsStart();                                                             // Lola and Câine: the gifts under the tree on the first level, or with the heroes already (076-pets.js)
+  winterStart();                                                           // winter on level 1: frozen puddles, skates and skis (079-winter.js)
   // the team total is the best result of every other chapter, plus what is gathered here (so playing a chapter again cannot spoil it)
   const ci = L.ch != null ? L.ch : Game.levelIdx, base = sumResults(Game.results.filter((r, i) => i !== ci));
   P.baseEggs = base.eggs; P.baseStars = base.stars; Game.team = { eggs: base.eggs, stars: base.stars };
@@ -684,9 +685,11 @@ function updateHero(h, dt) {
   if (h.stompT >= 0) sp *= 0.35;
   if (h.spinT >= 0) sp *= 0.8;
   if (h.run) sp = Math.min(sp * CONFIG.sprint.mult, CONFIG.sprint.maxSpeed);      // running: three times faster, but never over the limit
+  const grip = winterHero(h, s, dt);      // winter (079-winter.js): on ice he slides (a small grip), fresh ice makes him fall; 12 elsewhere
+  if (h.slipT > 0) { ix = iy = 0; aP = aR = aH = false; }
   const m = Math.hypot(ix, iy), f = m > 0.01 ? (0.45 + 0.55 * Math.min(1, m)) / m : 0;
   const push = beltDir && !h.down && !h.carried ? beltDir * CONFIG.mech.beltPush : 0;
-  h.vx += (ix * f * sp - h.vx) * Math.min(1, dt * 12); h.vy += (iy * f * sp + push - h.vy) * Math.min(1, dt * 12);
+  h.vx += (ix * f * sp - h.vx) * Math.min(1, dt * grip); h.vy += (iy * f * sp + push - h.vy) * Math.min(1, dt * grip);
   if (h.riding) h.vx = h.vy = 0;                      // T8: a rider goes with the raft (updateRafts), he does not walk
   if (m > 0.3) { h.ax = ix / m; h.ay = iy / m; P.tut[h.k].moved += dt; }
   // bored: standing still for 8 seconds while a player holds this hero
@@ -721,7 +724,8 @@ function updateHero(h, dt) {
     const w0 = h.walk; h.walk += dt * (7 + v / 55); if (Math.abs(h.vx) > 25) h.face = Math.sign(h.vx);
     // footsteps: one soft sound each time a foot lands
     if (CONFIG.footsteps && s.joined && !h.inMud && h.z <= 0 && Math.floor(w0 / Math.PI) !== Math.floor(h.walk / Math.PI)) {
-      Snd.play('step', h.k * 2 + (Math.floor(h.walk / Math.PI) & 1), h.k, h.run ? 0.8 : 1);
+      Snd.play(winterOn() ? 'snowStep' : 'step', h.k * 2 + (Math.floor(h.walk / Math.PI) & 1), h.k, h.run ? 0.8 : 1);
+      if (winterOn()) footPrint(h, Math.floor(h.walk / Math.PI) & 1);      // winter: a footprint in the snow
       if (h.run) {                       // a little cloud of dust in the color of this level's ground
         const pl = PALS[P.L.def.pal] || PALS.glade;
         part(h.x - h.face * 22 + (Math.random() - 0.5) * 16, h.y + 2, { vx: -h.face * (30 + Math.random() * 40), vy: -18 - Math.random() * 22, life: 0.5, max: 0.5, size: 11 + Math.random() * 7, col: mix(pl.g0, '#FFF6E2', 0.45), kind: 'dust', drag: 2.2 });
@@ -908,14 +912,16 @@ function updateEnemies(dt) {
     }
     else if (b.state === 'chase') {
       const dx = near.x - b.x, dy = near.y - b.y, m = Math.hypot(dx, dy) || 1, sp = (b.chase || CONFIG.beetleSpeed * (b.look === 'snail' || b.wasSnail ? 0.7 : 1)) * mul * dt;      // snails are slower; George's last enemies have their own speed
-      b.x += dx / m * sp; b.y += dy / m * sp; b.face = dx > 0 ? 1 : -1;
+      if (b.gear) gearMove(b, near.x, near.y, dt, mul);      // winter: skaters glide in wide curves, skiers zigzag (079-winter.js)
+      else { b.x += dx / m * sp; b.y += dy / m * sp; b.face = dx > 0 ? 1 : -1; }
       if (!b.follow && (b.t <= 0 || nd > 560 || dist(b.x, b.y, b.hx, b.hy) > 440 || near.dizzy > 0 || near.safe)) { b.state = 'return'; b.cool = 2; }      // George's thrown enemies keep after the heroes
     } else if (b.state === 'return') {
       const dx = b.hx - b.x, dy = b.hy - b.y, m = Math.hypot(dx, dy);
-      if (m < 8) { b.state = 'sleep'; } else { const sp = CONFIG.beetleSpeed * 0.75 * dt; b.x += dx / m * Math.min(m, sp); b.y += dy / m * Math.min(m, sp); b.face = dx > 0 ? 1 : -1; }
+      if (m < (b.gear ? 40 : 8)) { b.state = 'sleep'; b.vx = b.vy = 0; } else if (b.gear) gearMove(b, b.hx, b.hy, dt, 0.7);
+      else { const sp = CONFIG.beetleSpeed * 0.75 * dt; b.x += dx / m * Math.min(m, sp); b.y += dy / m * Math.min(m, sp); b.face = dx > 0 ? 1 : -1; }
     } else if (b.state === 'stun') { if (b.t <= 0) { b.state = 'return'; b.cool = 2.5; } }
     else if (b.state === 'knock') { b.x += b.vx * dt; b.y += b.vy * dt; b.vx *= 1 - Math.min(1, dt * 3); b.vy *= 1 - Math.min(1, dt * 3); if (b.t <= 0) { b.state = 'stun'; b.t = 3; } }
-    if (b.state !== 'sleep') collide(L, b, 22, false);
+    if (b.state !== 'sleep') { const cx0 = b.x, cy0 = b.y; collide(L, b, 22, false); if (P.ice) winterMonster(b, cx0, cy0); }      // winter: crashes and slips (079-winter.js)
     if ((b.state === 'chase' || b.state === 'wake') && b.look !== 'mini') for (const h of P.heroes) if (!h.safe && dist(h.x, h.y, b.x, b.y) < b.r + HERO_R - 8 && h.dizzy <= 0 && h.inv <= 0 && !(shade && inLight(h.x, h.y))) { hitHero(h, b.x, b.y); b.state = 'return'; b.cool = 3; }
   }
   if (L.beetles.some(b => b.thrown && b.state === 'dead')) L.beetles = L.beetles.filter(b => !(b.thrown && b.state === 'dead'));      // George's thrown enemies do not come back
@@ -1076,8 +1082,10 @@ function stepProj(list, dt, spare) {
     if (p.dead) { list.splice(i, 1); continue; }
     if (p.t >= p.dur && p.onLand) { p.onLand(p); list.splice(i, 1); continue; }      // T15: an enemy George threw lands and starts walking; it does not hit on landing
     if (p.t >= p.dur) {
-      Snd.play('thud'); burst(p.tx, p.ty - 10, 12, { kind: 'dot', cols: ['#9C6A46', '#D6AA78', '#F3E2C0'], speed: 200, life: 0.6, g: 300, size: 7 });
-      for (const h of P.heroes) if (dist(h.x, h.y, p.tx, p.ty) < 66 && !(spare && spare(h))) hitHero(h, p.tx, p.ty);
+      let hit = false;
+      for (const h of P.heroes) if (dist(h.x, h.y, p.tx, p.ty) < 66 && !(spare && spare(h))) { hit = true; hitHero(h, p.tx, p.ty); }
+      if (p.kind === 'snow') snowLand(p, hit);           // winter: a puff of snow; where it hit nobody, fresh ice (079-winter.js)
+      else { Snd.play('thud'); burst(p.tx, p.ty - 10, 12, { kind: 'dot', cols: ['#9C6A46', '#D6AA78', '#F3E2C0'], speed: 200, life: 0.6, g: 300, size: 7 }); }
       list.splice(i, 1);
     }
   }
@@ -1146,6 +1154,7 @@ function updatePlay(dt) {
   updateRescue(dt);
   updateBall(dt);
   updatePets(dt);                        // Lola and Câine follow their heroes and defend them (076-pets.js)
+  winterUpdate(dt);                      // winter: the fresh ice melts, the footprints fade (079-winter.js)
   updateMechs(dt);                       // T7: the gates of the bands, after the heroes and the thrown things
   updateEggs(dt);
   updateGifts(dt);

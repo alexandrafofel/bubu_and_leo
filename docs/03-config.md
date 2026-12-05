@@ -556,3 +556,26 @@ Detalii: `docs/06-sunet.md`.
 | `sparkle` | 0.7 | De la aceasta stralucire in sus apar stelute albe pe cristal. |
 | `rays` | 0.16 | Cat de tari sunt razele din tavan (0 = deloc). |
 | `items` | pe imagine | Filmele: `sheet` (foaia `anim_cave_*`), `n` cadre, `cell` (pixelii unui cadru), `pad` (marginea din jurul imaginii), `col` (culoarea luminii), `glow` (cat de luminos e fiecare cadru, 0 - 1). Le scrie `tools/pestera/cadre.py`. |
+
+## Update 5 decembrie 2026: `CONFIG.winter` (iarna pe nivelul 1)
+
+Codul e in `src/079-winter.js`. Cum se joaca: `docs/10-gameplay.md`, "Iarna pe nivelul 1".
+
+| Cheie | Valoare | Ce face |
+|---|---|---|
+| `on` | true | false = nivelul 1 ca vara, ca inainte. |
+| `level` | `'glade'` | Nivelul care e iarna. |
+| `flakes`, `fall`, `flake`, `sway` | 150, [45, 110], [3, 8], 26 | Fulgii de pe ecran: cati, cat de repede cad, cat de mari, cat se leagana. |
+| `prints` | `{ life: 6, max: 160 }` | Urmele din zapada: cate secunde stau, cel mult cate. |
+| `ice.n`, `ice.r`, `ice.keep` | 4, [100, 150], 420 | Baltile inghetate: cate, cat de mari, cat de departe de start, de cuib si de brad. |
+| `ice.grip`, `ice.gripRun` | 2.2, 1.3 | Cat de repede isi schimba eroul viteza pe gheata (12 pe zapada); mai mic = alunecă mai mult. In fuga, si mai putin. |
+| `snowball.ice`, `melt`, `meltEasy` | 80, 20, 12 | Gheata lasata de un bulgare care nu nimereste: cat de mare, dupa cate secunde se topeste (pe "Ușor" mai repede). |
+| `slip.time`, `timeEasy`, `slide`, `safe` | 1.1, 0.75, 0.35, 2 | Caderea pe gheata noua: cat sta jos (pe "Ușor" mai putin), cat din ea inca alunecă, cat e ferit dupa ce se ridica. |
+| `slip.monster` | 2 | Cat sta ametit un monstru fara patine care calca pe gheata noua. |
+| `gear.skate`, `gear.ski` | 3, 3 | Cati monstri au patine, cati schiuri. |
+| `gear.skateLooks`, `gear.skiLooks` | pinguinul, liliacul / baiatul, ciclopul | Ce monstri ai copiilor primesc patine si schiuri (au imagini si filme). |
+| `gear.skateSpeed`, `skateTurn`, `iceBoost` | 235, 1.7, 1.35 | Patinatorul: repede, se intoarce greu (radiani pe secunda), pe gheata si mai repede. |
+| `gear.crash`, `crashStun` | 120, 2 | Patinatorul care se loveste de un copac mai repede de atat cade si sta ametit atatea secunde. |
+| `gear.skiSpeed`, `skiZig`, `skiAngle`, `skiSlow` | 200, 0.9, 0.6, 0.25 | Schiorul: zigzag (schimba partea la 0.9 s, 0.6 radiani de la drumul drept), la fiecare intoarcere incetineste la un sfert. |
+| `throwLead` | 1.05 | Bulgarii pleaca din mana lui George la atatea secunde dupa ce porneste filmul aruncarii (intai face bulgarele). |
+| `films` | pe film | Filmele Krea: `n` cadre, `cell` (pixelii unui cadru), `floor` (pixelii de sub talpi). `stride` (monstrii): cate unitati merg intr-o bucla. `dur` (George): cat tine aruncarea. Le scrie `tools/iarna/foaie.py`. |

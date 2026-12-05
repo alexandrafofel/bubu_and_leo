@@ -134,6 +134,65 @@ const CONFIG = {
     together: 1.2             // the two presses of "together" may be this far apart (seconds). Generous on purpose: no frustration
   },
 
+  // ---- Winter on level 1 (5 December 2026, src/079-winter.js, docs/10-gameplay.md "Iarna"): snow, ice that slides, George's
+  // snowballs that leave ice, monsters on skates and skis. Nothing here can end the game or block a hero. ----
+  winter: {
+    on: true,                  // false = level 1 as before (summer)
+    level: 'glade',            // the level that is in winter
+    flakes: 150,               // snowflakes falling over the screen
+    fall: [45, 110],           // how fast they fall (units per second, slowest and fastest)
+    flake: [3, 8],             // how big (units, smallest and biggest)
+    sway: 26,                  // how far a flake swings left and right
+    prints: { life: 6, max: 160 },     // footprints in the snow: seconds they stay, and at most this many
+    ice: {                     // the frozen puddles on the paths: a hero slides on them but does not fall
+      n: 4,                    // how many on the level (the path between the start and the nest has room for 4)
+      r: [100, 150],           // how big (radius, smallest and biggest)
+      keep: 420,               // never this close to the start, the nest or the Christmas tree
+      grip: 2.2,               // how fast a hero on ice can change his speed (12 on snow): smaller = more slippery
+      gripRun: 1.3             // the same while running (L3): he slides farther
+    },
+    snowball: {                // what George throws on this level (instead of bones, balls and rocks)
+      ice: 80,                 // a snowball that hits nobody leaves a round patch of fresh ice this big (radius)
+      melt: 20,                // seconds until it melts
+      meltEasy: 12             // on "Ușor"
+    },
+    slip: {                    // a hero who steps on fresh ice slides, falls and gets up by himself: he loses nothing
+      time: 1.1,               // seconds on the ground (with the slide)
+      timeEasy: 0.75,          // on "Ușor"
+      slide: 0.35,             // the first part: he still slides
+      safe: 2,                 // after he gets up he cannot fall (or be hit) for this long
+      monster: 2               // a monster without skates or skis that steps on fresh ice is dazed this long
+    },
+    gear: {                    // the monsters on skates and on skis (their own Krea pictures and films)
+      skate: 3,                // how many skaters
+      ski: 3,                  // how many skiers
+      skateLooks: ['kid_penguin', 'kid_bat'],
+      skiLooks: ['kid_boy', 'kid_cyclops'],
+      skateSpeed: 235,         // a skater is fast (a hero walks at about 330, a monster at 150)...
+      skateTurn: 1.7,          // ...but turns slowly (radians per second): the children can step aside
+      iceBoost: 1.35,          // on ice a skater goes this much faster
+      crash: 120,              // a skater that bumps into a tree or a rock faster than this falls...
+      crashStun: 2,            // ...and stays dazed this long: then he is easy to beat
+      skiSpeed: 200,           // a skier zigzags towards the hero...
+      skiZig: 0.9,             // ...changing side this often (seconds)...
+      skiAngle: 0.6,           // ...this far from the straight line (radians)...
+      skiSlow: 0.25            // ...and at every turn he slows down to this part of his speed: the moment to hit him
+    },
+    throwLead: 1.05,           // George's throwing film: the snowballs leave his hand this many seconds after it starts (he makes the snowball first)
+    // The Krea films (tools/iarna/foaie.py writes each row): n frames in a row of cells cell[0] x cell[1] pixels, the feet floor pixels
+    // above the bottom of a cell, at the scale of the game picture. stride = world units a skater or skier goes in one loop of
+    // the film; dur = seconds the film of a fall or a throw lasts (a fall is played over the time the hero is down).
+    films: {
+      anim_skate_penguin: { n: 16, cell: [250, 268], floor: 8, stride: 380 },
+      anim_skate_bat: { n: 16, cell: [282, 247], floor: 8, stride: 380 },
+      anim_ski_boy: { n: 16, cell: [218, 310], floor: 8, stride: 320 },
+      anim_ski_cyclops: { n: 16, cell: [262, 269], floor: 8, stride: 320 },
+      fall_boon: { n: 20, cell: [534, 355], floor: 8 },
+      fall_killer: { n: 20, cell: [324, 392], floor: 8 },
+      throw_george: { n: 20, cell: [696, 577], floor: 8, dur: 1.4 }
+    }
+  },
+
   // ---- Small enemies: beetles and pinecones (robots, snails and birds in the second game) ----
   pets: {                      // Lola (Boon's cat) and Câine (Killer's dog), 1 December 2026 (src/076-pets.js, art/krea/pet_*, docs/10-gameplay.md)
     on: true,
