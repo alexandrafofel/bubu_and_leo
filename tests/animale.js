@@ -5,7 +5,7 @@ const boot = require('./common.js');
   const bad = [];
   const check = (name, ok, info) => { console.log((ok ? 'OK        ' : 'NEREUSIT  ') + name + (ok ? '' : '  ' + JSON.stringify(info))); if (!ok) bad.push(name); };
   // I5: Lola's slow motion slows the whole game; these checks count frames, so it is off here (tests/animale-part.js checks it)
-  await page.evaluate(() => { __game.CONFIG.pets.lola.slow.on = false; });
+  await page.evaluate(() => { __game.CONFIG.pets.lola.slow.on = false; __game.CONFIG.winter.on = false; });      // the pets are tried on level 1: without winter (there they defend later, 079-winter.js; tests/iarna.js)
   const r = await page.evaluate(() => {
     const G = __game, out = {}; G.Game.diff = ['normal', 'normal']; joined[0] = joined[1] = true;
     try { localStorage.removeItem(G.CONFIG.saveKey); } catch (e) {} Save.load();

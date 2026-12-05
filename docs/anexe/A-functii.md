@@ -322,7 +322,7 @@ Nicio functie.
 | 330 | `drawHero(c, k, x, y, o)` | functie | The two heroes of the game being played: Bubu and Leo, or Boon and Killer. |
 | 335 | `drawSleeper(c, b, t)` | functie | The small enemy that sleeps and wakes up: a beetle, or one of George's robots. |
 | 342 | `drawRoller(c, o, x, y, t)` | functie | The small enemy that comes down a lane: a rolling pinecone, or a sticky snail. |
-| 348 | `drawRollGear(c, o, x, y)` | functie | A big gear that rolls down its lane (T8): painted tin, a ring of teeth that turns with the rolling, a bright hub. |
+| 349 | `drawRollGear(c, o, x, y)` | functie | A big gear that rolls down its lane (T8): painted tin, a ring of teeth that turns with the rolling, a bright hub. |
 
 ## 055-lupta.js
 
@@ -591,57 +591,57 @@ Nicio functie.
 | 301 | `updateGeorge()` | functie | George comes when the team has half of what it needs (the middle fight) and again when it has all of it (the nest fight). |
 | 309 | `dropGems(e)` | functie | A defeated small enemy leaves diamonds: the only place they come from. Thrown enemies too; nothing else. |
 | 318 | `addSnail(x, y, i)` | functie | A snail crawls out of a glowing tree. It is a small enemy like the robots: it chases, it can be beaten, it comes back after a while. |
-| 321 | `shakeTree(t, power, byStomp)` | functie |  |
-| 339 | `rescueLimit()` | functie | How many seconds the friend has to help from anywhere (CONFIG.rescue.limit). |
-| 342 | `countDown(h, dt)` | functie | The ten seconds of a hero who is down: a wooden tick and a short shake on BOTH controllers every second, twice a second and stronger in the last three. At zero nobody leaves the spot: the two press ○ together (goTogether). |
-| 358 | `goTogether(h)` | functie | The ten seconds are over, or both heroes were hit at once: nobody can be helped from afar any more. The two press ○ together, as many times as it takes (CONFIG.rescue.together). No restart, no "Game Over". |
-| 364 | `teamTogether()` | functie | Someone in the team is down and waits for the two presses together. |
-| 366 | `ringFight()` | functie | Is this a fight with George (the middle one, the one at the nest, or the arena)? Then the ring around each hero counts the hits. |
-| 371 | `hitHero(h, sx, sy)` | functie |  |
-| 412 | `getUp(h, by)` | functie |  |
-| 429 | `pressHelp(h)` | functie | ○ pressed. While the friend waits, the ten seconds are on: Boon sends a bone, Killer sends a ball, from ANYWHERE on the level (CONFIG.rescue.ballSpeed). Once the "together" rule is on (goTogether), ○ is only a press that must meet the other one's press. |
-| 441 | `togetherPress(h)` | functie | Both presses of "together": the second press must come within CONFIG.rescue.together seconds of the first one. Then both get up. Until then the press is kept: nobody can lose it, and nothing restarts. |
-| 453 | `updateRescue(dt)` | functie |  |
-| 465 | `hurtSmall(e, quiet)` | functie | A small enemy loses one of its hits. true = that was the last one: it disappears, another one comes later. |
-| 477 | `powerSweep(h, id)` | functie | What the first hero's power does to everything around him. id = this stomp (or this spin of the claws): every enemy, tree and guardian feels it once per id. |
-| 501 | `doStomp(h)` | functie |  |
-| 511 | `startSpin(h)` | functie | A hero starts his spin: Bubu jumps and stomps; Boon's claws and Killer's gloves grow and spin around him (a shield that also gathers crystals). Nothing starts while the other power of the same hero is running. |
-| 523 | `spinBeat(h)` | functie | The gloves shake the controller in three short beats (0, 0.28 and 0.56 s), so they feel different in the hand. |
-| 525 | `bossShake(h)` | functie | A stomp (or the claws) next to the big tree, or next to George's throne, shakes it. |
-| 537 | `newBall(x, y, vx, vy, power, life, kick, size, hop, owner, look)` | functie |  |
-| 541 | `throwReady(h)` | functie sageata | This hero can throw again: everything of his is home, or his cooldown is over. |
-| 544 | `throwRing(h, power, ax, ay)` | functie | One throw sends n things out in a circle, so the power goes in every direction. Stick direction = the first one. Killer and Leo throw balls, Boon throws boomerang bones: the same rules, their own numbers and their own look. |
-| 565 | `recallBalls(k)` | functie | A second press while his things are still out (inside the cooldown) calls back everything of HIS. The friend's stay out. |
-| 575 | `heroMotion(h, v, dt)` | functie | The weight of a hero (docs/24-sisteme-noi.md, S7.3, second part): a squash or a stretch when he starts, stops and lands, and the tail that lifts with the speed and comes after the body with a lag. Only numbers here: the painters read them (heroOpts). |
-| 583 | `canRun(h)` | functie |  |
-| 588 | `startRun(h)` | functie |  |
-| 597 | `stopRun(h)` | functie |  |
-| 598 | `updateRun(h, s, ix, iy, dt)` | functie |  |
-| 622 | `updateHero(h, dt)` | functie |  |
-| 743 | `updateSpin(h, dt, pressed)` | functie | The spin (claws, gloves, or Bubu's stomp) of one hero, on its own button. |
-| 764 | `updateThrow(h, dt, pressed, released, held)` | functie | The throw (balls or bones) of one hero, on its own button. |
-| 778 | `updateBall(dt)` | functie |  |
-| 793 | `stepFlyBall(b, dt)` | functie | One ball in the air. Returns false when the ball has come home to Leo and can go. |
-| 843 | `updateEggs(dt)` | functie |  |
-| 871 | `enemyMul(x, y)` | functie | enemies slow down near a player on "Ușor" |
-| 876 | `updateEnemies(dt)` | functie |  |
-| 944 | `bossGoal()` | functie | Where the ball must land. Ciori: the nest in the tree. George: George himself, while he lies dizzy on the ground. |
-| 948 | `bossBall(b)` | functie |  |
-| 963 | `updateBoss(dt)` | functie |  |
-| 1018 | `rocketKill(e, quiet)` | functie | The rocket (butterflyTime seconds, both heroes): a hero who touches a small enemy turns it into a diamond on the spot, and a hero who touches George takes one heart from him (once in CONFIG.rocketGeorgeCd seconds). |
-| 1019 | `updateRocketTouch(dt)` | functie |  |
-| 1034 | `hitBird(bd)` | functie |  |
-| 1039 | `dropHero(bd)` | functie |  |
-| 1055 | `updateBirds(dt)` | functie |  |
-| 1079 | `stepProj(list, dt, spare)` | functie | Thrown things (pinecones, mud balls) fly in an arc and land on a marked spot. |
-| 1097 | `updateDecor(dt)` | functie | The reacting decor. Grass, clover, daisies, reeds, dandelions and leaves send up a little puff of leaves, petals or seeds and rustle when a hero walks past (a stomp makes the dandelions and leaves jump). Snails pull in and a ladybug flies off and comes back. Only what is near a hero or a ball reacts. |
-| 1124 | `updatePlay(dt)` | functie |  |
-| 1247 | `leashBox()` | functie | The leash (CONFIG.camera): how far apart two heroes may be, in world units, so both always fit on the screen of the fixed camera. |
-| 1251 | `leashOn()` | functie |  |
-| 1254 | `leashStep(h, L)` | functie | One small step of hero h: if it took him farther from his friend than the leash, that part of the step is taken back, as at a wall (only back to where he just was: never through a wall or across a band). |
-| 1262 | `leashPush(h, ix, iy)` | functie | Is hero h at the edge of the leash, with his stick pointing away from his friend? |
-| 1267 | `onMechInput(h)` | functie | Is hero h standing where his friend needs him (a plate, a pedestal, a crank)? Then he is never walked away from it. |
-| 1275 | `camTarget(L, a, b)` | functie | Where the camera wants to be for two heroes: no side effects, so a test can ask the game itself. Rules: both heroes on screen; nothing of a hero (name included) above the band at the top (HUD_TOP, 08-draw.js); the camera may look up to HUD_TOP + 20 screen pixels above the top edge of the world, and that strip is painted sky. |
+| 323 | `shakeTree(t, power, byStomp)` | functie |  |
+| 341 | `rescueLimit()` | functie | How many seconds the friend has to help from anywhere (CONFIG.rescue.limit). |
+| 344 | `countDown(h, dt)` | functie | The ten seconds of a hero who is down: a wooden tick and a short shake on BOTH controllers every second, twice a second and stronger in the last three. At zero nobody leaves the spot: the two press ○ together (goTogether). |
+| 360 | `goTogether(h)` | functie | The ten seconds are over, or both heroes were hit at once: nobody can be helped from afar any more. The two press ○ together, as many times as it takes (CONFIG.rescue.together). No restart, no "Game Over". |
+| 366 | `teamTogether()` | functie | Someone in the team is down and waits for the two presses together. |
+| 368 | `ringFight()` | functie | Is this a fight with George (the middle one, the one at the nest, or the arena)? Then the ring around each hero counts the hits. |
+| 373 | `hitHero(h, sx, sy)` | functie |  |
+| 414 | `getUp(h, by)` | functie |  |
+| 431 | `pressHelp(h)` | functie | ○ pressed. While the friend waits, the ten seconds are on: Boon sends a bone, Killer sends a ball, from ANYWHERE on the level (CONFIG.rescue.ballSpeed). Once the "together" rule is on (goTogether), ○ is only a press that must meet the other one's press. |
+| 443 | `togetherPress(h)` | functie | Both presses of "together": the second press must come within CONFIG.rescue.together seconds of the first one. Then both get up. Until then the press is kept: nobody can lose it, and nothing restarts. |
+| 455 | `updateRescue(dt)` | functie |  |
+| 467 | `hurtSmall(e, quiet)` | functie | A small enemy loses one of its hits. true = that was the last one: it disappears, another one comes later. |
+| 479 | `powerSweep(h, id)` | functie | What the first hero's power does to everything around him. id = this stomp (or this spin of the claws): every enemy, tree and guardian feels it once per id. |
+| 503 | `doStomp(h)` | functie |  |
+| 513 | `startSpin(h)` | functie | A hero starts his spin: Bubu jumps and stomps; Boon's claws and Killer's gloves grow and spin around him (a shield that also gathers crystals). Nothing starts while the other power of the same hero is running. |
+| 525 | `spinBeat(h)` | functie | The gloves shake the controller in three short beats (0, 0.28 and 0.56 s), so they feel different in the hand. |
+| 527 | `bossShake(h)` | functie | A stomp (or the claws) next to the big tree, or next to George's throne, shakes it. |
+| 539 | `newBall(x, y, vx, vy, power, life, kick, size, hop, owner, look)` | functie |  |
+| 543 | `throwReady(h)` | functie sageata | This hero can throw again: everything of his is home, or his cooldown is over. |
+| 546 | `throwRing(h, power, ax, ay)` | functie | One throw sends n things out in a circle, so the power goes in every direction. Stick direction = the first one. Killer and Leo throw balls, Boon throws boomerang bones: the same rules, their own numbers and their own look. |
+| 567 | `recallBalls(k)` | functie | A second press while his things are still out (inside the cooldown) calls back everything of HIS. The friend's stay out. |
+| 577 | `heroMotion(h, v, dt)` | functie | The weight of a hero (docs/24-sisteme-noi.md, S7.3, second part): a squash or a stretch when he starts, stops and lands, and the tail that lifts with the speed and comes after the body with a lag. Only numbers here: the painters read them (heroOpts). |
+| 585 | `canRun(h)` | functie |  |
+| 590 | `startRun(h)` | functie |  |
+| 599 | `stopRun(h)` | functie |  |
+| 600 | `updateRun(h, s, ix, iy, dt)` | functie |  |
+| 624 | `updateHero(h, dt)` | functie |  |
+| 745 | `updateSpin(h, dt, pressed)` | functie | The spin (claws, gloves, or Bubu's stomp) of one hero, on its own button. |
+| 766 | `updateThrow(h, dt, pressed, released, held)` | functie | The throw (balls or bones) of one hero, on its own button. |
+| 780 | `updateBall(dt)` | functie |  |
+| 795 | `stepFlyBall(b, dt)` | functie | One ball in the air. Returns false when the ball has come home to Leo and can go. |
+| 845 | `updateEggs(dt)` | functie |  |
+| 873 | `enemyMul(x, y)` | functie | enemies slow down near a player on "Ușor" |
+| 878 | `updateEnemies(dt)` | functie |  |
+| 947 | `bossGoal()` | functie | Where the ball must land. Ciori: the nest in the tree. George: George himself, while he lies dizzy on the ground. |
+| 951 | `bossBall(b)` | functie |  |
+| 966 | `updateBoss(dt)` | functie |  |
+| 1021 | `rocketKill(e, quiet)` | functie | The rocket (butterflyTime seconds, both heroes): a hero who touches a small enemy turns it into a diamond on the spot, and a hero who touches George takes one heart from him (once in CONFIG.rocketGeorgeCd seconds). |
+| 1022 | `updateRocketTouch(dt)` | functie |  |
+| 1037 | `hitBird(bd)` | functie |  |
+| 1042 | `dropHero(bd)` | functie |  |
+| 1058 | `updateBirds(dt)` | functie |  |
+| 1082 | `stepProj(list, dt, spare)` | functie | Thrown things (pinecones, mud balls) fly in an arc and land on a marked spot. |
+| 1100 | `updateDecor(dt)` | functie | The reacting decor. Grass, clover, daisies, reeds, dandelions and leaves send up a little puff of leaves, petals or seeds and rustle when a hero walks past (a stomp makes the dandelions and leaves jump). Snails pull in and a ladybug flies off and comes back. Only what is near a hero or a ball reacts. |
+| 1127 | `updatePlay(dt)` | functie |  |
+| 1250 | `leashBox()` | functie | The leash (CONFIG.camera): how far apart two heroes may be, in world units, so both always fit on the screen of the fixed camera. |
+| 1254 | `leashOn()` | functie |  |
+| 1257 | `leashStep(h, L)` | functie | One small step of hero h: if it took him farther from his friend than the leash, that part of the step is taken back, as at a wall (only back to where he just was: never through a wall or across a band). |
+| 1265 | `leashPush(h, ix, iy)` | functie | Is hero h at the edge of the leash, with his stick pointing away from his friend? |
+| 1270 | `onMechInput(h)` | functie | Is hero h standing where his friend needs him (a plate, a pedestal, a crank)? Then he is never walked away from it. |
+| 1278 | `camTarget(L, a, b)` | functie | Where the camera wants to be for two heroes: no side effects, so a test can ask the game itself. Rules: both heroes on screen; nothing of a hero (name included) above the band at the top (HUD_TOP, 08-draw.js); the camera may look up to HUD_TOP + 20 screen pixels above the top edge of the world, and that strip is painted sky. |
 
 ## 075-duel.js
 
@@ -668,23 +668,23 @@ Nicio functie.
 | 179 | `duelSnap(x, y, side)` | functie | nearest spot a guardian can stand on. side (T7.5): only on that side of the bands |
 | 181 | `ok(cx, cy)` | functie sageata |  |
 | 187 | `updateDuel(dt)` | functie |  |
-| 208 | `go(st)` | functie sageata |  |
-| 209 | `cycle()` | functie sageata | George takes turns with his tricks |
-| 210 | `tire()` | functie sageata |  |
-| 271 | `plan()` | functie sageata |  |
-| 309 | `duelSwoop(tg)` | functie | fly in a straight line through the place where the target stands |
-| 319 | `heartPath(c, x, y, s)` | functie | ---------- drawing the guardians ---------- |
-| 325 | `beetle(c, d, t, mood)` | metoda | the Beetle King: a big grumpy beetle with a tiny crown |
-| 332 | `owl(c, d, t, mood)` | metoda |  |
-| 346 | `crab(c, d, t, mood)` | metoda |  |
-| 363 | `whirl(c, d, t, mood)` | metoda | a little whirlwind with eyes |
-| 374 | `frog(c, d, t, mood)` | metoda |  |
-| 387 | `chick(c, d, t, mood)` | metoda | Ciorel, Ciori's little nephew |
-| 390 | `george(c, d, t, mood)` | metoda | George cel Rău (second game): the same painter as the boss, the size comes from the level |
-| 396 | `drawDuelBoss(c)` | functie |  |
-| 410 | `drawDuelGround(c)` | functie | Things on the ground during a mini-fight: where the next attack will land, shadows. (The shelter ring is in drawNestShelter.) |
-| 412 | `red(a)` | functie sageata |  |
-| 424 | `drawDuelTop(c)` | functie | Things above everything: flying guardians, thrown pinecones, leaves, hearts. |
+| 209 | `go(st)` | functie sageata |  |
+| 210 | `cycle()` | functie sageata | George takes turns with his tricks |
+| 211 | `tire()` | functie sageata |  |
+| 272 | `plan()` | functie sageata |  |
+| 310 | `duelSwoop(tg)` | functie | fly in a straight line through the place where the target stands |
+| 320 | `heartPath(c, x, y, s)` | functie | ---------- drawing the guardians ---------- |
+| 326 | `beetle(c, d, t, mood)` | metoda | the Beetle King: a big grumpy beetle with a tiny crown |
+| 333 | `owl(c, d, t, mood)` | metoda |  |
+| 347 | `crab(c, d, t, mood)` | metoda |  |
+| 364 | `whirl(c, d, t, mood)` | metoda | a little whirlwind with eyes |
+| 375 | `frog(c, d, t, mood)` | metoda |  |
+| 388 | `chick(c, d, t, mood)` | metoda | Ciorel, Ciori's little nephew |
+| 391 | `george(c, d, t, mood)` | metoda | George cel Rău (second game): the same painter as the boss, the size comes from the level |
+| 397 | `drawDuelBoss(c)` | functie |  |
+| 411 | `drawDuelGround(c)` | functie | Things on the ground during a mini-fight: where the next attack will land, shadows. (The shelter ring is in drawNestShelter.) |
+| 413 | `red(a)` | functie sageata |  |
+| 425 | `drawDuelTop(c)` | functie | Things above everything: flying guardians, thrown pinecones, leaves, hearts. |
 
 ## 076-pets.js
 

@@ -189,6 +189,7 @@ function updateDuel(dt) {
   d.t += dt; d.flash = Math.max(0, d.flash - dt); d.stagCd = Math.max(0, d.stagCd - dt); d.tonkT = Math.max(0, d.tonkT - dt); d.hintT = Math.max(0, d.hintT - dt);
   stepProj(d.proj, dt, duelSpares);
   updateGeorgeMid(d, dt);
+  winterVolley(d, dt);                                      // winter: snowballs often, in both fights (079-winter.js)
   for (let i = d.rings.length - 1; i >= 0; i--) { d.rings[i].t += dt; if (d.rings[i].t > 0.45) d.rings.splice(i, 1); }
   for (let i = d.shots.length - 1; i >= 0; i--) {
     const s = d.shots[i]; s.x += s.vx * dt; s.y += s.vy * dt; s.life -= dt; s.rot += dt * 8;

@@ -5,6 +5,7 @@
 const boot = require('./common.js');
 (async () => {
   const { page, shot, done } = await boot();
+  await page.evaluate(() => { __game.CONFIG.winter.on = false; });      // the leash is tried on level 1: without winter (its ice changes where the heroes end up, 079-winter.js)
   const bad = [];
   const check = (name, ok, info) => { console.log((ok ? 'OK        ' : 'NEREUSIT  ') + name + (ok ? '' : '  ' + JSON.stringify(info))); if (!ok) bad.push(name); };
   const r = await page.evaluate(() => {

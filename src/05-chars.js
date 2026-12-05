@@ -333,7 +333,7 @@ function drawHero(c, k, x, y, o) {
 }
 /* The small enemy that sleeps and wakes up: a beetle, or one of George's robots. */
 function drawSleeper(c, b, t) {
-  if (b.look === 'snail') return drawSnail(c, b.x, b.y, t, b);          // T15: a snail that came out of a glowing tree
+  if (b.look === 'snail') return b.gear === 'sled' && drawSledSnail(c, b, t) || drawSnail(c, b.x, b.y, t, b);      // winter: on a sled (079-winter.js)          // T15: a snail that came out of a glowing tree
   if (b.look === 'mini') return drawMiniGeorge(c, b, t);                // T15: Little George
   if (isKidLook(b.look)) return drawKidEnemy(c, b, t);                  // the enemies drawn by the children (CONFIG.kids)
   if (isLupta()) drawRobot(c, b, t); else drawBeetle(c, b, t);
@@ -342,7 +342,8 @@ function drawSleeper(c, b, t) {
 function drawRoller(c, o, x, y, t) {
   const L = typeof P !== 'undefined' && P && P.L;
   if (isLupta() && L && L.def && L.def.roller === 'gear') drawRollGear(c, o, x, y);      // T8: in George's workshop the rollers are big gears
-  else if (isLupta()) drawSnail(c, x, y, t, o); else drawCone(c, x, y, o.rot, o.r, 0);
+  else if (isLupta()) { if (!(winterOn() && drawSledSnail(c, o, t, x, y))) drawSnail(c, x, y, t, o); }      // winter: the snails of the lanes sled down (079-winter.js)
+  else drawCone(c, x, y, o.rot, o.r, 0);
 }
 /* A big gear that rolls down its lane (T8): painted tin, a ring of teeth that turns with the rolling, a bright hub. */
 function drawRollGear(c, o, x, y) {

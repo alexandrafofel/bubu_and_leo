@@ -6,6 +6,7 @@
 const boot = require('./common.js');
 (async () => {
   const { page, done } = await boot();
+  await page.evaluate(() => { __game.CONFIG.winter.on = false; });      // the gates are tried on level 1: without winter (its monsters never sleep, 079-winter.js)
   const bad = [];
   const check = (lbl, ok, extra) => { console.log((ok ? 'ok   ' : 'GRESIT ') + lbl + (extra !== undefined ? ' ' + JSON.stringify(extra) : '')); if (!ok) bad.push(lbl); };
 

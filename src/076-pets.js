@@ -151,9 +151,9 @@ const petClaimed = (e, p) => P.pets.some(o => o !== p && o.target === e) || P.cl
 /* The closest foe inside the circle around the hero (guard), on the hero's side of every band (G4/G5). Lola picks the one closest
    to her hero (the first danger); Câine the one closest to himself (the shortest run). The diamonds stay on the ground. */
 function petTarget(p, h) {
-  const L = P.L, R = CONFIG.pets.guard, side = bandSide(L, h.x, h.y); let best = null, bd = 1e9;
+  const L = P.L, R = petGuard(), side = bandSide(L, h.x, h.y); let best = null, bd = 1e9;      // winter: closer, and later (079-winter.js)
   for (const e of petFoes()) {
-    const dh = dist(e.x, e.y, h.x, h.y); if (dh > R) continue;
+    const dh = dist(e.x, e.y, h.x, h.y); if (dh > R || petWinterSkip(e)) continue;
     if (bandSide(L, e.x, e.y) !== side || petClaimed(e, p)) continue;
     const d = p.kind === 'dog' ? dist(e.x, e.y, p.x, p.y) : dh; if (d < bd) { bd = d; best = e; }
   }
@@ -202,7 +202,7 @@ function petStep(p, dt) {
     p.state = 'follow'; p.target = null; p.stuck = 0; burst(p.x, p.y - 30, 6, { speed: 90, life: 0.4 });
   }
   const tg = p.target;
-  if (tg && (!petAlive(tg) || dist(tg.x, tg.y, h.x, h.y) > C.guard * 1.4)) { p.target = null; p.state = 'follow'; }
+  if (tg && (!petAlive(tg) || dist(tg.x, tg.y, h.x, h.y) > petGuard() * 1.4)) { p.target = null; p.state = 'follow'; }
   if (p.state === 'follow') {
     petMove(p, h.x - (h.face || 1) * C.follow * (p.k === 0 ? 1 : 0.8), h.y + (p.k === 0 ? 30 : -20), h.run ? Math.max(C.speed, C.runSpeed) : C.speed, dt, true);
     if (!p.moving && (p.nextSay -= dt) <= 0) petSay(p);          // now and then, standing by his hero, he says something

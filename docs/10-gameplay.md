@@ -753,3 +753,14 @@ Cererea proprietarei: "la level 1 fa sa ninga, sa fie zapada si sa si alunece un
 - **Monstrii fara patine** (melcii copacilor, cei aruncati de George, Micul George) cad si ei pe gheata noua si stau ametiti 2 secunde. Copiii ii pot atrage pe gheata.
 - Patinatorii si schiorii au aceleasi inimi si lasa aceleasi diamante. Pe nivelul 1 sunt doar 6 monstri la inceput, deci toti 6 au patine sau schiuri; ceilalti vin din copacii care lumineaza si de la George.
 - Celelalte niveluri raman ca inainte.
+
+## Update 5 decembrie 2026 (seara): monstrii mereu in miscare, George arunca des, melcii pe sanie
+
+Cererea proprietarei: "monstruletii nu se misca iar george arunca o singura data cu bulgari. vreau monstruletii sa misune incontinuu, sa patineze, sa schieze, mai repede, mai incet, sa nu stea locului o secunda iar george sa arunce des cu bulgari si sa faca gheata - de ambele dati in runda. melcii sa aiba sanie. problema e ca Lola si Caine merg imediat spre ei si nu au timp sa se miste acum."
+
+- **Monstrii nu stau niciodata pe loc** (`winterGear`, `CONFIG.winter.roam`). Patinatorii, schiorii si melcii pe sanie nu mai dorm. Cand niciun erou nu e aproape, misuna in jurul locului lor (pana la 520) si, daca un erou e la mai putin de 900, jumatate din drum spre el. Fiecare are pasul lui: la 1 - 2.6 secunde isi schimba viteza intre 0.6 si 1.45 din viteza lui. In primele 4 secunde ale nivelului misuna doar pe acasa si nu urmaresc pe nimeni (`roam.calm`), ca copiii sa se uite in jur. Cand un erou vine aproape, il urmaresc (cel mult 7 secunde), apoi misuna din nou. Dupa ce lovesc un erou, misuna 3 secunde fara sa-l urmareasca. Cine da de un copac, de o piatra sau de margine se intoarce dupa o jumatate de secunda. Locurile spre care aluneca sunt pe teren liber, fara nimic in cale (`glideFree`).
+- Ce ii mai opreste: o cadere (patinatorul sau sania care intra in viteza intr-un copac, 1.6 secunde) si o lovitura de la erou.
+- **Melcii pe sanie.** Melcii din copacii care lumineaza vin toti pe sanie (`b.gear = 'sled'`): o impingere, apoi alunecă mult si incetinesc, apoi iar o impingere. Si ei cad daca intra in viteza intr-un copac. Melcii de pe benzi coboara si ei pe sanie, de 1.5 ori mai repede (`laneSled`).
+- **Lola si Caine** (`petGuard`, `petWinterSkip`): pe nivelul de iarna apara doar la 190 de eroul lor (325 in rest) si doar de un monstru care il urmareste de cel putin 2.5 secunde, sau de unul cazut. Monstrii care misuna au timp sa patineze.
+- **George arunca des** (`winterVolley`, `CONFIG.winter.volley`), in ambele lupte ale nivelului (la jumatate si la cuib): la 2.6 secunde (3.8 pe "Ușor"), cate 3 bulgari. Primul cade uneori unde merge un erou, ceilalti in jurul eroilor (160 - 520), unde lasa gheata. Arunca doar cand sta sau tinteste, nu cand sare, alearga sau e ametit. Asta e pe langa ce arunca oricum.
+- Cel mult 10 pete de gheata noua deodata (`snowball.max`): cand sunt prea multe, cea mai veche incepe sa se topeasca.

@@ -579,3 +579,17 @@ Codul e in `src/079-winter.js`. Cum se joaca: `docs/10-gameplay.md`, "Iarna pe n
 | `gear.skiSpeed`, `skiZig`, `skiAngle`, `skiSlow` | 200, 0.9, 0.6, 0.25 | Schiorul: zigzag (schimba partea la 0.9 s, 0.6 radiani de la drumul drept), la fiecare intoarcere incetineste la un sfert. |
 | `throwLead` | 1.05 | Bulgarii pleaca din mana lui George la atatea secunde dupa ce porneste filmul aruncarii (intai face bulgarele). |
 | `films` | pe film | Filmele Krea: `n` cadre, `cell` (pixelii unui cadru), `floor` (pixelii de sub talpi). `stride` (monstrii): cate unitati merg intr-o bucla. `dur` (George): cat tine aruncarea. Le scrie `tools/iarna/foaie.py`. |
+
+Adaugate seara (5 decembrie 2026):
+
+| Cheie | Valoare | Ce face |
+|---|---|---|
+| `snowball.max` | 10 | Cel mult atatea pete de gheata noua deodata; cea mai veche se topeste prima. |
+| `gear.sledSpeed`, `sledLow`, `sledPush`, `sledTurn` | 280, 80, 1.3, 2.2 | Melcul pe sanie: impingerea, alunecarea lenta, cat de des impinge, cat de repede se intoarce. |
+| `gear.crash`, `crashStun` | 170, 1.6 | (schimbate, erau 120 si 2) Patinatorul sau sania cad mai rar si se ridica mai repede. |
+| `gear.skiSlow` | 0.4 | (schimbat, era 0.25) Schiorul nu se mai opreste aproape de tot la intoarcere. |
+| `laneSled` | 1.5 | Melcii de pe benzi coboara pe sanie, de atatea ori mai repede. |
+| `roam.calm` | 4 | In primele atatea secunde ale nivelului monstrii misuna doar pe acasa si nu urmaresc pe nimeni. |
+| `roam.r`, `seek`, `pace`, `paceEvery` | 520, 900, [0.6, 1.45], [1, 2.6] | Monstrii care misuna: cat de departe de locul lor, de la ce distanta ii trage un erou, intre ce viteze isi schimba pasul si cat de des. |
+| `pets.guard`, `pets.grace` | 190, 2.5 | Lola si Caine pe nivelul de iarna: apara doar atat de aproape si doar de un monstru care urmareste eroul de atatea secunde (sau unul cazut). |
+| `volley.every`, `everyEasy`, `n`, `aim`, `near` | 2.6, 3.8, 3, 0.6, [160, 520] | George arunca bulgari: la cate secunde (pe "Ușor"), cati, cat de des primul tinteste un erou, cat de departe de eroi cad ceilalti. |
