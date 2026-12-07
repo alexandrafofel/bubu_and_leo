@@ -51,7 +51,8 @@ const NEED = ['hello', 'ready', 'egg', 'eggs5', 'star', 'giant', 'power', 'power
   // 7: in nivel: lovit -> cuvant, balon, dictionar, salvare
   await ev(() => { __game.Game.diff = ['normal', 'normal']; localStorage.clear(); __game.Save.data = null; go(0); __game.Opt.lang = 'ro'; });
   const d = await ev(async () => {
-    const G = __game, P = G.P, h = P.heroes[0]; await new Promise(r => setTimeout(r, 4500));
+    const G = __game, P = G.P, h = P.heroes[0]; for (const b of P.L.beetles) { b.state = 'dead'; b.t = 9999; }      // winter (nivelul 1): the monsters swarm and could hit him first
+    await new Promise(r => setTimeout(r, 4500));
     h.ringHits = G.CONFIG.ring.hits; h.inv = 0; h.dizzy = 0; G.hitHero(h, h.x - 60, h.y); step(40);
     const w = P.words[0], boxes = (P.wordBoxes || []).slice();
         return { w: w && { id: w.id, key: w.key, fresh: w.fresh, say: w.say, mean: w.mean }, boxes, lex: G.Save.lexOf(0).slice(), hy: h.y };

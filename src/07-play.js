@@ -316,7 +316,9 @@ function dropGems(e) {
 }
 /* A snail crawls out of a glowing tree. It is a small enemy like the robots: it chases, it can be beaten, it comes back after a while. */
 function addSnail(x, y, i) {
-  P.L.beetles.push({ hx: x, hy: y, x, y, vx: 0, vy: 0, state: 'wake', t: 0.7 + i * 0.25, face: Math.random() < 0.5 ? 1 : -1, seed: Math.random() * 10, r: 26, look: kidLook('snail'), wasSnail: true, born: 0.5, cool: 0, hp: CONFIG.smallEnemy.hits });
+  const w = winterOn(), b = { hx: x, hy: y, x, y, vx: 0, vy: 0, state: 'wake', t: 0.7 + i * 0.25, face: Math.random() < 0.5 ? 1 : -1, seed: Math.random() * 10, r: 26, look: w ? 'snail' : kidLook('snail'), wasSnail: true, born: 0.5, cool: 0, hp: CONFIG.smallEnemy.hits };
+  if (w) { b.gear = 'sled'; gearInit(b); b.state = 'wake'; }      // winter: every snail comes out of the tree on a sled (079-winter.js)
+  P.L.beetles.push(b);
 }
 function shakeTree(t, power, byStomp) {
   const L = P.L;
@@ -899,6 +901,7 @@ function updateEnemies(dt) {
       const stop = nd < M.near ? 90 : 6;
       if (m > stop) { const sp = Math.min(m - stop, M.speed * mul * dt); b.x += dx / m * sp; b.y += dy / m * sp; b.face = dx > 0 ? 1 : -1; }
       b.state = nd < M.near ? 'chase' : 'return';
+    } else if (b.gear && winterGear(b, near, nd, dt, mul)) {      // winter: skates, skis and sleds never stand still (079-winter.js)
     } else if (b.state === 'sleep') {
       if (b.cool <= 0 && nd < CONFIG.beetleWakeRadius * D(near.k).wakeRadius && near.inv <= 0 && !near.safe) { b.state = 'wake'; b.t = 0.6; Snd.play('wake'); say(near.k, 'beetleWake'); b.face = near.x > b.x ? 1 : -1; }
     } else if (b.state === 'wake') { if (b.t <= 0) { b.state = 'chase'; b.t = 5; } }
@@ -925,7 +928,7 @@ function updateEnemies(dt) {
     if ((b.state === 'chase' || b.state === 'wake') && b.look !== 'mini') for (const h of P.heroes) if (!h.safe && dist(h.x, h.y, b.x, b.y) < b.r + HERO_R - 8 && h.dizzy <= 0 && h.inv <= 0 && !(shade && inLight(h.x, h.y))) { hitHero(h, b.x, b.y); b.state = 'return'; b.cool = 3; }
   }
   if (L.beetles.some(b => b.thrown && b.state === 'dead')) L.beetles = L.beetles.filter(b => !(b.thrown && b.state === 'dead'));      // George's thrown enemies do not come back
-  const cs = CONFIG.pineconeSpeed * (L.def.coneSpeed || 1);
+  const cs = CONFIG.pineconeSpeed * (L.def.coneSpeed || 1) * (winterOn() ? CONFIG.winter.laneSled : 1);      // winter: the snails of the lanes come down on sleds, faster
   for (const c of L.cones) {
     c.flash = Math.max(0, (c.flash || 0) - dt);
     if (c.state === 'roll') {

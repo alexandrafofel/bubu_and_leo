@@ -152,6 +152,7 @@ const CONFIG = {
       gripRun: 1.3             // the same while running (L3): he slides farther
     },
     snowball: {                // what George throws on this level (instead of bones, balls and rocks)
+      max: 10,                 // at most this many patches of fresh ice at once (the oldest melts away first)
       ice: 80,                 // a snowball that hits nobody leaves a round patch of fresh ice this big (radius)
       melt: 20,                // seconds until it melts
       meltEasy: 12             // on "Ușor"
@@ -171,12 +172,37 @@ const CONFIG = {
       skateSpeed: 235,         // a skater is fast (a hero walks at about 330, a monster at 150)...
       skateTurn: 1.7,          // ...but turns slowly (radians per second): the children can step aside
       iceBoost: 1.35,          // on ice a skater goes this much faster
-      crash: 120,              // a skater that bumps into a tree or a rock faster than this falls...
-      crashStun: 2,            // ...and stays dazed this long: then he is easy to beat
+      crash: 170,              // a skater (or a sled) that bumps into a tree or a rock faster than this falls...
+      crashStun: 1.6,          // ...and stays dazed this long: then he is easy to beat
       skiSpeed: 200,           // a skier zigzags towards the hero...
       skiZig: 0.9,             // ...changing side this often (seconds)...
       skiAngle: 0.6,           // ...this far from the straight line (radians)...
-      skiSlow: 0.25            // ...and at every turn he slows down to this part of his speed: the moment to hit him
+      skiSlow: 0.4,            // ...and at every turn he slows down to this part of his speed: the moment to hit him
+      sledSpeed: 280,          // a snail on a sled gives a push and shoots off this fast...
+      sledLow: 80,             // ...then glides and slows down to this...
+      sledPush: 1.3,           // ...and pushes again after this many seconds
+      sledTurn: 2.2            // it turns a little better than a skater
+    },
+    // 5 December 2026 (evening): the monsters on skates, skis and sleds never stand still. When no hero is close they swarm around
+    // their place (and towards the heroes, if they are not far), each at its own pace, faster and slower in turn.
+    laneSled: 1.5,             // the snails that come down the lanes ride sleds in winter: this much faster
+    roam: {
+      calm: 4,                 // the first seconds of the level they swarm at home and chase nobody
+      r: 520,                  // how far from its place a monster swarms
+      seek: 900,               // a hero closer than this pulls the swarm towards him (halfway)
+      pace: [0.6, 1.45],       // its speed changes between these parts of its speed...
+      paceEvery: [1, 2.6]      // ...every so many seconds (between these)
+    },
+    pets: {                    // Lola and Câine on the winter level: the monsters must have time to skate around
+      guard: 190,              // they defend only this close to their hero (325 elsewhere)...
+      grace: 2.5               // ...and only against a monster that has been after the hero this long, or one that fell
+    },
+    volley: {                  // George throws snowballs often, in both fights of the level (besides what he throws anyway)
+      every: 2.6,              // seconds between two throws...
+      everyEasy: 3.8,          // ...on "Ușor"
+      n: 3,                    // snowballs in one throw
+      aim: 0.6,                // how often the first one goes where a hero is going (the others make ice around the heroes)
+      near: [160, 520]         // how far from a hero the others land
     },
     throwLead: 1.05,           // George's throwing film: the snowballs leave his hand this many seconds after it starts (he makes the snowball first)
     // The Krea films (tools/iarna/foaie.py writes each row): n frames in a row of cells cell[0] x cell[1] pixels, the feet floor pixels
@@ -189,6 +215,7 @@ const CONFIG = {
       anim_ski_cyclops: { n: 16, cell: [262, 269], floor: 8, stride: 320 },
       fall_boon: { n: 20, cell: [534, 355], floor: 8 },
       fall_killer: { n: 20, cell: [324, 392], floor: 8 },
+      anim_sled_melc: { n: 16, cell: [326, 324], floor: 8, stride: 420 },
       throw_george: { n: 20, cell: [696, 577], floor: 8, dur: 1.4 }
     }
   },

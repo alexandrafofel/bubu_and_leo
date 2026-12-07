@@ -2,7 +2,8 @@
 // culorile de iarna) si celelalte nu; baltile inghetate (cate, unde) fac eroul sa alunece dar nu sa cada; bulgarii lui George:
 // unul care nu nimereste pe nimeni lasa gheata noua (nu in cuib), unul care nimereste un erou nu; gheata noua se topeste
 // (mai repede pe "Usor"); un erou pe gheata noua cade, se ridica singur, nu pierde nimic si dupa aceea e ferit putin; un erou
-// lovit (asteapta ajutorul) nu cade; monstrii cu patine si schiuri (cati, imaginile si filmele lor), patinatorul care se
+// lovit (asteapta ajutorul) nu cade; monstrii cu patine si schiuri (cati, imaginile si filmele lor), ca nu stau pe loc,
+// melcii pe sanie, Lola si Caine care ii lasa sa patineze, George care arunca des in ambele lupte; patinatorul care se
 // izbeste de un copac cade, un monstru fara patine cade pe gheata noua; urmele in zapada; filmele lui George si ale eroilor;
 // desenul in 2D si in 3D fara erori. Scrie "iarna OK" sau "NEREUSIT". Capturi: iarna.png, iarna_3d.png, iarna_cazatura.png.
 const boot = require('./common.js');
@@ -23,7 +24,7 @@ const boot = require('./common.js');
     out.fixedReach = P.iceFixed.every(q => L.reach[L.ci(q.x, q.y)]);
     for (const b of L.beetles) { b.state = 'dead'; b.t = 9999; }
     const h = P.heroes[0], o = P.heroes[1];
-    const park = () => { for (const x of P.heroes) { x.inv = 0; x.dizzy = 0; x.slipT = 0; x.vx = x.vy = 0; x.down = false; x.downT = 0; x.downLeft = 0; x.small = 1; } h.x = L.spawn.x; h.y = L.spawn.y; o.x = L.nest.x; o.y = L.nest.y; inp[1] = { x: 0, y: 0 }; };
+    const park = () => { for (const x of P.heroes) { x.inv = 0; x.dizzy = 0; x.slipT = 0; x.vx = x.vy = 0; x.down = false; x.downT = 0; x.downLeft = 0; x.small = 1; x.boost = 0; } h.x = L.spawn.x; h.y = L.spawn.y; o.x = L.nest.x; o.y = L.nest.y; inp[1] = { x: 0, y: 0 }; };
     // sliding: let go of the stick at full speed; on ice the hero goes much farther than on snow
     const glide = (onIce) => {          // walks at full speed, lets go of the stick: on the puddle (just inside it) or on snow
       park(); const q = P.iceFixed[0], spot = onIce ? { x: q.x - q.r * 0.75, y: q.y } : L.reachCells(L.spawn.x, L.spawn.y, 100, 300, 0).find(c2 => !iceAt(c2.x, c2.y) && !iceAt(c2.x + 150, c2.y) && L.reach[L.ci(c2.x + 150, c2.y)]);
@@ -78,11 +79,36 @@ const boot = require('./common.js');
     const ski = gear.find(b => b.gear === 'ski');
     if (ski) { ski.state = 'chase'; ski.t = 99; ski.x = far.x - 400; ski.y = far.y; ski.spd = 0; h.x = far.x + 600; h.y = far.y; const zz = new Set(); for (let i = 0; i < 150; i++) { step(1); zz.add(ski.zig); } out.zig = zz.size; out.skiMoved = Math.round(ski.x - (far.x - 400)); ski.state = 'dead'; ski.t = 9999; }
     // a monster without gear on fresh ice: falls
-    addSnail(far.x - 120, far.y, 0); const plain = L.beetles[L.beetles.length - 1];      // a snail of a glowing tree: a monster without gear
+    L.beetles.push({ hx: far.x, hy: far.y, x: far.x - 120, y: far.y, vx: 0, vy: 0, state: 'chase', t: 9, face: 1, seed: 1, r: 28, thrown: true, follow: true, hp: 2, maxHp: 2, cool: 0, look: 'kid_frog' });
+    const plain = L.beetles[L.beetles.length - 1];      // one of George's thrown monsters: no gear
     if (plain) { land(far.x, far.y); step(15); plain.state = 'chase'; plain.t = 99; plain.x = far.x - 120; plain.y = far.y; h.x = far.x + 300; h.y = far.y; let s2 = false; for (let i = 0; i < 80; i++) { step(1); if (plain.slipT > 0) { s2 = true; break; } } out.plainSlip = s2; plain.state = 'dead'; plain.t = 9999; }
     for (const x of P.heroes) x.inv = 0;
+    plain.state = 'dead'; plain.t = 9999;
+    // the snails of the glowing trees come on sleds
+    addSnail(far.x, far.y, 0); const sn = L.beetles[L.beetles.length - 1]; out.snail = [sn.look, sn.gear, artOk('melc_sled')]; sn.state = 'dead'; sn.t = 9999;
+    // the gear monsters never stand still: away from the heroes, each one moves every second, at different speeds
+    park(); h.x = L.nest.x; h.y = L.nest.y; for (const x of P.heroes) x.inv = 9999;
+    for (const b of gear) { b.state = 'roam'; b.x = b.hx; b.y = b.hy; b.slipT = 0; b.cool = 0; b.rx = null; }
+    let still = 0, sec = 0; const paces = new Set(), states = new Set();
+    for (let k = 0; k < 8; k++) { const p0 = gear.map(b => [b.x, b.y]), fell = new Set(), run = gear.map(() => 0);      // the way it glided in one second (not where it ended: it may turn back)
+      for (let j = 0; j < 60; j++) { const q0 = gear.map(b => [b.x, b.y]); step(1); gear.forEach((b, i) => { run[i] += Math.hypot(b.x - q0[i][0], b.y - q0[i][1]); if (b.slipT > 0 || b.state === 'stun') fell.add(b); }); } sec++; gear.forEach((b, i) => { if (!fell.has(b) && run[i] < 40) { still++; (out.stillWho = out.stillWho || []).push([b.look, b.gear, b.state, Math.round(b.x), Math.round(b.y), Math.round(b.spd), +b.pace.toFixed(2), b.rx && Math.round(b.rx), b.ry && Math.round(b.ry), b.stuck]); } paces.add(b.pace.toFixed(2)); states.add(b.state); }); }
+    out.still = still; out.paces = paces.size; out.roamStates = [...states];
+    for (const x of P.heroes) x.inv = 0;
+    // Lola and Câine leave the swarming monsters alone; they take one that fell, or one after the hero for a while
+    { const g0 = gear[0]; h.x = g0.x + 120; h.y = g0.y; g0.state = 'roam'; g0.slipT = 0; out.petGuard = petGuard(); out.petRoam = petTarget({ kind: 'dog', x: h.x, y: h.y }, h) === g0;
+      g0.state = 'chase'; g0.chaseT = 0.5; out.petEarly = petTarget({ kind: 'dog', x: h.x, y: h.y }, h) === g0;
+      g0.chaseT = CONFIG.winter.pets.grace + 0.1; out.petLate = petTarget({ kind: 'dog', x: h.x, y: h.y }, h) === g0;
+      g0.state = 'stun'; out.petFallen = petTarget({ kind: 'dog', x: h.x, y: h.y }, h) === g0; g0.state = 'roam'; }
+    // George throws snowballs often, in the middle fight and in the nest fight, and they make ice
+    for (const kind of ['mid', 'nest']) {
+      park(); P.ice.length = 0; for (const x of P.heroes) x.inv = 9999; for (const b of L.beetles) { b.state = 'dead'; b.t = 9999; }
+      startDuel(kind); const d = P.duel; let snow = 0, seen = new Set();
+      for (let k = 0; k < 900; k++) { step(1); for (const p of d.proj) if (p.kind === 'snow' && !seen.has(p)) { seen.add(p); snow++; } if (d.state === 'tired' || d.state === 'stag' || d.state === 'dizzy') d.state = 'move'; }
+      out['volley_' + kind] = [snow, P.ice.length]; P.duel = null;
+    }
+    for (const x of P.heroes) x.inv = 0;
     // footprints while walking on snow
-    park(); P.prints.length = 0; h.x = L.spawn.x; h.y = L.spawn.y; inp[0] = { x: 1, y: 0.2 }; step(90); out.prints = P.prints.length; inp[0] = { x: 0, y: 0 };
+    park(); P.prints.length = 0; P.ice.length = 0; h.x = L.spawn.x; h.y = L.spawn.y; inp[0] = { x: 1, y: 0.2 }; const hx0 = h.x; step(90); out.prints = P.prints.filter(q => q.k === 0).length; out.printDbg = [Math.round(h.x - hx0), h.dizzy, h.slipT, h.down, P.prints.length]; inp[0] = { x: 0, y: 0 };
     // George's throwing film starts with a throw
     out.throwFilm = !!W.films.throw_george;
     // snowfall: drawn with sprites, in 2D and in 3D
@@ -108,11 +134,16 @@ const boot = require('./common.js');
   check('pe Usor cazatura e mai scurta', Math.abs(r.slipEasy - 0.75) < 1e-6, [r.slipEasy, r.dbgEasy]);
   check('3 patinatori si 3 schiori', r.skaters === 3 && r.skiers === 3 && r.gearLooks, r);
   check('imaginile cu patine si schiuri', r.gearArt.length === 0, r.gearArt);
-  check('filmele Krea: ' + r.filmNames.join(', '), r.films.length === 0 && r.filmNames.length === 7, r.films);
+  check('filmele Krea: ' + r.filmNames.join(', '), r.films.length === 0 && r.filmNames.length === 8, r.films);
+  check('melcii vin pe sanie', r.snail[0] === 'snail' && r.snail[1] === 'sled' && r.snail[2], r.snail);
+  check('monstrii nu stau pe loc', r.still === 0 && r.paces > 4 && r.roamStates.indexOf('sleep') < 0, [r.still, r.paces, r.roamStates, r.stillWho]);
+  check('Lola si Caine lasa monstrii sa patineze', r.petGuard === 190 && !r.petRoam && !r.petEarly && r.petLate && r.petFallen, r);
+  check('George arunca des, in lupta de la jumatate', r.volley_mid[0] >= 12 && r.volley_mid[1] >= 3, r.volley_mid);
+  check('George arunca des, in lupta de la cuib', r.volley_nest[0] >= 12 && r.volley_nest[1] >= 3, r.volley_nest);
   check('patinatorul care intra in copac cade', r.crash === 'stun' && r.crashSlip, r);
   check('schiorul merge in zigzag', r.zig === 2 && r.skiMoved > 100, r);
   check('monstrul fara patine cade pe gheata noua', r.plainSlip, r.plainSlip);
-  check('urme in zapada', r.prints >= 4, r.prints);
+  check('urme in zapada', r.prints >= 4, [r.prints, r.printDbg]);
   check('ninge', r.flakes === 150, r.flakes);
   check('celelalte niveluri sunt vara', !r.other.winter && !r.other.pal && r.other.ice === 0 && r.other.kind === 'bone' && r.other.gear === 0, r.other);
   // captures: 2D and 3D, and the fall

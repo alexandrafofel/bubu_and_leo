@@ -50,7 +50,12 @@ function gearAssign(L) {
     if (ns < G.skate) { b.look = G.skateLooks[ns % G.skateLooks.length]; b.gear = 'skate'; ns++; }
     else if (nk < G.ski) { b.look = G.skiLooks[nk % G.skiLooks.length]; b.gear = 'ski'; nk++; }
   }
-  for (const b of bs) if (b.gear) { b.spd = 0; b.dir = 0; b.zig = 1; b.zigT = 0; b.gearPh = (b.seed || 0) * 50; }
+  for (const b of bs) if (b.gear) gearInit(b);
+}
+/* A monster with skates, skis or a sled: its gliding state. It never sleeps: it swarms (roam) from the start. */
+function gearInit(b) {
+  b.spd = 0; b.dir = Math.random() * TAU; b.zig = 1; b.zigT = 0; b.pushT = 0; b.gearPh = (b.seed || 0) * 50;
+  b.pace = 1; b.paceT = 0; b.rx = null; b.chaseT = 0; if (b.state === 'sleep') b.state = 'roam';
 }
 /* What lies under (x, y): 2 = fresh ice (George's), 1 = a frozen puddle, 0 = snow. */
 function iceAt(x, y) {
@@ -70,6 +75,8 @@ function snowLand(p, hit) {
   const r = W.snowball.ice, ok = L.reach[L.ci(p.tx, p.ty)] && L.grid[L.ci(p.tx, p.ty)] < 2 && dist(p.tx, p.ty, L.nest.x, L.nest.y) > CONFIG.nestSafeRadius + r;
   if (!ok) return;
   P.ice.push({ x: p.tx, y: p.ty, r, t: 0, melt: mechEasy() ? W.snowball.meltEasy : W.snowball.melt, seed: (Math.random() * 1e3) | 0 });
+  const live = P.ice.filter(q => q.t < q.melt - 3);                       // too many: the oldest starts melting now
+  if (live.length > W.snowball.max) live[0].t = Math.max(live[0].t, live[0].melt - 3);
   burst(p.tx, p.ty, 10, { kind: 'spark', cols: ['#FFFFFF', '#D8ECFF'], speed: 120, life: 0.6, size: 6, g: 0, drag: 2 });
 }
 /* George throws snow: his throwing film starts, and the snowballs leave his hand when it does (the new ones wait a little). */
@@ -79,13 +86,34 @@ function georgeSnowThrow(d, from) {
   for (let i = from; i < d.proj.length; i++) if (d.proj[i].kind === 'snow') d.proj[i].t -= F;
   d.snowT = 0;
 }
+/* George may throw (and his throwing film may play) only while he stands or aims, not while he jumps, dashes or lies dazed. */
+const georgeCanThrow = d => d.state === 'move' || d.state === 'aim' || d.state === 'warn' || d.state === 'lob' || d.state === 'angry' || d.state === 'return';
+/* In both fights of the winter level George throws snowballs often (updateDuel): the first where a hero is going (sometimes), the
+   others around the heroes, where they leave ice. On top of what he throws anyway. */
+function winterVolley(d, dt) {
+  if (!winterOn() || d.over || !georgeCanThrow(d)) return;
+  const V = CONFIG.winter.volley, L = P.L;
+  if (d.snowVol == null) d.snowVol = 1.2;
+  d.snowVol -= dt; if (d.snowVol > 0) return;
+  d.snowVol = (mechEasy() ? V.everyEasy : V.every) * lerp(0.8, 1.2, Math.random());
+  const hs = P.heroes.filter((h, k) => isJoined(k) && !h.down); if (!hs.length) return;
+  const n0 = d.proj.length, aimed = Math.random() < V.aim;
+  for (let i = 0; i < V.n; i++) {
+    const tg = hs[(i + (Math.random() * 2 | 0)) % hs.length]; let x, y;
+    if (i === 0 && aimed) { x = tg.x + tg.vx * 0.6; y = tg.y + tg.vy * 0.6; }
+    else { const a = Math.random() * TAU, rr = lerp(V.near[0], V.near[1], Math.random()); x = tg.x + Math.cos(a) * rr; y = tg.y + Math.sin(a) * rr * 0.7; }
+    const sp = duelSnap(clamp(x, 60, L.W - 60), clamp(y, L.top + 50, L.H - 50)) || { x: tg.x, y: tg.y };
+    d.proj.push({ sx: d.x, sy: d.y - 40 - d.z, tx: sp.x, ty: sp.y, t: -i * 0.3, dur: CONFIG.lupta.george.flight * 1.4, rot: 0, kind: 'snow' });
+  }
+  georgeSnowThrow(d, n0); Snd.play('pop');
+}
 /* Every frame: the fresh ice melts, the footprints fade, dazed monsters get up. */
 function winterUpdate(dt) {
   if (!P.ice) return;
   for (let i = P.ice.length - 1; i >= 0; i--) { const q = P.ice[i]; q.t += dt; if (q.t >= q.melt) P.ice.splice(i, 1); }
   const life = CONFIG.winter.prints.life;
   for (let i = P.prints.length - 1; i >= 0; i--) { const q = P.prints[i]; q.t += dt; if (q.t >= life) P.prints.splice(i, 1); }
-  for (const b of P.L.beetles) if (b.slipT > 0) b.slipT = Math.max(0, b.slipT - dt);
+  for (const b of P.L.beetles) { if (b.slipT > 0) b.slipT = Math.max(0, b.slipT - dt); b.chaseT = b.state === 'chase' ? (b.chaseT || 0) + dt : 0; }
   if (P.duel && P.duel.snowT != null) P.duel.snowT += dt;
 }
 
@@ -135,6 +163,11 @@ function gearMove(b, tx, ty, dt, mul) {
     let dd = want - b.dir; dd = Math.atan2(Math.sin(dd), Math.cos(dd));
     if (b.spd < 20) b.dir = want; else b.dir += clamp(dd, -G.skateTurn * dt, G.skateTurn * dt);
     dir = b.dir; b.spd += (top - b.spd) * Math.min(1, dt * 1.4);
+  } else if (b.gear === 'sled') {                         // a push, then a long glide that slows down, then another push
+    b.pushT -= dt; if (b.pushT <= 0) { b.pushT = G.sledPush * lerp(0.8, 1.3, Math.random()); b.spd = Math.max(b.spd, G.sledSpeed * mul); }
+    b.spd += (G.sledLow * mul - b.spd) * Math.min(1, dt * 0.9);
+    let dd = want - b.dir; dd = Math.atan2(Math.sin(dd), Math.cos(dd));
+    b.dir += clamp(dd, -G.sledTurn * dt, G.sledTurn * dt); dir = b.dir;
   } else {
     top = G.skiSpeed * mul;
     b.zigT -= dt; if (b.zigT <= 0) { b.zigT = G.skiZig; b.zig = -b.zig; b.spd *= G.skiSlow; }
@@ -149,16 +182,70 @@ function gearMove(b, tx, ty, dt, mul) {
   b.x += b.vx * dt; b.y += b.vy * dt; b.gearPh += b.spd * dt;
   if (Math.abs(b.vx) > 12) b.face = b.vx > 0 ? 1 : -1;
 }
+/* The brain of a monster with skates, skis or a sled (updateEnemies, instead of sleep, wake, chase and return): it never stands
+   still. It chases a hero who comes close, and otherwise swarms around its place, each at its own pace. false = not this one
+   (dazed or knocked: as always). */
+function winterGear(b, near, nd, dt, mul) {
+  if (b.state === 'stun' || b.state === 'knock' || b.state === 'dead') return false;
+  const W = CONFIG.winter, R = W.roam, L = P.L;
+  b.paceT -= dt; if (b.paceT <= 0) { b.paceT = lerp(R.paceEvery[0], R.paceEvery[1], Math.random()); b.pace = lerp(R.pace[0], R.pace[1], Math.random()); }
+  const calm = P.time < R.calm;                       // the first seconds of the level: they swarm at home, the children look around
+  const sees = !calm && b.cool <= 0 && near.inv <= 0 && !near.safe && near.dizzy <= 0 && nd < CONFIG.beetleWakeRadius * D(near.k).wakeRadius;
+  if (b.state === 'chase') {
+    gearMove(b, near.x, near.y, dt, mul * Math.max(0.85, b.pace));
+    if (!b.follow && (nd > 700 || near.dizzy > 0 || near.safe || b.chaseT > 7)) { b.state = 'roam'; b.cool = 2; b.rx = null; }
+    return true;
+  }
+  if (b.state !== 'roam') { b.state = 'roam'; b.rx = null; }      // sleep, wake, return: it swarms instead
+  if (sees || b.follow) { b.state = 'chase'; b.face = near.x > b.x ? 1 : -1; Snd.play('wake'); gearMove(b, near.x, near.y, dt, mul); return true; }
+  b.rT = (b.rT || 0) - dt;
+  if (b.rx == null || b.rT <= 0 || dist(b.x, b.y, b.rx, b.ry) < 90) {          // a new place to glide to: around its own, or towards a hero nearby
+    const pull = nd < R.seek && !calm ? 0.5 : 0, cx = lerp(b.hx, near.x, pull), cy = lerp(b.hy, near.y, pull);
+    for (let k = 0; k < 24; k++) {
+      const a = Math.random() * TAU, rr = R.r * Math.sqrt(Math.random()), x = cx + Math.cos(a) * rr, y = cy + Math.sin(a) * rr * 0.7, i = L.ci(x, y);
+      if (x > 160 && x < L.W - 160 && y > L.top + 120 && y < L.H - 120 && L.reach[i] && L.grid[i] === 0 && glideFree(L, b.x, b.y, x, y)) { b.rx = x; b.ry = y; break; }
+    }
+    if (b.rx == null) {                              // no open place around: off to a point of the path (open ground)
+      const near2 = L.path.filter(q => dist(q[0], q[1], b.x, b.y) > 200 && dist(q[0], q[1], b.x, b.y) < 1000), q = near2.length ? near2[Math.random() * near2.length | 0] : L.path[Math.random() * L.path.length | 0];
+      b.rx = q[0]; b.ry = q[1];
+    }
+    b.rT = lerp(2.5, 5, Math.random());
+  }
+  gearMove(b, b.rx, b.ry, dt, mul * b.pace);
+  return true;
+}
+/* Nothing in the way between two places (no water, no wall, no tree or rock): a gliding monster can go straight there. */
+function glideFree(L, x0, y0, x1, y1) {
+  const n = Math.ceil(dist(x0, y0, x1, y1) / 40);
+  for (let k = 1; k <= n; k++) { const x = lerp(x0, x1, k / n), y = lerp(y0, y1, k / n), i = L.ci(x, y); if (!L.reach[i] || L.grid[i] !== 0) return false; }
+  return !L.solids.some(q => { const dx = x1 - x0, dy = y1 - y0, l2 = dx * dx + dy * dy || 1, u = clamp(((q.x - x0) * dx + (q.y - y0) * dy) / l2, 0, 1); return dist(q.x, q.y, x0 + dx * u, y0 + dy * u) < q.r + 30; });
+}
 /* After a monster moved (cx0, cy0 = where collide found it): a skater that bumped into something fast falls; a monster without
    gear that steps on fresh ice falls too. Both stay dazed a while (state 'stun': they do not move and do not hit). */
 function winterMonster(b, cx0, cy0) {
-  if (!winterOn() || b.slipT > 0 || (b.state !== 'chase' && b.state !== 'return' && b.state !== 'wake')) return;
+  if (!winterOn() || b.slipT > 0 || (b.state !== 'chase' && b.state !== 'return' && b.state !== 'wake' && b.state !== 'roam')) return;
   const G = CONFIG.winter.gear, S = CONFIG.winter.slip;
-  const bumped = b.gear === 'skate' && b.spd > G.crash && dist(b.x, b.y, cx0, cy0) > 0.5;
+  if (b.gear) {                                  // pressed against a tree, a rock or the edge: after half a second it turns and glides elsewhere
+    b.chkN = (b.chkN || 0) + 1;
+    if (b.chkX == null) { b.chkX = b.x; b.chkY = b.y; }
+    if (b.chkN >= 30) {
+      if (dist(b.x, b.y, b.chkX, b.chkY) < 22) { b.rx = null; b.rT = 0; b.dir += Math.PI * (0.6 + Math.random() * 0.5); b.zig = -b.zig; b.spd = Math.max(b.spd, 120); }
+      b.chkN = 0; b.chkX = b.x; b.chkY = b.y;
+    }
+  }
+  const bumped = (b.gear === 'skate' || b.gear === 'sled') && b.spd > G.crash && dist(b.x, b.y, cx0, cy0) > 0.5;
   const slipped = !b.gear && iceAt(b.x, b.y) === 2;
   if (!bumped && !slipped) return;
   b.state = 'stun'; b.t = b.slipT = bumped ? G.crashStun : S.monster; b.spd = 0; b.vx = b.vy = 0;
   Snd.play('stun'); burst(b.x, b.y - 10, 10, { kind: 'dust', cols: ['#FFFFFF', '#EEF0FF'], speed: 140, life: 0.6, size: 12, g: 40, drag: 2.4 });
+}
+
+/* Lola and Câine on the winter level (petTarget): they defend only close to their hero, and only against a monster that has been
+   after him a while or one that fell. The swarming monsters have time to skate around. */
+const petGuard = () => winterOn() ? CONFIG.winter.pets.guard : CONFIG.pets.guard;
+function petWinterSkip(e) {
+  if (!winterOn() || !P.L.beetles.includes(e)) return false;
+  return !(e.state === 'stun' || e.slipT > 0 || (e.state === 'chase' && e.chaseT >= CONFIG.winter.pets.grace));
 }
 
 /* ---------- Drawing ---------- */
@@ -174,9 +261,28 @@ function drawGearMonster(c, b, f, t) {
   const n = b.look, still = n + '_' + b.gear;
   if (!artOn() || !artOk(still) || !artOk(n)) return false;
   const h = (CONFIG.kids.size[n] || 80) * ART[still].naturalHeight / ART[n].naturalHeight;
-  const film = 'anim_' + b.gear + '_' + n.slice(4), F = WINTER_FILM(film), moving = (b.state === 'chase' || b.state === 'return') && b.spd > 25;
+  const film = 'anim_' + b.gear + '_' + n.slice(4), F = WINTER_FILM(film), moving = (b.state === 'chase' || b.state === 'return' || b.state === 'roam') && b.spd > 25;
   if (moving && F) drawFilm(c, film, F, still, Math.floor(b.gearPh / F.stride * F.n), 0, 0, h, f);
   else drawArt(c, still, 0, 0, h, 0.5, f);
+  return true;
+}
+/* A snail on a sled (drawEnemy, look 'snail'): the Krea picture melc_sled, the film anim_sled_melc while it glides. The Krea snail
+   faces left. false = no picture: the usual snail. */
+function drawSledSnail(c, b, t, x = b.x, y = b.y) {
+  if (!artOn() || !artOk('melc_sled') || !artOk('melc')) return false;
+  const lane = !!b.lane, h = CONFIG.look.artSize.snail * (lane ? 1 : (b.r || 26) / 26) * ART.melc_sled.naturalHeight / ART.melc.naturalHeight, f = -(b.face || 1);
+  const F = WINTER_FILM('anim_sled_melc'), moving = lane ? b.state === 'roll' : (b.state === 'chase' || b.state === 'roam') && b.spd > 25;
+  if (lane && b.gearPh == null) b.gearPh = 0;
+  if (lane) b.gearPh = y * 2.2;                                   // down its lane: the film goes with the way it slid
+  c.save(); c.translate(x, y);
+  c.fillStyle = rgba(SHADOW, 0.24); c.beginPath(); c.ellipse(0, 3, h * 0.42, h * 0.12, 0, 0, TAU); c.fill();
+  if (b.state === 'knock') c.rotate(t * 9);
+  else if (b.slipT > 0) { c.translate(0, -h * 0.15); c.rotate(-f * 1.25); c.translate(0, h * 0.35); }
+  if (b.flash > 0) c.globalAlpha = 0.6;
+  if (moving && F) drawFilm(c, 'anim_sled_melc', F, 'melc_sled', Math.floor(b.gearPh / F.stride * F.n), 0, 0, h, f);
+  else drawArt(c, 'melc_sled', 0, 0, h, 0.5, f);
+  c.globalAlpha = 1; c.restore();
+  if (b.slipT > 0) drawDizzyStars(c, x, y - h * 0.7, t);
   return true;
 }
 /* The ice and the footprints, on the ground (drawWorldFlat: under everything that stands, also in the 3D world). */
@@ -232,7 +338,7 @@ function drawHeroSlip(c, h) {
 /* George throwing a snowball (DUEL_PAINT.george): the Krea film, while it lasts. false = draw him as always. */
 function drawGeorgeThrow(c, d, scale) {
   const F = WINTER_FILM('throw_george');
-  if (!F || d.snowT == null || d.snowT >= F.dur || !artOk('george') || d.state === 'tired' || d.state === 'stag' || d.state === 'hurt' || d.state === 'flee' || d.state === 'enter') return false;      // dazed or hurt: as always
+  if (!F || d.snowT == null || d.snowT >= F.dur || !artOk('george') || !georgeCanThrow(d)) return false;      // jumping, dashing, dazed or hurt: as always
   const H = CONFIG.look.artSize.george * scale;
   drawFilm(c, 'throw_george', F, 'george', Math.floor(d.snowT / F.dur * F.n), 0, 0, H, 1);
   return true;

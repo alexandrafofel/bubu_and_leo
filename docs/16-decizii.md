@@ -833,3 +833,10 @@ Hotararea de proces: `balanseaza()` sta in `tests/common.js` si cheama `giveEgg`
 | Pinguinul si liliacul au patine, baiatul si ciclopul schiuri. | Pe fond verde se taie bine (dragonul, broasca si regele sunt verzi). Pinguinul pe patine e cel mai usor de recunoscut. |
 | Filmele Krea la 720p (Seedance 2.5), cu imaginea jocului ca prim si ultim cadru. | Proprietara a adaugat credite: "sa faci maximum". Bucla se inchide fara salt. |
 | Killer cade cu fata la noi, intr-un singur film. | Fata spre camera nu are stanga si dreapta, deci scrisul de pe tricou nu se oglindeste niciodata. |
+| Pe nivelul de iarna monstrii cu patine, schiuri si sanie nu dorm: misuna mereu, cu pasul schimbator. | Cererea proprietarei: "sa misune incontinuu ... sa nu stea locului o secunda". |
+| Lola si Caine apara mai aproape (190) si abia dupa 2.5 secunde de urmarire. | Cererea proprietarei: animalele mergeau imediat spre monstri si acestia nu aveau timp sa se miste. Un monstru cazut il pot lua oricand. |
+| George arunca bulgari la 2.6 secunde in ambele lupte, dar doar cand sta sau tinteste. | Cererea proprietarei: "sa arunce des cu bulgari si sa faca gheata - de ambele dati in runda". Cand sare sau alearga, filmul aruncarii nu s-ar potrivi. |
+| Cel mult 10 pete de gheata noua. | Cu bulgari asa des, nivelul s-ar acoperi de gheata si copiii ar cadea la fiecare pas. |
+| Patinatorul cade la 170, nu la 120, si sta 1.6 s, nu 2. | Cu monstrii mereu in miscare, cadeau la fiecare tufa si pareau ca stau pe loc. |
+| Toti melcii au sanie, si cei de pe benzi. | "melcii sa aiba sanie": copiii vad si melcii de pe benzi ca melci. Pe sanie coboara mai repede (1.5). |
+| Melcul pe sanie e facut pe fond albastru (`tools/iarna/albastru.py`). | Melcul e verde: pe fond verde s-ar fi taiat si el. |

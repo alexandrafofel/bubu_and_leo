@@ -425,6 +425,7 @@ Cum se joaca: `docs/10-gameplay.md`, "Iarna pe nivelul 1". Cum s-au facut imagin
 - **Ninsoarea** (`drawSnowfall`): 150 de fulgi crem pictati o data (trei cercuri), pe ecran; cei mari sunt "aproape" si se misca mai mult cu camera si cu vantul.
 - **Bulgarii** (`drawSnowball`): un bulgare alb cu umbra violet, pictat o data.
 - **Monstrii cu patine si schiuri** (`art/krea/kid_<nume>_skate.png`, `_ski.png`, din `art/krea-ref/iarna-monstri.png`, `tools/iarna/monstri.py`): pinguinul cu patine albe si fular, liliacul cu patine roz, baiatul cu schiuri rosii, bete si caciula, ciclopul cu schiuri lila. In miscare, filmele lor (`anim_skate_*`, `anim_ski_*`), 16 cadre in bucla; cadrul merge dupa drumul facut (`stride`).
+- **Melcul pe sanie** (`art/krea/melc_sled.png`, din `art/krea-ref/iarna-sanie.png`, facut pe fond albastru: melcul e verde; `tools/iarna/albastru.py`): melcul Krea cu un fular rosu, pe o sanie de lemn. Filmul `anim_sled_melc`, 16 cadre in bucla. Melcii de pe benzi au aceeasi sanie.
 - **Caderea** (`fall_boon`, `fall_killer`): filmul Krea al alunecarii si al caderii pe fund, cu steluțe, apoi ridicarea. Se joaca pe timpul caderii (1.1 s). Killer cade cu fata la noi: nu se oglindeste.
 - **George arunca** (`throw_george`): filmul aruncarii unui bulgare, cat tine `dur`.
 - Toate desenele noi folosesc imagini pictate o data: niciun gradient pe cadru (`tests/stil-grafic.js`).

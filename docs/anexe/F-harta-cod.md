@@ -10,7 +10,7 @@ Fiecare fisier este impartit in sectiuni. O sectiune incepe la un comentariu-tit
 |---|---|
 | 1-16 | tot fisierul |
 
-## 01-config.js (583 linii)
+## 01-config.js (610 linii)
 
 | Liniile | Sectiunea |
 |---|---|
@@ -24,20 +24,20 @@ Fiecare fisier este impartit in sectiuni. O sectiune incepe la un comentariu-tit
 | 87-125 | Co-op mechanisms of levels 7 - 12 (T7): bands cut the map, each crossing opens only when both heroes do their part. |
 | 126-130 | The help comes from ANYWHERE on the level (2 December 2026): Boon sends a bone, Killer sends a ball. Nobody has to come close. |
 | 131-136 | The ten seconds, then "together": nobody leaves the spot and there is no restart. After the ten seconds, or when both |
-| 137-195 | Winter on level 1 (5 December 2026, src/079-winter.js, docs/10-gameplay.md "Iarna"): snow, ice that slides, George's |
-| 196-269 | Small enemies: beetles and pinecones (robots, snails and birds in the second game) |
-| 270-278 | Obstacles |
-| 279-285 | Helpers |
-| 286-293 | Boss |
-| 294-312 | Two mini-fights per level: one in the middle of the path, one at the nest |
-| 313-321 | Controls (keys and controller/keyboard are chosen in Setări). |
-| 322-338 | Run: press the left stick (L3) |
-| 339-343 | Sound |
-| 344-351 | The DualShock 4 speaker over a USB cable (2 December 2026, docs/06-sunet.md). On a Mac the controller's sound goes to its headphone |
-| 352-371 | The voices of Boon and Killer (T13): short recorded lines of two children playing dinosaurs (docs/26-limba-personajelor.md) |
-| 372-377 | Look |
-| 378-506 | The look of levels 7 - 12 and of the heroes (docs/24-sisteme-noi.md, S7) |
-| 507-583 | The second game, "Cea mai grea luptă" (invented by the children) |
+| 137-222 | Winter on level 1 (5 December 2026, src/079-winter.js, docs/10-gameplay.md "Iarna"): snow, ice that slides, George's |
+| 223-296 | Small enemies: beetles and pinecones (robots, snails and birds in the second game) |
+| 297-305 | Obstacles |
+| 306-312 | Helpers |
+| 313-320 | Boss |
+| 321-339 | Two mini-fights per level: one in the middle of the path, one at the nest |
+| 340-348 | Controls (keys and controller/keyboard are chosen in Setări). |
+| 349-365 | Run: press the left stick (L3) |
+| 366-370 | Sound |
+| 371-378 | The DualShock 4 speaker over a USB cable (2 December 2026, docs/06-sunet.md). On a Mac the controller's sound goes to its headphone |
+| 379-398 | The voices of Boon and Killer (T13): short recorded lines of two children playing dinosaurs (docs/26-limba-personajelor.md) |
+| 399-404 | Look |
+| 405-533 | The look of levels 7 - 12 and of the heroes (docs/24-sisteme-noi.md, S7) |
+| 534-610 | The second game, "Cea mai grea luptă" (invented by the children) |
 
 ## 015-lang.js (292 linii)
 
@@ -111,7 +111,7 @@ Fiecare fisier este impartit in sectiuni. O sectiune incepe la un comentariu-tit
 | 2-148 | INPUT: two DualShock 4 controllers through the Gamepad API (standard mapping) |
 | 149-169 | Settings: play hero k with a controller or with the keyboard. |
 
-## 05-chars.js (360 linii)
+## 05-chars.js (361 linii)
 
 | Liniile | Sectiunea |
 |---|---|
@@ -127,8 +127,8 @@ Fiecare fisier este impartit in sectiuni. O sectiune incepe la un comentariu-tit
 | 308-328 | Small painted icons for hints (no words needed). |
 | 329-333 | The two heroes of the game being played: Bubu and Leo, or Boon and Killer. |
 | 334-340 | The small enemy that sleeps and wakes up: a beetle, or one of George's robots. |
-| 341-346 | The small enemy that comes down a lane: a rolling pinecone, or a sticky snail. |
-| 347-360 | A big gear that rolls down its lane (T8): painted tin, a ring of teeth that turns with the rolling, a bright hub. |
+| 341-347 | The small enemy that comes down a lane: a rolling pinecone, or a sticky snail. |
+| 348-361 | A big gear that rolls down its lane (T8): painted tin, a ring of teeth that turns with the rolling, a bright hub. |
 
 ## 055-lupta.js (931 linii)
 
@@ -227,7 +227,7 @@ Fiecare fisier este impartit in sectiuni. O sectiune incepe la un comentariu-tit
 | 616-642 | A power of hero h (spin or stomp; powerSweep calls this once per power id, and the spin every frame). |
 | 643-685 | Every frame: the wobble runs down, and a ball thrown by a hero counts once when it passes the cage. |
 
-## 07-play.js (1288 linii)
+## 07-play.js (1291 linii)
 
 | Liniile | Sectiunea |
 |---|---|
@@ -247,29 +247,29 @@ Fiecare fisier este impartit in sectiuni. O sectiune incepe la un comentariu-tit
 | 297-299 | T15: diamonds from enemies, George from diamonds (docs/28-t15-george-de-doua-ori.md) |
 | 300-307 | George comes when the team has half of what it needs (the middle fight) and again when it has all of it (the nest fight). |
 | 308-316 | A defeated small enemy leaves diamonds: the only place they come from. Thrown enemies too; nothing else. |
-| 317-337 | A snail crawls out of a glowing tree. It is a small enemy like the robots: it chases, it can be beaten, it comes back after a while. |
-| 338-362 | How many seconds the friend has to help from anywhere (CONFIG.rescue.limit). |
-| 363-364 | Someone in the team is down and waits for the two presses together. |
-| 365-409 | Is this a fight with George (the middle one, the one at the nest, or the arena)? Then the ring around each hero counts the hits. |
-| 410-463 | rescue: the friend helps a hero who was hit |
-| 464-473 | A small enemy loses one of its hits. true = that was the last one: it disappears, another one comes later. |
-| 474-521 | powers |
-| 522-523 | The gloves shake the controller in three short beats (0, 0.28 and 0.56 s), so they feel different in the hand. |
-| 524-539 | A stomp (or the claws) next to the big tree, or next to George's throne, shakes it. |
-| 540-563 | This hero can throw again: everything of his is home, or his cooldown is over. |
-| 564-741 | A second press while his things are still out (inside the cooldown) calls back everything of HIS. The friend's stay out. |
-| 742-762 | The spin (claws, gloves, or Bubu's stomp) of one hero, on its own button. |
-| 763-791 | The throw (balls or bones) of one hero, on its own button. |
-| 792-941 | One ball in the air. Returns false when the ball has come home to Leo and can go. |
-| 942-942 | boss: Ciori in the tallest tree (first game), George on his stone throne (second game) |
-| 943-1014 | Where the ball must land. Ciori: the nest in the tree. George: George himself, while he lies dizzy on the ground. |
-| 1015-1077 | second game: big birds that pick a hero up and carry him a little way (it does not hurt) |
-| 1078-1245 | Thrown things (pinecones, mud balls) fly in an arc and land on a marked spot. |
-| 1246-1260 | The leash (CONFIG.camera): how far apart two heroes may be, in world units, so both always fit on the screen of the fixed camera. |
-| 1261-1265 | Is hero h at the edge of the leash, with his stick pointing away from his friend? |
-| 1266-1288 | Is hero h standing where his friend needs him (a plate, a pedestal, a crank)? Then he is never walked away from it. |
+| 317-339 | A snail crawls out of a glowing tree. It is a small enemy like the robots: it chases, it can be beaten, it comes back after a while. |
+| 340-364 | How many seconds the friend has to help from anywhere (CONFIG.rescue.limit). |
+| 365-366 | Someone in the team is down and waits for the two presses together. |
+| 367-411 | Is this a fight with George (the middle one, the one at the nest, or the arena)? Then the ring around each hero counts the hits. |
+| 412-465 | rescue: the friend helps a hero who was hit |
+| 466-475 | A small enemy loses one of its hits. true = that was the last one: it disappears, another one comes later. |
+| 476-523 | powers |
+| 524-525 | The gloves shake the controller in three short beats (0, 0.28 and 0.56 s), so they feel different in the hand. |
+| 526-541 | A stomp (or the claws) next to the big tree, or next to George's throne, shakes it. |
+| 542-565 | This hero can throw again: everything of his is home, or his cooldown is over. |
+| 566-743 | A second press while his things are still out (inside the cooldown) calls back everything of HIS. The friend's stay out. |
+| 744-764 | The spin (claws, gloves, or Bubu's stomp) of one hero, on its own button. |
+| 765-793 | The throw (balls or bones) of one hero, on its own button. |
+| 794-944 | One ball in the air. Returns false when the ball has come home to Leo and can go. |
+| 945-945 | boss: Ciori in the tallest tree (first game), George on his stone throne (second game) |
+| 946-1017 | Where the ball must land. Ciori: the nest in the tree. George: George himself, while he lies dizzy on the ground. |
+| 1018-1080 | second game: big birds that pick a hero up and carry him a little way (it does not hurt) |
+| 1081-1248 | Thrown things (pinecones, mud balls) fly in an arc and land on a marked spot. |
+| 1249-1263 | The leash (CONFIG.camera): how far apart two heroes may be, in world units, so both always fit on the screen of the fixed camera. |
+| 1264-1268 | Is hero h at the edge of the leash, with his stick pointing away from his friend? |
+| 1269-1291 | Is hero h standing where his friend needs him (a plate, a pedestal, a crank)? Then he is never walked away from it. |
 
-## 075-duel.js (446 linii)
+## 075-duel.js (447 linii)
 
 | Liniile | Sectiunea |
 |---|---|
@@ -284,11 +284,11 @@ Fiecare fisier este impartit in sectiuni. O sectiune incepe la un comentariu-tit
 | 141-156 | n small enemies, thrown near the heroes. follow = the ones of his last heart: they keep after Boon and Killer and never give up. |
 | 157-164 | The middle fight (T15): a few bones and balls, two at a time, every few seconds. |
 | 165-172 | The nest fight (T15): what he throws depends on the hearts he has left. Called after every heart he loses. |
-| 173-249 | George is beaten: his thrown enemies go with him (each one in a puff of dust, without diamonds). |
-| 250-317 | the three attack patterns |
-| 318-408 | drawing the guardians |
-| 409-422 | Things on the ground during a mini-fight: where the next attack will land, shadows. (The shelter ring is in drawNestShelter.) |
-| 423-446 | Things above everything: flying guardians, thrown pinecones, leaves, hearts. |
+| 173-250 | George is beaten: his thrown enemies go with him (each one in a puff of dust, without diamonds). |
+| 251-318 | the three attack patterns |
+| 319-409 | drawing the guardians |
+| 410-423 | Things on the ground during a mini-fight: where the next attack will land, shadows. (The shelter ring is in drawNestShelter.) |
+| 424-447 | Things above everything: flying guardians, thrown pinecones, leaves, hearts. |
 
 ## 076-pets.js (797 linii)
 
