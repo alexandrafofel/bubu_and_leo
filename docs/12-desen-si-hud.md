@@ -324,3 +324,7 @@ Facute in T7.3 (26 noiembrie 2026); mutate aici din `25-niveluri-7-12.md`, 3.7.
 Un lucru nou care sta in picioare intra in `collectStanding` si `drawStanding` (si, daca e de un fel nou, in `CONFIG.look.view3dBox`). Un lucru nou care sta pe jos intra in `drawWorldFlat`. Asa apare singur si in 3D.
 
 In 3D, `drawPlay` deseneaza pe canvasul 2D doar `drawWorldTop`, `drawWind`, indiciile, baloanele, marginea care pulseaza si banda de sus.
+
+## Update 8 decembrie 2026: balonul cu ce spun eroii cand vine George
+
+`drawGeorgeTalk` (dupa `drawWordBubbles`, in 2D si in 3D) deseneaza un balon mare deasupra eroului care vorbeste, cu replica intreaga (`T('gtalk.<nivel>.<mid|nest>.<b|k>')`), pe cel mult 560 de unitati latime, pe mai multe randuri. Marginea are culoarea eroului, coada arata spre el. Cand nu e loc deasupra, balonul sta sub erou. Nu urca niciodata in banda de sus (`HUD_TOP`). `P.gtalkBox` spune ce s-a desenat (pentru teste).

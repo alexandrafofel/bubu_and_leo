@@ -423,6 +423,7 @@ Valorile asa cum sunt acum in src/01-config.js. Explicatia fiecarei valori si mo
 | `words.introGain` | `1.2` |  |
 | `words.introGap` | `0.45` |  |
 | `words.introDelay` | `0.7` |  |
+| `words.georgeDelay` | `1` |  |
 | `words.padGain` | `1.4` |  |
 | `words.gap` | `4` |  |
 | `words.softGap` | `2.5` |  |

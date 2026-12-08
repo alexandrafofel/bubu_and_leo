@@ -149,6 +149,7 @@ function startPlay(L) {
   } else startWave(0);
   petsStart();                                                             // Lola and Câine: the gifts under the tree on the first level, or with the heroes already (076-pets.js)
   winterStart();                                                           // winter on level 1: frozen puddles, skates and skis (079-winter.js)
+  Snd.georgeStop();                                                        // what the heroes said about George on the level before stops
   // the team total is the best result of every other chapter, plus what is gathered here (so playing a chapter again cannot spoil it)
   const ci = L.ch != null ? L.ch : Game.levelIdx, base = sumResults(Game.results.filter((r, i) => i !== ci));
   P.baseEggs = base.eggs; P.baseStars = base.stars; Game.team = { eggs: base.eggs, stars: base.stars };

@@ -366,26 +366,50 @@ const Snd = (() => {
   function introSay(key) {
     introStop();
     if (!ac || ac.state !== 'running' || !introHas(key)) return false;
-    const L = (INTRO_VOICE[Opt.lang] || INTRO_VOICE.ro)[key], run = intro.run, bufs = new Array(L.length);
-    intro.key = key; intro.n = L.length;
+    intro.key = key; linesSay((INTRO_VOICE[Opt.lang] || INTRO_VOICE.ro)[key], intro, CONFIG.words.introDelay || 0.6);
+    return true;
+  }
+  /* Recorded lines said one after the other (the start card, George's arrival): each from its hero's controller when it has one.
+     st holds which line is being said (st.idx, -1 = none) and stops them (st.run). */
+  function linesSay(L, st, delay) {
+    const run = st.run, bufs = new Array(L.length);
+    st.n = L.length; st.idx = -1;
     let left = L.length;
     const next = i => {
-      if (run !== intro.run) return;
-      if (i >= L.length || !bufs[i]) { intro.idx = -1; return; }
+      if (run !== st.run) return;
+      if (i >= L.length || !bufs[i]) { st.idx = -1; st.w = -1; return; }
       const w = L[i].w, b = heroOut(w) || chrBus, A = b.context;
       const src = A.createBufferSource(), g = A.createGain();
       src.buffer = voiceBufFor(A, bufs[i]); g.gain.value = (CONFIG.words.gain[w] || 1) * (CONFIG.words.introGain || 1);
       src.connect(g); g.connect(b === chrBus ? b : padVoiceIn(b));
-      src.onended = () => { if (run === intro.run) intro.timer = setTimeout(() => next(i + 1), (CONFIG.words.introGap || 0.4) * 1000); };
-      intro.idx = i; intro.src = src; src.start(A.currentTime + 0.02 + (b.lead || 0));
+      src.onended = () => { if (run === st.run) st.timer = setTimeout(() => next(i + 1), (CONFIG.words.introGap || 0.4) * 1000); };
+      st.idx = i; st.w = w; st.src = src; src.start(A.currentTime + 0.02 + (b.lead || 0));
     };
     L.forEach((ln, i) => {
       try {
         const bin = atob(ln.d), u = new Uint8Array(bin.length); for (let j = 0; j < bin.length; j++) u[j] = bin.charCodeAt(j);
-        ac.decodeAudioData(u.buffer, b => { bufs[i] = b; if (--left === 0 && run === intro.run) intro.timer = setTimeout(() => next(0), (CONFIG.words.introDelay || 0.6) * 1000); }, () => { --left; });
+        ac.decodeAudioData(u.buffer, b => { bufs[i] = b; if (--left === 0 && run === st.run) st.timer = setTimeout(() => next(0), delay * 1000); }, () => { --left; });
       } catch (e) { --left; }
     });
+  }
+  /* When George comes (8 December 2026, GEORGE_VOICE, tools/voci/george.py): Boon tells Killer, Killer answers. key =
+     '<level key>.<mid|nest>'. talk() stays quiet meanwhile (georgeLine), so no word cuts in. */
+  const gtalk = { key: null, n: 0, idx: -1, w: -1, src: null, timer: 0, run: 0, at: -99 };
+  function georgeHas(key) { return typeof GEORGE_VOICE !== 'undefined' && !!(GEORGE_VOICE[Opt.lang] || GEORGE_VOICE.ro || {})[key]; }
+  function georgeStop() { gtalk.run++; gtalk.idx = -1; gtalk.w = -1; gtalk.key = null; clearTimeout(gtalk.timer); try { if (gtalk.src) gtalk.src.stop(); } catch (e) { /* ignore */ } gtalk.src = null; }
+  function georgeSay(key) {
+    georgeStop();
+    if (!ac || ac.state !== 'running' || !georgeHas(key)) return false;
+    gtalk.key = key; gtalk.at = performance.now();
+    linesSay((GEORGE_VOICE[Opt.lang] || GEORGE_VOICE.ro)[key], gtalk, CONFIG.words.georgeDelay || 1);
     return true;
+  }
+  /* What is being said now: { key, idx, w } (w: 0 Boon, 1 Killer), or null. Between the two lines (and while the clips are being
+     decoded) the talk still counts as going on, so nothing else starts in the gap. */
+  function georgeLine() {
+    if (!gtalk.key) return null;
+    if (gtalk.idx < 0 && performance.now() - gtalk.at > 12000) { gtalk.key = null; return null; }      // never decoded: give up
+    return { key: gtalk.key, idx: gtalk.idx, w: gtalk.w };
   }
   /* The recorded sounds of the animals (PET_SND, src/019-animale-sunet.js, tools/animale/pack-sunete.py): a few barks of Câine
      and a few meows of Lola. play('woof') and play('meow') use them; until they are decoded (or without them) the soft made
@@ -486,6 +510,7 @@ const Snd = (() => {
      Returns the id of the line that was said (so the game can show the balloon and fill the dictionary), or -1. */
   function talk(k, key) {
     if (!ac || ac.state !== 'running' || !CONFIG.babble) return -1;
+    if (georgeLine()) return -1;                         // Boon and Killer are talking about George: no word cuts in
     const pr = TALK_PRIO[key] != null ? TALK_PRIO[key] : 1, tb = talkBusy[k], now = ac.currentTime, V = CONFIG.words;
     const ids = voice.ready && V.on ? voice.by[k][key] : null;
     if (ids && ids.length && voice.buf[k][ids[0]]) {
@@ -745,7 +770,7 @@ const Snd = (() => {
 
   return {
     release, held: () => !!held,
-    init, play, talk, route: (name, k) => { const b = busFor(name, k); return b === chrBus ? 'chr' : b === ambBus ? 'amb' : b === outs[0] ? 'hero0' : b === outs[1] ? 'hero1' : '?'; }, voiceInfo, mouth, introHas, introSay, introStop, introLine: () => intro.idx, sayWord: (k, id) => voiceSay(k, id), voiceReady: () => voice.ready, voiceCount: k => voice.buf[k].filter(Boolean).length, pet: (name, i, pitch, k) => petSample(name, pitch, k, 1, i), petCount: name => (petSnd[name] || []).filter(Boolean).length, petPlayed: () => petPlays, music, ambience, canSink, listOutputs, setSink, swapOuts, names: () => Object.keys(fx), names2: () => Object.keys(fx2), words: id => BABBLE[id || GAME] || BABBLE.bubu, debug: () => ({ ac, master, outs, sinks, chrBus, ambBus }),
+    init, play, talk, route: (name, k) => { const b = busFor(name, k); return b === chrBus ? 'chr' : b === ambBus ? 'amb' : b === outs[0] ? 'hero0' : b === outs[1] ? 'hero1' : '?'; }, voiceInfo, mouth, introHas, introSay, introStop, introLine: () => intro.idx, georgeHas, georgeSay, georgeStop, georgeLine, sayWord: (k, id) => voiceSay(k, id), voiceReady: () => voice.ready, voiceCount: k => voice.buf[k].filter(Boolean).length, pet: (name, i, pitch, k) => petSample(name, pitch, k, 1, i), petCount: name => (petSnd[name] || []).filter(Boolean).length, petPlayed: () => petPlays, music, ambience, canSink, listOutputs, setSink, swapOuts, names: () => Object.keys(fx), names2: () => Object.keys(fx2), words: id => BABBLE[id || GAME] || BABBLE.bubu, debug: () => ({ ac, master, outs, sinks, chrBus, ambBus }),
     get ready() { return !!ac && ac.state === 'running'; },
     vol,
     setVol(k, v) { if (!(k in vol) || !isFinite(v)) return; vol[k] = clamp(Math.round(v * 10) / 10, 0, 1); applyVol(); },

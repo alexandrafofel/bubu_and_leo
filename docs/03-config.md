@@ -593,3 +593,9 @@ Adaugate seara (5 decembrie 2026):
 | `roam.r`, `seek`, `pace`, `paceEvery` | 520, 900, [0.6, 1.45], [1, 2.6] | Monstrii care misuna: cat de departe de locul lor, de la ce distanta ii trage un erou, intre ce viteze isi schimba pasul si cat de des. |
 | `pets.guard`, `pets.grace` | 190, 2.5 | Lola si Caine pe nivelul de iarna: apara doar atat de aproape si doar de un monstru care urmareste eroul de atatea secunde (sau unul cazut). |
 | `volley.every`, `everyEasy`, `n`, `aim`, `near` | 2.6, 3.8, 3, 0.6, [160, 520] | George arunca bulgari: la cate secunde (pe "Ușor"), cati, cat de des primul tinteste un erou, cat de departe de eroi cad ceilalti. |
+
+## Update 8 decembrie 2026: `CONFIG.words.georgeDelay`
+
+| Cheie | Valoare | Ce face |
+|---|---|---|
+| `words.georgeDelay` | 1 | Cate secunde dupa ragetul lui George incepe Boon sa-i spuna lui Killer ca a venit George (`Snd.georgeSay`). |

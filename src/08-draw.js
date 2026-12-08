@@ -1003,11 +1003,36 @@ function drawWordBubbles(c, v) {
     c.restore();
   }
 }
+/* When George comes, Boon tells Killer and Killer answers (8 December 2026, Snd.georgeSay): the line being said, in a big
+   balloon over the hero who says it, in the language of the game (STR gtalk.<level>.<mid|nest>.b / .k). */
+function drawGeorgeTalk(c, v) {
+  P.gtalkBox = null;
+  const ln = Snd.georgeLine(); if (!ln || ln.idx < 0 || ln.w < 0) return;
+  const h = P.heroes[ln.w], col = CONFIG.heroes[ln.w].color, str = T('gtalk.' + ln.key + '.' + (ln.w ? 'k' : 'b'));
+  setFont(c, 28, false, 'bold');
+  const words = str.split(' '), lines = []; let cur = '';
+  for (const w of words) { const t = cur ? cur + ' ' + w : w; if (c.measureText(t).width > 560 && cur) { lines.push(cur); cur = w; } else cur = t; }
+  if (cur) lines.push(cur);
+  const bw = Math.max(...lines.map(l => c.measureText(l).width)) + 48, bh = 30 + lines.length * 36, sx = (h.x - v.l) * v.z, hy = (h.y - v.tp) * v.z;
+  let by = hy - 230 * v.z - bh / 2 + 42, below = false;
+  if (by - bh / 2 < HUD_TOP + 12) { by = hy + 150 * v.z + bh / 2 - 42; below = true; }                  // no room above: under him
+  const bx = clamp(sx, bw / 2 + 14, W - bw / 2 - 14); by = clamp(by, HUD_TOP + 12 + bh / 2, H - 14 - bh / 2);
+  P.gtalkBox = { w: ln.w, x: bx, y: by, bw, bh, lines };
+  c.save(); c.globalAlpha = 0.97;
+  c.fillStyle = 'rgba(255,248,230,0.97)'; c.strokeStyle = rgba(col, 0.95); c.lineWidth = 6; c.lineJoin = 'round';
+  c.beginPath(); c.roundRect(bx - bw / 2, by - bh / 2, bw, bh, 28); c.fill(); c.stroke();
+  const tx = clamp(sx, bx - bw / 2 + 36, bx + bw / 2 - 36), ty = below ? by - bh / 2 : by + bh / 2;      // the little tail points at the hero
+  c.beginPath(); c.moveTo(tx - 15, ty); c.lineTo(tx, ty + (below ? -24 : 24)); c.lineTo(tx + 15, ty); c.closePath(); c.fill();
+  c.beginPath(); c.moveTo(tx - 15, ty); c.lineTo(tx, ty + (below ? -24 : 24)); c.lineTo(tx + 15, ty); c.stroke();
+  c.beginPath(); c.moveTo(tx - 14, ty + (below ? 3 : -3)); c.lineTo(tx + 14, ty + (below ? 3 : -3)); c.strokeStyle = 'rgba(255,248,230,0.97)'; c.lineWidth = 8; c.stroke();
+  lines.forEach((l, i) => text(c, l, bx, by - (lines.length - 1) * 18 + i * 36, 28, '#6A4250', { halo: 0, shadow: 0, weight: 'bold' }));
+  c.restore();
+}
 function drawPlay(c) {
   if (view3dOn()) {                            // the 3D world (docs/29-plan-3d.md): the 2D canvas keeps only what lies over the world
     const v = worldView(); c.clearRect(0, 0, W, H); draw3D(v);
     c.save(); c.scale(v.z, v.z); c.translate(-v.l, -v.tp); drawWorldTop(c, v); c.restore(); drawWind(c, P.time); drawSnowfall(c, v);      // what flies over the world stays in 2D, on top (and the snow)
-    drawHints(c, v); drawWordBubbles(c, v); drawEdgePulse(c); drawHUD(c);
+    drawHints(c, v); drawWordBubbles(c, v); drawGeorgeTalk(c, v); drawEdgePulse(c); drawHUD(c);
     return;
   }
   hide3D();
@@ -1019,6 +1044,7 @@ function drawPlay(c) {
   drawFront(c, v);
   drawHints(c, v);
   drawWordBubbles(c, v);
+  drawGeorgeTalk(c, v);                          // when George comes: what Boon and Killer say about him
   drawEdgePulse(c);
   drawHUD(c);
 }

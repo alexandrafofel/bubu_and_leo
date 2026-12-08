@@ -739,6 +739,7 @@ Ce au gasit botii in nivelul 9 (nu in joc, in teste):
 
 Un test nou cu o lovitura de tinta foloseste `targetHit(inp, inp.who)`, nu `inp.raw` (`raw` nu are efect la tinte). O lovitura de manivela: `crankSwing(h, id)` cu un `id` nou.
 
+- `tests/george-voci.js` (8 decembrie 2026): fiecare nivel are doua dialoguri cu voce (la jumatate si la cuib), in romana si engleza, intai Boon, apoi Killer; toate replicile sunt diferite; textele din `STR` sunt cele din `tools/voci/george.py`; pe nivelul 1 dialogul se spune in ordine, cu balonul deasupra celui care vorbeste, fiecare din difuzorul lui, fara alt cuvant intre timp, si se termina; la cuib vine dialogul de cuib, pe nivelul 10 cel al nivelului 10. E un test de sunet: se ruleaza singur (nu e in `toate.sh`).
 - `tests/intro-voci.js` (28 noiembrie 2026): fiecare capitol are dialog in romana si engleza, cu un clip pe replica si acelasi erou; amandoi vorbesc; pe cartonas replicile se spun pe rand, fiecare in difuzorul eroului ei; ✕ le opreste. E un test de sunet: se ruleaza singur.
 
 ## Update 28 noiembrie 2026: T9, nivelul 10

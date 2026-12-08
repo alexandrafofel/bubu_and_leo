@@ -383,6 +383,7 @@ const CONFIG = {
     introGain: 1.2,             // the heroes' start-card lines (INTRO_VOICE): a little louder than a word
     introGap: 0.45,             // seconds between two start-card lines
     introDelay: 0.7,            // seconds after the card appears before the first line
+    georgeDelay: 1,             // seconds after George's roar before Boon starts telling Killer that George came (GEORGE_VOICE)
     padGain: 1.4,               // voices on a controller's small speaker: a little louder, with the speech band lifted and the low part lowered
     gap: 4,                     // seconds of quiet between two lines of the same hero (not for the loud moments: hurt, star, help...)
     softGap: 2.5,               // the same for the small noises (a hum, a puff, "ga!")

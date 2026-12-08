@@ -4,7 +4,7 @@
 
 Textele sunt in `STR` din src/015-lang.js. Cheia este numele folosit in cod: `T('cheie')`. `{0}` si `{1}` sunt locuri completate de cod (un nume, un numar).
 
-Total: 261 texte in romana si 260 in engleza.
+Total: 301 texte in romana si 300 in engleza.
 
 | Cheie | Linia (ro) | Romana | Engleza |
 |---|---|---|---|
@@ -343,3 +343,43 @@ B: De {0} ori! Împreună putem! | K: This is George's arena! He sits on his sto
 B: I scratch the throne with my claws, so George falls down!
 K: And when George falls, I hit him with the ball!
 B: {0} times! Together we can do it! |
+| `gtalk.glade.mid.b` | 151 | Killer, a venit George cel Rău! Haide să-l învingem! | Killer, George the Bad is here! Let's beat him! |
+| `gtalk.glade.mid.k` | 152 | Da! Vezi că aruncă cu bulgări. Ne poate lovi sau putem aluneca pe gheață! | Yes! Watch out, he throws snowballs. They can hit us, or we can slip on the ice! |
+| `gtalk.glade.nest.b` | 153 | Iar George! Ne așteaptă la cuib, în zăpadă. | George again! He's waiting for us at the nest, in the snow. |
+| `gtalk.glade.nest.k` | 154 | Ocolim gheața nouă și, când obosește, îl lovim amândoi! | We go around the new ice, and when he gets tired, we both hit him! |
+| `gtalk.robots.mid.b` | 155 | Killer, George s-a trezit odată cu monștrii lui! | Killer, George woke up with his monsters! |
+| `gtalk.robots.mid.k` | 156 | Aruncă oase și mingi. Fugi de cercurile de pe jos! | He throws bones and balls. Run away from the circles on the ground! |
+| `gtalk.robots.nest.b` | 157 | George nu vrea să ne lase în cuib! | George won't let us into the nest! |
+| `gtalk.robots.nest.k` | 158 | Când obosește, sărim pe el. Hai, Boon! | When he gets tired, we jump on him. Come on, Boon! |
+| `gtalk.snails.mid.b` | 159 | Uite-l! George a sărit peste râu, chiar lângă noi! | Look! George jumped over the river, right next to us! |
+| `gtalk.snails.mid.k` | 160 | Nu stăm în urmele lipicioase, acolo ne prinde! | We don't stand in the sticky trails, he catches us there! |
+| `gtalk.snails.nest.b` | 161 | Killer, George a ajuns la cuib înaintea noastră! | Killer, George got to the nest before us! |
+| `gtalk.snails.nest.k` | 162 | Nu-i nimic. Îl obosim și apoi îl lovim din două părți! | No problem. We tire him out, then hit him from both sides! |
+| `gtalk.ridge.mid.b` | 163 | Pe culme vine George, cu vântul în spate! | Here comes George over the ridge, with the wind behind him! |
+| `gtalk.ridge.mid.k` | 164 | Vântul ne împinge. Ne ținem bine și ne ferim de ce aruncă! | The wind pushes us. We hold on tight and dodge what he throws! |
+| `gtalk.ridge.nest.b` | 165 | George a urcat până la cuib! Hai după el! | George climbed up to the nest! After him! |
+| `gtalk.ridge.nest.k` | 166 | Atenție și la păsări, nu doar la George! Stăm aproape! | Watch out for the birds too, not just George! We stay close! |
+| `gtalk.vines.mid.b` | 167 | Șșt, se mișcă lianele... E George! | Shh, the vines are moving... It's George! |
+| `gtalk.vines.mid.k` | 168 | L-am văzut! Fugim în zigzag, ca să nu ne nimerească! | I see him! We run in zigzags, so he can't hit us! |
+| `gtalk.vines.nest.b` | 169 | George stă în fața cuibului, ca un paznic! | George stands in front of the nest, like a guard! |
+| `gtalk.vines.nest.k` | 170 | Îl învingem și la sfârșit intrăm amândoi în cuib! | We beat him, and at the end we both go into the nest! |
+| `gtalk.road.mid.b` | 171 | Pe drumul cu torțe vine George! Hai, Killer! | George is coming down the torch road! Come on, Killer! |
+| `gtalk.road.mid.k` | 172 | Când ne ferim de el, avem grijă la gropi! | When we dodge him, we watch out for the pits! |
+| `gtalk.road.nest.b` | 173 | E ultima luptă până la arena lui George! | It's the last fight before George's arena! |
+| `gtalk.road.nest.k` | 174 | Atunci luptăm din toate puterile. Împreună suntem cei mai tari! | Then we fight with all our might. Together we're the strongest! |
+| `gtalk.canyon.mid.b` | 175 | George a coborât în canion, cu steluțele noastre! | George came down into the canyon with our little stars! |
+| `gtalk.canyon.mid.k` | 176 | Folosim puterile noi! Eu apăs □, tu arunci oasele-bumerang! | Let's use our new powers! I press □, you throw the boomerang bones! |
+| `gtalk.canyon.nest.b` | 177 | Iar George! Stă lângă cuib, după prăpastie. | George again! He's by the nest, past the chasm. |
+| `gtalk.canyon.nest.k` | 178 | Nu stăm pe marginea prăpastiei. Ne ferim și lovim! | We keep away from the edge of the chasm. Dodge and hit! |
+| `gtalk.works.mid.b` | 179 | Killer, George a ieșit din fabrica de monștri! | Killer, George came out of the monster factory! |
+| `gtalk.works.mid.k` | 180 | Și vin și monștrii lui. Întâi monștrii, apoi George! | And his monsters are coming too. First the monsters, then George! |
+| `gtalk.works.nest.b` | 181 | George apără cuibul fabricii! | George is guarding the factory nest! |
+| `gtalk.works.nest.k` | 182 | Ferește-te de benzi, să nu ne ducă la el! Hai, că putem! | Keep off the belts, so they don't carry us to him! Come on, we can do it! |
+| `gtalk.lake.mid.b` | 183 | George a venit pe malul lacului! | George came to the lake shore! |
+| `gtalk.lake.mid.k` | 184 | Rămânem pe mal până îl învingem. Pluta mai așteaptă! | We stay on the shore until we beat him. The raft can wait! |
+| `gtalk.lake.nest.b` | 185 | Ultimul mal, și George ne așteaptă! | The last shore, and George is waiting for us! |
+| `gtalk.lake.nest.k` | 186 | Dacă unul cade, celălalt apasă repede ○. Hai! | If one of us falls, the other quickly presses ○. Come on! |
+| `gtalk.cave.mid.b` | 187 | În întuneric se aude ceva... A venit George! | Something's moving in the dark... George is here! |
+| `gtalk.cave.mid.k` | 188 | Stăm în lumina ciupercilor și îl lovim când obosește! | We stay in the mushroom light and hit him when he gets tired! |
+| `gtalk.cave.nest.b` | 189 | George a ajuns lângă Cristalul-Soare! | George is next to the Sun Crystal! |
+| `gtalk.cave.nest.k` | 190 | Nu-l lăsăm să ne ia lumina. Ultima lovitură e a noastră! | We won't let him take our light. The last hit is ours! |
