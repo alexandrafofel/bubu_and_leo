@@ -443,3 +443,9 @@ Ce s-a schimbat:
 - `slip` (al eroului): alunecă si cade, un fasait care coboara, apoi o bufnitura moale de marimba.
 - `slide` (al eroului): intra in viteza pe gheata, un susur scurt.
 - Ale eroului (`CHR`): `snowStep`, `slip`, `slide` se aud in controllerul lui.
+
+## Update 8 decembrie 2026: dialogul de la venirea lui George
+
+- `Snd.georgeSay('<nivel>.<mid|nest>')`: doua clipuri inregistrate (`GEORGE_VOICE`), intai Boon, apoi Killer, fiecare din difuzorul controllerului eroului lui. Le reda aceeasi functie ca la cartonas (`linesSay`). Volumul e cel al cartonasului (`CONFIG.words.introGain`), pauza dintre ele e `introGap`, iar inceputul e la `CONFIG.words.georgeDelay` (1 s) dupa ragetul lui George.
+- `Snd.georgeLine()` spune ce replica se aude (`{ key, idx, w }`) sau `null`. Cat dureaza dialogul, `talk` nu mai spune alte cuvinte. `Snd.georgeStop()` il opreste; se cheama si la inceputul fiecarui nivel.
+- Vezi `docs/26-limba-personajelor.md`.

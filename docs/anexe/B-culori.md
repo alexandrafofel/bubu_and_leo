@@ -4,7 +4,7 @@
 
 Fiecare culoare hex scrisa in cod, sortata dupa nuanta. "Unde" arata fisierul si linia. Semnificatia culorilor principale este explicata in docs/15-culori.md.
 
-Culori hex diferite: 869. Culori rgba() scrise direct: 213 aparitii, 127 valori diferite.
+Culori hex diferite: 869. Culori rgba() scrise direct: 215 aparitii, 127 valori diferite.
 
 | Mostra | Hex | Familie | HSL | Aparitii | Unde |
 |---|---|---|---|---|---|
@@ -13,32 +13,32 @@ Culori hex diferite: 869. Culori rgba() scrise direct: 213 aparitii, 127 valori 
 | ![](https://placehold.co/24x24/9A7A7A/9A7A7A.png) | `#9A7A7A` | rosu / teracota | 0°, 14%, 54% | 3 | 09-screens.js:206, 09-screens.js:274, 09-screens.js:636 |
 | ![](https://placehold.co/24x24/A08888/A08888.png) | `#A08888` | neutru cald | 0°, 11%, 58% | 1 | 09-screens.js:299 |
 | ![](https://placehold.co/24x24/C8A8A8/C8A8A8.png) | `#C8A8A8` | rosu / teracota | 0°, 23%, 72% | 1 | 06-level.js:134 |
-| ![](https://placehold.co/24x24/F29C9C/F29C9C.png) | `#F29C9C` | rosu / teracota | 0°, 77%, 78% | 3 | 055-lupta.js:221, 07-play.js:425, 08-draw.js:398 |
-| ![](https://placehold.co/24x24/F29A9A/F29A9A.png) | `#F29A9A` | rosu / teracota | 0°, 77%, 78% | 1 | 075-duel.js:385 |
-| ![](https://placehold.co/24x24/FFFFFF/FFFFFF.png) | `#FFFFFF` | crem / aproape alb | 0°, 0%, 100% | 18 | 05-chars.js:23, 055-lupta.js:167, 055-lupta.js:291, 055-lupta.js:685, 055-lupta.js:828, 055-lupta.js:829, 06-level.js:116, 06-level.js:159, 06-level.js:804, 065-mech.js:282, 065-mech.js:671, 07-play.js:760, 07-play.js:1034, 07-play.js:1120, 076-pets.js:314, 08-draw.js:833, 08-draw.js:864, 09-screens.js:1106 |
+| ![](https://placehold.co/24x24/F29C9C/F29C9C.png) | `#F29C9C` | rosu / teracota | 0°, 77%, 78% | 3 | 055-lupta.js:221, 07-play.js:426, 08-draw.js:398 |
+| ![](https://placehold.co/24x24/F29A9A/F29A9A.png) | `#F29A9A` | rosu / teracota | 0°, 77%, 78% | 1 | 075-duel.js:389 |
+| ![](https://placehold.co/24x24/FFFFFF/FFFFFF.png) | `#FFFFFF` | crem / aproape alb | 0°, 0%, 100% | 18 | 05-chars.js:23, 055-lupta.js:167, 055-lupta.js:291, 055-lupta.js:685, 055-lupta.js:828, 055-lupta.js:829, 06-level.js:116, 06-level.js:159, 06-level.js:804, 065-mech.js:282, 065-mech.js:671, 07-play.js:761, 07-play.js:1035, 07-play.js:1121, 076-pets.js:314, 08-draw.js:833, 08-draw.js:864, 09-screens.js:1106 |
 | ![](https://placehold.co/24x24/E0504A/E0504A.png) | `#E0504A` | rosu / teracota | 2°, 71%, 58% | 1 | 076-pets.js:438 |
-| ![](https://placehold.co/24x24/D9463C/D9463C.png) | `#D9463C` | rosu / teracota | 4°, 67%, 54% | 10 | 01-config.js:19, 01-config.js:31, 05-chars.js:204, 06-level.js:772, 06-level.js:777, 075-duel.js:331, 075-duel.js:413, 08-draw.js:225, 08-draw.js:408, 08-draw.js:521 |
-| ![](https://placehold.co/24x24/E2574C/E2574C.png) | `#E2574C` | rosu / teracota | 4°, 72%, 59% | 5 | 075-duel.js:440, 08-draw.js:206, 08-draw.js:623, 08-draw.js:636, 09-screens.js:853 |
+| ![](https://placehold.co/24x24/D9463C/D9463C.png) | `#D9463C` | rosu / teracota | 4°, 67%, 54% | 10 | 01-config.js:19, 01-config.js:31, 05-chars.js:204, 06-level.js:772, 06-level.js:777, 075-duel.js:335, 075-duel.js:417, 08-draw.js:225, 08-draw.js:408, 08-draw.js:521 |
+| ![](https://placehold.co/24x24/E2574C/E2574C.png) | `#E2574C` | rosu / teracota | 4°, 72%, 59% | 5 | 075-duel.js:444, 08-draw.js:206, 08-draw.js:623, 08-draw.js:636, 09-screens.js:853 |
 | ![](https://placehold.co/24x24/CCB0AE/CCB0AE.png) | `#CCB0AE` | rosu / teracota | 4°, 23%, 74% | 1 | 06-level.js:134 |
-| ![](https://placehold.co/24x24/E7A6A1/E7A6A1.png) | `#E7A6A1` | rosu / teracota | 4°, 59%, 77% | 8 | 06-level.js:102, 06-level.js:103, 06-level.js:104, 06-level.js:105, 06-level.js:106, 06-level.js:777, 07-play.js:216, 09-screens.js:937 |
-| ![](https://placehold.co/24x24/F4B6B0/F4B6B0.png) | `#F4B6B0` | rosu / teracota | 5°, 76%, 82% | 1 | 07-play.js:216 |
+| ![](https://placehold.co/24x24/E7A6A1/E7A6A1.png) | `#E7A6A1` | rosu / teracota | 4°, 59%, 77% | 8 | 06-level.js:102, 06-level.js:103, 06-level.js:104, 06-level.js:105, 06-level.js:106, 06-level.js:777, 07-play.js:217, 09-screens.js:937 |
+| ![](https://placehold.co/24x24/F4B6B0/F4B6B0.png) | `#F4B6B0` | rosu / teracota | 5°, 76%, 82% | 1 | 07-play.js:217 |
 | ![](https://placehold.co/24x24/BE665C/BE665C.png) | `#BE665C` | rosu / teracota | 6°, 43%, 55% | 1 | 05-chars.js:170 |
 | ![](https://placehold.co/24x24/D6503F/D6503F.png) | `#D6503F` | rosu / teracota | 7°, 65%, 54% | 1 | 08-draw.js:667 |
 | ![](https://placehold.co/24x24/F29C8E/F29C8E.png) | `#F29C8E` | rosu / teracota | 8°, 79%, 75% | 5 | 05-chars.js:62, 05-chars.js:110, 05-chars.js:110, 055-lupta.js:277, 055-lupta.js:277 |
 | ![](https://placehold.co/24x24/D8BEBA/D8BEBA.png) | `#D8BEBA` | rosu / teracota | 8°, 28%, 79% | 1 | 06-level.js:134 |
 | ![](https://placehold.co/24x24/FFC8C0/FFC8C0.png) | `#FFC8C0` | rosu / teracota | 8°, 100%, 88% | 1 | 09-screens.js:952 |
-| ![](https://placehold.co/24x24/7A3428/7A3428.png) | `#7A3428` | rosu / teracota | 9°, 51%, 32% | 1 | 075-duel.js:362 |
-| ![](https://placehold.co/24x24/D0604C/D0604C.png) | `#D0604C` | rosu / teracota | 9°, 58%, 56% | 1 | 075-duel.js:354 |
+| ![](https://placehold.co/24x24/7A3428/7A3428.png) | `#7A3428` | rosu / teracota | 9°, 51%, 32% | 1 | 075-duel.js:366 |
+| ![](https://placehold.co/24x24/D0604C/D0604C.png) | `#D0604C` | rosu / teracota | 9°, 58%, 56% | 1 | 075-duel.js:358 |
 | ![](https://placehold.co/24x24/6A3A30/6A3A30.png) | `#6A3A30` | rosu / teracota | 10°, 38%, 30% | 5 | 09-screens.js:317, 09-screens.js:609, 09-screens.js:616, 09-screens.js:851, 09-screens.js:870 |
-| ![](https://placehold.co/24x24/B4503C/B4503C.png) | `#B4503C` | rosu / teracota | 10°, 50%, 47% | 3 | 075-duel.js:349, 075-duel.js:357, 075-duel.js:360 |
-| ![](https://placehold.co/24x24/E4583C/E4583C.png) | `#E4583C` | rosu / teracota | 10°, 76%, 56% | 16 | 01-config.js:564, 02-core.js:708, 055-lupta.js:241, 055-lupta.js:370, 055-lupta.js:672, 055-lupta.js:855, 055-lupta.js:857, 055-lupta.js:871, 055-lupta.js:892, 055-lupta.js:906, 055-lupta.js:909, 055-lupta.js:910, 06-level.js:1455, 08-draw.js:60, 08-draw.js:173, 09-screens.js:478 |
-| ![](https://placehold.co/24x24/E0705A/E0705A.png) | `#E0705A` | rosu / teracota | 10°, 68%, 62% | 3 | 075-duel.js:354, 075-duel.js:354, 075-duel.js:357 |
+| ![](https://placehold.co/24x24/B4503C/B4503C.png) | `#B4503C` | rosu / teracota | 10°, 50%, 47% | 3 | 075-duel.js:353, 075-duel.js:361, 075-duel.js:364 |
+| ![](https://placehold.co/24x24/E4583C/E4583C.png) | `#E4583C` | rosu / teracota | 10°, 76%, 56% | 16 | 01-config.js:565, 02-core.js:708, 055-lupta.js:241, 055-lupta.js:370, 055-lupta.js:672, 055-lupta.js:855, 055-lupta.js:857, 055-lupta.js:871, 055-lupta.js:892, 055-lupta.js:906, 055-lupta.js:909, 055-lupta.js:910, 06-level.js:1455, 08-draw.js:60, 08-draw.js:173, 09-screens.js:478 |
+| ![](https://placehold.co/24x24/E0705A/E0705A.png) | `#E0705A` | rosu / teracota | 10°, 68%, 62% | 3 | 075-duel.js:358, 075-duel.js:358, 075-duel.js:361 |
 | ![](https://placehold.co/24x24/D9735C/D9735C.png) | `#D9735C` | rosu / teracota | 11°, 62%, 61% | 1 | 06-level.js:1097 |
 | ![](https://placehold.co/24x24/F4B6A8/F4B6A8.png) | `#F4B6A8` | rosu / teracota | 11°, 78%, 81% | 1 | 02-core.js:574 |
-| ![](https://placehold.co/24x24/C4573D/C4573D.png) | `#C4573D` | rosu / teracota | 12°, 53%, 50% | 30 | 05-chars.js:82, 05-chars.js:126, 05-chars.js:127, 075-duel.js:444, 08-draw.js:623, 08-draw.js:745, 08-draw.js:748, 09-screens.js:268, 09-screens.js:272, 09-screens.js:304, 09-screens.js:320, 09-screens.js:321, 09-screens.js:428, 09-screens.js:431, 09-screens.js:495, 09-screens.js:525, 09-screens.js:550, 09-screens.js:605, 09-screens.js:606, 09-screens.js:616, 09-screens.js:622, 09-screens.js:627, 09-screens.js:627, 09-screens.js:631, 09-screens.js:635, 09-screens.js:841, 09-screens.js:848, 09-screens.js:879, 09-screens.js:1100, 10-main.js:128 |
+| ![](https://placehold.co/24x24/C4573D/C4573D.png) | `#C4573D` | rosu / teracota | 12°, 53%, 50% | 30 | 05-chars.js:82, 05-chars.js:126, 05-chars.js:127, 075-duel.js:448, 08-draw.js:623, 08-draw.js:745, 08-draw.js:748, 09-screens.js:268, 09-screens.js:272, 09-screens.js:304, 09-screens.js:320, 09-screens.js:321, 09-screens.js:428, 09-screens.js:431, 09-screens.js:495, 09-screens.js:525, 09-screens.js:550, 09-screens.js:605, 09-screens.js:606, 09-screens.js:616, 09-screens.js:622, 09-screens.js:627, 09-screens.js:627, 09-screens.js:631, 09-screens.js:635, 09-screens.js:841, 09-screens.js:848, 09-screens.js:879, 09-screens.js:1100, 10-main.js:128 |
 | ![](https://placehold.co/24x24/C98A7A/C98A7A.png) | `#C98A7A` | rosu / teracota | 12°, 42%, 63% | 2 | 06-level.js:114, 06-level.js:683 |
 | ![](https://placehold.co/24x24/E0C8C2/E0C8C2.png) | `#E0C8C2` | rosu / teracota | 12°, 33%, 82% | 1 | 06-level.js:134 |
-| ![](https://placehold.co/24x24/FFD0C4/FFD0C4.png) | `#FFD0C4` | rosu / teracota | 12°, 100%, 88% | 1 | 07-play.js:1175 |
+| ![](https://placehold.co/24x24/FFD0C4/FFD0C4.png) | `#FFD0C4` | rosu / teracota | 12°, 100%, 88% | 1 | 07-play.js:1176 |
 | ![](https://placehold.co/24x24/8A4A38/8A4A38.png) | `#8A4A38` | rosu / teracota | 13°, 42%, 38% | 1 | 05-chars.js:63 |
 | ![](https://placehold.co/24x24/9A5440/9A5440.png) | `#9A5440` | rosu / teracota | 13°, 41%, 43% | 3 | 05-chars.js:111, 055-lupta.js:278, 055-lupta.js:280 |
 | ![](https://placehold.co/24x24/B8948A/B8948A.png) | `#B8948A` | rosu / teracota | 13°, 24%, 63% | 1 | 06-level.js:1132 |
@@ -46,23 +46,23 @@ Culori hex diferite: 869. Culori rgba() scrise direct: 213 aparitii, 127 valori 
 | ![](https://placehold.co/24x24/D6BAB2/D6BAB2.png) | `#D6BAB2` | rosu / teracota | 13°, 31%, 77% | 1 | 06-level.js:134 |
 | ![](https://placehold.co/24x24/D86A4A/D86A4A.png) | `#D86A4A` | rosu / teracota | 14°, 65%, 57% | 2 | 06-level.js:117, 06-level.js:145 |
 | ![](https://placehold.co/24x24/D98A72/D98A72.png) | `#D98A72` | rosu / teracota | 14°, 58%, 65% | 1 | 05-chars.js:170 |
-| ![](https://placehold.co/24x24/F29A80/F29A80.png) | `#F29A80` | rosu / teracota | 14°, 81%, 73% | 1 | 075-duel.js:357 |
-| ![](https://placehold.co/24x24/FBC2B0/FBC2B0.png) | `#FBC2B0` | rosu / teracota | 14°, 90%, 84% | 1 | 075-duel.js:359 |
+| ![](https://placehold.co/24x24/F29A80/F29A80.png) | `#F29A80` | rosu / teracota | 14°, 81%, 73% | 1 | 075-duel.js:361 |
+| ![](https://placehold.co/24x24/FBC2B0/FBC2B0.png) | `#FBC2B0` | rosu / teracota | 14°, 90%, 84% | 1 | 075-duel.js:363 |
 | ![](https://placehold.co/24x24/7A4A3A/7A4A3A.png) | `#7A4A3A` | portocaliu / piersica | 15°, 36%, 35% | 2 | 05-chars.js:287, 05-chars.js:288 |
 | ![](https://placehold.co/24x24/8A5A48/8A5A48.png) | `#8A5A48` | portocaliu / piersica | 16°, 31%, 41% | 3 | 06-level.js:121, 06-level.js:978, 06-level.js:1402 |
 | ![](https://placehold.co/24x24/9A5F4A/9A5F4A.png) | `#9A5F4A` | portocaliu / piersica | 16°, 35%, 45% | 1 | 06-level.js:962 |
 | ![](https://placehold.co/24x24/9A6A58/9A6A58.png) | `#9A6A58` | portocaliu / piersica | 16°, 27%, 47% | 2 | 055-lupta.js:711, 09-screens.js:476 |
-| ![](https://placehold.co/24x24/C96F4E/C96F4E.png) | `#C96F4E` | portocaliu / piersica | 16°, 53%, 55% | 6 | 06-level.js:121, 06-level.js:764, 06-level.js:960, 06-level.js:975, 07-play.js:216, 075-duel.js:432 |
+| ![](https://placehold.co/24x24/C96F4E/C96F4E.png) | `#C96F4E` | portocaliu / piersica | 16°, 53%, 55% | 6 | 06-level.js:121, 06-level.js:764, 06-level.js:960, 06-level.js:975, 07-play.js:217, 075-duel.js:436 |
 | ![](https://placehold.co/24x24/D8704A/D8704A.png) | `#D8704A` | portocaliu / piersica | 16°, 65%, 57% | 1 | 06-level.js:113 |
 | ![](https://placehold.co/24x24/CFA89A/CFA89A.png) | `#CFA89A` | portocaliu / piersica | 16°, 36%, 71% | 1 | 06-level.js:780 |
 | ![](https://placehold.co/24x24/F2B6A0/F2B6A0.png) | `#F2B6A0` | portocaliu / piersica | 16°, 76%, 79% | 1 | 06-level.js:143 |
-| ![](https://placehold.co/24x24/F4B6A0/F4B6A0.png) | `#F4B6A0` | portocaliu / piersica | 16°, 79%, 79% | 2 | 075-duel.js:383, 075-duel.js:383 |
+| ![](https://placehold.co/24x24/F4B6A0/F4B6A0.png) | `#F4B6A0` | portocaliu / piersica | 16°, 79%, 79% | 2 | 075-duel.js:387, 075-duel.js:387 |
 | ![](https://placehold.co/24x24/7E5A4C/7E5A4C.png) | `#7E5A4C` | portocaliu / piersica | 17°, 25%, 40% | 1 | 06-level.js:176 |
 | ![](https://placehold.co/24x24/A99A94/A99A94.png) | `#A99A94` | neutru cald | 17°, 11%, 62% | 1 | 06-level.js:1155 |
 | ![](https://placehold.co/24x24/E9703C/E9703C.png) | `#E9703C` | portocaliu / piersica | 18°, 80%, 57% | 3 | 06-level.js:777, 08-draw.js:172, 08-draw.js:172 |
 | ![](https://placehold.co/24x24/E58F6B/E58F6B.png) | `#E58F6B` | portocaliu / piersica | 18°, 70%, 66% | 3 | 06-level.js:102, 06-level.js:105, 06-level.js:121 |
 | ![](https://placehold.co/24x24/C4A090/C4A090.png) | `#C4A090` | portocaliu / piersica | 18°, 31%, 67% | 1 | 06-level.js:1132 |
-| ![](https://placehold.co/24x24/8E5E48/8E5E48.png) | `#8E5E48` | portocaliu / piersica | 19°, 33%, 42% | 2 | 07-play.js:737, 09-screens.js:451 |
+| ![](https://placehold.co/24x24/8E5E48/8E5E48.png) | `#8E5E48` | portocaliu / piersica | 19°, 33%, 42% | 2 | 07-play.js:738, 09-screens.js:451 |
 | ![](https://placehold.co/24x24/8A6452/8A6452.png) | `#8A6452` | portocaliu / piersica | 19°, 25%, 43% | 1 | 06-level.js:176 |
 | ![](https://placehold.co/24x24/EE8A5A/EE8A5A.png) | `#EE8A5A` | portocaliu / piersica | 19°, 81%, 64% | 1 | 08-draw.js:781 |
 | ![](https://placehold.co/24x24/EBC8B8/EBC8B8.png) | `#EBC8B8` | portocaliu / piersica | 19°, 56%, 82% | 1 | 076-pets.js:313 |
@@ -83,7 +83,7 @@ Culori hex diferite: 869. Culori rgba() scrise direct: 213 aparitii, 127 valori 
 | ![](https://placehold.co/24x24/B9A092/B9A092.png) | `#B9A092` | portocaliu / piersica | 22°, 22%, 65% | 1 | 06-level.js:103 |
 | ![](https://placehold.co/24x24/D9A07E/D9A07E.png) | `#D9A07E` | portocaliu / piersica | 22°, 54%, 67% | 2 | 055-lupta.js:579, 09-screens.js:475 |
 | ![](https://placehold.co/24x24/F2A070/F2A070.png) | `#F2A070` | portocaliu / piersica | 22°, 83%, 69% | 1 | 02-core.js:546 |
-| ![](https://placehold.co/24x24/5A4030/5A4030.png) | `#5A4030` | portocaliu / piersica | 23°, 30%, 27% | 1 | 075-duel.js:344 |
+| ![](https://placehold.co/24x24/5A4030/5A4030.png) | `#5A4030` | portocaliu / piersica | 23°, 30%, 27% | 1 | 075-duel.js:348 |
 | ![](https://placehold.co/24x24/6A4630/6A4630.png) | `#6A4630` | portocaliu / piersica | 23°, 38%, 30% | 1 | 06-level.js:138 |
 | ![](https://placehold.co/24x24/D9834E/D9834E.png) | `#D9834E` | portocaliu / piersica | 23°, 65%, 58% | 1 | 055-lupta.js:380 |
 | ![](https://placehold.co/24x24/FF9A5A/FF9A5A.png) | `#FF9A5A` | portocaliu / piersica | 23°, 100%, 68% | 3 | 06-level.js:108, 06-level.js:111, 06-level.js:113 |
@@ -97,7 +97,7 @@ Culori hex diferite: 869. Culori rgba() scrise direct: 213 aparitii, 127 valori 
 | ![](https://placehold.co/24x24/DCA47E/DCA47E.png) | `#DCA47E` | portocaliu / piersica | 24°, 57%, 68% | 1 | 06-level.js:142 |
 | ![](https://placehold.co/24x24/FFB88A/FFB88A.png) | `#FFB88A` | portocaliu / piersica | 24°, 100%, 77% | 1 | 09-screens.js:952 |
 | ![](https://placehold.co/24x24/7A5236/7A5236.png) | `#7A5236` | portocaliu / piersica | 25°, 39%, 35% | 1 | 06-level.js:138 |
-| ![](https://placehold.co/24x24/9C6A46/9C6A46.png) | `#9C6A46` | portocaliu / piersica | 25°, 38%, 44% | 6 | 05-chars.js:212, 06-level.js:759, 06-level.js:785, 07-play.js:828, 07-play.js:938, 07-play.js:1091 |
+| ![](https://placehold.co/24x24/9C6A46/9C6A46.png) | `#9C6A46` | portocaliu / piersica | 25°, 38%, 44% | 6 | 05-chars.js:212, 06-level.js:759, 06-level.js:785, 07-play.js:829, 07-play.js:939, 07-play.js:1092 |
 | ![](https://placehold.co/24x24/9A6A48/9A6A48.png) | `#9A6A48` | portocaliu / piersica | 25°, 36%, 44% | 2 | 05-chars.js:357, 055-lupta.js:642 |
 | ![](https://placehold.co/24x24/9E7050/9E7050.png) | `#9E7050` | portocaliu / piersica | 25°, 33%, 47% | 1 | 06-level.js:138 |
 | ![](https://placehold.co/24x24/A8744E/A8744E.png) | `#A8744E` | portocaliu / piersica | 25°, 37%, 48% | 1 | 06-level.js:1200 |
@@ -106,11 +106,11 @@ Culori hex diferite: 869. Culori rgba() scrise direct: 213 aparitii, 127 valori 
 | ![](https://placehold.co/24x24/C99A78/C99A78.png) | `#C99A78` | portocaliu / piersica | 25°, 43%, 63% | 1 | 06-level.js:1403 |
 | ![](https://placehold.co/24x24/E0AA84/E0AA84.png) | `#E0AA84` | portocaliu / piersica | 25°, 60%, 70% | 1 | 06-level.js:142 |
 | ![](https://placehold.co/24x24/D8B7A0/D8B7A0.png) | `#D8B7A0` | portocaliu / piersica | 25°, 42%, 74% | 1 | 06-level.js:780 |
-| ![](https://placehold.co/24x24/6E5440/6E5440.png) | `#6E5440` | portocaliu / piersica | 26°, 26%, 34% | 1 | 075-duel.js:335 |
+| ![](https://placehold.co/24x24/6E5440/6E5440.png) | `#6E5440` | portocaliu / piersica | 26°, 26%, 34% | 1 | 075-duel.js:339 |
 | ![](https://placehold.co/24x24/8A5E3C/8A5E3C.png) | `#8A5E3C` | portocaliu / piersica | 26°, 39%, 39% | 4 | 055-lupta.js:666, 055-lupta.js:671, 055-lupta.js:673, 09-screens.js:478 |
 | ![](https://placehold.co/24x24/8A6040/8A6040.png) | `#8A6040` | portocaliu / piersica | 26°, 37%, 40% | 1 | 06-level.js:138 |
 | ![](https://placehold.co/24x24/A07A5C/A07A5C.png) | `#A07A5C` | portocaliu / piersica | 26°, 27%, 49% | 1 | 06-level.js:176 |
-| ![](https://placehold.co/24x24/A9764F/A9764F.png) | `#A9764F` | portocaliu / piersica | 26°, 36%, 49% | 2 | 07-play.js:737, 09-screens.js:451 |
+| ![](https://placehold.co/24x24/A9764F/A9764F.png) | `#A9764F` | portocaliu / piersica | 26°, 36%, 49% | 2 | 07-play.js:738, 09-screens.js:451 |
 | ![](https://placehold.co/24x24/C8783A/C8783A.png) | `#C8783A` | portocaliu / piersica | 26°, 56%, 51% | 1 | 076-pets.js:466 |
 | ![](https://placehold.co/24x24/F08A3C/F08A3C.png) | `#F08A3C` | portocaliu / piersica | 26°, 86%, 59% | 1 | 01-config.js:17 |
 | ![](https://placehold.co/24x24/CDAF98/CDAF98.png) | `#CDAF98` | portocaliu / piersica | 26°, 35%, 70% | 1 | 06-level.js:1132 |
@@ -126,10 +126,10 @@ Culori hex diferite: 869. Culori rgba() scrise direct: 213 aparitii, 127 valori 
 | ![](https://placehold.co/24x24/E8B48A/E8B48A.png) | `#E8B48A` | portocaliu / piersica | 27°, 67%, 73% | 2 | 06-level.js:114, 06-level.js:142 |
 | ![](https://placehold.co/24x24/FFC08C/FFC08C.png) | `#FFC08C` | portocaliu / piersica | 27°, 100%, 77% | 1 | 06-level.js:1181 |
 | ![](https://placehold.co/24x24/8A5A30/8A5A30.png) | `#8A5A30` | portocaliu / piersica | 28°, 48%, 36% | 2 | 09-screens.js:565, 09-screens.js:1008 |
-| ![](https://placehold.co/24x24/8A6A4E/8A6A4E.png) | `#8A6A4E` | portocaliu / piersica | 28°, 28%, 42% | 2 | 075-duel.js:335, 075-duel.js:341 |
+| ![](https://placehold.co/24x24/8A6A4E/8A6A4E.png) | `#8A6A4E` | portocaliu / piersica | 28°, 28%, 42% | 2 | 075-duel.js:339, 075-duel.js:345 |
 | ![](https://placehold.co/24x24/B9702E/B9702E.png) | `#B9702E` | portocaliu / piersica | 28°, 60%, 45% | 7 | 08-draw.js:622, 08-draw.js:763, 09-screens.js:421, 09-screens.js:554, 09-screens.js:1019, 09-screens.js:1052, 09-screens.js:1054 |
 | ![](https://placehold.co/24x24/B08A68/B08A68.png) | `#B08A68` | portocaliu / piersica | 28°, 31%, 55% | 1 | 06-level.js:176 |
-| ![](https://placehold.co/24x24/F2913C/F2913C.png) | `#F2913C` | portocaliu / piersica | 28°, 87%, 59% | 3 | 05-chars.js:283, 07-play.js:1218, 09-screens.js:937 |
+| ![](https://placehold.co/24x24/F2913C/F2913C.png) | `#F2913C` | portocaliu / piersica | 28°, 87%, 59% | 3 | 05-chars.js:283, 07-play.js:1219, 09-screens.js:937 |
 | ![](https://placehold.co/24x24/E4A771/E4A771.png) | `#E4A771` | portocaliu / piersica | 28°, 68%, 67% | 1 | 06-level.js:121 |
 | ![](https://placehold.co/24x24/C8AE98/C8AE98.png) | `#C8AE98` | portocaliu / piersica | 28°, 30%, 69% | 1 | 06-level.js:102 |
 | ![](https://placehold.co/24x24/F5B983/F5B983.png) | `#F5B983` | portocaliu / piersica | 28°, 85%, 74% | 1 | 02-core.js:545 |
@@ -144,7 +144,7 @@ Culori hex diferite: 869. Culori rgba() scrise direct: 213 aparitii, 127 valori 
 | ![](https://placehold.co/24x24/FFBE80/FFBE80.png) | `#FFBE80` | portocaliu / piersica | 29°, 100%, 75% | 1 | 08-draw.js:837 |
 | ![](https://placehold.co/24x24/F2C8A0/F2C8A0.png) | `#F2C8A0` | portocaliu / piersica | 29°, 76%, 79% | 2 | 06-level.js:114, 06-level.js:142 |
 | ![](https://placehold.co/24x24/9A6B3C/9A6B3C.png) | `#9A6B3C` | portocaliu / piersica | 30°, 44%, 42% | 1 | 055-lupta.js:315 |
-| ![](https://placehold.co/24x24/A07E5C/A07E5C.png) | `#A07E5C` | portocaliu / piersica | 30°, 27%, 49% | 1 | 075-duel.js:337 |
+| ![](https://placehold.co/24x24/A07E5C/A07E5C.png) | `#A07E5C` | portocaliu / piersica | 30°, 27%, 49% | 1 | 075-duel.js:341 |
 | ![](https://placehold.co/24x24/B98858/B98858.png) | `#B98858` | portocaliu / piersica | 30°, 41%, 54% | 2 | 05-chars.js:293, 06-level.js:1062 |
 | ![](https://placehold.co/24x24/B98A5A/B98A5A.png) | `#B98A5A` | portocaliu / piersica | 30°, 40%, 54% | 2 | 06-level.js:121, 06-level.js:768 |
 | ![](https://placehold.co/24x24/B99A7A/B99A7A.png) | `#B99A7A` | portocaliu / piersica | 30°, 31%, 60% | 1 | 06-level.js:955 |
@@ -156,17 +156,17 @@ Culori hex diferite: 869. Culori rgba() scrise direct: 213 aparitii, 127 valori 
 | ![](https://placehold.co/24x24/F6ECE2/F6ECE2.png) | `#F6ECE2` | portocaliu / piersica | 30°, 53%, 93% | 1 | 06-level.js:134 |
 | ![](https://placehold.co/24x24/E0B88C/E0B88C.png) | `#E0B88C` | portocaliu / piersica | 31°, 58%, 71% | 1 | 09-screens.js:451 |
 | ![](https://placehold.co/24x24/E0C9B0/E0C9B0.png) | `#E0C9B0` | portocaliu / piersica | 31°, 44%, 78% | 1 | 06-level.js:780 |
-| ![](https://placehold.co/24x24/D6AA78/D6AA78.png) | `#D6AA78` | portocaliu / piersica | 32°, 53%, 65% | 3 | 07-play.js:828, 07-play.js:938, 07-play.js:1091 |
+| ![](https://placehold.co/24x24/D6AA78/D6AA78.png) | `#D6AA78` | portocaliu / piersica | 32°, 53%, 65% | 3 | 07-play.js:829, 07-play.js:939, 07-play.js:1092 |
 | ![](https://placehold.co/24x24/E2B27C/E2B27C.png) | `#E2B27C` | portocaliu / piersica | 32°, 64%, 69% | 2 | 055-lupta.js:670, 09-screens.js:478 |
 | ![](https://placehold.co/24x24/DCC0A0/DCC0A0.png) | `#DCC0A0` | portocaliu / piersica | 32°, 46%, 75% | 1 | 06-level.js:176 |
 | ![](https://placehold.co/24x24/E9D2B8/E9D2B8.png) | `#E9D2B8` | portocaliu / piersica | 32°, 53%, 82% | 1 | 06-level.js:1132 |
 | ![](https://placehold.co/24x24/A8875E/A8875E.png) | `#A8875E` | portocaliu / piersica | 33°, 30%, 51% | 1 | 06-level.js:1023 |
 | ![](https://placehold.co/24x24/B08A5C/B08A5C.png) | `#B08A5C` | portocaliu / piersica | 33°, 35%, 53% | 1 | 055-lupta.js:663 |
 | ![](https://placehold.co/24x24/D9913A/D9913A.png) | `#D9913A` | portocaliu / piersica | 33°, 68%, 54% | 1 | 06-level.js:764 |
-| ![](https://placehold.co/24x24/E99A3C/E99A3C.png) | `#E99A3C` | portocaliu / piersica | 33°, 80%, 57% | 2 | 05-chars.js:138, 075-duel.js:336 |
+| ![](https://placehold.co/24x24/E99A3C/E99A3C.png) | `#E99A3C` | portocaliu / piersica | 33°, 80%, 57% | 2 | 05-chars.js:138, 075-duel.js:340 |
 | ![](https://placehold.co/24x24/C99A62/C99A62.png) | `#C99A62` | portocaliu / piersica | 33°, 49%, 59% | 1 | 06-level.js:132 |
-| ![](https://placehold.co/24x24/F0A040/F0A040.png) | `#F0A040` | portocaliu / piersica | 33°, 85%, 60% | 2 | 05-chars.js:152, 075-duel.js:345 |
-| ![](https://placehold.co/24x24/E2A04F/E2A04F.png) | `#E2A04F` | portocaliu / piersica | 33°, 72%, 60% | 3 | 06-level.js:121, 06-level.js:764, 07-play.js:216 |
+| ![](https://placehold.co/24x24/F0A040/F0A040.png) | `#F0A040` | portocaliu / piersica | 33°, 85%, 60% | 2 | 05-chars.js:152, 075-duel.js:349 |
+| ![](https://placehold.co/24x24/E2A04F/E2A04F.png) | `#E2A04F` | portocaliu / piersica | 33°, 72%, 60% | 3 | 06-level.js:121, 06-level.js:764, 07-play.js:217 |
 | ![](https://placehold.co/24x24/E2BB8C/E2BB8C.png) | `#E2BB8C` | portocaliu / piersica | 33°, 60%, 72% | 1 | 06-level.js:121 |
 | ![](https://placehold.co/24x24/F6EEE4/F6EEE4.png) | `#F6EEE4` | portocaliu / piersica | 33°, 50%, 93% | 1 | 076-pets.js:336 |
 | ![](https://placehold.co/24x24/B98848/B98848.png) | `#B98848` | portocaliu / piersica | 34°, 45%, 50% | 1 | 06-level.js:950 |
@@ -209,20 +209,20 @@ Culori hex diferite: 869. Culori rgba() scrise direct: 213 aparitii, 127 valori 
 | ![](https://placehold.co/24x24/FBEBD2/FBEBD2.png) | `#FBEBD2` | portocaliu / piersica | 37°, 84%, 90% | 1 | 06-level.js:142 |
 | ![](https://placehold.co/24x24/FFF0D8/FFF0D8.png) | `#FFF0D8` | portocaliu / piersica | 37°, 100%, 92% | 1 | 09-screens.js:952 |
 | ![](https://placehold.co/24x24/FFF4E2/FFF4E2.png) | `#FFF4E2` | portocaliu / piersica | 37°, 100%, 94% | 1 | 02-core.js:574 |
-| ![](https://placehold.co/24x24/FFF3E0/FFF3E0.png) | `#FFF3E0` | portocaliu / piersica | 37°, 100%, 94% | 6 | 07-play.js:472, 07-play.js:887, 075-duel.js:152, 075-duel.js:176, 076-pets.js:169, 076-pets.js:374 |
+| ![](https://placehold.co/24x24/FFF3E0/FFF3E0.png) | `#FFF3E0` | portocaliu / piersica | 37°, 100%, 94% | 6 | 07-play.js:473, 07-play.js:888, 075-duel.js:156, 075-duel.js:180, 076-pets.js:169, 076-pets.js:374 |
 | ![](https://placehold.co/24x24/FFF6E8/FFF6E8.png) | `#FFF6E8` | portocaliu / piersica | 37°, 100%, 95% | 2 | 06-level.js:114, 06-level.js:148 |
 | ![](https://placehold.co/24x24/E9A93A/E9A93A.png) | `#E9A93A` | portocaliu / piersica | 38°, 80%, 57% | 2 | 08-draw.js:292, 08-draw.js:622 |
 | ![](https://placehold.co/24x24/DCC090/DCC090.png) | `#DCC090` | portocaliu / piersica | 38°, 52%, 71% | 1 | 06-level.js:103 |
 | ![](https://placehold.co/24x24/EEC888/EEC888.png) | `#EEC888` | portocaliu / piersica | 38°, 75%, 73% | 1 | 06-level.js:131 |
 | ![](https://placehold.co/24x24/F2D096/F2D096.png) | `#F2D096` | portocaliu / piersica | 38°, 78%, 77% | 1 | 06-level.js:131 |
-| ![](https://placehold.co/24x24/FFD48A/FFD48A.png) | `#FFD48A` | portocaliu / piersica | 38°, 100%, 77% | 4 | 07-play.js:738, 07-play.js:1215, 07-play.js:1218, 07-play.js:1226 |
+| ![](https://placehold.co/24x24/FFD48A/FFD48A.png) | `#FFD48A` | portocaliu / piersica | 38°, 100%, 77% | 4 | 07-play.js:739, 07-play.js:1216, 07-play.js:1219, 07-play.js:1227 |
 | ![](https://placehold.co/24x24/FFE2B0/FFE2B0.png) | `#FFE2B0` | portocaliu / piersica | 38°, 100%, 85% | 1 | 02-core.js:55 |
-| ![](https://placehold.co/24x24/FBE3BA/FBE3BA.png) | `#FBE3BA` | portocaliu / piersica | 38°, 89%, 86% | 4 | 05-chars.js:174, 06-level.js:756, 06-level.js:765, 07-play.js:216 |
+| ![](https://placehold.co/24x24/FBE3BA/FBE3BA.png) | `#FBE3BA` | portocaliu / piersica | 38°, 89%, 86% | 4 | 05-chars.js:174, 06-level.js:756, 06-level.js:765, 07-play.js:217 |
 | ![](https://placehold.co/24x24/FFE8C0/FFE8C0.png) | `#FFE8C0` | portocaliu / piersica | 38°, 100%, 88% | 1 | 08-draw.js:828 |
 | ![](https://placehold.co/24x24/FFF1D8/FFF1D8.png) | `#FFF1D8` | portocaliu / piersica | 38°, 100%, 92% | 2 | 06-level.js:938, 06-level.js:1070 |
 | ![](https://placehold.co/24x24/E6B65A/E6B65A.png) | `#E6B65A` | portocaliu / piersica | 39°, 74%, 63% | 1 | 06-level.js:121 |
 | ![](https://placehold.co/24x24/FFC860/FFC860.png) | `#FFC860` | portocaliu / piersica | 39°, 100%, 69% | 1 | 06-level.js:139 |
-| ![](https://placehold.co/24x24/E8D2A8/E8D2A8.png) | `#E8D2A8` | portocaliu / piersica | 39°, 58%, 78% | 1 | 075-duel.js:338 |
+| ![](https://placehold.co/24x24/E8D2A8/E8D2A8.png) | `#E8D2A8` | portocaliu / piersica | 39°, 58%, 78% | 1 | 075-duel.js:342 |
 | ![](https://placehold.co/24x24/FFD890/FFD890.png) | `#FFD890` | portocaliu / piersica | 39°, 100%, 78% | 1 | 08-draw.js:833 |
 | ![](https://placehold.co/24x24/FFF3DC/FFF3DC.png) | `#FFF3DC` | portocaliu / piersica | 39°, 100%, 93% | 11 | 08-draw.js:652, 08-draw.js:667, 08-draw.js:671, 08-draw.js:715, 08-draw.js:782, 09-screens.js:289, 09-screens.js:315, 09-screens.js:440, 09-screens.js:836, 09-screens.js:1099, 09-screens.js:1104 |
 | ![](https://placehold.co/24x24/FFF4E0/FFF4E0.png) | `#FFF4E0` | portocaliu / piersica | 39°, 100%, 94% | 2 | 06-level.js:1181, 06-level.js:1181 |
@@ -231,19 +231,19 @@ Culori hex diferite: 869. Culori rgba() scrise direct: 213 aparitii, 127 valori 
 | ![](https://placehold.co/24x24/E8CC96/E8CC96.png) | `#E8CC96` | galben / miere / ocru | 40°, 64%, 75% | 1 | 05-chars.js:293 |
 | ![](https://placehold.co/24x24/FFE0A0/FFE0A0.png) | `#FFE0A0` | galben / miere / ocru | 40°, 100%, 81% | 1 | 06-level.js:1152 |
 | ![](https://placehold.co/24x24/FFE2A6/FFE2A6.png) | `#FFE2A6` | galben / miere / ocru | 40°, 100%, 83% | 1 | 05-chars.js:284 |
-| ![](https://placehold.co/24x24/F3E2C0/F3E2C0.png) | `#F3E2C0` | galben / miere / ocru | 40°, 68%, 85% | 10 | 06-level.js:776, 07-play.js:472, 07-play.js:507, 07-play.js:1056, 07-play.js:1091, 075-duel.js:152, 075-duel.js:176, 075-duel.js:217, 075-duel.js:266, 075-duel.js:284 |
+| ![](https://placehold.co/24x24/F3E2C0/F3E2C0.png) | `#F3E2C0` | galben / miere / ocru | 40°, 68%, 85% | 10 | 06-level.js:776, 07-play.js:473, 07-play.js:508, 07-play.js:1057, 07-play.js:1092, 075-duel.js:156, 075-duel.js:180, 075-duel.js:221, 075-duel.js:270, 075-duel.js:288 |
 | ![](https://placehold.co/24x24/F3E4C6/F3E4C6.png) | `#F3E4C6` | galben / miere / ocru | 40°, 65%, 86% | 1 | 06-level.js:957 |
 | ![](https://placehold.co/24x24/F3E8D2/F3E8D2.png) | `#F3E8D2` | galben / miere / ocru | 40°, 58%, 89% | 1 | 09-screens.js:1114 |
 | ![](https://placehold.co/24x24/FBF0DA/FBF0DA.png) | `#FBF0DA` | galben / miere / ocru | 40°, 80%, 92% | 1 | 06-level.js:131 |
 | ![](https://placehold.co/24x24/FFF2D8/FFF2D8.png) | `#FFF2D8` | galben / miere / ocru | 40°, 100%, 92% | 1 | 08-draw.js:822 |
-| ![](https://placehold.co/24x24/FFF8EA/FFF8EA.png) | `#FFF8EA` | galben / miere / ocru | 40°, 100%, 96% | 4 | 06-level.js:755, 06-level.js:762, 06-level.js:778, 07-play.js:1120 |
-| ![](https://placehold.co/24x24/F8C24E/F8C24E.png) | `#F8C24E` | galben / miere / ocru | 41°, 92%, 64% | 23 | 02-core.js:720, 05-chars.js:317, 055-lupta.js:373, 07-play.js:209, 075-duel.js:329, 08-draw.js:539, 08-draw.js:540, 08-draw.js:624, 08-draw.js:628, 08-draw.js:634, 08-draw.js:730, 08-draw.js:750, 08-draw.js:751, 08-draw.js:767, 09-screens.js:315, 09-screens.js:382, 09-screens.js:400, 09-screens.js:535, 09-screens.js:611, 09-screens.js:850, 09-screens.js:868, 09-screens.js:993, 09-screens.js:1105 |
+| ![](https://placehold.co/24x24/FFF8EA/FFF8EA.png) | `#FFF8EA` | galben / miere / ocru | 40°, 100%, 96% | 4 | 06-level.js:755, 06-level.js:762, 06-level.js:778, 07-play.js:1121 |
+| ![](https://placehold.co/24x24/F8C24E/F8C24E.png) | `#F8C24E` | galben / miere / ocru | 41°, 92%, 64% | 23 | 02-core.js:720, 05-chars.js:317, 055-lupta.js:373, 07-play.js:210, 075-duel.js:333, 08-draw.js:539, 08-draw.js:540, 08-draw.js:624, 08-draw.js:628, 08-draw.js:634, 08-draw.js:730, 08-draw.js:750, 08-draw.js:751, 08-draw.js:767, 09-screens.js:315, 09-screens.js:382, 09-screens.js:400, 09-screens.js:535, 09-screens.js:611, 09-screens.js:850, 09-screens.js:868, 09-screens.js:993, 09-screens.js:1105 |
 | ![](https://placehold.co/24x24/F3D9A0/F3D9A0.png) | `#F3D9A0` | galben / miere / ocru | 41°, 78%, 79% | 1 | 06-level.js:1153 |
 | ![](https://placehold.co/24x24/FFE4A8/FFE4A8.png) | `#FFE4A8` | galben / miere / ocru | 41°, 100%, 83% | 1 | 09-screens.js:952 |
 | ![](https://placehold.co/24x24/FFE6B0/FFE6B0.png) | `#FFE6B0` | galben / miere / ocru | 41°, 100%, 85% | 1 | 06-level.js:129 |
-| ![](https://placehold.co/24x24/F4E6C8/F4E6C8.png) | `#F4E6C8` | galben / miere / ocru | 41°, 67%, 87% | 2 | 075-duel.js:342, 075-duel.js:342 |
+| ![](https://placehold.co/24x24/F4E6C8/F4E6C8.png) | `#F4E6C8` | galben / miere / ocru | 41°, 67%, 87% | 2 | 075-duel.js:346, 075-duel.js:346 |
 | ![](https://placehold.co/24x24/FFF0D0/FFF0D0.png) | `#FFF0D0` | galben / miere / ocru | 41°, 100%, 91% | 7 | 06-level.js:136, 09-screens.js:1012, 09-screens.js:1022, 09-screens.js:1022, 09-screens.js:1047, 09-screens.js:1057, 09-screens.js:1057 |
-| ![](https://placehold.co/24x24/FFF6E2/FFF6E2.png) | `#FFF6E2` | galben / miere / ocru | 41°, 100%, 94% | 38 | 02-core.js:674, 02-core.js:684, 02-core.js:694, 02-core.js:707, 05-chars.js:319, 05-chars.js:358, 055-lupta.js:715, 055-lupta.js:717, 055-lupta.js:856, 055-lupta.js:907, 07-play.js:733, 08-draw.js:82, 08-draw.js:117, 08-draw.js:438, 08-draw.js:514, 08-draw.js:530, 08-draw.js:531, 08-draw.js:578, 08-draw.js:634, 08-draw.js:715, 09-screens.js:204, 09-screens.js:263, 09-screens.js:271, 09-screens.js:304, 09-screens.js:401, 09-screens.js:430, 09-screens.js:476, 09-screens.js:476, 09-screens.js:481, 09-screens.js:493, 09-screens.js:549, 09-screens.js:604, 09-screens.js:856, 09-screens.js:857, 09-screens.js:1016, 09-screens.js:1051, 09-screens.js:1097, 10-main.js:128 |
+| ![](https://placehold.co/24x24/FFF6E2/FFF6E2.png) | `#FFF6E2` | galben / miere / ocru | 41°, 100%, 94% | 38 | 02-core.js:674, 02-core.js:684, 02-core.js:694, 02-core.js:707, 05-chars.js:319, 05-chars.js:358, 055-lupta.js:715, 055-lupta.js:717, 055-lupta.js:856, 055-lupta.js:907, 07-play.js:734, 08-draw.js:82, 08-draw.js:117, 08-draw.js:438, 08-draw.js:514, 08-draw.js:530, 08-draw.js:531, 08-draw.js:578, 08-draw.js:634, 08-draw.js:715, 09-screens.js:204, 09-screens.js:263, 09-screens.js:271, 09-screens.js:304, 09-screens.js:401, 09-screens.js:430, 09-screens.js:476, 09-screens.js:476, 09-screens.js:481, 09-screens.js:493, 09-screens.js:549, 09-screens.js:604, 09-screens.js:856, 09-screens.js:857, 09-screens.js:1016, 09-screens.js:1051, 09-screens.js:1097, 10-main.js:128 |
 | ![](https://placehold.co/24x24/6A5A34/6A5A34.png) | `#6A5A34` | galben / miere / ocru | 42°, 34%, 31% | 1 | 06-level.js:137 |
 | ![](https://placehold.co/24x24/C8A040/C8A040.png) | `#C8A040` | galben / miere / ocru | 42°, 55%, 52% | 4 | 05-chars.js:353, 06-level.js:117, 06-level.js:145, 09-screens.js:483 |
 | ![](https://placehold.co/24x24/F2C04A/F2C04A.png) | `#F2C04A` | galben / miere / ocru | 42°, 87%, 62% | 1 | 076-pets.js:438 |
@@ -263,8 +263,8 @@ Culori hex diferite: 869. Culori rgba() scrise direct: 213 aparitii, 127 valori 
 | ![](https://placehold.co/24x24/E9C56C/E9C56C.png) | `#E9C56C` | galben / miere / ocru | 43°, 74%, 67% | 1 | 06-level.js:944 |
 | ![](https://placehold.co/24x24/E8D8B0/E8D8B0.png) | `#E8D8B0` | galben / miere / ocru | 43°, 55%, 80% | 1 | 06-level.js:148 |
 | ![](https://placehold.co/24x24/FFE6A8/FFE6A8.png) | `#FFE6A8` | galben / miere / ocru | 43°, 100%, 83% | 2 | 08-draw.js:826, 08-draw.js:899 |
-| ![](https://placehold.co/24x24/F3E2B8/F3E2B8.png) | `#F3E2B8` | galben / miere / ocru | 43°, 71%, 84% | 3 | 055-lupta.js:917, 07-play.js:563, 07-play.js:815 |
-| ![](https://placehold.co/24x24/FFE9B0/FFE9B0.png) | `#FFE9B0` | galben / miere / ocru | 43°, 100%, 85% | 7 | 06-level.js:981, 065-mech.js:263, 07-play.js:1226, 09-screens.js:202, 09-screens.js:268, 09-screens.js:1015, 09-screens.js:1050 |
+| ![](https://placehold.co/24x24/F3E2B8/F3E2B8.png) | `#F3E2B8` | galben / miere / ocru | 43°, 71%, 84% | 3 | 055-lupta.js:917, 07-play.js:564, 07-play.js:816 |
+| ![](https://placehold.co/24x24/FFE9B0/FFE9B0.png) | `#FFE9B0` | galben / miere / ocru | 43°, 100%, 85% | 7 | 06-level.js:981, 065-mech.js:263, 07-play.js:1227, 09-screens.js:202, 09-screens.js:268, 09-screens.js:1015, 09-screens.js:1050 |
 | ![](https://placehold.co/24x24/FFF4D8/FFF4D8.png) | `#FFF4D8` | galben / miere / ocru | 43°, 100%, 92% | 2 | 06-level.js:129, 06-level.js:131 |
 | ![](https://placehold.co/24x24/FBF3DE/FBF3DE.png) | `#FBF3DE` | galben / miere / ocru | 43°, 78%, 93% | 7 | 06-level.js:102, 06-level.js:103, 06-level.js:104, 06-level.js:105, 06-level.js:106, 06-level.js:121, 06-level.js:1097 |
 | ![](https://placehold.co/24x24/FFF6E0/FFF6E0.png) | `#FFF6E0` | galben / miere / ocru | 43°, 100%, 94% | 13 | 02-core.js:49, 02-core.js:331, 02-core.js:358, 02-core.js:563, 055-lupta.js:608, 06-level.js:702, 06-level.js:1021, 06-level.js:1098, 06-level.js:1098, 076-pets.js:336, 08-draw.js:819, 08-draw.js:899, 09-screens.js:484 |
@@ -273,7 +273,7 @@ Culori hex diferite: 869. Culori rgba() scrise direct: 213 aparitii, 127 valori 
 | ![](https://placehold.co/24x24/FFD86A/FFD86A.png) | `#FFD86A` | galben / miere / ocru | 44°, 100%, 71% | 3 | 055-lupta.js:565, 08-draw.js:781, 08-draw.js:781 |
 | ![](https://placehold.co/24x24/E8CE86/E8CE86.png) | `#E8CE86` | galben / miere / ocru | 44°, 68%, 72% | 1 | 06-level.js:105 |
 | ![](https://placehold.co/24x24/EBD59A/EBD59A.png) | `#EBD59A` | galben / miere / ocru | 44°, 67%, 76% | 1 | 06-level.js:105 |
-| ![](https://placehold.co/24x24/FFE08A/FFE08A.png) | `#FFE08A` | galben / miere / ocru | 44°, 100%, 77% | 13 | 05-chars.js:325, 055-lupta.js:854, 06-level.js:136, 06-level.js:915, 07-play.js:172, 07-play.js:209, 07-play.js:384, 07-play.js:400, 07-play.js:413, 07-play.js:452, 07-play.js:531, 07-play.js:1034, 09-screens.js:1006 |
+| ![](https://placehold.co/24x24/FFE08A/FFE08A.png) | `#FFE08A` | galben / miere / ocru | 44°, 100%, 77% | 13 | 05-chars.js:325, 055-lupta.js:854, 06-level.js:136, 06-level.js:915, 07-play.js:173, 07-play.js:210, 07-play.js:385, 07-play.js:401, 07-play.js:414, 07-play.js:453, 07-play.js:532, 07-play.js:1035, 09-screens.js:1006 |
 | ![](https://placehold.co/24x24/EADCB4/EADCB4.png) | `#EADCB4` | galben / miere / ocru | 44°, 56%, 81% | 1 | 06-level.js:136 |
 | ![](https://placehold.co/24x24/FFE6A0/FFE6A0.png) | `#FFE6A0` | galben / miere / ocru | 44°, 100%, 81% | 1 | 09-screens.js:1114 |
 | ![](https://placehold.co/24x24/FFE8A8/FFE8A8.png) | `#FFE8A8` | galben / miere / ocru | 44°, 100%, 83% | 1 | 055-lupta.js:669 |
@@ -283,29 +283,29 @@ Culori hex diferite: 869. Culori rgba() scrise direct: 213 aparitii, 127 valori 
 | ![](https://placehold.co/24x24/8E7C48/8E7C48.png) | `#8E7C48` | galben / miere / ocru | 45°, 33%, 42% | 1 | 06-level.js:136 |
 | ![](https://placehold.co/24x24/98864F/98864F.png) | `#98864F` | galben / miere / ocru | 45°, 32%, 45% | 1 | 06-level.js:136 |
 | ![](https://placehold.co/24x24/9C8C5A/9C8C5A.png) | `#9C8C5A` | galben / miere / ocru | 45°, 27%, 48% | 1 | 06-level.js:136 |
-| ![](https://placehold.co/24x24/F6C63C/F6C63C.png) | `#F6C63C` | galben / miere / ocru | 45°, 91%, 60% | 5 | 01-config.js:29, 06-level.js:756, 06-level.js:756, 07-play.js:563, 08-draw.js:172 |
+| ![](https://placehold.co/24x24/F6C63C/F6C63C.png) | `#F6C63C` | galben / miere / ocru | 45°, 91%, 60% | 5 | 01-config.js:29, 06-level.js:756, 06-level.js:756, 07-play.js:564, 08-draw.js:172 |
 | ![](https://placehold.co/24x24/F6CD4E/F6CD4E.png) | `#F6CD4E` | galben / miere / ocru | 45°, 90%, 64% | 1 | 076-pets.js:488 |
 | ![](https://placehold.co/24x24/E8C868/E8C868.png) | `#E8C868` | galben / miere / ocru | 45°, 74%, 66% | 1 | 05-chars.js:356 |
 | ![](https://placehold.co/24x24/DCC47C/DCC47C.png) | `#DCC47C` | galben / miere / ocru | 45°, 58%, 67% | 1 | 06-level.js:102 |
 | ![](https://placehold.co/24x24/D6C592/D6C592.png) | `#D6C592` | galben / miere / ocru | 45°, 45%, 71% | 1 | 06-level.js:177 |
 | ![](https://placehold.co/24x24/FFE28C/FFE28C.png) | `#FFE28C` | galben / miere / ocru | 45°, 100%, 77% | 8 | 076-pets.js:108, 076-pets.js:129, 076-pets.js:169, 076-pets.js:374, 076-pets.js:425, 08-draw.js:830, 08-draw.js:835, 08-draw.js:839 |
 | ![](https://placehold.co/24x24/F1DFA8/F1DFA8.png) | `#F1DFA8` | galben / miere / ocru | 45°, 72%, 80% | 1 | 06-level.js:1008 |
-| ![](https://placehold.co/24x24/FFE7A0/FFE7A0.png) | `#FFE7A0` | galben / miere / ocru | 45°, 100%, 81% | 7 | 01-config.js:487, 05-chars.js:267, 08-draw.js:776, 09-screens.js:417, 09-screens.js:559, 09-screens.js:1018, 09-screens.js:1053 |
+| ![](https://placehold.co/24x24/FFE7A0/FFE7A0.png) | `#FFE7A0` | galben / miere / ocru | 45°, 100%, 81% | 7 | 01-config.js:488, 05-chars.js:267, 08-draw.js:776, 09-screens.js:417, 09-screens.js:559, 09-screens.js:1018, 09-screens.js:1053 |
 | ![](https://placehold.co/24x24/FFE9A8/FFE9A8.png) | `#FFE9A8` | galben / miere / ocru | 45°, 100%, 83% | 4 | 02-core.js:569, 06-level.js:134, 08-draw.js:820, 08-draw.js:823 |
 | ![](https://placehold.co/24x24/FFF6DC/FFF6DC.png) | `#FFF6DC` | galben / miere / ocru | 45°, 100%, 93% | 1 | 06-level.js:134 |
 | ![](https://placehold.co/24x24/FFFBEF/FFFBEF.png) | `#FFFBEF` | galben / miere / ocru | 45°, 100%, 97% | 1 | 09-screens.js:1114 |
 | ![](https://placehold.co/24x24/84743E/84743E.png) | `#84743E` | galben / miere / ocru | 46°, 36%, 38% | 1 | 06-level.js:136 |
-| ![](https://placehold.co/24x24/F6CE46/F6CE46.png) | `#F6CE46` | galben / miere / ocru | 46°, 91%, 62% | 11 | 02-core.js:51, 02-core.js:419, 055-lupta.js:347, 055-lupta.js:370, 055-lupta.js:521, 055-lupta.js:524, 06-level.js:919, 06-level.js:1455, 07-play.js:989, 09-screens.js:977, 09-screens.js:983 |
+| ![](https://placehold.co/24x24/F6CE46/F6CE46.png) | `#F6CE46` | galben / miere / ocru | 46°, 91%, 62% | 11 | 02-core.js:51, 02-core.js:419, 055-lupta.js:347, 055-lupta.js:370, 055-lupta.js:521, 055-lupta.js:524, 06-level.js:919, 06-level.js:1455, 07-play.js:990, 09-screens.js:977, 09-screens.js:983 |
 | ![](https://placehold.co/24x24/FFD95E/FFD95E.png) | `#FFD95E` | galben / miere / ocru | 46°, 100%, 68% | 1 | 076-pets.js:531 |
-| ![](https://placehold.co/24x24/F3D36B/F3D36B.png) | `#F3D36B` | galben / miere / ocru | 46°, 85%, 69% | 11 | 06-level.js:102, 06-level.js:103, 06-level.js:104, 06-level.js:105, 06-level.js:106, 06-level.js:121, 06-level.js:1092, 07-play.js:216, 09-screens.js:155, 09-screens.js:937, 09-screens.js:1045 |
+| ![](https://placehold.co/24x24/F3D36B/F3D36B.png) | `#F3D36B` | galben / miere / ocru | 46°, 85%, 69% | 11 | 06-level.js:102, 06-level.js:103, 06-level.js:104, 06-level.js:105, 06-level.js:106, 06-level.js:121, 06-level.js:1092, 07-play.js:217, 09-screens.js:155, 09-screens.js:937, 09-screens.js:1045 |
 | ![](https://placehold.co/24x24/FFE48A/FFE48A.png) | `#FFE48A` | galben / miere / ocru | 46°, 100%, 77% | 1 | 09-screens.js:952 |
 | ![](https://placehold.co/24x24/E8DAAC/E8DAAC.png) | `#E8DAAC` | galben / miere / ocru | 46°, 57%, 79% | 1 | 06-level.js:177 |
 | ![](https://placehold.co/24x24/FFE79A/FFE79A.png) | `#FFE79A` | galben / miere / ocru | 46°, 100%, 80% | 2 | 076-pets.js:484, 076-pets.js:494 |
-| ![](https://placehold.co/24x24/FFE9A0/FFE9A0.png) | `#FFE9A0` | galben / miere / ocru | 46°, 100%, 81% | 4 | 01-config.js:486, 07-play.js:1175, 07-play.js:1234, 09-screens.js:450 |
+| ![](https://placehold.co/24x24/FFE9A0/FFE9A0.png) | `#FFE9A0` | galben / miere / ocru | 46°, 100%, 81% | 4 | 01-config.js:487, 07-play.js:1176, 07-play.js:1235, 09-screens.js:450 |
 | ![](https://placehold.co/24x24/FFF0C0/FFF0C0.png) | `#FFF0C0` | galben / miere / ocru | 46°, 100%, 88% | 4 | 05-chars.js:269, 076-pets.js:313, 08-draw.js:821, 09-screens.js:937 |
 | ![](https://placehold.co/24x24/FFF1C4/FFF1C4.png) | `#FFF1C4` | galben / miere / ocru | 46°, 100%, 88% | 1 | 06-level.js:875 |
 | ![](https://placehold.co/24x24/FFF6D8/FFF6D8.png) | `#FFF6D8` | galben / miere / ocru | 46°, 100%, 92% | 2 | 02-core.js:570, 06-level.js:177 |
-| ![](https://placehold.co/24x24/FFF8E0/FFF8E0.png) | `#FFF8E0` | galben / miere / ocru | 46°, 100%, 94% | 4 | 075-duel.js:431, 09-screens.js:537, 09-screens.js:925, 09-screens.js:994 |
+| ![](https://placehold.co/24x24/FFF8E0/FFF8E0.png) | `#FFF8E0` | galben / miere / ocru | 46°, 100%, 94% | 4 | 075-duel.js:435, 09-screens.js:537, 09-screens.js:925, 09-screens.js:994 |
 | ![](https://placehold.co/24x24/FFFBEE/FFFBEE.png) | `#FFFBEE` | galben / miere / ocru | 46°, 100%, 97% | 1 | 05-chars.js:123 |
 | ![](https://placehold.co/24x24/B9A868/B9A868.png) | `#B9A868` | galben / miere / ocru | 47°, 37%, 57% | 1 | 06-level.js:1008 |
 | ![](https://placehold.co/24x24/FFD84A/FFD84A.png) | `#FFD84A` | galben / miere / ocru | 47°, 100%, 65% | 19 | 055-lupta.js:634, 055-lupta.js:687, 055-lupta.js:742, 055-lupta.js:757, 06-level.js:108, 06-level.js:109, 06-level.js:110, 06-level.js:111, 06-level.js:112, 06-level.js:113, 06-level.js:114, 06-level.js:116, 06-level.js:117, 06-level.js:119, 06-level.js:145, 06-level.js:148, 06-level.js:153, 065-mech.js:290, 09-screens.js:479 |
@@ -322,8 +322,8 @@ Culori hex diferite: 869. Culori rgba() scrise direct: 213 aparitii, 127 valori 
 | ![](https://placehold.co/24x24/E6D58A/E6D58A.png) | `#E6D58A` | galben / miere / ocru | 49°, 65%, 72% | 1 | 06-level.js:102 |
 | ![](https://placehold.co/24x24/FFF0B0/FFF0B0.png) | `#FFF0B0` | galben / miere / ocru | 49°, 100%, 85% | 2 | 06-level.js:139, 09-screens.js:470 |
 | ![](https://placehold.co/24x24/FFF1B0/FFF1B0.png) | `#FFF1B0` | galben / miere / ocru | 49°, 100%, 85% | 1 | 09-screens.js:1004 |
-| ![](https://placehold.co/24x24/FFF3C0/FFF3C0.png) | `#FFF3C0` | galben / miere / ocru | 49°, 100%, 88% | 18 | 055-lupta.js:575, 055-lupta.js:719, 055-lupta.js:764, 055-lupta.js:774, 07-play.js:209, 07-play.js:263, 07-play.js:400, 07-play.js:413, 07-play.js:452, 07-play.js:563, 07-play.js:815, 07-play.js:841, 07-play.js:1218, 075-duel.js:106, 075-duel.js:420, 075-duel.js:432, 08-draw.js:197, 08-draw.js:285 |
-| ![](https://placehold.co/24x24/FFF6D0/FFF6D0.png) | `#FFF6D0` | galben / miere / ocru | 49°, 100%, 91% | 11 | 06-level.js:800, 06-level.js:884, 06-level.js:924, 06-level.js:933, 06-level.js:1092, 065-mech.js:228, 07-play.js:1234, 076-pets.js:108, 076-pets.js:129, 076-pets.js:430, 09-screens.js:173 |
+| ![](https://placehold.co/24x24/FFF3C0/FFF3C0.png) | `#FFF3C0` | galben / miere / ocru | 49°, 100%, 88% | 18 | 055-lupta.js:575, 055-lupta.js:719, 055-lupta.js:764, 055-lupta.js:774, 07-play.js:210, 07-play.js:264, 07-play.js:401, 07-play.js:414, 07-play.js:453, 07-play.js:564, 07-play.js:816, 07-play.js:842, 07-play.js:1219, 075-duel.js:110, 075-duel.js:424, 075-duel.js:436, 08-draw.js:197, 08-draw.js:285 |
+| ![](https://placehold.co/24x24/FFF6D0/FFF6D0.png) | `#FFF6D0` | galben / miere / ocru | 49°, 100%, 91% | 11 | 06-level.js:800, 06-level.js:884, 06-level.js:924, 06-level.js:933, 06-level.js:1092, 065-mech.js:228, 07-play.js:1235, 076-pets.js:108, 076-pets.js:129, 076-pets.js:430, 09-screens.js:173 |
 | ![](https://placehold.co/24x24/FFF8D8/FFF8D8.png) | `#FFF8D8` | galben / miere / ocru | 49°, 100%, 92% | 1 | 09-screens.js:952 |
 | ![](https://placehold.co/24x24/FFFBEA/FFFBEA.png) | `#FFFBEA` | galben / miere / ocru | 49°, 100%, 96% | 3 | 055-lupta.js:220, 06-level.js:901, 08-draw.js:71 |
 | ![](https://placehold.co/24x24/FFFDF4/FFFDF4.png) | `#FFFDF4` | galben / miere / ocru | 49°, 100%, 98% | 6 | 05-chars.js:19, 055-lupta.js:113, 055-lupta.js:159, 055-lupta.js:280, 055-lupta.js:923, 08-draw.js:88 |
@@ -342,15 +342,15 @@ Culori hex diferite: 869. Culori rgba() scrise direct: 213 aparitii, 127 valori 
 | ![](https://placehold.co/24x24/B3B57D/B3B57D.png) | `#B3B57D` | galben / miere / ocru | 62°, 27%, 60% | 1 | 06-level.js:104 |
 | ![](https://placehold.co/24x24/BFC480/BFC480.png) | `#BFC480` | galben / miere / ocru | 64°, 37%, 64% | 1 | 06-level.js:105 |
 | ![](https://placehold.co/24x24/CBD08F/CBD08F.png) | `#CBD08F` | verde / salvie | 65°, 41%, 69% | 1 | 06-level.js:102 |
-| ![](https://placehold.co/24x24/EEF2C0/EEF2C0.png) | `#EEF2C0` | verde / salvie | 65°, 66%, 85% | 1 | 075-duel.js:381 |
+| ![](https://placehold.co/24x24/EEF2C0/EEF2C0.png) | `#EEF2C0` | verde / salvie | 65°, 66%, 85% | 1 | 075-duel.js:385 |
 | ![](https://placehold.co/24x24/B9BF7F/B9BF7F.png) | `#B9BF7F` | verde / salvie | 66°, 33%, 62% | 1 | 06-level.js:103 |
 | ![](https://placehold.co/24x24/CDD0B4/CDD0B4.png) | `#CDD0B4` | verde / salvie | 66°, 23%, 76% | 1 | 02-core.js:545 |
 | ![](https://placehold.co/24x24/B8C86A/B8C86A.png) | `#B8C86A` | verde / salvie | 70°, 46%, 60% | 1 | 06-level.js:114 |
 | ![](https://placehold.co/24x24/BFC98E/BFC98E.png) | `#BFC98E` | verde / salvie | 70°, 35%, 67% | 1 | 06-level.js:104 |
 | ![](https://placehold.co/24x24/A7B56B/A7B56B.png) | `#A7B56B` | verde / salvie | 71°, 33%, 56% | 1 | 06-level.js:105 |
-| ![](https://placehold.co/24x24/B9C77A/B9C77A.png) | `#B9C77A` | verde / salvie | 71°, 41%, 63% | 2 | 06-level.js:102, 07-play.js:216 |
+| ![](https://placehold.co/24x24/B9C77A/B9C77A.png) | `#B9C77A` | verde / salvie | 71°, 41%, 63% | 2 | 06-level.js:102, 07-play.js:217 |
 | ![](https://placehold.co/24x24/B6C18C/B6C18C.png) | `#B6C18C` | verde / salvie | 72°, 30%, 65% | 1 | 06-level.js:106 |
-| ![](https://placehold.co/24x24/B7D645/B7D645.png) | `#B7D645` | verde / salvie | 73°, 64%, 55% | 2 | 01-config.js:544, 055-lupta.js:190 |
+| ![](https://placehold.co/24x24/B7D645/B7D645.png) | `#B7D645` | verde / salvie | 73°, 64%, 55% | 2 | 01-config.js:545, 055-lupta.js:190 |
 | ![](https://placehold.co/24x24/AEBB80/AEBB80.png) | `#AEBB80` | verde / salvie | 73°, 30%, 62% | 1 | 06-level.js:103 |
 | ![](https://placehold.co/24x24/B4C283/B4C283.png) | `#B4C283` | verde / salvie | 73°, 34%, 64% | 1 | 06-level.js:102 |
 | ![](https://placehold.co/24x24/C7D39A/C7D39A.png) | `#C7D39A` | verde / salvie | 73°, 39%, 72% | 1 | 06-level.js:102 |
@@ -385,27 +385,27 @@ Culori hex diferite: 869. Culori rgba() scrise direct: 213 aparitii, 127 valori 
 | ![](https://placehold.co/24x24/9DB37E/9DB37E.png) | `#9DB37E` | verde / salvie | 85°, 26%, 60% | 2 | 02-core.js:625, 08-draw.js:783 |
 | ![](https://placehold.co/24x24/A8BC8C/A8BC8C.png) | `#A8BC8C` | verde / salvie | 85°, 26%, 64% | 1 | 02-core.js:625 |
 | ![](https://placehold.co/24x24/A9BC8E/A9BC8E.png) | `#A9BC8E` | verde / salvie | 85°, 26%, 65% | 1 | 06-level.js:106 |
-| ![](https://placehold.co/24x24/B4D684/B4D684.png) | `#B4D684` | verde / salvie | 85°, 50%, 68% | 1 | 075-duel.js:379 |
+| ![](https://placehold.co/24x24/B4D684/B4D684.png) | `#B4D684` | verde / salvie | 85°, 50%, 68% | 1 | 075-duel.js:383 |
 | ![](https://placehold.co/24x24/4F6236/4F6236.png) | `#4F6236` | verde / salvie | 86°, 29%, 30% | 1 | 06-level.js:129 |
 | ![](https://placehold.co/24x24/EEFFD8/EEFFD8.png) | `#EEFFD8` | verde / salvie | 86°, 100%, 92% | 1 | 06-level.js:176 |
 | ![](https://placehold.co/24x24/8DAA6A/8DAA6A.png) | `#8DAA6A` | verde / salvie | 87°, 27%, 54% | 2 | 06-level.js:759, 06-level.js:761 |
 | ![](https://placehold.co/24x24/A4C77A/A4C77A.png) | `#A4C77A` | verde / salvie | 87°, 41%, 63% | 1 | 06-level.js:748 |
 | ![](https://placehold.co/24x24/7E9A5E/7E9A5E.png) | `#7E9A5E` | verde / salvie | 88°, 24%, 49% | 1 | 06-level.js:1075 |
-| ![](https://placehold.co/24x24/8FAF6A/8FAF6A.png) | `#8FAF6A` | verde / salvie | 88°, 30%, 55% | 2 | 06-level.js:102, 07-play.js:216 |
+| ![](https://placehold.co/24x24/8FAF6A/8FAF6A.png) | `#8FAF6A` | verde / salvie | 88°, 30%, 55% | 2 | 06-level.js:102, 07-play.js:217 |
 | ![](https://placehold.co/24x24/84A066/84A066.png) | `#84A066` | verde / salvie | 89°, 23%, 51% | 1 | 06-level.js:103 |
 | ![](https://placehold.co/24x24/829D66/829D66.png) | `#829D66` | verde / salvie | 89°, 22%, 51% | 1 | 06-level.js:104 |
 | ![](https://placehold.co/24x24/D8FFB0/D8FFB0.png) | `#D8FFB0` | verde / salvie | 90°, 100%, 85% | 1 | 076-pets.js:315 |
 | ![](https://placehold.co/24x24/E4F4D4/E4F4D4.png) | `#E4F4D4` | verde / salvie | 90°, 59%, 89% | 1 | 076-pets.js:315 |
-| ![](https://placehold.co/24x24/8DB866/8DB866.png) | `#8DB866` | verde / salvie | 91°, 37%, 56% | 3 | 075-duel.js:378, 075-duel.js:379, 075-duel.js:382 |
+| ![](https://placehold.co/24x24/8DB866/8DB866.png) | `#8DB866` | verde / salvie | 91°, 37%, 56% | 3 | 075-duel.js:382, 075-duel.js:383, 075-duel.js:386 |
 | ![](https://placehold.co/24x24/7F9B66/7F9B66.png) | `#7F9B66` | verde / salvie | 92°, 21%, 50% | 1 | 06-level.js:103 |
 | ![](https://placehold.co/24x24/7FA65C/7FA65C.png) | `#7FA65C` | verde / salvie | 92°, 29%, 51% | 1 | 06-level.js:748 |
 | ![](https://placehold.co/24x24/9CC27A/9CC27A.png) | `#9CC27A` | verde / salvie | 92°, 37%, 62% | 1 | 09-screens.js:1045 |
 | ![](https://placehold.co/24x24/7E9F63/7E9F63.png) | `#7E9F63` | verde / salvie | 93°, 24%, 51% | 1 | 06-level.js:102 |
 | ![](https://placehold.co/24x24/8BB36B/8BB36B.png) | `#8BB36B` | verde / salvie | 93°, 32%, 56% | 1 | 06-level.js:748 |
 | ![](https://placehold.co/24x24/3E5030/3E5030.png) | `#3E5030` | verde / salvie | 94°, 25%, 25% | 1 | 06-level.js:130 |
-| ![](https://placehold.co/24x24/4E6E3A/4E6E3A.png) | `#4E6E3A` | verde / salvie | 97°, 31%, 33% | 1 | 075-duel.js:384 |
-| ![](https://placehold.co/24x24/6E9A52/6E9A52.png) | `#6E9A52` | verde / salvie | 97°, 31%, 46% | 4 | 075-duel.js:378, 075-duel.js:379, 075-duel.js:386, 075-duel.js:386 |
-| ![](https://placehold.co/24x24/BFE3A8/BFE3A8.png) | `#BFE3A8` | verde / salvie | 97°, 51%, 77% | 1 | 08-draw.js:1039 |
+| ![](https://placehold.co/24x24/4E6E3A/4E6E3A.png) | `#4E6E3A` | verde / salvie | 97°, 31%, 33% | 1 | 075-duel.js:388 |
+| ![](https://placehold.co/24x24/6E9A52/6E9A52.png) | `#6E9A52` | verde / salvie | 97°, 31%, 46% | 4 | 075-duel.js:382, 075-duel.js:383, 075-duel.js:390, 075-duel.js:390 |
+| ![](https://placehold.co/24x24/BFE3A8/BFE3A8.png) | `#BFE3A8` | verde / salvie | 97°, 51%, 77% | 1 | 08-draw.js:1065 |
 | ![](https://placehold.co/24x24/7E9F6B/7E9F6B.png) | `#7E9F6B` | verde / salvie | 98°, 21%, 52% | 1 | 06-level.js:106 |
 | ![](https://placehold.co/24x24/7EAE62/7EAE62.png) | `#7EAE62` | verde / salvie | 98°, 32%, 53% | 1 | 06-level.js:131 |
 | ![](https://placehold.co/24x24/F8FFF4/F8FFF4.png) | `#F8FFF4` | verde / salvie | 98°, 100%, 98% | 1 | 09-screens.js:952 |
@@ -413,7 +413,7 @@ Culori hex diferite: 869. Culori rgba() scrise direct: 213 aparitii, 127 valori 
 | ![](https://placehold.co/24x24/D0E8C4/D0E8C4.png) | `#D0E8C4` | verde / salvie | 100°, 44%, 84% | 1 | 076-pets.js:315 |
 | ![](https://placehold.co/24x24/6FA058/6FA058.png) | `#6FA058` | verde / salvie | 101°, 29%, 49% | 1 | 06-level.js:131 |
 | ![](https://placehold.co/24x24/6F9160/6F9160.png) | `#6F9160` | verde / salvie | 102°, 20%, 47% | 1 | 06-level.js:103 |
-| ![](https://placehold.co/24x24/7FB06A/7FB06A.png) | `#7FB06A` | verde / salvie | 102°, 31%, 55% | 3 | 08-draw.js:152, 08-draw.js:1040, 09-screens.js:868 |
+| ![](https://placehold.co/24x24/7FB06A/7FB06A.png) | `#7FB06A` | verde / salvie | 102°, 31%, 55% | 3 | 08-draw.js:152, 08-draw.js:1066, 09-screens.js:868 |
 | ![](https://placehold.co/24x24/8FC07A/8FC07A.png) | `#8FC07A` | verde / salvie | 102°, 36%, 62% | 1 | 06-level.js:715 |
 | ![](https://placehold.co/24x24/A8F08A/A8F08A.png) | `#A8F08A` | verde / salvie | 102°, 77%, 74% | 1 | 076-pets.js:315 |
 | ![](https://placehold.co/24x24/79A866/79A866.png) | `#79A866` | verde / salvie | 103°, 27%, 53% | 1 | 06-level.js:771 |
@@ -439,7 +439,7 @@ Culori hex diferite: 869. Culori rgba() scrise direct: 213 aparitii, 127 valori 
 | ![](https://placehold.co/24x24/6FC96A/6FC96A.png) | `#6FC96A` | verde / salvie | 117°, 47%, 60% | 3 | 02-core.js:51, 055-lupta.js:322, 055-lupta.js:323 |
 | ![](https://placehold.co/24x24/3E5A3E/3E5A3E.png) | `#3E5A3E` | verde / salvie | 120°, 18%, 30% | 1 | 06-level.js:139 |
 | ![](https://placehold.co/24x24/6AB86A/6AB86A.png) | `#6AB86A` | verde / salvie | 120°, 35%, 57% | 1 | 06-level.js:112 |
-| ![](https://placehold.co/24x24/F4FBF4/F4FBF4.png) | `#F4FBF4` | verde / salvie | 120°, 47%, 97% | 1 | 07-play.js:1235 |
+| ![](https://placehold.co/24x24/F4FBF4/F4FBF4.png) | `#F4FBF4` | verde / salvie | 120°, 47%, 97% | 1 | 07-play.js:1236 |
 | ![](https://placehold.co/24x24/9AE8A0/9AE8A0.png) | `#9AE8A0` | verde / salvie | 125°, 63%, 76% | 1 | 055-lupta.js:723 |
 | ![](https://placehold.co/24x24/B7F0C0/B7F0C0.png) | `#B7F0C0` | verde / salvie | 129°, 66%, 83% | 1 | 055-lupta.js:485 |
 | ![](https://placehold.co/24x24/7AD68A/7AD68A.png) | `#7AD68A` | verde / salvie | 130°, 53%, 66% | 1 | 06-level.js:818 |
@@ -453,7 +453,7 @@ Culori hex diferite: 869. Culori rgba() scrise direct: 213 aparitii, 127 valori 
 | ![](https://placehold.co/24x24/8AC0A0/8AC0A0.png) | `#8AC0A0` | verde / salvie | 144°, 30%, 65% | 1 | 06-level.js:142 |
 | ![](https://placehold.co/24x24/8AD6A8/8AD6A8.png) | `#8AD6A8` | verde / salvie | 144°, 48%, 69% | 2 | 05-chars.js:293, 05-chars.js:293 |
 | ![](https://placehold.co/24x24/6FB08A/6FB08A.png) | `#6FB08A` | verde / salvie | 145°, 29%, 56% | 2 | 06-level.js:114, 06-level.js:142 |
-| ![](https://placehold.co/24x24/BFE8D0/BFE8D0.png) | `#BFE8D0` | verde / salvie | 145°, 47%, 83% | 1 | 07-play.js:413 |
+| ![](https://placehold.co/24x24/BFE8D0/BFE8D0.png) | `#BFE8D0` | verde / salvie | 145°, 47%, 83% | 1 | 07-play.js:414 |
 | ![](https://placehold.co/24x24/2F8A56/2F8A56.png) | `#2F8A56` | verde / salvie | 146°, 49%, 36% | 1 | 076-pets.js:418 |
 | ![](https://placehold.co/24x24/C8FFE0/C8FFE0.png) | `#C8FFE0` | verde / salvie | 146°, 100%, 89% | 1 | 06-level.js:815 |
 | ![](https://placehold.co/24x24/1F7A4A/1F7A4A.png) | `#1F7A4A` | verde / salvie | 148°, 59%, 30% | 1 | 06-level.js:1295 |
@@ -485,7 +485,7 @@ Culori hex diferite: 869. Culori rgba() scrise direct: 213 aparitii, 127 valori 
 | ![](https://placehold.co/24x24/38A08A/38A08A.png) | `#38A08A` | turcoaz / apa | 167°, 48%, 42% | 1 | 06-level.js:111 |
 | ![](https://placehold.co/24x24/4F9A8A/4F9A8A.png) | `#4F9A8A` | turcoaz / apa | 167°, 32%, 46% | 1 | 06-level.js:114 |
 | ![](https://placehold.co/24x24/2F9A84/2F9A84.png) | `#2F9A84` | turcoaz / apa | 168°, 53%, 39% | 3 | 06-level.js:108, 06-level.js:110, 06-level.js:793 |
-| ![](https://placehold.co/24x24/2FBFA8/2FBFA8.png) | `#2FBFA8` | turcoaz / apa | 170°, 61%, 47% | 5 | 01-config.js:543, 07-play.js:563, 07-play.js:840, 08-draw.js:173, 09-screens.js:383 |
+| ![](https://placehold.co/24x24/2FBFA8/2FBFA8.png) | `#2FBFA8` | turcoaz / apa | 170°, 61%, 47% | 5 | 01-config.js:544, 07-play.js:564, 07-play.js:841, 08-draw.js:173, 09-screens.js:383 |
 | ![](https://placehold.co/24x24/7FB0A8/7FB0A8.png) | `#7FB0A8` | turcoaz / apa | 170°, 24%, 59% | 1 | 06-level.js:112 |
 | ![](https://placehold.co/24x24/2F9A8A/2F9A8A.png) | `#2F9A8A` | turcoaz / apa | 171°, 53%, 39% | 1 | 06-level.js:109 |
 | ![](https://placehold.co/24x24/2F6A62/2F6A62.png) | `#2F6A62` | turcoaz / apa | 172°, 39%, 30% | 2 | 05-chars.js:293, 05-chars.js:293 |
@@ -511,15 +511,15 @@ Culori hex diferite: 869. Culori rgba() scrise direct: 213 aparitii, 127 valori 
 | ![](https://placehold.co/24x24/E8FBFF/E8FBFF.png) | `#E8FBFF` | turcoaz / apa | 190°, 100%, 95% | 2 | 055-lupta.js:858, 08-draw.js:622 |
 | ![](https://placehold.co/24x24/5E9AA8/5E9AA8.png) | `#5E9AA8` | turcoaz / apa | 191°, 30%, 51% | 1 | 06-level.js:1429 |
 | ![](https://placehold.co/24x24/46808E/46808E.png) | `#46808E` | turcoaz / apa | 192°, 34%, 42% | 1 | 06-level.js:148 |
-| ![](https://placehold.co/24x24/BFF2FF/BFF2FF.png) | `#BFF2FF` | turcoaz / apa | 192°, 100%, 87% | 1 | 01-config.js:484 |
-| ![](https://placehold.co/24x24/46B8D8/46B8D8.png) | `#46B8D8` | turcoaz / apa | 193°, 65%, 56% | 4 | 02-core.js:51, 055-lupta.js:858, 07-play.js:989, 08-draw.js:622 |
+| ![](https://placehold.co/24x24/BFF2FF/BFF2FF.png) | `#BFF2FF` | turcoaz / apa | 192°, 100%, 87% | 1 | 01-config.js:485 |
+| ![](https://placehold.co/24x24/46B8D8/46B8D8.png) | `#46B8D8` | turcoaz / apa | 193°, 65%, 56% | 4 | 02-core.js:51, 055-lupta.js:858, 07-play.js:990, 08-draw.js:622 |
 | ![](https://placehold.co/24x24/2F8AA8/2F8AA8.png) | `#2F8AA8` | turcoaz / apa | 195°, 56%, 42% | 1 | 06-level.js:116 |
 | ![](https://placehold.co/24x24/2F6274/2F6274.png) | `#2F6274` | turcoaz / apa | 196°, 42%, 32% | 1 | 06-level.js:109 |
 | ![](https://placehold.co/24x24/3F7488/3F7488.png) | `#3F7488` | turcoaz / apa | 196°, 37%, 39% | 1 | 06-level.js:148 |
-| ![](https://placehold.co/24x24/A9C7D2/A9C7D2.png) | `#A9C7D2` | turcoaz / apa | 196°, 31%, 74% | 1 | 075-duel.js:389 |
+| ![](https://placehold.co/24x24/A9C7D2/A9C7D2.png) | `#A9C7D2` | turcoaz / apa | 196°, 31%, 74% | 1 | 075-duel.js:393 |
 | ![](https://placehold.co/24x24/285262/285262.png) | `#285262` | turcoaz / apa | 197°, 42%, 27% | 1 | 06-level.js:109 |
 | ![](https://placehold.co/24x24/7AA6B8/7AA6B8.png) | `#7AA6B8` | turcoaz / apa | 197°, 30%, 60% | 1 | 06-level.js:109 |
-| ![](https://placehold.co/24x24/86AEBE/86AEBE.png) | `#86AEBE` | turcoaz / apa | 197°, 30%, 64% | 1 | 075-duel.js:389 |
+| ![](https://placehold.co/24x24/86AEBE/86AEBE.png) | `#86AEBE` | turcoaz / apa | 197°, 30%, 64% | 1 | 075-duel.js:393 |
 | ![](https://placehold.co/24x24/DDF2FA/DDF2FA.png) | `#DDF2FA` | turcoaz / apa | 197°, 74%, 92% | 1 | 076-pets.js:314 |
 | ![](https://placehold.co/24x24/356A80/356A80.png) | `#356A80` | turcoaz / apa | 198°, 41%, 35% | 1 | 06-level.js:148 |
 | ![](https://placehold.co/24x24/3A6E84/3A6E84.png) | `#3A6E84` | turcoaz / apa | 198°, 39%, 37% | 1 | 06-level.js:148 |
@@ -528,9 +528,9 @@ Culori hex diferite: 869. Culori rgba() scrise direct: 213 aparitii, 127 valori 
 | ![](https://placehold.co/24x24/7FD8FF/7FD8FF.png) | `#7FD8FF` | turcoaz / apa | 198°, 100%, 75% | 1 | 076-pets.js:314 |
 | ![](https://placehold.co/24x24/9FE0FF/9FE0FF.png) | `#9FE0FF` | turcoaz / apa | 199°, 100%, 81% | 2 | 076-pets.js:108, 076-pets.js:129 |
 | ![](https://placehold.co/24x24/46A8D8/46A8D8.png) | `#46A8D8` | albastru | 200°, 65%, 56% | 1 | 055-lupta.js:323 |
-| ![](https://placehold.co/24x24/4F7387/4F7387.png) | `#4F7387` | albastru | 201°, 26%, 42% | 1 | 075-duel.js:389 |
+| ![](https://placehold.co/24x24/4F7387/4F7387.png) | `#4F7387` | albastru | 201°, 26%, 42% | 1 | 075-duel.js:393 |
 | ![](https://placehold.co/24x24/3F7A9A/3F7A9A.png) | `#3F7A9A` | albastru | 201°, 42%, 43% | 1 | 06-level.js:112 |
-| ![](https://placehold.co/24x24/3B596B/3B596B.png) | `#3B596B` | albastru | 203°, 29%, 33% | 1 | 075-duel.js:389 |
+| ![](https://placehold.co/24x24/3B596B/3B596B.png) | `#3B596B` | albastru | 203°, 29%, 33% | 1 | 075-duel.js:393 |
 | ![](https://placehold.co/24x24/8AB0C8/8AB0C8.png) | `#8AB0C8` | albastru | 203°, 36%, 66% | 1 | 06-level.js:116 |
 | ![](https://placehold.co/24x24/9AD8FF/9AD8FF.png) | `#9AD8FF` | albastru | 203°, 100%, 80% | 2 | 06-level.js:109, 06-level.js:110 |
 | ![](https://placehold.co/24x24/2A5A7A/2A5A7A.png) | `#2A5A7A` | albastru | 204°, 49%, 32% | 1 | 06-level.js:149 |
@@ -562,14 +562,14 @@ Culori hex diferite: 869. Culori rgba() scrise direct: 213 aparitii, 127 valori 
 | ![](https://placehold.co/24x24/4C89E0/4C89E0.png) | `#4C89E0` | albastru | 215°, 70%, 59% | 1 | 055-lupta.js:354 |
 | ![](https://placehold.co/24x24/94B8EA/94B8EA.png) | `#94B8EA` | albastru | 215°, 67%, 75% | 1 | 06-level.js:138 |
 | ![](https://placehold.co/24x24/A6C6F2/A6C6F2.png) | `#A6C6F2` | albastru | 215°, 75%, 80% | 1 | 06-level.js:133 |
-| ![](https://placehold.co/24x24/C9D6E8/C9D6E8.png) | `#C9D6E8` | albastru | 215°, 40%, 85% | 2 | 075-duel.js:106, 075-duel.js:368 |
+| ![](https://placehold.co/24x24/C9D6E8/C9D6E8.png) | `#C9D6E8` | albastru | 215°, 40%, 85% | 2 | 075-duel.js:110, 075-duel.js:372 |
 | ![](https://placehold.co/24x24/2E5FA8/2E5FA8.png) | `#2E5FA8` | albastru | 216°, 57%, 42% | 1 | 02-core.js:442 |
 | ![](https://placehold.co/24x24/2F6FD0/2F6FD0.png) | `#2F6FD0` | albastru | 216°, 63%, 50% | 1 | 055-lupta.js:241 |
 | ![](https://placehold.co/24x24/3F74C4/3F74C4.png) | `#3F74C4` | albastru | 216°, 53%, 51% | 1 | 06-level.js:1040 |
 | ![](https://placehold.co/24x24/5A8AD0/5A8AD0.png) | `#5A8AD0` | albastru | 216°, 56%, 58% | 2 | 06-level.js:120, 06-level.js:155 |
 | ![](https://placehold.co/24x24/6A92D0/6A92D0.png) | `#6A92D0` | albastru | 216°, 52%, 62% | 1 | 06-level.js:138 |
 | ![](https://placehold.co/24x24/7EA6E4/7EA6E4.png) | `#7EA6E4` | albastru | 216°, 65%, 69% | 1 | 06-level.js:133 |
-| ![](https://placehold.co/24x24/AFC0DA/AFC0DA.png) | `#AFC0DA` | albastru | 216°, 37%, 77% | 1 | 075-duel.js:368 |
+| ![](https://placehold.co/24x24/AFC0DA/AFC0DA.png) | `#AFC0DA` | albastru | 216°, 37%, 77% | 1 | 075-duel.js:372 |
 | ![](https://placehold.co/24x24/E6F0FF/E6F0FF.png) | `#E6F0FF` | albastru | 216°, 100%, 95% | 1 | 06-level.js:1041 |
 | ![](https://placehold.co/24x24/2456A8/2456A8.png) | `#2456A8` | albastru | 217°, 65%, 40% | 1 | 055-lupta.js:241 |
 | ![](https://placehold.co/24x24/4A6EA8/4A6EA8.png) | `#4A6EA8` | albastru | 217°, 39%, 47% | 1 | 06-level.js:138 |
@@ -586,9 +586,9 @@ Culori hex diferite: 869. Culori rgba() scrise direct: 213 aparitii, 127 valori 
 | ![](https://placehold.co/24x24/8AA0C8/8AA0C8.png) | `#8AA0C8` | albastru | 219°, 36%, 66% | 1 | 06-level.js:109 |
 | ![](https://placehold.co/24x24/2A4A8A/2A4A8A.png) | `#2A4A8A` | albastru | 220°, 53%, 35% | 3 | 055-lupta.js:655, 055-lupta.js:684, 06-level.js:116 |
 | ![](https://placehold.co/24x24/5A6A8A/5A6A8A.png) | `#5A6A8A` | albastru | 220°, 21%, 45% | 1 | 06-level.js:117 |
-| ![](https://placehold.co/24x24/6A7A9A/6A7A9A.png) | `#6A7A9A` | albastru | 220°, 19%, 51% | 1 | 075-duel.js:372 |
+| ![](https://placehold.co/24x24/6A7A9A/6A7A9A.png) | `#6A7A9A` | albastru | 220°, 19%, 51% | 1 | 075-duel.js:376 |
 | ![](https://placehold.co/24x24/1E3A78/1E3A78.png) | `#1E3A78` | albastru | 221°, 60%, 29% | 2 | 06-level.js:116, 06-level.js:150 |
-| ![](https://placehold.co/24x24/3B6FE0/3B6FE0.png) | `#3B6FE0` | albastru | 221°, 73%, 55% | 5 | 01-config.js:563, 055-lupta.js:908, 07-play.js:760, 08-draw.js:88, 09-screens.js:383 |
+| ![](https://placehold.co/24x24/3B6FE0/3B6FE0.png) | `#3B6FE0` | albastru | 221°, 73%, 55% | 5 | 01-config.js:564, 055-lupta.js:908, 07-play.js:761, 08-draw.js:88, 09-screens.js:383 |
 | ![](https://placehold.co/24x24/3F5A9A/3F5A9A.png) | `#3F5A9A` | albastru | 222°, 42%, 43% | 1 | 09-screens.js:846 |
 | ![](https://placehold.co/24x24/4A78E0/4A78E0.png) | `#4A78E0` | albastru | 222°, 71%, 58% | 4 | 055-lupta.js:708, 055-lupta.js:742, 055-lupta.js:757, 09-screens.js:476 |
 | ![](https://placehold.co/24x24/8A98B8/8A98B8.png) | `#8A98B8` | albastru | 222°, 24%, 63% | 1 | 06-level.js:117 |
@@ -714,12 +714,12 @@ Culori hex diferite: 869. Culori rgba() scrise direct: 213 aparitii, 127 valori 
 | ![](https://placehold.co/24x24/F6F4FF/F6F4FF.png) | `#F6F4FF` | albastru | 251°, 100%, 98% | 1 | 06-level.js:1041 |
 | ![](https://placehold.co/24x24/3A2E6A/3A2E6A.png) | `#3A2E6A` | albastru | 252°, 39%, 30% | 3 | 055-lupta.js:792, 06-level.js:120, 06-level.js:155 |
 | ![](https://placehold.co/24x24/4A3E7A/4A3E7A.png) | `#4A3E7A` | albastru | 252°, 33%, 36% | 1 | 06-level.js:119 |
-| ![](https://placehold.co/24x24/9A8EC8/9A8EC8.png) | `#9A8EC8` | albastru | 252°, 35%, 67% | 1 | 07-play.js:531 |
+| ![](https://placehold.co/24x24/9A8EC8/9A8EC8.png) | `#9A8EC8` | albastru | 252°, 35%, 67% | 1 | 07-play.js:532 |
 | ![](https://placehold.co/24x24/B9AEE6/B9AEE6.png) | `#B9AEE6` | albastru | 252°, 53%, 79% | 1 | 06-level.js:1132 |
 | ![](https://placehold.co/24x24/C4BEDC/C4BEDC.png) | `#C4BEDC` | albastru | 252°, 30%, 80% | 1 | 055-lupta.js:190 |
 | ![](https://placehold.co/24x24/ECE8FC/ECE8FC.png) | `#ECE8FC` | albastru | 252°, 77%, 95% | 1 | 09-screens.js:401 |
 | ![](https://placehold.co/24x24/B09AFF/B09AFF.png) | `#B09AFF` | albastru | 253°, 100%, 80% | 9 | 06-level.js:108, 06-level.js:111, 06-level.js:112, 06-level.js:114, 06-level.js:116, 06-level.js:119, 06-level.js:148, 06-level.js:153, 06-level.js:1040 |
-| ![](https://placehold.co/24x24/C9C0E8/C9C0E8.png) | `#C9C0E8` | albastru | 253°, 47%, 83% | 2 | 02-core.js:717, 07-play.js:531 |
+| ![](https://placehold.co/24x24/C9C0E8/C9C0E8.png) | `#C9C0E8` | albastru | 253°, 47%, 83% | 2 | 02-core.js:717, 07-play.js:532 |
 | ![](https://placehold.co/24x24/E0DAF6/E0DAF6.png) | `#E0DAF6` | albastru | 253°, 61%, 91% | 1 | 055-lupta.js:863 |
 | ![](https://placehold.co/24x24/EDE8FF/EDE8FF.png) | `#EDE8FF` | albastru | 253°, 100%, 95% | 1 | 06-level.js:1441 |
 | ![](https://placehold.co/24x24/3A2F5E/3A2F5E.png) | `#3A2F5E` | albastru | 254°, 33%, 28% | 1 | 06-level.js:1198 |
@@ -747,10 +747,10 @@ Culori hex diferite: 869. Culori rgba() scrise direct: 213 aparitii, 127 valori 
 | ![](https://placehold.co/24x24/5A4C7C/5A4C7C.png) | `#5A4C7C` | violet / mov | 258°, 24%, 39% | 1 | 02-core.js:546 |
 | ![](https://placehold.co/24x24/4A3C68/4A3C68.png) | `#4A3C68` | violet / mov | 259°, 27%, 32% | 1 | 05-chars.js:135 |
 | ![](https://placehold.co/24x24/5A4A7A/5A4A7A.png) | `#5A4A7A` | violet / mov | 260°, 24%, 38% | 1 | 06-level.js:109 |
-| ![](https://placehold.co/24x24/5F4E80/5F4E80.png) | `#5F4E80` | violet / mov | 260°, 24%, 40% | 4 | 05-chars.js:135, 07-play.js:989, 08-draw.js:439, 08-draw.js:439 |
+| ![](https://placehold.co/24x24/5F4E80/5F4E80.png) | `#5F4E80` | violet / mov | 260°, 24%, 40% | 4 | 05-chars.js:135, 07-play.js:990, 08-draw.js:439, 08-draw.js:439 |
 | ![](https://placehold.co/24x24/5A3A9A/5A3A9A.png) | `#5A3A9A` | violet / mov | 260°, 45%, 42% | 1 | 09-screens.js:481 |
 | ![](https://placehold.co/24x24/7A5AB8/7A5AB8.png) | `#7A5AB8` | violet / mov | 260°, 40%, 54% | 1 | 055-lupta.js:773 |
-| ![](https://placehold.co/24x24/8474A4/8474A4.png) | `#8474A4` | violet / mov | 260°, 21%, 55% | 2 | 05-chars.js:135, 07-play.js:989 |
+| ![](https://placehold.co/24x24/8474A4/8474A4.png) | `#8474A4` | violet / mov | 260°, 21%, 55% | 2 | 05-chars.js:135, 07-play.js:990 |
 | ![](https://placehold.co/24x24/8A70C0/8A70C0.png) | `#8A70C0` | violet / mov | 260°, 39%, 60% | 1 | 09-screens.js:368 |
 | ![](https://placehold.co/24x24/7A58B8/7A58B8.png) | `#7A58B8` | violet / mov | 261°, 40%, 53% | 1 | 06-level.js:109 |
 | ![](https://placehold.co/24x24/9A8AB8/9A8AB8.png) | `#9A8AB8` | violet / mov | 261°, 24%, 63% | 1 | 05-chars.js:142 |
@@ -795,9 +795,9 @@ Culori hex diferite: 869. Culori rgba() scrise direct: 213 aparitii, 127 valori 
 | ![](https://placehold.co/24x24/A060B8/A060B8.png) | `#A060B8` | violet / mov | 284°, 38%, 55% | 1 | 06-level.js:109 |
 | ![](https://placehold.co/24x24/8E6A9A/8E6A9A.png) | `#8E6A9A` | violet / mov | 285°, 19%, 51% | 1 | 09-screens.js:389 |
 | ![](https://placehold.co/24x24/4E3A54/4E3A54.png) | `#4E3A54` | violet / mov | 286°, 18%, 28% | 1 | 06-level.js:1151 |
-| ![](https://placehold.co/24x24/F2C8FF/F2C8FF.png) | `#F2C8FF` | violet / mov | 286°, 100%, 89% | 1 | 01-config.js:485 |
+| ![](https://placehold.co/24x24/F2C8FF/F2C8FF.png) | `#F2C8FF` | violet / mov | 286°, 100%, 89% | 1 | 01-config.js:486 |
 | ![](https://placehold.co/24x24/E0D2E4/E0D2E4.png) | `#E0D2E4` | violet / mov | 287°, 25%, 86% | 1 | 06-level.js:1440 |
-| ![](https://placehold.co/24x24/7A5A80/7A5A80.png) | `#7A5A80` | violet / mov | 291°, 17%, 43% | 1 | 075-duel.js:445 |
+| ![](https://placehold.co/24x24/7A5A80/7A5A80.png) | `#7A5A80` | violet / mov | 291°, 17%, 43% | 1 | 075-duel.js:449 |
 | ![](https://placehold.co/24x24/6A4270/6A4270.png) | `#6A4270` | violet / mov | 292°, 26%, 35% | 2 | 02-core.js:50, 09-screens.js:393 |
 | ![](https://placehold.co/24x24/6A4A6A/6A4A6A.png) | `#6A4A6A` | roz / pruna | 300°, 18%, 35% | 2 | 06-level.js:904, 06-level.js:927 |
 | ![](https://placehold.co/24x24/B8A0B8/B8A0B8.png) | `#B8A0B8` | roz / pruna | 300°, 14%, 67% | 1 | 076-pets.js:466 |
@@ -834,7 +834,7 @@ Culori hex diferite: 869. Culori rgba() scrise direct: 213 aparitii, 127 valori 
 | ![](https://placehold.co/24x24/FFF0F8/FFF0F8.png) | `#FFF0F8` | roz / pruna | 328°, 100%, 97% | 1 | 055-lupta.js:500 |
 | ![](https://placehold.co/24x24/4A3540/4A3540.png) | `#4A3540` | roz / pruna | 329°, 17%, 25% | 1 | 00-head.html:8 |
 | ![](https://placehold.co/24x24/D94C94/D94C94.png) | `#D94C94` | roz / pruna | 329°, 65%, 57% | 1 | 09-screens.js:980 |
-| ![](https://placehold.co/24x24/E0559C/E0559C.png) | `#E0559C` | roz / pruna | 329°, 69%, 61% | 1 | 07-play.js:989 |
+| ![](https://placehold.co/24x24/E0559C/E0559C.png) | `#E0559C` | roz / pruna | 329°, 69%, 61% | 1 | 07-play.js:990 |
 | ![](https://placehold.co/24x24/F07AB6/F07AB6.png) | `#F07AB6` | roz / pruna | 329°, 80%, 71% | 1 | 09-screens.js:980 |
 | ![](https://placehold.co/24x24/F6A8D0/F6A8D0.png) | `#F6A8D0` | roz / pruna | 329°, 81%, 81% | 1 | 055-lupta.js:495 |
 | ![](https://placehold.co/24x24/E45AA0/E45AA0.png) | `#E45AA0` | roz / pruna | 330°, 72%, 62% | 3 | 055-lupta.js:315, 06-level.js:919, 09-screens.js:383 |
@@ -852,7 +852,7 @@ Culori hex diferite: 869. Culori rgba() scrise direct: 213 aparitii, 127 valori 
 | ![](https://placehold.co/24x24/FFB0D0/FFB0D0.png) | `#FFB0D0` | roz / pruna | 336°, 100%, 85% | 1 | 06-level.js:127 |
 | ![](https://placehold.co/24x24/FF9AC0/FF9AC0.png) | `#FF9AC0` | roz / pruna | 337°, 100%, 80% | 1 | 06-level.js:142 |
 | ![](https://placehold.co/24x24/F6B8D0/F6B8D0.png) | `#F6B8D0` | roz / pruna | 337°, 78%, 84% | 1 | 06-level.js:136 |
-| ![](https://placehold.co/24x24/6A4250/6A4250.png) | `#6A4250` | roz / pruna | 339°, 23%, 34% | 8 | 02-core.js:655, 08-draw.js:1002, 09-screens.js:412, 09-screens.js:500, 09-screens.js:514, 09-screens.js:518, 09-screens.js:568, 09-screens.js:1119 |
+| ![](https://placehold.co/24x24/6A4250/6A4250.png) | `#6A4250` | roz / pruna | 339°, 23%, 34% | 9 | 02-core.js:655, 08-draw.js:1002, 08-draw.js:1028, 09-screens.js:412, 09-screens.js:500, 09-screens.js:514, 09-screens.js:518, 09-screens.js:568, 09-screens.js:1119 |
 | ![](https://placehold.co/24x24/F6C8D8/F6C8D8.png) | `#F6C8D8` | roz / pruna | 339°, 72%, 87% | 1 | 06-level.js:134 |
 | ![](https://placehold.co/24x24/5A2A3A/5A2A3A.png) | `#5A2A3A` | roz / pruna | 340°, 36%, 26% | 2 | 02-core.js:418, 02-core.js:419 |
 | ![](https://placehold.co/24x24/8A5A6A/8A5A6A.png) | `#8A5A6A` | roz / pruna | 340°, 21%, 45% | 1 | 06-level.js:114 |
@@ -862,7 +862,7 @@ Culori hex diferite: 869. Culori rgba() scrise direct: 213 aparitii, 127 valori 
 | ![](https://placehold.co/24x24/C9A6B0/C9A6B0.png) | `#C9A6B0` | roz / pruna | 343°, 24%, 72% | 1 | 02-core.js:627 |
 | ![](https://placehold.co/24x24/D8A0AE/D8A0AE.png) | `#D8A0AE` | rosu / teracota | 345°, 42%, 74% | 1 | 055-lupta.js:622 |
 | ![](https://placehold.co/24x24/E9B8C4/E9B8C4.png) | `#E9B8C4` | rosu / teracota | 345°, 53%, 82% | 1 | 06-level.js:1153 |
-| ![](https://placehold.co/24x24/FFD0DC/FFD0DC.png) | `#FFD0DC` | rosu / teracota | 345°, 100%, 91% | 1 | 07-play.js:413 |
+| ![](https://placehold.co/24x24/FFD0DC/FFD0DC.png) | `#FFD0DC` | rosu / teracota | 345°, 100%, 91% | 1 | 07-play.js:414 |
 | ![](https://placehold.co/24x24/F0CAD2/F0CAD2.png) | `#F0CAD2` | rosu / teracota | 347°, 56%, 87% | 1 | 055-lupta.js:623 |
 | ![](https://placehold.co/24x24/7A2A3A/7A2A3A.png) | `#7A2A3A` | rosu / teracota | 348°, 49%, 32% | 1 | 055-lupta.js:358 |
 | ![](https://placehold.co/24x24/B4969C/B4969C.png) | `#B4969C` | rosu / teracota | 348°, 17%, 65% | 1 | 06-level.js:135 |
@@ -884,7 +884,7 @@ Celelalte culori transparente sunt facute cu functia `rgba(hex, alfa)` din culor
 
 | Valoare | Aparitii | Unde |
 |---|---|---|
-| `rgba(255,255,255)` | 9 | 02-core.js:160, 055-lupta.js:553, 06-level.js:827, 06-level.js:892, 06-level.js:931, 06-level.js:1456, 075-duel.js:369, 08-draw.js:761, 09-screens.js:454 |
+| `rgba(255,255,255)` | 9 | 02-core.js:160, 055-lupta.js:553, 06-level.js:827, 06-level.js:892, 06-level.js:931, 06-level.js:1456, 075-duel.js:373, 08-draw.js:761, 09-screens.js:454 |
 | `rgba(255,200,120)` | 7 | 05-chars.js:278, 05-chars.js:278, 055-lupta.js:850, 055-lupta.js:850, 08-draw.js:416, 09-screens.js:455, 09-screens.js:1028 |
 | `rgba(70,56,140)` | 7 | 09-screens.js:202, 09-screens.js:268, 09-screens.js:269, 09-screens.js:1012, 09-screens.js:1015, 09-screens.js:1022, 09-screens.js:1022 |
 | `rgba(255,246,224)` | 6 | 02-core.js:255, 02-core.js:396, 02-core.js:396, 02-core.js:651, 055-lupta.js:175, 08-draw.js:54 |
@@ -894,7 +894,8 @@ Celelalte culori transparente sunt facute cu functia `rgba(hex, alfa)` din culor
 | `rgba(190,150,130)` | 5 | 08-draw.js:626, 08-draw.js:776, 09-screens.js:417, 09-screens.js:535, 09-screens.js:559 |
 | `rgba(255,246,214)` | 5 | 08-draw.js:629, 09-screens.js:384, 09-screens.js:392, 09-screens.js:536, 09-screens.js:983 |
 | `rgba(60,30,110)` | 4 | 055-lupta.js:518, 055-lupta.js:520, 055-lupta.js:522, 055-lupta.js:526 |
-| `rgba(255,246,226)` | 4 | 06-level.js:970, 075-duel.js:440, 08-draw.js:200, 08-draw.js:206 |
+| `rgba(255,246,226)` | 4 | 06-level.js:970, 075-duel.js:444, 08-draw.js:200, 08-draw.js:206 |
+| `rgba(255,248,230)` | 4 | 08-draw.js:995, 08-draw.js:1000, 08-draw.js:1022, 08-draw.js:1027 |
 | `rgba(120,70,80)` | 3 | 02-core.js:98, 05-chars.js:20, 055-lupta.js:164 |
 | `rgba(122,174,94)` | 3 | 02-core.js:377, 02-core.js:377, 02-core.js:379 |
 | `rgba(255,232,170)` | 3 | 06-level.js:1367, 08-draw.js:416, 09-screens.js:1028 |
@@ -906,7 +907,7 @@ Celelalte culori transparente sunt facute cu functia `rgba(hex, alfa)` din culor
 | `rgba(255,214,200)` | 2 | 05-chars.js:263, 05-chars.js:263 |
 | `rgba(180,90,50)` | 2 | 05-chars.js:283, 05-chars.js:283 |
 | `rgba(255,224,140)` | 2 | 05-chars.js:294, 05-chars.js:294 |
-| `rgba(180,110,40)` | 2 | 055-lupta.js:373, 075-duel.js:329 |
+| `rgba(180,110,40)` | 2 | 055-lupta.js:373, 075-duel.js:333 |
 | `rgba(255,236,170)` | 2 | 055-lupta.js:561, 055-lupta.js:561 |
 | `rgba(40,90,70)` | 2 | 055-lupta.js:888, 055-lupta.js:890 |
 | `rgba(201,111,78)` | 2 | 06-level.js:971, 06-level.js:972 |
@@ -915,7 +916,7 @@ Celelalte culori transparente sunt facute cu functia `rgba(hex, alfa)` din culor
 | `rgba(0,0,0)` | 2 | 06-level.js:1254, 06-level.js:1254 |
 | `rgba(110,70,90)` | 2 | 06-level.js:1361, 06-level.js:1362 |
 | `rgba(255,250,235)` | 2 | 06-level.js:1361, 06-level.js:1362 |
-| `rgba(120,90,100)` | 2 | 075-duel.js:440, 08-draw.js:206 |
+| `rgba(120,90,100)` | 2 | 075-duel.js:444, 08-draw.js:206 |
 | `rgba(255,250,228)` | 2 | 08-draw.js:131, 08-draw.js:131 |
 | `rgba(255,214,120)` | 2 | 08-draw.js:147, 08-draw.js:147 |
 | `rgba(255,226,140)` | 2 | 08-draw.js:279, 08-draw.js:279 |
@@ -923,7 +924,6 @@ Celelalte culori transparente sunt facute cu functia `rgba(hex, alfa)` din culor
 | `rgba(250,255,250)` | 2 | 08-draw.js:426, 08-draw.js:429 |
 | `rgba(255,252,236)` | 2 | 08-draw.js:875, 08-draw.js:876 |
 | `rgba(255,244,208)` | 2 | 08-draw.js:875, 08-draw.js:875 |
-| `rgba(255,248,230)` | 2 | 08-draw.js:995, 08-draw.js:1000 |
 | `rgba(150,110,90)` | 1 | 02-core.js:525 |
 | `rgba(255,238,190)` | 1 | 02-core.js:567 |
 | `rgba(255,214,150)` | 1 | 02-core.js:567 |
@@ -985,8 +985,8 @@ Celelalte culori transparente sunt facute cu functia `rgba(hex, alfa)` din culor
 | `rgba(255,214,160)` | 1 | 06-level.js:1367 |
 | `rgba(120,80,140)` | 1 | 06-level.js:1367 |
 | `rgba(60,50,120)` | 1 | 06-level.js:1460 |
-| `rgba(138,106,78)` | 1 | 075-duel.js:339 |
-| `rgba(110,130,170)` | 1 | 075-duel.js:368 |
+| `rgba(138,106,78)` | 1 | 075-duel.js:343 |
+| `rgba(110,130,170)` | 1 | 075-duel.js:372 |
 | `rgba(255,200,110)` | 1 | 08-draw.js:147 |
 | `rgba(250,255,246)` | 1 | 08-draw.js:270 |
 | `rgba(47,191,168)` | 1 | 08-draw.js:368 |

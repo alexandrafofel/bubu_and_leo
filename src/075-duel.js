@@ -55,9 +55,13 @@ function startDuel(kind = 'nest') {
     dx: -1, dy: 0, kx: 0, ky: 0, len: 0, run: 0, target: -1, proj: [], shots: [], rings: [], over: false, home: sp, land: null, landed: false, threw: false, bonk: false,
     stagCd: 0, flash: 0, hintT: 0, tonkT: 0, tiredDur: 2, tStart: P.time };
   P.banner = { kind: 'duel', t: 3.6, id: def.id, mid: !hard, msg: quotaOn() ? (hard ? 'george.final' : 'george.half') : null };
-  { const sk = (P.georgeNo = (P.georgeNo | 0) + 1) % 2, gk = isJoined(sk) ? sk : 1 - sk; if (isJoined(gk)) setTimeout(() => { if (P && P.duel) say(gk, 'george'); }, 1000); }      // "Look, George!": one hero, then the other, one second after the roar
+  // 8 December 2026: Boon tells Killer that George came, Killer answers; other lines on every level and for each of the two fights
+  // (GEORGE_VOICE, tools/voci/george.py, the bubbles: drawGeorgeTalk). Without recorded lines, the old "Look, George!" word.
+  const gkey = L.def.key + '.' + (hard ? 'nest' : 'mid'), talked = Snd.georgeSay(gkey);
+  P.gtalk = talked ? gkey : null;
+  if (!talked) { const sk = (P.georgeNo = (P.georgeNo | 0) + 1) % 2, gk = isJoined(sk) ? sk : 1 - sk; if (isJoined(gk)) setTimeout(() => { if (P && P.duel) say(gk, 'george'); }, 1000); }      // "Look, George!": one hero, then the other, one second after the roar
   Snd.play('duel'); Snd.play('caw'); Snd.music(hard ? 'duel2' : 'duel'); P.crow = { x: -200, y: 300, t: 0 };
-  Voice.say(T(hard ? 'duel.say' : 'duel.midSay', T('duel.' + def.id)));
+  if (!talked) Voice.say(T(hard ? 'duel.say' : 'duel.midSay', T('duel.' + def.id)));      // the system voice would talk over the heroes
   Input.rumble(0, 0.5, 0.5, 250); Input.rumble(1, 0.5, 0.5, 250);
 }
 /* Who the guardian goes after: the bravest player who is not hidden in the nest. */

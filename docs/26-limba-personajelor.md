@@ -246,3 +246,13 @@ Ca la toate sarcinile: verifica o data ca fiecare test poate sa pice (strica reg
 - Daca cele patru limbi suna ca vorbire adevarata sau ca un zumzet. Daca nu plac, se schimba `seeds` si `LANG_PHON`.
 - Daca balonul incurca in luptele rapide.
 - Daca frazele sunt prea dese: se regleaza `phraseGap` si `nameGap`.
+
+## Update 8 decembrie 2026: Boon si Killer vorbesc cand vine George
+
+Cererea proprietarei: de fiecare data cand vine George cel Rau, Boon si Killer spun ceva amandoi. Boon anunta ca a venit, Killer raspunde. Replici diferite de fiecare data, pe toate nivelurile.
+
+- **Replicile** sunt in `tools/voci/george.py` (`GEORGE`): 10 niveluri x 2 lupte (la jumatate, `mid`, si la cuib, `nest`) = 20 de dialoguri, fiecare cu o replica a lui Boon si una a lui Killer, in romana si in engleza. In total 80 de clipuri. Replicile spun ce face George pe nivelul acela (pe nivelul 1, bulgarii si gheata; pe nivelul 4, vantul si pasarile; pe nivelul 10, lumina ciupercilor).
+- **Textele** sunt si in `STR` (`gtalk.<nivel>.<mid|nest>.b` / `.k`). Butoanele se scriu ca simbol (□, ○) si se spun ca vorbe ("patratul", "cercul").
+- **Vocile** sunt facute cu Krea. Boon: Seed Audio 1.5, cu trei clipuri ale lui de pe cartonas ca voce de referinta (`@audio1`), ca sa sune la fel. Killer: ElevenLabs, vocea Jessica, cu pauze `<break time="1.5s" />` intre replici. Un lot are 10 replici (un erou, o limba, `mid` sau `nest`), in `tools/voci/george-raw/`.
+- **Taierea**: `python3 tools/voci/george_split.py` (din `tools/voci/`) taie fiecare lot in clipuri (`george-clips/<limba>/<nivel>_<mid|nest>_<b|k>.mp3`), la fel ca la cartonas (`intro_split.choose`: tacerile si lungimea asteptata a fiecarei replici). `python3 tools/pack-george.py` le pune in `src/0185-george-voci.js` (`GEORGE_VOICE`, nu se editeaza, 1.9 MB).
+- **In joc** (`startDuel`, `Snd.georgeSay`): la o secunda dupa ragetul lui George, Boon spune replica lui, din difuzorul controllerului lui, apoi Killer raspunde, din al lui. Deasupra celui care vorbeste apare un balon mare cu replica, in limba jocului (`drawGeorgeTalk`). Cat vorbesc, niciun alt cuvant nu se aude (`talk` asteapta, `Snd.georgeLine`) si vocea sistemului nu mai citeste bannerul. Fara clipuri, ramane vechiul "Uite-l pe George!".

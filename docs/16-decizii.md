@@ -840,3 +840,14 @@ Hotararea de proces: `balanseaza()` sta in `tests/common.js` si cheama `giveEgg`
 | Patinatorul cade la 170, nu la 120, si sta 1.6 s, nu 2. | Cu monstrii mereu in miscare, cadeau la fiecare tufa si pareau ca stau pe loc. |
 | Toti melcii au sanie, si cei de pe benzi. | "melcii sa aiba sanie": copiii vad si melcii de pe benzi ca melci. Pe sanie coboara mai repede (1.5). |
 | Melcul pe sanie e facut pe fond albastru (`tools/iarna/albastru.py`). | Melcul e verde: pe fond verde s-ar fi taiat si el. |
+
+## Eroii vorbesc cand vine George (8 decembrie 2026)
+
+| Decizia | Motivul |
+|---|---|
+| Boon anunta, Killer raspunde, cu alta pereche de replici la fiecare venire a lui George (20 de dialoguri). | Cererea proprietarei, cu exemplul ei pentru nivelul 1. |
+| Replicile spun ce face George pe nivelul acela. | Asa dialogul ajuta: copiii afla de ce sa se fereasca. |
+| Vocea lui Boon e facuta cu Seed Audio 1.5 si clipurile lui de pe cartonas ca referinta. | Sa sune la fel ca pana acum. Prima taiere a fost verificata cu ElevenLabs Scribe: toate replicile se aud exact. |
+| Cat vorbesc, niciun alt cuvant si nici vocea sistemului. | Doua voci deodata nu se inteleg. |
+| Balonul arata replica intreaga, in limba jocului, nu cuvinte din limba dinozaurilor. | Replica spune ce e de facut; copilul de 6 ani o aude, cel de 8 o poate si citi. |
+| Lupta finala din arena nu are dialog nou. | Cartonasul arenei spune deja ce e de facut, iar acolo George nu "vine": e acolo de la inceput. |
