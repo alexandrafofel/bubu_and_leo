@@ -418,6 +418,7 @@ Valorile asa cum sunt acum in src/01-config.js. Explicatia fiecarei valori si mo
 | `padSpeaker.volume` | `79` |  |
 | `padSpeaker.route` | `3` |  |
 | `padSpeaker.hold` | `20` |  |
+| `padSpeaker.keepMain` | `true` |  |
 | `words.on` | `true` |  |
 | `words.gain` | `[1,1]` |  |
 | `words.introGain` | `1.2` |  |

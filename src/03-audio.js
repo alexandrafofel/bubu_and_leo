@@ -710,6 +710,7 @@ const Snd = (() => {
   async function readOutputs() {
     let ds = [];
     try { ds = await navigator.mediaDevices.enumerateDevices(); } catch (e) { ds = []; }
+    await keepMainOff(ds);
     const seen = {};      // I7: two DualShock 4 on cables have the same name: the second one is "Wireless Controller (2)", so they can be told apart
     return ds.filter(d => d.kind === 'audiooutput' && d.deviceId && d.deviceId !== 'default' && d.deviceId !== 'communications' && d.label)
       .map(d => { const n = seen[d.label] = (seen[d.label] || 0) + 1; return { id: d.deviceId, label: n > 1 ? d.label + ' (' + n + ')' : d.label }; });
@@ -745,6 +746,25 @@ const Snd = (() => {
     }
     return { list, denied: denied && !list.length, picked };
   }
+  /* 8 December 2026. Seen on the owner's Mac: with both controllers on cables, the music and every sound came out of one controller.
+     The Mac had made that controller its sound output, and the game's main sounds (the music, the world, a hero with no speaker of
+     his own) follow the Mac. Now, when the Mac's output is a controller, they go to the computer's own speakers instead (the first
+     output that is not a controller). The names are only known with the microphone permission: without it nothing changes. */
+  const PAD_OUT = /controller|dualshock|dualsense|gamepad|ds4/i;
+  let mainOut = { id: '', label: '' };
+  async function keepMainOff(ds) {
+    if (!ac || !ac.setSinkId || !CONFIG.padSpeaker.keepMain) return;
+    const outsL = ds.filter(d => d.kind === 'audiooutput' && d.label), def = outsL.find(d => d.deviceId === 'default');
+    if (!def) return;                                          // no names: nothing known
+    let want = { id: '', label: def.label.replace(/^[^-]*-\s*/, '') };
+    if (PAD_OUT.test(def.label)) {
+      const real = outsL.filter(d => d.deviceId !== 'default' && d.deviceId !== 'communications' && !PAD_OUT.test(d.label));
+      const mac = real.find(d => /built-?in|macbook|imac|mac mini|mac studio|speakers|difuzoare|intern/i.test(d.label)) || real[0];
+      if (mac) want = { id: mac.deviceId, label: mac.label };
+    }
+    if (want.id === mainOut.id) { mainOut.label = want.label; return; }
+    try { await ac.setSinkId(want.id); mainOut = want; } catch (e) { /* not allowed now: next time */ }
+  }
   async function setSink(k, dev) {     // dev = { id, label } or null for the computer's speakers
     if (!dev) { outs[k] = null; return true; }
     keepHeld();
@@ -760,7 +780,7 @@ const Snd = (() => {
         // A second audio output is filled in big blocks. A short sound that starts "now" would begin in a block that is already on its way
         // and would be cut or lost (steps, kicks, short words). So every sound on this output starts a moment later: one block ahead.
         bus.lead = Math.max(0.04, (c2.baseLatency || 0) + 0.03);
-        s = sinks[dev.id] = { ac: c2, bus }; applyVol();
+        s = sinks[dev.id] = { ac: c2, bus, label: dev.label || '' }; applyVol();
       }
       if (s.ac.state === 'suspended') await s.ac.resume();
       outs[k] = s.bus; return true;
@@ -770,7 +790,7 @@ const Snd = (() => {
 
   return {
     release, held: () => !!held,
-    init, play, talk, route: (name, k) => { const b = busFor(name, k); return b === chrBus ? 'chr' : b === ambBus ? 'amb' : b === outs[0] ? 'hero0' : b === outs[1] ? 'hero1' : '?'; }, voiceInfo, mouth, introHas, introSay, introStop, introLine: () => intro.idx, georgeHas, georgeSay, georgeStop, georgeLine, sayWord: (k, id) => voiceSay(k, id), voiceReady: () => voice.ready, voiceCount: k => voice.buf[k].filter(Boolean).length, pet: (name, i, pitch, k) => petSample(name, pitch, k, 1, i), petCount: name => (petSnd[name] || []).filter(Boolean).length, petPlayed: () => petPlays, music, ambience, canSink, listOutputs, setSink, swapOuts, names: () => Object.keys(fx), names2: () => Object.keys(fx2), words: id => BABBLE[id || GAME] || BABBLE.bubu, debug: () => ({ ac, master, outs, sinks, chrBus, ambBus }),
+    init, play, talk, route: (name, k) => { const b = busFor(name, k); return b === chrBus ? 'chr' : b === ambBus ? 'amb' : b === outs[0] ? 'hero0' : b === outs[1] ? 'hero1' : '?'; }, voiceInfo, mouth, introHas, introSay, introStop, introLine: () => intro.idx, georgeHas, georgeSay, georgeStop, georgeLine, sayWord: (k, id) => voiceSay(k, id), voiceReady: () => voice.ready, voiceCount: k => voice.buf[k].filter(Boolean).length, pet: (name, i, pitch, k) => petSample(name, pitch, k, 1, i), petCount: name => (petSnd[name] || []).filter(Boolean).length, petPlayed: () => petPlays, music, ambience, canSink, listOutputs, setSink, swapOuts, mainOut: () => mainOut.label, outLabel: k => { const o = outs[k]; if (!o) return ''; for (const id in sinks) if (sinks[id].bus === o) return sinks[id].label || ''; return ''; }, names: () => Object.keys(fx), names2: () => Object.keys(fx2), words: id => BABBLE[id || GAME] || BABBLE.bubu, debug: () => ({ ac, master, outs, sinks, chrBus, ambBus }),
     get ready() { return !!ac && ac.state === 'running'; },
     vol,
     setVol(k, v) { if (!(k in vol) || !isFinite(v)) return; vol[k] = clamp(Math.round(v * 10) / 10, 0, 1); applyVol(); },
@@ -816,7 +836,10 @@ const PadHid = (() => {
     if (!picked || !picked.length) return { err: 'none' };
     if (!picked.some(onCable)) return { err: 'bt' };
     const n = await wakeAll();
-    return n ? { n } : { err: 'fail' };
+    // 8 December 2026: Chrome's chooser takes one controller at a time. Two controllers on cables, one chosen: the speaker of the
+    // other stays silent until it is chosen too. more = a second press is needed.
+    let pads = 0; try { pads = [...navigator.getGamepads()].filter(g => g && /054c/i.test(g.id)).length; } catch (e) { pads = 0; }
+    return n ? { n, more: n < pads } : { err: 'fail' };
   }
   let hooked = false;
   function hook() {

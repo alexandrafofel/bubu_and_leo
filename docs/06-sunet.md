@@ -449,3 +449,22 @@ Ce s-a schimbat:
 - `Snd.georgeSay('<nivel>.<mid|nest>')`: doua clipuri inregistrate (`GEORGE_VOICE`), intai Boon, apoi Killer, fiecare din difuzorul controllerului eroului lui. Le reda aceeasi functie ca la cartonas (`linesSay`). Volumul e cel al cartonasului (`CONFIG.words.introGain`), pauza dintre ele e `introGap`, iar inceputul e la `CONFIG.words.georgeDelay` (1 s) dupa ragetul lui George.
 - `Snd.georgeLine()` spune ce replica se aude (`{ key, idx, w }`) sau `null`. Cat dureaza dialogul, `talk` nu mai spune alte cuvinte. `Snd.georgeStop()` il opreste; se cheama si la inceputul fiecarui nivel.
 - Vezi `docs/26-limba-personajelor.md`.
+
+## Update 8 decembrie 2026: muzica nu mai merge in controller, fiecare erou in controllerul lui
+
+Ce s-a vazut pe Mac-ul proprietarei: cu ambele controllere legate, toate sunetele se auzeau dintr-un singur controller, si muzica tot de acolo.
+
+Cauzele gasite:
+1. **Mac-ul face din controller iesirea lui de sunet.** macOS schimba singur iesirea cand se leaga un dispozitiv audio pe USB. Muzica, sunetele lumii si sunetele unui erou fara difuzor ales merg unde merge Mac-ul, deci in controller.
+2. **Fereastra Chrome (WebHID) da un singur controller o data.** Comanda care porneste difuzorul pleca doar spre controllerul ales. Difuzorul celuilalt ramanea oprit.
+3. **Al doilea erou nu primea difuzor singur.** Cautarea ("Caută difuzorul controllerului") alegea doar pentru eroul de pe pagina deschisa.
+
+Ce s-a schimbat:
+- `keepMainOff` (`03-audio.js`): de fiecare data cand se citesc difuzoarele (la pornire, cand se leaga sau se scoate un controller, la cautare), jocul se uita la iesirea Mac-ului. Daca e un controller, contextul principal (muzica, lumea) e mutat cu `setSinkId` pe boxele calculatorului (primul difuzor care nu e controller, intai cel cu "MacBook", "built-in" sau "speakers" in nume). Cand Mac-ul revine pe boxe, contextul merge iar dupa Mac. Numele se vad doar cu voia la microfon: fara ea nu se schimba nimic. Se opreste cu `CONFIG.padSpeaker.keepMain = false`.
+- `restoreSpeakers` citeste difuzoarele si cand niciun erou nu are difuzor salvat, ca muzica sa nu ramana in controller.
+- `PadHid.ask` numara controllerele Sony vazute de Chrome. Daca sunt mai multe decat cele pornite, ecranul spune „Primul controller e pornit. Apasă încă o dată și alege și celălalt „Wireless Controller”.” (`spk.hidMore`).
+- `speakersFound` (`09-screens.js`): cu doua controllere gasite, eroul de pe pagina primeste unul, iar celalalt erou (daca nu are deja difuzor si nu joaca la tastatura) il primeste pe al doilea. Fiecare spune „gata” din controllerul lui.
+- Dupa orice alegere, ecranul spune unde se aude tot (`spkWhere`, `spk.where`, `spk.whereHero`): „Muzica: MacBook Pro Speakers. Boon: Wireless Controller. Killer: Wireless Controller (2).”
+- `Snd.mainOut()` da numele iesirii muzicii; `Snd.outLabel(k)` numele difuzorului eroului `k`.
+
+Neverificat pe controllere adevarate. In teste (`difuzor-controller.js`, partea a noua) iesirile sunt false.

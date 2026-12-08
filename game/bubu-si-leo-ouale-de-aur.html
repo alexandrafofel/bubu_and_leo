@@ -4641,7 +4641,9 @@ const CONFIG = {
     on: true,
     volume: 0x4F,               // the speaker volume, 0x00 - 0x4F (0x4F = all)
     route: 3,                   // 0 = both channels to the headphones, 2 = left to the headphones and right to the speaker, 3 = right channel to the speaker
-    hold: 20                    // seconds the microphone stream stays open after the speakers were listed or one was chosen (a page opened from a file loses them when it stops)
+    hold: 20,                   // seconds the microphone stream stays open after the speakers were listed or one was chosen (a page opened from a file loses them when it stops)
+    keepMain: true              // 8 December 2026: when the Mac makes a controller its sound output (it does that when one is plugged in), the music
+                                // and the world's sounds go to the computer's own speakers anyway (Snd.mainOut); false = they follow the Mac
   },
   // ---- The voices of Boon and Killer (T13): short recorded lines of two children playing dinosaurs (docs/26-limba-personajelor.md)
   words: {
@@ -4976,6 +4978,8 @@ const STR = {
     'spk.noPad': 'Am găsit: {0}. Niciun controller: leagă-l cu cablu USB și îl găsesc singur.',
     'spk.hid': 'Pornește difuzorul din controller', 'spk.hidAsk': 'Chrome îți arată controllerele: alege „Wireless Controller” și apasă „Connect”.',
     'spk.hidOk': 'Difuzorul din controller e pornit. Ascultă: se aude din controller?',
+    'spk.hidMore': 'Primul controller e pornit. Apasă încă o dată și alege și celălalt „Wireless Controller”.',
+    'spk.where': 'Muzica: {0}. {1}.', 'spk.whereHero': '{0}: {1}',
     'spk.hid.unsup': 'Acest browser nu poate vorbi direct cu controllerul.', 'spk.hid.none': 'Nu ai ales niciun controller.',
     'spk.hid.gesture': 'Apasă cu mouse-ul sau cu Enter: Chrome nu deschide fereastra de la un buton de controller.',
     'spk.hid.bt': 'Controllerul e pe Bluetooth: difuzorul lui merge doar cu cablu USB.', 'spk.hid.fail': 'Nu am putut porni difuzorul acestui controller.',
@@ -5136,6 +5140,8 @@ const STR = {
     'spk.noPad': 'Found: {0}. No controller: connect it with a USB cable and I will find it.',
     'spk.hid': 'Turn on the controller speaker', 'spk.hidAsk': 'Chrome shows the controllers: pick "Wireless Controller" and press "Connect".',
     'spk.hidOk': 'The controller speaker is on. Listen: does the sound come from the controller?',
+    'spk.hidMore': 'The first controller is on. Press once more and pick the other "Wireless Controller" too.',
+    'spk.where': 'Music: {0}. {1}.', 'spk.whereHero': '{0}: {1}',
     'spk.hid.unsup': 'This browser cannot talk to the controller directly.', 'spk.hid.none': 'No controller was chosen.',
     'spk.hid.gesture': 'Use the mouse or Enter: Chrome does not open the window from a controller button.',
     'spk.hid.bt': 'The controller is on Bluetooth: its speaker only works over a USB cable.', 'spk.hid.fail': 'That controller speaker could not be turned on.',
@@ -6959,6 +6965,7 @@ const Snd = (() => {
   async function readOutputs() {
     let ds = [];
     try { ds = await navigator.mediaDevices.enumerateDevices(); } catch (e) { ds = []; }
+    await keepMainOff(ds);
     const seen = {};      // I7: two DualShock 4 on cables have the same name: the second one is "Wireless Controller (2)", so they can be told apart
     return ds.filter(d => d.kind === 'audiooutput' && d.deviceId && d.deviceId !== 'default' && d.deviceId !== 'communications' && d.label)
       .map(d => { const n = seen[d.label] = (seen[d.label] || 0) + 1; return { id: d.deviceId, label: n > 1 ? d.label + ' (' + n + ')' : d.label }; });
@@ -6994,6 +7001,25 @@ const Snd = (() => {
     }
     return { list, denied: denied && !list.length, picked };
   }
+  /* 8 December 2026. Seen on the owner's Mac: with both controllers on cables, the music and every sound came out of one controller.
+     The Mac had made that controller its sound output, and the game's main sounds (the music, the world, a hero with no speaker of
+     his own) follow the Mac. Now, when the Mac's output is a controller, they go to the computer's own speakers instead (the first
+     output that is not a controller). The names are only known with the microphone permission: without it nothing changes. */
+  const PAD_OUT = /controller|dualshock|dualsense|gamepad|ds4/i;
+  let mainOut = { id: '', label: '' };
+  async function keepMainOff(ds) {
+    if (!ac || !ac.setSinkId || !CONFIG.padSpeaker.keepMain) return;
+    const outsL = ds.filter(d => d.kind === 'audiooutput' && d.label), def = outsL.find(d => d.deviceId === 'default');
+    if (!def) return;                                          // no names: nothing known
+    let want = { id: '', label: def.label.replace(/^[^-]*-\s*/, '') };
+    if (PAD_OUT.test(def.label)) {
+      const real = outsL.filter(d => d.deviceId !== 'default' && d.deviceId !== 'communications' && !PAD_OUT.test(d.label));
+      const mac = real.find(d => /built-?in|macbook|imac|mac mini|mac studio|speakers|difuzoare|intern/i.test(d.label)) || real[0];
+      if (mac) want = { id: mac.deviceId, label: mac.label };
+    }
+    if (want.id === mainOut.id) { mainOut.label = want.label; return; }
+    try { await ac.setSinkId(want.id); mainOut = want; } catch (e) { /* not allowed now: next time */ }
+  }
   async function setSink(k, dev) {     // dev = { id, label } or null for the computer's speakers
     if (!dev) { outs[k] = null; return true; }
     keepHeld();
@@ -7009,7 +7035,7 @@ const Snd = (() => {
         // A second audio output is filled in big blocks. A short sound that starts "now" would begin in a block that is already on its way
         // and would be cut or lost (steps, kicks, short words). So every sound on this output starts a moment later: one block ahead.
         bus.lead = Math.max(0.04, (c2.baseLatency || 0) + 0.03);
-        s = sinks[dev.id] = { ac: c2, bus }; applyVol();
+        s = sinks[dev.id] = { ac: c2, bus, label: dev.label || '' }; applyVol();
       }
       if (s.ac.state === 'suspended') await s.ac.resume();
       outs[k] = s.bus; return true;
@@ -7019,7 +7045,7 @@ const Snd = (() => {
 
   return {
     release, held: () => !!held,
-    init, play, talk, route: (name, k) => { const b = busFor(name, k); return b === chrBus ? 'chr' : b === ambBus ? 'amb' : b === outs[0] ? 'hero0' : b === outs[1] ? 'hero1' : '?'; }, voiceInfo, mouth, introHas, introSay, introStop, introLine: () => intro.idx, georgeHas, georgeSay, georgeStop, georgeLine, sayWord: (k, id) => voiceSay(k, id), voiceReady: () => voice.ready, voiceCount: k => voice.buf[k].filter(Boolean).length, pet: (name, i, pitch, k) => petSample(name, pitch, k, 1, i), petCount: name => (petSnd[name] || []).filter(Boolean).length, petPlayed: () => petPlays, music, ambience, canSink, listOutputs, setSink, swapOuts, names: () => Object.keys(fx), names2: () => Object.keys(fx2), words: id => BABBLE[id || GAME] || BABBLE.bubu, debug: () => ({ ac, master, outs, sinks, chrBus, ambBus }),
+    init, play, talk, route: (name, k) => { const b = busFor(name, k); return b === chrBus ? 'chr' : b === ambBus ? 'amb' : b === outs[0] ? 'hero0' : b === outs[1] ? 'hero1' : '?'; }, voiceInfo, mouth, introHas, introSay, introStop, introLine: () => intro.idx, georgeHas, georgeSay, georgeStop, georgeLine, sayWord: (k, id) => voiceSay(k, id), voiceReady: () => voice.ready, voiceCount: k => voice.buf[k].filter(Boolean).length, pet: (name, i, pitch, k) => petSample(name, pitch, k, 1, i), petCount: name => (petSnd[name] || []).filter(Boolean).length, petPlayed: () => petPlays, music, ambience, canSink, listOutputs, setSink, swapOuts, mainOut: () => mainOut.label, outLabel: k => { const o = outs[k]; if (!o) return ''; for (const id in sinks) if (sinks[id].bus === o) return sinks[id].label || ''; return ''; }, names: () => Object.keys(fx), names2: () => Object.keys(fx2), words: id => BABBLE[id || GAME] || BABBLE.bubu, debug: () => ({ ac, master, outs, sinks, chrBus, ambBus }),
     get ready() { return !!ac && ac.state === 'running'; },
     vol,
     setVol(k, v) { if (!(k in vol) || !isFinite(v)) return; vol[k] = clamp(Math.round(v * 10) / 10, 0, 1); applyVol(); },
@@ -7065,7 +7091,10 @@ const PadHid = (() => {
     if (!picked || !picked.length) return { err: 'none' };
     if (!picked.some(onCable)) return { err: 'bt' };
     const n = await wakeAll();
-    return n ? { n } : { err: 'fail' };
+    // 8 December 2026: Chrome's chooser takes one controller at a time. Two controllers on cables, one chosen: the speaker of the
+    // other stays silent until it is chosen too. more = a second press is needed.
+    let pads = 0; try { pads = [...navigator.getGamepads()].filter(g => g && /054c/i.test(g.id)).length; } catch (e) { pads = 0; }
+    return n ? { n, more: n < pads } : { err: 'fail' };
   }
   let hooked = false;
   function hook() {
@@ -15951,9 +15980,23 @@ function speakersFound(k) {
   sp.i[k] = cur;
   // I7: a controller's speaker belongs to one hero only. The first one nobody has goes to this hero; none left: the screen says whose it is
   const pads = []; sp.list.forEach((dv, i) => { if (isPadSpeaker(dv.label) && dv !== other) pads.push(i); });
-  if (pads.length && !(cur >= 0 && isPadSpeaker(sp.list[cur].label))) { sp.i[k] = pads[Math.min(k, pads.length - 1)] - 1; pickSpeaker(k, 1); return; }
+  if (pads.length && !(cur >= 0 && isPadSpeaker(sp.list[cur].label))) {
+    sp.i[k] = pads[Math.min(k, pads.length - 1)] - 1; pickSpeaker(k, 1);
+    // 8 December 2026: two controllers and the other hero without a speaker (and not on the keyboard): he gets the other controller now
+    const free = pads.map(i => sp.list[i]).filter(dv => dv !== sp.list[pads[Math.min(k, pads.length - 1)]]);
+    if (free.length && !other && !(Opt.ctrl && Opt.ctrl[1 - k] === 'kb')) {
+      const dv = free[0]; Snd.setSink(1 - k, dv).then(ok => { if (!ok) return; Opt.sink[1 - k] = dv.label; Opt.sinkId[1 - k] = dv.id; sp.i[1 - k] = sp.list.indexOf(dv); Save.write(); setMsg(spkWhere()); setTimeout(() => { Snd.talk(1 - k, 'ready'); Snd.play('egg', 3, 1 - k); }, 1400); });
+    }
+    return;
+  }
   if (cur < 0 && other && isPadSpeaker(other.label)) { setMsg(T('spk.taken', CONFIG.heroes[1 - k].name)); return; }
   setMsg(pads.length || cur >= 0 ? T('spk.pick') : T('spk.noPad', sp.list.map(d => d.label).join(', ')));
+}
+/* 8 December 2026: where everything plays now, in one sentence: the music (the computer's speakers, never a controller: keepMainOff),
+   Boon's sounds and Killer's sounds. So the owner can see it without guessing by ear. */
+function spkWhere() {
+  const out = k => (Opt.ctrl && Opt.ctrl[k] === 'kb') || !Snd.outLabel(k) ? T('set.spkMain') : Snd.outLabel(k);
+  return T('spk.where', Snd.mainOut() || T('set.spkMain'), [0, 1].map(k => T('spk.whereHero', CONFIG.heroes[k].name, out(k))).join('. '));
 }
 /* I7: the speaker of hero k in a list: by its id first, else by its name (an old save, or Chrome gave it a new id), but never the one of the
    other hero (skip) - two controllers have the same name. null = the computer. */
@@ -15972,6 +16015,7 @@ function padSpeakerOn(k) {
     if (!UI.set) return;
     UI.set.spk.hidBusy = false;
     if (r.err) { setMsg(T('spk.hid.' + r.err)); return; }
+    if (r.more) { setMsg(T('spk.hidMore')); return; }      // 8 December 2026: the second controller still has to be chosen in the same window
     if (isPadSpeaker(Opt.sink[k])) { setMsg(T('spk.hidOk')); Snd.talk(k, 'ready'); Snd.play('egg', 3, k); }
     else findSpeakers(k);      // the speaker is on: now the hero's sounds must go to the controller (it is chosen by itself when found)
   }).catch(() => { if (UI.set) { UI.set.spk.hidBusy = false; setMsg(T('spk.hid.fail')); } });
@@ -15999,7 +16043,7 @@ function pickSpeaker(k, d) {
     if (trade) { Snd.setSink(1 - k, mine); Opt.sink[1 - k] = mine ? mine.label : ''; Opt.sinkId[1 - k] = mine ? mine.id : ''; sp.i[1 - k] = mine ? sp.list.indexOf(mine) : -1; }
     Opt.sink[k] = dev ? dev.label : ''; Opt.sinkId[k] = dev ? dev.id : ''; Save.write();
     if (dev && isPadSpeaker(dev.label)) PadHid.wakeAll();      // its speaker on (when Chrome was already allowed to talk to the controller)
-    setMsg(T('spk.ok', name, dev ? dev.label : T('set.spkMain')));
+    setMsg(spkWhere());
     Snd.talk(k, 'ready'); Snd.play('egg', 3, k);
   });
 }
@@ -16139,7 +16183,8 @@ function drawSettings(c, t) {
    (ask = true). If the speaker is still not there, the start screen says so: the sounds are then on the computer. */
 function restoreSpeakers(ask, quiet) {      // quiet: a controller was plugged in or out. Nothing is asked: a lost speaker sends its sounds to the computer until it is back
   hookSpeakerChanges(); PadHid.hook(); PadHid.wakeAll();
-  if (!(Opt.sink[0] || Opt.sink[1] || Opt.sinkId[0] || Opt.sinkId[1]) || !Snd.canSink()) return;
+  if (!Snd.canSink()) return;
+  if (!(Opt.sink[0] || Opt.sink[1] || Opt.sinkId[0] || Opt.sinkId[1])) { Snd.listOutputs(false); return; }      // still: the music must not stay in a controller (keepMainOff)
   Snd.listOutputs(!!ask).then(res => {
     if (!res) return;
     let missing = -1;
