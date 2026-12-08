@@ -851,3 +851,12 @@ Hotararea de proces: `balanseaza()` sta in `tests/common.js` si cheama `giveEgg`
 | Cat vorbesc, niciun alt cuvant si nici vocea sistemului. | Doua voci deodata nu se inteleg. |
 | Balonul arata replica intreaga, in limba jocului, nu cuvinte din limba dinozaurilor. | Replica spune ce e de facut; copilul de 6 ani o aude, cel de 8 o poate si citi. |
 | Lupta finala din arena nu are dialog nou. | Cartonasul arenei spune deja ce e de facut, iar acolo George nu "vine": e acolo de la inceput. |
+
+## Muzica in boxele calculatorului (8 decembrie 2026)
+
+| Decizie | Motiv |
+|---|---|
+| Cand Mac-ul face din controller iesirea lui, muzica si sunetele lumii merg totusi in boxele calculatorului. | Proprietara: „inclusiv muzica se aude acum în controller”. Difuzorul controllerului e doar pentru eroul lui. |
+| Cu doua controllere, o singura cautare le da pe amandoua, cate unul fiecarui erou. | Al doilea erou ramanea fara difuzor si sunetele lui mergeau unde mergea Mac-ul. |
+| Ecranul cere si al doilea controller in fereastra Chrome. | Chrome da un singur controller o data; fara a doua alegere difuzorul celuilalt ramane oprit. |
+| Ecranul scrie unde se aude muzica si fiecare erou. | Asa se vede pe loc, fara sa ghicesti dupa ureche. |

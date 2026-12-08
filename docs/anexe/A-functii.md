@@ -4,7 +4,7 @@
 
 Fiecare functie, functie sageata si metoda din cod, in ordinea din fisier. Coloana "Comentariul din cod" este textul scris chiar langa functie. Explicatiile pe larg sunt in capitolele din docs/.
 
-Total: 894 intrari.
+Total: 897 intrari.
 
 ## 01-config.js
 
@@ -18,11 +18,11 @@ Nicio functie.
 | 12 | `applyGameConfig()` | functie | Puts the chosen game's own heroes, villain and boss values into CONFIG. |
 | 15 | `TG(id, k, ...a)` | functie | A text of one of the two games, whichever game is being played (for the screen where the game is chosen). |
 | 29 | `playerOf(k)` | functie sageata | which player (0 or 1) plays hero k |
-| 354 | `T(k, a, b)` | functie | T('key') gives the text in the chosen language. {0} and {1} are filled in from the extra arguments. In the second game a text with the key 'L:key' takes the place of 'key' (its own title, its own words for crystals...). |
-| 362 | `lvlName(def)` | functie sageata |  |
-| 364 | `lvlTalk(def)` | functie sageata | {0} = how many goals the boss needs |
-| 365 | `eggWord(n)` | functie sageata |  |
-| 367 | `keyName(code)` | functie | Readable name of a keyboard key, for the "choose the keys" screen. |
+| 358 | `T(k, a, b)` | functie | T('key') gives the text in the chosen language. {0} and {1} are filled in from the extra arguments. In the second game a text with the key 'L:key' takes the place of 'key' (its own title, its own words for crystals...). |
+| 366 | `lvlName(def)` | functie sageata |  |
+| 368 | `lvlTalk(def)` | functie sageata | {0} = how many goals the boss needs |
+| 369 | `eggWord(n)` | functie sageata |  |
+| 371 | `keyName(code)` | functie | Readable name of a keyboard key, for the "choose the keys" screen. |
 
 ## 02-core.js
 
@@ -257,25 +257,26 @@ Nicio functie.
 | 693 | `play(name, arg, k, vol)` | functie | play('egg', 3, k): k = the hero who made the sound. Their sounds go to their own speaker when one was chosen. |
 | 705 | `canSink()` | functie sageata | ---- the controller's own speaker (only when the system shows it as an audio output) ---- |
 | 710 | `readOutputs()` | functie | Chrome only tells the names of the speakers after a permission (ask = true asks for it). onAsk() runs just before a question appears, so the screen can say why. (2 December 2026) Nothing is asked when the names are already visible. A browser with a speaker chooser (selectAudioOutput) asks about speakers; otherwise Chrome asks about the microphone: any microphone is fine, the stream is stopped at once and nothing is recorded. picked = the speaker chosen in the chooser. |
-| 722 | `release()` | functie |  |
-| 723 | `keepHeld()` | functie |  |
-| 724 | `listOutputs(ask, onAsk)` | functie |  |
-| 748 | `setSink(k, dev)` | functie | dev = { id, label } or null for the computer's speakers |
-| 769 | `swapOuts()` | functie |  |
-| 776 | `setVol(k, v)` | metoda |  |
-| 777 | `setDuck(d)` | metoda |  |
-| 787 | `PadHid(()` | functie sageata | The DualShock 4 speaker (2 December 2026). On a Mac a DualShock 4 on a USB cable is a sound card, but what it gets goes to its headphone jack: its speaker stays silent (macOS itself cannot play anything in it). Over WebHID the game sends it what the console sends: the speaker volume (output report 0x05: flag 0x80 in byte 1, the volume in byte 22) and the route (feature report 0xE0: 00 03 = the right channel to the speaker). Found by a PadForge user on a wired second-model DS4 (054C:09CC); not tried here on real hardware. Chrome shows its controller chooser once (ask, after a click or a key); afterwards every time the controller comes back the command is sent again by itself (wakeAll, the 'connect' event). Over Bluetooth it does nothing: there the speaker cannot be reached. |
-| 789 | `can()` | functie sageata |  |
-| 790 | `isDs4(d)` | functie sageata |  |
-| 791 | `onCable(d)` | functie sageata | over Bluetooth the output report has another number |
-| 792 | `wake(d)` | functie |  |
-| 804 | `wakeAll()` | functie |  |
-| 811 | `ask()` | functie | Chrome's chooser of controllers. It opens only right after a click or a key (not a controller button). |
-| 822 | `hook()` | functie |  |
-| 832 | `init()` | metoda |  |
-| 837 | `pick()` | metoda |  |
-| 843 | `say(txt, keep)` | metoda |  |
-| 858 | `stop()` | metoda |  |
+| 723 | `release()` | functie |  |
+| 724 | `keepHeld()` | functie |  |
+| 725 | `listOutputs(ask, onAsk)` | functie |  |
+| 755 | `keepMainOff(ds)` | functie |  |
+| 768 | `setSink(k, dev)` | functie | dev = { id, label } or null for the computer's speakers |
+| 789 | `swapOuts()` | functie |  |
+| 796 | `setVol(k, v)` | metoda |  |
+| 797 | `setDuck(d)` | metoda |  |
+| 807 | `PadHid(()` | functie sageata | The DualShock 4 speaker (2 December 2026). On a Mac a DualShock 4 on a USB cable is a sound card, but what it gets goes to its headphone jack: its speaker stays silent (macOS itself cannot play anything in it). Over WebHID the game sends it what the console sends: the speaker volume (output report 0x05: flag 0x80 in byte 1, the volume in byte 22) and the route (feature report 0xE0: 00 03 = the right channel to the speaker). Found by a PadForge user on a wired second-model DS4 (054C:09CC); not tried here on real hardware. Chrome shows its controller chooser once (ask, after a click or a key); afterwards every time the controller comes back the command is sent again by itself (wakeAll, the 'connect' event). Over Bluetooth it does nothing: there the speaker cannot be reached. |
+| 809 | `can()` | functie sageata |  |
+| 810 | `isDs4(d)` | functie sageata |  |
+| 811 | `onCable(d)` | functie sageata | over Bluetooth the output report has another number |
+| 812 | `wake(d)` | functie |  |
+| 824 | `wakeAll()` | functie |  |
+| 831 | `ask()` | functie | Chrome's chooser of controllers. It opens only right after a click or a key (not a controller button). |
+| 845 | `hook()` | functie |  |
+| 855 | `init()` | metoda |  |
+| 860 | `pick()` | metoda |  |
+| 866 | `say(txt, keep)` | metoda |  |
+| 881 | `stop()` | metoda |  |
 
 ## 04-input.js
 
@@ -931,34 +932,36 @@ Nicio functie.
 | 687 | `findSpeakers(k)` | functie |  |
 | 706 | `isPadSpeaker(label)` | functie sageata | The list of speakers is known. A speaker that calls itself a controller is chosen at once (unless the hero's speaker is already one in the list): the first one for the first hero, the second one for the second hero. Left / right still changes it (two controllers have the same name: only the ear can tell which is which). No controller: the screen says what was found, and that the controller speaker needs a USB cable (over Bluetooth the Mac does not show it). |
 | 707 | `speakersFound(k)` | functie |  |
-| 718 | `sinkOf(list, k, skip)` | functie | I7: the speaker of hero k in a list: by its id first, else by its name (an old save, or Chrome gave it a new id), but never the one of the other hero (skip) - two controllers have the same name. null = the computer. |
-| 726 | `padSpeakerOn(k)` | functie | "Pornește difuzorul din controller": Chrome's chooser of controllers (WebHID), then the command that turns the DualShock 4 speaker on. The chooser opens only after a click or a key: a controller button is not enough for Chrome. |
-| 739 | `hookSpeakerChanges()` | functie |  |
-| 748 | `pickSpeaker(k, d)` | functie |  |
-| 764 | `captureKey(k, f)` | functie |  |
-| 777 | `settingsRows()` | functie |  |
-| 779 | `vol(label, id, test)` | functie sageata |  |
-| 822 | `updateSettings(dt)` | functie |  |
-| 835 | `drawPadTester(c, x, y, g, t)` | functie |  |
-| 837 | `b(n)` | functie sageata |  |
-| 865 | `drawPadBody(c, x, y, cw, k, t)` | functie |  |
-| 867 | `step(n, yy, done, label, w)` | functie sageata |  |
-| 872 | `small(str, yy, col)` | functie sageata |  |
-| 885 | `drawSettings(c, t)` | functie |  |
-| 898 | `restoreSpeakers(ask, quiet)` | functie | quiet: a controller was plugged in or out. Nothing is asked: a lost speaker sends its sounds to the computer until it is back |
-| 917 | `startEnding()` | functie | ---------- the Sunset Festival ---------- |
-| 946 | `updateEnding(dt)` | functie |  |
-| 965 | `drawEndingL(c, t)` | functie | The end of the second game: the Rainbow Party. The crystals are the present, the heroes get medals, and little stars fly in and hug them. |
-| 970 | `bob(k)` | functie sageata |  |
-| 1024 | `drawEnding(c, t)` | functie |  |
-| 1030 | `bob(k)` | functie sageata |  |
-| 1064 | `dictList(k)` | functie |  |
-| 1065 | `openDict()` | functie |  |
-| 1069 | `closeDict()` | functie |  |
-| 1070 | `dictSay(k, i)` | functie |  |
-| 1074 | `updateDict(dt)` | functie |  |
-| 1078 | `setK(k)` | functie sageata |  |
-| 1094 | `drawDict(c, t)` | functie |  |
+| 726 | `spkWhere()` | functie | 8 December 2026: where everything plays now, in one sentence: the music (the computer's speakers, never a controller: keepMainOff), Boon's sounds and Killer's sounds. So the owner can see it without guessing by ear. |
+| 727 | `out(k)` | functie sageata |  |
+| 732 | `sinkOf(list, k, skip)` | functie | I7: the speaker of hero k in a list: by its id first, else by its name (an old save, or Chrome gave it a new id), but never the one of the other hero (skip) - two controllers have the same name. null = the computer. |
+| 740 | `padSpeakerOn(k)` | functie | "Pornește difuzorul din controller": Chrome's chooser of controllers (WebHID), then the command that turns the DualShock 4 speaker on. The chooser opens only after a click or a key: a controller button is not enough for Chrome. |
+| 754 | `hookSpeakerChanges()` | functie |  |
+| 763 | `pickSpeaker(k, d)` | functie |  |
+| 779 | `captureKey(k, f)` | functie |  |
+| 792 | `settingsRows()` | functie |  |
+| 794 | `vol(label, id, test)` | functie sageata |  |
+| 837 | `updateSettings(dt)` | functie |  |
+| 850 | `drawPadTester(c, x, y, g, t)` | functie |  |
+| 852 | `b(n)` | functie sageata |  |
+| 880 | `drawPadBody(c, x, y, cw, k, t)` | functie |  |
+| 882 | `step(n, yy, done, label, w)` | functie sageata |  |
+| 887 | `small(str, yy, col)` | functie sageata |  |
+| 900 | `drawSettings(c, t)` | functie |  |
+| 913 | `restoreSpeakers(ask, quiet)` | functie | quiet: a controller was plugged in or out. Nothing is asked: a lost speaker sends its sounds to the computer until it is back |
+| 933 | `startEnding()` | functie | ---------- the Sunset Festival ---------- |
+| 962 | `updateEnding(dt)` | functie |  |
+| 981 | `drawEndingL(c, t)` | functie | The end of the second game: the Rainbow Party. The crystals are the present, the heroes get medals, and little stars fly in and hug them. |
+| 986 | `bob(k)` | functie sageata |  |
+| 1040 | `drawEnding(c, t)` | functie |  |
+| 1046 | `bob(k)` | functie sageata |  |
+| 1080 | `dictList(k)` | functie |  |
+| 1081 | `openDict()` | functie |  |
+| 1085 | `closeDict()` | functie |  |
+| 1086 | `dictSay(k, i)` | functie |  |
+| 1090 | `updateDict(dt)` | functie |  |
+| 1094 | `setK(k)` | functie sageata |  |
+| 1110 | `drawDict(c, t)` | functie |  |
 
 ## 10-main.js
 

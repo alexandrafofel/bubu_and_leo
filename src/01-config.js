@@ -374,7 +374,9 @@ const CONFIG = {
     on: true,
     volume: 0x4F,               // the speaker volume, 0x00 - 0x4F (0x4F = all)
     route: 3,                   // 0 = both channels to the headphones, 2 = left to the headphones and right to the speaker, 3 = right channel to the speaker
-    hold: 20                    // seconds the microphone stream stays open after the speakers were listed or one was chosen (a page opened from a file loses them when it stops)
+    hold: 20,                   // seconds the microphone stream stays open after the speakers were listed or one was chosen (a page opened from a file loses them when it stops)
+    keepMain: true              // 8 December 2026: when the Mac makes a controller its sound output (it does that when one is plugged in), the music
+                                // and the world's sounds go to the computer's own speakers anyway (Snd.mainOut); false = they follow the Mac
   },
   // ---- The voices of Boon and Killer (T13): short recorded lines of two children playing dinosaurs (docs/26-limba-personajelor.md)
   words: {

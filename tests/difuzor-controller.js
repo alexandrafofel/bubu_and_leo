@@ -195,6 +195,39 @@ const find = async (page, k) => { await page.evaluate(k => { const G = __game; G
   check('8j. un singur controller: Killer nu-l ia pe al lui Boon, ecranul spune al cui e', w4.out[0] && !w4.out[1] && w4.msg === takenMsg, w4);
   errs.push(...e1); await ctx.close();
 
+  // 9. (8 December 2026) Seen on the owner's Mac: both controllers on cables, the music and all sounds came out of one controller.
+  //    9a: the Mac made a controller its sound output: the music and the world go to the computer's own speakers anyway.
+  ({ page, ctx, errs: e1 } = await open(browser, true));
+  const ids9 = await page.evaluate(async () => (await navigator.mediaDevices.enumerateDevices()).filter(d => d.kind === 'audiooutput' && d.deviceId !== 'default' && d.deviceId !== 'communications').map(d => d.deviceId));
+  await page.evaluate(([a, b, n]) => { window.__ren.default = 'Default - ' + n; window.__ren[a] = n; window.__ren[b] = 'MacBook Pro Speakers'; __game.restoreSpeakers(); }, [ids9[0], ids9[1], PADN]);
+  await page.waitForTimeout(1200);
+  const m9 = await page.evaluate(id => { const S = __game.Snd; return { main: S.mainOut(), sink: S.debug().ac.sinkId === id, music: S.route('step', 0) }; }, ids9[1]);
+  check('9a. Mac-ul are controllerul ca iesire: muzica merge in boxele calculatorului', m9.main === 'MacBook Pro Speakers' && m9.sink, m9);
+  await page.evaluate(() => { window.__ren.default = 'Default - MacBook Pro Speakers'; navigator.mediaDevices.dispatchEvent(new Event('devicechange')); }); await page.waitForTimeout(1200);
+  const m9b = await page.evaluate(() => { const S = __game.Snd; return { main: S.mainOut(), sink: S.debug().ac.sinkId }; });
+  check('9b. iesirea Mac-ului inapoi pe boxe: muzica merge iar dupa Mac', m9b.main === 'MacBook Pro Speakers' && m9b.sink === '', m9b);
+  errs.push(...e1); await ctx.close();
+  //    9c: two controllers, nothing chosen before: one search gives each hero his own controller (the second one too).
+  ({ page, ctx, errs: e1 } = await open(browser, true));
+  const ids9c = await page.evaluate(async () => (await navigator.mediaDevices.enumerateDevices()).filter(d => d.kind === 'audiooutput' && d.deviceId !== 'default' && d.deviceId !== 'communications').map(d => d.deviceId));
+  await page.evaluate(([a, b, n]) => { window.__ren[a] = n; window.__ren[b] = n; }, [ids9c[0], ids9c[1], PADN]);
+  await find(page, 0); await page.waitForTimeout(800);
+  const w9 = await who(), where = await page.evaluate(() => __game.UI.set.msg);
+  check('9c. o singura cautare: fiecare erou primeste controllerul lui', w9.out[0] && w9.out[1] && w9.out[0] !== w9.out[1] && w9.id[0] === w9.out[0] && w9.id[1] === w9.out[1], w9);
+  check('9d. ecranul spune unde se aude muzica si fiecare erou', /^Muzica: Fake Default Audio Output\. Boon: Wireless Controller.*\. Killer: Wireless Controller/.test(where), where);
+  errs.push(...e1); await ctx.close();
+  //    9e: WebHID: Chrome's window gives one controller at a time; with two on cables the screen asks for the second one.
+  ({ page, ctx, errs: e1 } = await open(browser, true, true));
+  await page.evaluate(() => {
+    const pad = i => ({ id: 'Wireless Controller (STANDARD GAMEPAD Vendor: 054c Product: 09cc)', index: i, connected: true, mapping: 'standard', timestamp: 0, axes: [0, 0, 0, 0], buttons: Array.from({ length: 17 }, () => ({ pressed: false, touched: false, value: 0 })) });
+    navigator.getGamepads = () => [pad(0), pad(1)];
+    const G = __game; G.openSettings(); G.UI.set.page = 'pad'; G.UI.set.p = 0; padSpeakerOn(0);
+  });
+  await page.waitForTimeout(800);
+  const h9 = await page.evaluate(() => ({ msg: __game.UI.set.msg, want: __game.T('spk.hidMore') }));
+  check('9e. doua controllere, unul ales in fereastra Chrome: ecranul cere si al doilea', h9.msg === h9.want, h9);
+  errs.push(...e1); await ctx.close();
+
   console.log(bad ? 'NEREUSIT' : 'difuzor-controller OK');
   console.log('errors', errs.length); errs.slice(0, 6).forEach(e => console.log(e));
   await browser.close();

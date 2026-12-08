@@ -709,9 +709,23 @@ function speakersFound(k) {
   sp.i[k] = cur;
   // I7: a controller's speaker belongs to one hero only. The first one nobody has goes to this hero; none left: the screen says whose it is
   const pads = []; sp.list.forEach((dv, i) => { if (isPadSpeaker(dv.label) && dv !== other) pads.push(i); });
-  if (pads.length && !(cur >= 0 && isPadSpeaker(sp.list[cur].label))) { sp.i[k] = pads[Math.min(k, pads.length - 1)] - 1; pickSpeaker(k, 1); return; }
+  if (pads.length && !(cur >= 0 && isPadSpeaker(sp.list[cur].label))) {
+    sp.i[k] = pads[Math.min(k, pads.length - 1)] - 1; pickSpeaker(k, 1);
+    // 8 December 2026: two controllers and the other hero without a speaker (and not on the keyboard): he gets the other controller now
+    const free = pads.map(i => sp.list[i]).filter(dv => dv !== sp.list[pads[Math.min(k, pads.length - 1)]]);
+    if (free.length && !other && !(Opt.ctrl && Opt.ctrl[1 - k] === 'kb')) {
+      const dv = free[0]; Snd.setSink(1 - k, dv).then(ok => { if (!ok) return; Opt.sink[1 - k] = dv.label; Opt.sinkId[1 - k] = dv.id; sp.i[1 - k] = sp.list.indexOf(dv); Save.write(); setMsg(spkWhere()); setTimeout(() => { Snd.talk(1 - k, 'ready'); Snd.play('egg', 3, 1 - k); }, 1400); });
+    }
+    return;
+  }
   if (cur < 0 && other && isPadSpeaker(other.label)) { setMsg(T('spk.taken', CONFIG.heroes[1 - k].name)); return; }
   setMsg(pads.length || cur >= 0 ? T('spk.pick') : T('spk.noPad', sp.list.map(d => d.label).join(', ')));
+}
+/* 8 December 2026: where everything plays now, in one sentence: the music (the computer's speakers, never a controller: keepMainOff),
+   Boon's sounds and Killer's sounds. So the owner can see it without guessing by ear. */
+function spkWhere() {
+  const out = k => (Opt.ctrl && Opt.ctrl[k] === 'kb') || !Snd.outLabel(k) ? T('set.spkMain') : Snd.outLabel(k);
+  return T('spk.where', Snd.mainOut() || T('set.spkMain'), [0, 1].map(k => T('spk.whereHero', CONFIG.heroes[k].name, out(k))).join('. '));
 }
 /* I7: the speaker of hero k in a list: by its id first, else by its name (an old save, or Chrome gave it a new id), but never the one of the
    other hero (skip) - two controllers have the same name. null = the computer. */
@@ -730,6 +744,7 @@ function padSpeakerOn(k) {
     if (!UI.set) return;
     UI.set.spk.hidBusy = false;
     if (r.err) { setMsg(T('spk.hid.' + r.err)); return; }
+    if (r.more) { setMsg(T('spk.hidMore')); return; }      // 8 December 2026: the second controller still has to be chosen in the same window
     if (isPadSpeaker(Opt.sink[k])) { setMsg(T('spk.hidOk')); Snd.talk(k, 'ready'); Snd.play('egg', 3, k); }
     else findSpeakers(k);      // the speaker is on: now the hero's sounds must go to the controller (it is chosen by itself when found)
   }).catch(() => { if (UI.set) { UI.set.spk.hidBusy = false; setMsg(T('spk.hid.fail')); } });
@@ -757,7 +772,7 @@ function pickSpeaker(k, d) {
     if (trade) { Snd.setSink(1 - k, mine); Opt.sink[1 - k] = mine ? mine.label : ''; Opt.sinkId[1 - k] = mine ? mine.id : ''; sp.i[1 - k] = mine ? sp.list.indexOf(mine) : -1; }
     Opt.sink[k] = dev ? dev.label : ''; Opt.sinkId[k] = dev ? dev.id : ''; Save.write();
     if (dev && isPadSpeaker(dev.label)) PadHid.wakeAll();      // its speaker on (when Chrome was already allowed to talk to the controller)
-    setMsg(T('spk.ok', name, dev ? dev.label : T('set.spkMain')));
+    setMsg(spkWhere());
     Snd.talk(k, 'ready'); Snd.play('egg', 3, k);
   });
 }
@@ -897,7 +912,8 @@ function drawSettings(c, t) {
    (ask = true). If the speaker is still not there, the start screen says so: the sounds are then on the computer. */
 function restoreSpeakers(ask, quiet) {      // quiet: a controller was plugged in or out. Nothing is asked: a lost speaker sends its sounds to the computer until it is back
   hookSpeakerChanges(); PadHid.hook(); PadHid.wakeAll();
-  if (!(Opt.sink[0] || Opt.sink[1] || Opt.sinkId[0] || Opt.sinkId[1]) || !Snd.canSink()) return;
+  if (!Snd.canSink()) return;
+  if (!(Opt.sink[0] || Opt.sink[1] || Opt.sinkId[0] || Opt.sinkId[1])) { Snd.listOutputs(false); return; }      // still: the music must not stay in a controller (keepMainOff)
   Snd.listOutputs(!!ask).then(res => {
     if (!res) return;
     let missing = -1;

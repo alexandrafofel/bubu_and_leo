@@ -522,6 +522,7 @@ Chei noi in `CONFIG.mech`:
 | `volume` | `0x4F` | Volumul difuzorului, 0x00 - 0x4F. |
 | `route` | `3` | Unde merge sunetul: 0 casti, 2 stanga in casti si dreapta in difuzor, 3 canalul drept in difuzor. |
 | `hold` | `20` | Secunde cat fluxul de microfon ramane deschis dupa ce s-au citit sau ales difuzoarele (pagina deschisa din fisier le pierde cand fluxul se opreste). |
+| `keepMain` | `true` | (8 decembrie 2026) Cand Mac-ul face din controller iesirea lui de sunet, muzica si sunetele lumii merg totusi in boxele calculatorului. `false` = merg unde merge Mac-ul. |
 
 Detalii: `docs/06-sunet.md`.
 
