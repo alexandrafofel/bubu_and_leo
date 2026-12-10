@@ -153,7 +153,7 @@ const petClaimed = (e, p) => P.pets.some(o => o !== p && o.target === e) || P.cl
 function petTarget(p, h) {
   const L = P.L, R = petGuard(), side = bandSide(L, h.x, h.y); let best = null, bd = 1e9;      // winter: closer, and later (079-winter.js)
   for (const e of petFoes()) {
-    const dh = dist(e.x, e.y, h.x, h.y); if (dh > R || petWinterSkip(e)) continue;
+    const dh = dist(e.x, e.y, h.x, h.y); if (dh > R || petWinterSkip(e, h)) continue;
     if (bandSide(L, e.x, e.y) !== side || petClaimed(e, p)) continue;
     const d = p.kind === 'dog' ? dist(e.x, e.y, p.x, p.y) : dh; if (d < bd) { bd = d; best = e; }
   }

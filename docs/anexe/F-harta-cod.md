@@ -10,7 +10,7 @@ Fiecare fisier este impartit in sectiuni. O sectiune incepe la un comentariu-tit
 |---|---|
 | 1-16 | tot fisierul |
 
-## 01-config.js (613 linii)
+## 01-config.js (616 linii)
 
 | Liniile | Sectiunea |
 |---|---|
@@ -24,20 +24,20 @@ Fiecare fisier este impartit in sectiuni. O sectiune incepe la un comentariu-tit
 | 87-125 | Co-op mechanisms of levels 7 - 12 (T7): bands cut the map, each crossing opens only when both heroes do their part. |
 | 126-130 | The help comes from ANYWHERE on the level (2 December 2026): Boon sends a bone, Killer sends a ball. Nobody has to come close. |
 | 131-136 | The ten seconds, then "together": nobody leaves the spot and there is no restart. After the ten seconds, or when both |
-| 137-222 | Winter on level 1 (5 December 2026, src/079-winter.js, docs/10-gameplay.md "Iarna"): snow, ice that slides, George's |
-| 223-296 | Small enemies: beetles and pinecones (robots, snails and birds in the second game) |
-| 297-305 | Obstacles |
-| 306-312 | Helpers |
-| 313-320 | Boss |
-| 321-339 | Two mini-fights per level: one in the middle of the path, one at the nest |
-| 340-348 | Controls (keys and controller/keyboard are chosen in Setări). |
-| 349-365 | Run: press the left stick (L3) |
-| 366-370 | Sound |
-| 371-380 | The DualShock 4 speaker over a USB cable (2 December 2026, docs/06-sunet.md). On a Mac the controller's sound goes to its headphone |
-| 381-401 | The voices of Boon and Killer (T13): short recorded lines of two children playing dinosaurs (docs/26-limba-personajelor.md) |
-| 402-407 | Look |
-| 408-536 | The look of levels 7 - 12 and of the heroes (docs/24-sisteme-noi.md, S7) |
-| 537-613 | The second game, "Cea mai grea luptă" (invented by the children) |
+| 137-225 | Winter on level 1 (5 December 2026, src/079-winter.js, docs/10-gameplay.md "Iarna"): snow, ice that slides, George's |
+| 226-299 | Small enemies: beetles and pinecones (robots, snails and birds in the second game) |
+| 300-308 | Obstacles |
+| 309-315 | Helpers |
+| 316-323 | Boss |
+| 324-342 | Two mini-fights per level: one in the middle of the path, one at the nest |
+| 343-351 | Controls (keys and controller/keyboard are chosen in Setări). |
+| 352-368 | Run: press the left stick (L3) |
+| 369-373 | Sound |
+| 374-383 | The DualShock 4 speaker over a USB cable (2 December 2026, docs/06-sunet.md). On a Mac the controller's sound goes to its headphone |
+| 384-404 | The voices of Boon and Killer (T13): short recorded lines of two children playing dinosaurs (docs/26-limba-personajelor.md) |
+| 405-410 | Look |
+| 411-539 | The look of levels 7 - 12 and of the heroes (docs/24-sisteme-noi.md, S7) |
+| 540-616 | The second game, "Cea mai grea luptă" (invented by the children) |
 
 ## 015-lang.js (378 linii)
 

@@ -4460,9 +4460,12 @@ const CONFIG = {
       pace: [0.6, 1.45],       // its speed changes between these parts of its speed...
       paceEvery: [1, 2.6]      // ...every so many seconds (between these)
     },
-    pets: {                    // Lola and Câine on the winter level: the monsters must have time to skate around
-      guard: 190,              // they defend only this close to their hero (325 elsewhere)...
-      grace: 2.5               // ...and only against a monster that has been after the hero this long, or one that fell
+    pets: {                    // Lola and Câine on the winter level: a little time for the monsters to skate, then they defend.
+                               // 11 December 2026: they were too lazy (2 attacks a minute, 7 without winter): "nu sunt proactive"
+      guard: 300,              // they defend this close to their hero (325 elsewhere; was 190)...
+      grace: 0.6,              // ...a monster after the hero: once it has chased this long (was 2.5)...
+      roamNear: 230,           // ...a monster that only skates around: once it is this close to the hero...
+      startCalm: 6             // ...and nobody in the first seconds of the level (the children see the skaters first)
     },
     volley: {                  // George throws snowballs often, in both fights of the level (besides what he throws anyway)
       every: 2.6,              // seconds between two throws...
@@ -12648,7 +12651,7 @@ const petClaimed = (e, p) => P.pets.some(o => o !== p && o.target === e) || P.cl
 function petTarget(p, h) {
   const L = P.L, R = petGuard(), side = bandSide(L, h.x, h.y); let best = null, bd = 1e9;      // winter: closer, and later (079-winter.js)
   for (const e of petFoes()) {
-    const dh = dist(e.x, e.y, h.x, h.y); if (dh > R || petWinterSkip(e)) continue;
+    const dh = dist(e.x, e.y, h.x, h.y); if (dh > R || petWinterSkip(e, h)) continue;
     if (bandSide(L, e.x, e.y) !== side || petClaimed(e, p)) continue;
     const d = p.kind === 'dog' ? dist(e.x, e.y, p.x, p.y) : dh; if (d < bd) { bd = d; best = e; }
   }
@@ -13828,9 +13831,13 @@ function winterMonster(b, cx0, cy0) {
 /* Lola and Câine on the winter level (petTarget): they defend only close to their hero, and only against a monster that has been
    after him a while or one that fell. The swarming monsters have time to skate around. */
 const petGuard = () => winterOn() ? CONFIG.winter.pets.guard : CONFIG.pets.guard;
-function petWinterSkip(e) {
+function petWinterSkip(e, h) {
   if (!winterOn() || !P.L.beetles.includes(e)) return false;
-  return !(e.state === 'stun' || e.slipT > 0 || (e.state === 'chase' && e.chaseT >= CONFIG.winter.pets.grace));
+  const W = CONFIG.winter.pets;
+  if (e.state === 'stun' || e.slipT > 0) return false;                   // a fallen one: always
+  if (P.time < W.startCalm) return true;                                  // the first seconds: the skaters are seen first
+  if (e.state === 'chase') return (e.chaseT || 0) < W.grace;
+  return !h || dist(e.x, e.y, h.x, h.y) > W.roamNear;                     // only skating around: when it comes close
 }
 
 /* ---------- Drawing ---------- */

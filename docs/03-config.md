@@ -592,7 +592,7 @@ Adaugate seara (5 decembrie 2026):
 | `laneSled` | 1.5 | Melcii de pe benzi coboara pe sanie, de atatea ori mai repede. |
 | `roam.calm` | 4 | In primele atatea secunde ale nivelului monstrii misuna doar pe acasa si nu urmaresc pe nimeni. |
 | `roam.r`, `seek`, `pace`, `paceEvery` | 520, 900, [0.6, 1.45], [1, 2.6] | Monstrii care misuna: cat de departe de locul lor, de la ce distanta ii trage un erou, intre ce viteze isi schimba pasul si cat de des. |
-| `pets.guard`, `pets.grace` | 190, 2.5 | Lola si Caine pe nivelul de iarna: apara doar atat de aproape si doar de un monstru care urmareste eroul de atatea secunde (sau unul cazut). |
+| `pets.guard`, `pets.grace`, `pets.roamNear`, `pets.startCalm` | 300, 0.6, 230, 6 | Lola si Caine pe nivelul de iarna (11 decembrie 2026): apara atat de aproape de erou; un monstru care urmareste eroul dupa atatea secunde; unul care doar misuna cand vine atat de aproape; nimeni in primele secunde ale nivelului. Un monstru cazut, oricand. |
 | `volley.every`, `everyEasy`, `n`, `aim`, `near` | 2.6, 3.8, 3, 0.6, [160, 520] | George arunca bulgari: la cate secunde (pe "Ușor"), cati, cat de des primul tinteste un erou, cat de departe de eroi cad ceilalti. |
 
 ## Update 8 decembrie 2026: `CONFIG.words.georgeDelay`
