@@ -243,9 +243,13 @@ function winterMonster(b, cx0, cy0) {
 /* Lola and Câine on the winter level (petTarget): they defend only close to their hero, and only against a monster that has been
    after him a while or one that fell. The swarming monsters have time to skate around. */
 const petGuard = () => winterOn() ? CONFIG.winter.pets.guard : CONFIG.pets.guard;
-function petWinterSkip(e) {
+function petWinterSkip(e, h) {
   if (!winterOn() || !P.L.beetles.includes(e)) return false;
-  return !(e.state === 'stun' || e.slipT > 0 || (e.state === 'chase' && e.chaseT >= CONFIG.winter.pets.grace));
+  const W = CONFIG.winter.pets;
+  if (e.state === 'stun' || e.slipT > 0) return false;                   // a fallen one: always
+  if (P.time < W.startCalm) return true;                                  // the first seconds: the skaters are seen first
+  if (e.state === 'chase') return (e.chaseT || 0) < W.grace;
+  return !h || dist(e.x, e.y, h.x, h.y) > W.roamNear;                     // only skating around: when it comes close
 }
 
 /* ---------- Drawing ---------- */

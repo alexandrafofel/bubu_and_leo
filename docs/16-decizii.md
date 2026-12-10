@@ -860,3 +860,10 @@ Hotararea de proces: `balanseaza()` sta in `tests/common.js` si cheama `giveEgg`
 | Cu doua controllere, o singura cautare le da pe amandoua, cate unul fiecarui erou. | Al doilea erou ramanea fara difuzor si sunetele lui mergeau unde mergea Mac-ul. |
 | Ecranul cere si al doilea controller in fereastra Chrome. | Chrome da un singur controller o data; fara a doua alegere difuzorul celuilalt ramane oprit. |
 | Ecranul scrie unde se aude muzica si fiecare erou. | Asa se vede pe loc, fara sa ghicesti dupa ureche. |
+
+## Lola si Caine mai harnice iarna (11 decembrie 2026)
+
+| Decizie | Motiv |
+|---|---|
+| Iarna, animalele apara la 300 (era 190), dupa 0.6 secunde de urmarire (era 2.5) si iau si un monstru care doar misuna, cand vine la 230 de erou. | Proprietara: „animalele în level 1 nu sunt proactive”. Masurat: 2 atacuri pe minut, fata de 7 fara iarna. Acum 7 - 8 monstri batuti pe minut. |
+| In primele 6 secunde ale nivelului nu ataca pe nimeni. | Ramane ce s-a cerut pe 5 decembrie: copiii vad intai monstrii patinand. |

@@ -183,8 +183,10 @@ Valorile asa cum sunt acum in src/01-config.js. Explicatia fiecarei valori si mo
 | `winter.roam.seek` | `900` |  |
 | `winter.roam.pace` | `[0.6,1.45]` |  |
 | `winter.roam.paceEvery` | `[1,2.6]` |  |
-| `winter.pets.guard` | `190` |  |
-| `winter.pets.grace` | `2.5` |  |
+| `winter.pets.guard` | `300` |  |
+| `winter.pets.grace` | `0.6` |  |
+| `winter.pets.roamNear` | `230` |  |
+| `winter.pets.startCalm` | `6` |  |
 | `winter.volley.every` | `2.6` |  |
 | `winter.volley.everyEasy` | `3.8` |  |
 | `winter.volley.n` | `3` |  |

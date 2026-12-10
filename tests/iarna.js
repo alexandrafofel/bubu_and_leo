@@ -94,11 +94,15 @@ const boot = require('./common.js');
       for (let j = 0; j < 60; j++) { const q0 = gear.map(b => [b.x, b.y]); step(1); gear.forEach((b, i) => { run[i] += Math.hypot(b.x - q0[i][0], b.y - q0[i][1]); if (b.slipT > 0 || b.state === 'stun') fell.add(b); }); } sec++; gear.forEach((b, i) => { if (!fell.has(b) && run[i] < 40) { still++; (out.stillWho = out.stillWho || []).push([b.look, b.gear, b.state, Math.round(b.x), Math.round(b.y), Math.round(b.spd), +b.pace.toFixed(2), b.rx && Math.round(b.rx), b.ry && Math.round(b.ry), b.stuck]); } paces.add(b.pace.toFixed(2)); states.add(b.state); }); }
     out.still = still; out.paces = paces.size; out.roamStates = [...states];
     for (const x of P.heroes) x.inv = 0;
-    // Lola and Câine leave the swarming monsters alone; they take one that fell, or one after the hero for a while
-    { const g0 = gear[0]; h.x = g0.x + 120; h.y = g0.y; g0.state = 'roam'; g0.slipT = 0; out.petGuard = petGuard(); out.petRoam = petTarget({ kind: 'dog', x: h.x, y: h.y }, h) === g0;
-      g0.state = 'chase'; g0.chaseT = 0.5; out.petEarly = petTarget({ kind: 'dog', x: h.x, y: h.y }, h) === g0;
+    // Lola and Câine (11 December 2026): a little time for the skaters, then they defend. Nobody in the first seconds; a skater that only
+    // swarms around once it comes close; one after the hero after a moment; one that fell at once.
+    { const g0 = gear[0], t0 = P.time, W = CONFIG.winter.pets, tg = () => petTarget({ kind: 'dog', x: h.x, y: h.y }, h) === g0; g0.slipT = 0; out.petGuard = petGuard();
+      P.time = W.startCalm + 5; h.x = g0.x + W.roamNear + 50; h.y = g0.y; g0.state = 'roam'; out.petRoamFar = tg();
+      h.x = g0.x + 120; out.petRoam = tg();
+      g0.state = 'chase'; g0.chaseT = 3; P.time = 1; out.petStart = tg(); P.time = W.startCalm + 5;
+      g0.chaseT = W.grace * 0.4; out.petEarly = tg();
       g0.chaseT = CONFIG.winter.pets.grace + 0.1; out.petLate = petTarget({ kind: 'dog', x: h.x, y: h.y }, h) === g0;
-      g0.state = 'stun'; out.petFallen = petTarget({ kind: 'dog', x: h.x, y: h.y }, h) === g0; g0.state = 'roam'; }
+      g0.state = 'stun'; out.petFallen = petTarget({ kind: 'dog', x: h.x, y: h.y }, h) === g0; g0.state = 'roam'; P.time = t0; }
     // George throws snowballs often, in the middle fight and in the nest fight, and they make ice
     for (const kind of ['mid', 'nest']) {
       park(); P.ice.length = 0; for (const x of P.heroes) x.inv = 9999; for (const b of L.beetles) { b.state = 'dead'; b.t = 9999; }
@@ -137,7 +141,7 @@ const boot = require('./common.js');
   check('filmele Krea: ' + r.filmNames.join(', '), r.films.length === 0 && r.filmNames.length === 8, r.films);
   check('melcii vin pe sanie', r.snail[0] === 'snail' && r.snail[1] === 'sled' && r.snail[2], r.snail);
   check('monstrii nu stau pe loc', r.still === 0 && r.paces > 4 && r.roamStates.indexOf('sleep') < 0, [r.still, r.paces, r.roamStates, r.stillWho]);
-  check('Lola si Caine lasa monstrii sa patineze', r.petGuard === 190 && !r.petRoam && !r.petEarly && r.petLate && r.petFallen, r);
+  check('Lola si Caine: putin timp pentru patinatori, apoi apara', r.petGuard === 300 && !r.petRoamFar && r.petRoam && !r.petStart && !r.petEarly && r.petLate && r.petFallen, r);
   check('George arunca des, in lupta de la jumatate', r.volley_mid[0] >= 12 && r.volley_mid[1] >= 3, r.volley_mid);
   check('George arunca des, in lupta de la cuib', r.volley_nest[0] >= 12 && r.volley_nest[1] >= 3, r.volley_nest);
   check('patinatorul care intra in copac cade', r.crash === 'stun' && r.crashSlip, r);

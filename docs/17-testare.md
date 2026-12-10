@@ -852,3 +852,7 @@ Imita Chrome pe o pagina deschisa din fisier: numele si id-urile difuzoarelor se
 - 9b: iesirea Mac-ului revine pe boxe: contextul principal merge iar dupa Mac (`sinkId` gol).
 - 9c - 9d: doua controllere cu acelasi nume, nimic ales inainte: o singura cautare da fiecarui erou controllerul lui, iar ecranul spune unde se aude muzica si fiecare erou.
 - 9e: WebHID fals cu un controller ales si doua vazute de Chrome: ecranul cere si al doilea (`spk.hidMore`).
+
+## Update 11 decembrie 2026: `animale-iarna.js`
+
+Nivelul 1, cu iarna. Eroii merg incet pe drum un minut, invincibili si fara sa loveasca. Testul numara cati monstri bat Lola si Caine si cat de repede pornesc dupa un monstru care vine la 300 de erou. Cere cel putin 4 pe minut si pornire sub 1.5 s. Masurat: 8 pe minut, 0.6 s (inainte: 2 atacuri pe minut). Este in `toate.sh`. In `iarna.js`, verificarea animalelor urmeaza regulile noi (`startCalm`, `roamNear`, `grace`).
