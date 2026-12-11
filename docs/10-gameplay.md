@@ -383,7 +383,7 @@ Ce e altfel fata de gheare: amandoua bratele se intind de 2.4 ori, cu manusi ros
 
 ### Reguli comune
 
-1. Fiecare putere are pauza ei. Cele doua ale aceluiasi erou nu pornesc deodata: cat se roteste nu poate incepe o aruncare, cat incarca o aruncare nu poate porni rotirea.
+1. Fiecare putere are pauza ei. Cele doua ale aceluiasi erou nu pornesc deodata: cat se roteste nu poate incepe o aruncare. Din 11 decembrie 2026 o apasare nu se mai pierde (vezi mai jos, "Apasarile nu se pierd").
 2. Lucrurile plecate raman in aer cand eroul incepe sa se roteasca.
 3. Un erou jos, ametit sau dus de o pasare nu are nicio putere (`updateHero` se opreste inainte).
 4. In mini-lupte si la boss, lovitura conteaza dupa **fel** (rotire sau lucru aruncat), nu dupa cine a dat-o. Acum fiecare erou le poate face pe amandoua, deci lupta lui George e putin mai usoara. E acceptat (`16-decizii.md`).
@@ -764,3 +764,23 @@ Cererea proprietarei: "monstruletii nu se misca iar george arunca o singura data
 - **Lola si Caine** (`petGuard`, `petWinterSkip`; schimbat pe 11 decembrie 2026): pe nivelul de iarna apara la 300 de eroul lor (325 in rest). In primele 6 secunde ale nivelului nu ataca pe nimeni: copiii vad intai patinatorii. Apoi iau un monstru cazut oricand, unul care urmareste eroul dupa 0.6 secunde, iar unul care doar misuna cand vine la 230 de erou. Inainte (190, 2.5 secunde, niciodata unul care misuna) erau prea lenese: 2 atacuri pe minut, fata de 7 fara iarna. Acum bat cam 7 - 8 monstri pe minut si pornesc in mai putin de o secunda.
 - **George arunca des** (`winterVolley`, `CONFIG.winter.volley`), in ambele lupte ale nivelului (la jumatate si la cuib): la 2.6 secunde (3.8 pe "Ușor"), cate 3 bulgari. Primul cade uneori unde merge un erou, ceilalti in jurul eroilor (160 - 520), unde lasa gheata. Arunca doar cand sta sau tinteste, nu cand sare, alearga sau e ametit. Asta e pe langa ce arunca oricum.
 - Cel mult 10 pete de gheata noua deodata (`snowball.max`): cand sunt prea multe, cea mai veche incepe sa se topeasca.
+
+## Update 11 decembrie 2026: apasarile nu se pierd
+
+Cererea: „uneori eroii rămân fără puteri - nu funcționează nici x nici pătrat”. Proprietara a spus ca se intampla pe mai multe niveluri, tine cateva secunde, eroul merge normal, controllerele sunt pe Bluetooth.
+
+Cauza: o apasare venita putin prea devreme era pierduta. Cele patru cazuri:
+- Killer tine ✕ (incarca mingile) si apasa □: manusile nu porneau. La fel Boon cu □ (oasele) si ✕.
+- □ apasat cat Boon se invarte (0.85 s): nu se intampla nimic. La fel ✕ cat Killer se invarte.
+- ✕ apasat in pauza de dupa invartire: nu se intampla nimic.
+- ✕ tinut apasat: o singura aruncare, apoi nimic cat timp butonul e tinut.
+
+Intr-o simulare cu apasari ca ale unui copil asta dadea pana la 2 secunde fara niciun raspuns, cu eroul mergand normal.
+
+Acum (`updateSpin`, `updateThrow`, `CONFIG.powers`):
+- O apasare venita prea devreme e pastrata `buffer` secunde (0.9) si porneste puterea cand se poate (`h.spinBuf`, `h.throwBuf`).
+- Cealalta putere apasata cat se incarca o aruncare trimite aruncarea pe loc, cu cat s-a incarcat, apoi porneste invartirea (`otherFires`).
+- Butonul de aruncare tinut apasat: urmatoarea aruncare incepe sa se incarce cand cea de dinainte e gata (`holdRepeat`, `h.throwRearm`).
+- Ca inainte: o apasare cu mingile (oasele) plecate si pauza in curs le cheama inapoi. O apasare din timpul unei ametelii lungi nu porneste puterea mult mai tarziu.
+
+Test: `tests/puteri-apasari.js`.

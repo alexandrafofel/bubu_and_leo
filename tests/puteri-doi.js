@@ -75,7 +75,7 @@ const boot = require('./common.js');
     out.scutDupa = killer.shield;
     killer.inv = 999; killer.dizzy = 0; killer.down = false;
 
-    // 7. cele doua puteri nu pornesc deodata
+    // 7. cele doua puteri nu pornesc deodata (din 11 decembrie 2026 a doua apasare asteapta sau trimite aruncarea; tests/puteri-apasari.js)
     clear();
     inp[1] = { x: 1, y: 0, cP: true, c: true }; step(4); inp[1] = { x: 1, y: 0, c: true, aP: true, a: true }; step(4);
     out.sutInRotire = P.flock.filter(f => f.owner === 1).length;
@@ -84,7 +84,7 @@ const boot = require('./common.js');
     inp[0] = { x: 1, y: 0, cP: true, c: true }; step(10);            // Boon incarca oasele
     out.incarca = boon.charging;
     inp[0] = { x: 1, y: 0, c: true, aP: true, a: true }; step(4);
-    out.ghearePeste = boon.spinT >= 0;
+    out.ghearePeste = boon.spinT >= 0; out.oasePleaca = P.flock.filter(f => f.owner === 0).length;
     clear();
 
     // 8. un erou fara a doua putere: □ nu face nimic
@@ -108,7 +108,8 @@ const boot = require('./common.js');
   check('5d. un atac nu il loveste cat se invarte', r.nuEsteLovit[1] === r.nuEsteLovit[0] && r.nuEsteLovit[2] === false, { dizzy: r.nuEsteLovit });
   check('5e. dupa 0.85 s scutul se termina', r.scutDupa === false);
   check('7a. cat Killer se invarte, ✕ nu porneste un sut', r.sutInRotire === 0 && r.rotireTine === true, { mingi: r.sutInRotire });
-  check('7b. cat Boon incarca oasele, ✕ nu porneste ghearele', r.incarca === true && r.ghearePeste === false, { incarca: r.incarca, gheare: r.ghearePeste });
+  // 11 decembrie 2026 (tests/puteri-apasari.js): ✕ apasat cat Boon incarca oasele nu se mai pierde: oasele pleaca, apoi ghearele se invart
+  check('7b. cat Boon incarca oasele, ✕ trimite oasele si porneste ghearele', r.incarca === true && r.ghearePeste === true && r.oasePleaca > 0, { incarca: r.incarca, gheare: r.ghearePeste, oase: r.oasePleaca });
   check('8. un erou fara a doua putere: □ nu face nimic', r.faraPower2[0] === 0 && r.faraPower2[1] === false, { rezultat: r.faraPower2 });
 
   // 6. cele trei vibratii ale manusilor, pe controllerul lui Killer

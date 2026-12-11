@@ -514,6 +514,14 @@ Chei noi in `CONFIG.mech`:
 | `anim.dog`, `anim.lola` | (liste) | `cell`: pixelii unui cadru in foaie. `stand`: cat de inalt e animalul care sta, in celula. `floor`: pixelii de sub labe. Pentru fiecare miscare: `n` = cate cadre are foaia (scris de `tools/animale/banda.py`); `stride` = cate unitati de lume face la un ciclu al picioarelor (mers, fuga); `fps` = cadre pe secunda (respira, latra). `say` e o lista: fiecare miscare cu gura deschisa merge cu sunetul cu acelasi numar. |
 | `look.view3dBox.pet` | [300, 260, 50] | Mai lata decat inainte (220): cainele care fuge e mai lung. |
 
+## `powers` (11 decembrie 2026)
+
+| Cheie | Valoare | Ce face |
+|---|---|---|
+| `buffer` | `0.9` | Secunde cat e pastrata o apasare venita prea devreme (invartirea inca merge, pauza ei, ameteala). Porneste puterea cand se poate. |
+| `otherFires` | `true` | Cealalta putere apasata cat se incarca o aruncare: aruncarea pleaca pe loc, apoi porneste invartirea. |
+| `holdRepeat` | `true` | Butonul de aruncare tinut apasat: o aruncare noua incepe sa se incarce cand cea de dinainte e gata. |
+
 ## `padSpeaker` (2 decembrie 2026)
 
 | Cheie | Valoare | Ce face |
