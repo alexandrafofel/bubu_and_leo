@@ -350,6 +350,13 @@ const CONFIG = {
   ],
 
   // ---- Run: press the left stick (L3) ----
+  // 11 December 2026: "uneori eroii rămân fără puteri - nu funcționează nici x nici pătrat". A press was lost when it came a moment too
+  // early (the spin still running, its cooldown, the other power charging): children pressed again and again and nothing happened.
+  powers: {
+    buffer: 0.9,               // a press that comes too early is kept this many seconds and runs as soon as the power can start
+    otherFires: true,          // the other power pressed while a throw is charging: the throw flies at once (with its charge), then the spin starts
+    holdRepeat: true           // the throw button held down: a new throw starts charging as soon as the last one is ready again
+  },
   sprint: {
     enabled: true,
     mult: 3,                   // how many times faster

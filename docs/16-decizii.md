@@ -867,3 +867,12 @@ Hotararea de proces: `balanseaza()` sta in `tests/common.js` si cheama `giveEgg`
 |---|---|
 | Iarna, animalele apara la 300 (era 190), dupa 0.6 secunde de urmarire (era 2.5) si iau si un monstru care doar misuna, cand vine la 230 de erou. | Proprietara: „animalele în level 1 nu sunt proactive”. Masurat: 2 atacuri pe minut, fata de 7 fara iarna. Acum 7 - 8 monstri batuti pe minut. |
 | In primele 6 secunde ale nivelului nu ataca pe nimeni. | Ramane ce s-a cerut pe 5 decembrie: copiii vad intai monstrii patinand. |
+
+## Apasarile nu se pierd (11 decembrie 2026)
+
+| Decizie | Motiv |
+|---|---|
+| O apasare venita prea devreme asteapta 0.9 s si porneste puterea cand se poate. | Proprietara: „uneori eroii rămân fără puteri”. Copiii apasa inainte sa se termine invartirea sau pauza ei; apasarea se pierdea si parea ca puterile nu merg. |
+| Cealalta putere apasata cat se incarca o aruncare trimite aruncarea si porneste invartirea. | Inainte, cat timp ✕ era tinut (Killer) sau □ (Boon), celalalt buton nu facea nimic. |
+| Butonul de aruncare tinut apasat arunca din nou cand se poate. | Un copil tine des butonul apasat; dupa prima aruncare nu se mai intampla nimic. |
+| Regula „cele doua puteri nu pornesc deodata” ramane. | A doua apasare asteapta sau trimite aruncarea, nu porneste peste prima. |

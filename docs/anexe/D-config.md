@@ -398,6 +398,9 @@ Valorile asa cum sunt acum in src/01-config.js. Explicatia fiecarei valori si mo
 | `keys.1.r` | `"AltRight"` |  |
 | `keys.1.g` | `"Period"` |  |
 | `keys.1.p` | `"Comma"` |  |
+| `powers.buffer` | `0.9` |  |
+| `powers.otherFires` | `true` |  |
+| `powers.holdRepeat` | `true` |  |
 | `sprint.enabled` | `true` |  |
 | `sprint.mult` | `3` |  |
 | `sprint.maxSpeed` | `1100` |  |

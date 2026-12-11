@@ -744,8 +744,12 @@ function updateHero(h, dt) {
 }
 /* The spin (claws, gloves, or Bubu's stomp) of one hero, on its own button. */
 function updateSpin(h, dt, pressed) {
-  const cfg = abil(h.k, 'spin');
-  if (pressed) startSpin(h);
+  const cfg = abil(h.k, 'spin'), PW = CONFIG.powers;
+  // 11 December 2026: a press is never lost. Too early (the spin still running, its cooldown, dizzy) it waits PW.buffer seconds.
+  // Pressed while the other power is charging a throw: the throw flies at once with its charge, and the spin starts.
+  h.spinBuf = pressed ? PW.buffer : Math.max(0, (h.spinBuf || 0) - dt);
+  if (pressed && h.charging && PW.otherFires && h.dizzy <= 0 && !h.carried) { h.charging = false; throwRing(h, h.charge < 0.22 ? 0 : h.charge, h.ax, h.ay); h.charge = 0; h.throwRearm = false; }
+  if (h.spinBuf > 0 && startSpin(h)) h.spinBuf = 0;
   if (h.stompT >= 0) {
     const pt = h.stompT; h.stompT += dt;
     h.z = h.stompT < 0.2 ? Math.sin(h.stompT / 0.2 * Math.PI) * 30 : 0;
@@ -765,16 +769,22 @@ function updateSpin(h, dt, pressed) {
 }
 /* The throw (balls or bones) of one hero, on its own button. */
 function updateThrow(h, dt, pressed, released, held) {
-  const cfg = abil(h.k, 'throw');
+  const cfg = abil(h.k, 'throw'), PW = CONFIG.powers;
+  // 11 December 2026: a press that comes while his other power is running (the spin) is kept PW.buffer seconds, not lost
+  h.throwBuf = pressed ? PW.buffer : Math.max(0, (h.throwBuf || 0) - dt);
+  if (!held) h.throwRearm = false;
   if (h.dizzy > 0 || h.carried) { h.charging = false; h.charge = 0; return; }
-  if (pressed && !h.charging) {
-    if (h.spinT >= 0 || h.stompT >= 0) return;                 // his other power is running: not now
-    if (throwReady(h)) { h.charging = true; h.charge = 0; h.chargeHold = 0; }   // all home, or cooldown over: a new throw
-    else recallBalls(h.k);                                     // still out and the cooldown running: call them back
+  if (!h.charging && (h.throwBuf > 0 || (h.throwRearm && throwReady(h)))) {
+    if (h.spinT >= 0 || h.stompT >= 0) { /* his other power is running: the press waits */ }
+    else if (throwReady(h)) { h.charging = true; h.charge = 0; h.chargeHold = 0; h.throwBuf = 0; h.throwRearm = false; }   // all home, or cooldown over: a new throw
+    else if (pressed) { recallBalls(h.k); h.throwBuf = 0; }   // still out and the cooldown running: call them back
   }
   if (h.charging) {
     h.charge = Math.min(1, h.charge + dt / cfg.charge); if (h.charge >= 1) h.chargeHold += dt;
-    if (released || !held || h.chargeHold > 1.2) { h.charging = false; throwRing(h, h.charge < 0.22 ? 0 : h.charge, h.ax, h.ay); h.charge = 0; }
+    if (released || !held || h.chargeHold > 1.2) {
+      h.charging = false; throwRing(h, h.charge < 0.22 ? 0 : h.charge, h.ax, h.ay); h.charge = 0;
+      h.throwRearm = held && PW.holdRepeat;                    // still held: the next throw starts charging when this one is ready again
+    }
   }
 }
 
