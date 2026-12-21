@@ -134,6 +134,7 @@ function openGift(g) {
    George's thrown ones, Little George), asleep or awake, the rolling pinecones and the big birds. George himself is not one:
    he is the heroes' fight. */
 function petAlive(e) {
+  if (e && e === P.jackal) return jackalActive();                      // the thief's jackal (level 2): Lola and Câine chase him too
   const L = P.L; if (!e || e.burn > 0 || e.ashT > 0) return false;      // I6, I5: a burning monster, or one turning to ash, is already done for
   if (L.cones.includes(e)) return e.state === 'roll' || e.state === 'stun';
   if (L.birds && L.birds.includes(e)) return e.state === 'fly';
@@ -144,6 +145,7 @@ function petFoes() {
   for (const b of L.beetles) if (b.state !== 'dead') out.push(b);
   for (const c of L.cones) if (c.state === 'roll' || c.state === 'stun') out.push(c);
   if (L.birds) for (const bd of L.birds) if (bd.state === 'fly') out.push(bd);
+  if (jackalActive()) out.push(P.jackal);
   return out;
 }
 /* Already taken: another pet runs to it, or Lola's cloud is on its way to it. */
@@ -163,6 +165,7 @@ function petTarget(p, h) {
    quiet: no puff of sparks (the ash makes its own dust). */
 function petKill(e, quiet) {
   const L = P.L; if (!petAlive(e)) return false;
+  if (e === P.jackal) { jackalHit(-1); return true; }                  // caught: he drops the gift and runs back to his master
   if (L.cones.includes(e)) { rocketKill(e, quiet); e.state = 'gone'; e.t = CONFIG.smallEnemy.respawn; }
   else if (L.birds && L.birds.includes(e)) { if (e.grab) dropHero(e); rocketKill(e, quiet); e.state = 'gone'; e.t = CONFIG.smallEnemy.respawn; }
   else { rocketKill(e, quiet); e.state = 'dead'; e.t = CONFIG.smallEnemy.respawn; }
@@ -281,6 +284,7 @@ function peeStep(p, dt) {
 function peeDrop(x, y, vx, vy, gy, own) { if (P.drops.length < 260) P.drops.push({ x, y, vx, vy, gy, t: 0, own }); }
 /* The monster is peed on: the first time it is wet (it drips), the hits-th time it catches fire. */
 function peeHit(b, p) {
+  if (b === P.jackal) { jackalHit(-1); return; }                       // nor does Câine set him on fire
   const D = CONFIG.pets.dog; b.pees = (b.pees || 0) + 1;
   if (b.pees < D.hits) { b.wet = 1; b.flash = 0.3; Snd.play('drip', 0, p.k); return; }
   b.burn = b.burn0 = D.burn; b.wet = 0; b.flash = 0.4; b.state = 'stun'; b.t = D.burn + 0.5;
@@ -399,6 +403,7 @@ function petsSort(list) {
   }
 }
 function drawPetThing(c, o, t) {
+  if (o.what === 'thief' || o.what === 'jackal') { drawThiefThing(c, o, t); return; }      // the gift thief and his jackal (0795-thief.js)
   const q = o.q, A = artOn();
   if (o.what === 'puddle') {                                            // a puddle that grows while he pees (g), shines, and dries up
     const a = Math.min(1, q.t) * 0.6, g = q.g == null ? 1 : 0.25 + 0.75 * q.g, rx = 40 * g, ry = 13 * g;
@@ -663,6 +668,7 @@ function ashMake(e, bird, st) {
 /* A foe starts to turn to ash. A monster or a pinecone stands still in the meantime (e.ashT) and is drawn only as its ash;
    a bird lets go of a hero, falls out of the sky at once (its diamonds too) and only its ash stays up there. */
 function ashStart(e, q) {
+  if (e === P.jackal) { jackalHit(-1); return; }                       // Lola's cloud does not burn the jackal: he only drops the gift
   const bird = isBird(e), st = ashStyle(e);
   if (bird && e.grab) dropHero(e);
   const a = Object.assign(ashMake(e, bird, st), { e, x: e.x, y: e.y, t: 0, st, bird, wind: q.gx >= q.x0 ? 1 : -1, killed: false, seed: Math.random() * 9 });

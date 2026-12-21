@@ -876,3 +876,15 @@ Hotararea de proces: `balanseaza()` sta in `tests/common.js` si cheama `giveEgg`
 | Cealalta putere apasata cat se incarca o aruncare trimite aruncarea si porneste invartirea. | Inainte, cat timp ✕ era tinut (Killer) sau □ (Boon), celalalt buton nu facea nimic. |
 | Butonul de aruncare tinut apasat arunca din nou cand se poate. | Un copil tine des butonul apasat; dupa prima aruncare nu se mai intampla nimic. |
 | Regula „cele doua puteri nu pornesc deodata” ramane. | A doua apasare asteapta sau trimite aruncarea, nu porneste peste prima. |
+
+## Hotul de cadouri (21 decembrie 2026)
+
+| Decizie | Motiv |
+|---|---|
+| Un personaj nou, nu Grinch. | Grinch si cainele lui sunt personaje protejate. Proprietara a ales culorile (verde, ochi rosii, limba albastra, picioare foarte lungi) si a aprobat imaginea. |
+| Sacalul in loc de un caine ca al lui Grinch. | Ceruta de proprietara: „să arate ca un șacal cu ochii portocalii, botul lung, ciufulit și picioare lungi”, mic cat picioarele hotului. |
+| Pe nivelurile 1 si 2 cadouri in loc de cristale. | Ceruta de proprietara. Cota ramane 15. |
+| Hotul fura doar de pe jos, niciodata din buzunare, si nu raneste. | Copiii nu pierd ce au adunat; nimeni nu ramane blocat. |
+| Fiecare lovitura scapa o parte din sac, a treia tot. | Filmul arata cadouri care cad la fiecare lovitura. Regula aprobata („după 3 lovituri scapă tot”) ramane adevarata. |
+| Cat e George pe nivel, hotul nu fura. | Prea multe lucruri deodata pentru copii de 6 si 8 ani. |
+| Replicile de pe cartonasul nivelurilor 1 si 2 raman deocamdata cu cristale. | Nu mai erau credite Krea pentru vocile noi. Se refac cand sunt. |

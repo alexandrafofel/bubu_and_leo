@@ -5,6 +5,17 @@ Clipurile (mp4) nu stau in repo: sunt mari. Raman cadrele alese, in art/krea/ani
 import os, sys, numpy as np, cv2
 from PIL import Image
 
+MIN_PART = 0     # 21 December 2026: > 0 keeps every piece at least this many pixels (flying fur, gifts in the air), not only the biggest
+
+def keep_parts(out, m):
+    n, lab, st, _ = cv2.connectedComponentsWithStats(m)
+    if n > 1:
+        if MIN_PART > 0: ok = np.isin(lab, [i for i in range(1, n) if st[i, 4] >= MIN_PART])
+        else: ok = lab == 1 + int(np.argmax(st[1:, 4]))
+        keep = cv2.dilate(ok.astype(np.uint8), np.ones((9, 9), np.uint8))
+        out[..., 3] = np.where(keep > 0, out[..., 3], 0)
+    return out
+
 def key(bgr):
     """Green screen -> alpha. key = how much greener than red and blue a pixel is. Green spill on the fur is taken out."""
     f = bgr.astype(np.float32); b, g, r = f[..., 0], f[..., 1], f[..., 2]
@@ -17,11 +28,7 @@ def key(bgr):
     g2 = np.minimum(g, np.maximum(r, b) + 4)                # despill
     out = np.dstack([r, g2, b, a * 255]).clip(0, 255).astype(np.uint8)
     m = (a > 0.5).astype(np.uint8)                          # keep the animal: the biggest piece (and what touches it)
-    n, lab, st, _ = cv2.connectedComponentsWithStats(m)
-    if n > 1:
-        big = 1 + int(np.argmax(st[1:, 4])); keep = cv2.dilate((lab == big).astype(np.uint8), np.ones((9, 9), np.uint8))
-        out[..., 3] = np.where(keep > 0, out[..., 3], 0)
-    return out
+    return keep_parts(out, m)
 
 def main(src, dst):
     os.makedirs(dst, exist_ok=True)

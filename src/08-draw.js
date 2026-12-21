@@ -319,6 +319,7 @@ function collectStanding() {
   for (const s of L.sprites) _sorted.push({ y: s.y, k: 3, o: s });
   for (const f of P.flock) _sorted.push({ y: f.y, k: 4, o: f });        // every ball in the air
   petsSort(_sorted);                                                      // Lola, Câine, the kittens, the Christmas tree and its gifts (076-pets.js)
+  thiefSort(_sorted);                                                     // the gift thief and his jackal (0795-thief.js)
   if (P.boss) _sorted.push({ y: P.boss.state === 'up' ? 0 : P.boss.y, k: 5, o: P.boss });
   if (P.duel && !P.duel.over && P.duel.z < 70) _sorted.push({ y: P.duel.y, k: 6, o: P.duel });
   _sorted.sort((a, b) => a.y - b.y);
@@ -619,7 +620,7 @@ function drawProgress(c) {
   P.progU = P.progU == null ? pr.u : P.progU + (pr.u - P.progU) * 0.12;
   c.fillStyle = rgba(SHADOW, 0.16); c.beginPath(); c.ellipse(W / 2 - 40, y + 11, 492, 11, 0, 0, TAU); c.fill();     // a soft shadow under the line, instead of a card
   // left: what is still to do right now
-  if (pr.kind === 'eggs') { c.save(); c.translate(W / 2 - 448, y); const g = c.createRadialGradient(-2, -8, 1, 0, -5, 12); g.addColorStop(0, isLupta() ? '#E8FBFF' : '#FFF6C4'); g.addColorStop(1, isLupta() ? '#46B8D8' : '#E9A93A'); itemPath(c, 10); c.fillStyle = g; c.fill(); c.restore(); text(c, '× ' + pr.left, W / 2 - 432, y + 1, 22, '#B9702E', { align: 'left', shadow: 0, weight: 'bold' }); }
+  if (pr.kind === 'eggs') { c.save(); c.translate(W / 2 - 448, y); if (giftOn()) drawGiftBox(c, 0, 9, 11, 0, 1, 0, 0); else { const g = c.createRadialGradient(-2, -8, 1, 0, -5, 12); g.addColorStop(0, isLupta() ? '#E8FBFF' : '#FFF6C4'); g.addColorStop(1, isLupta() ? '#46B8D8' : '#E9A93A'); itemPath(c, 10); c.fillStyle = g; c.fill(); } c.restore(); text(c, '× ' + pr.left, W / 2 - 432, y + 1, 22, '#B9702E', { align: 'left', shadow: 0, weight: 'bold' }); }
   else if (pr.kind === 'duel') { heartPath(c, W / 2 - 448, y, 8); c.fillStyle = '#E2574C'; c.fill(); text(c, '× ' + pr.left, W / 2 - 432, y + 1, 22, '#C4573D', { align: 'left', shadow: 0, weight: 'bold' }); }
   else { c.drawImage(sprite('gNest', 56, 44, cc => drawNest(cc, 28, 22, 21, 3, 0)), W / 2 - 462, y - 13, 34, 27); iconArrow(c, W / 2 - 410 + Math.sin(t * 6) * 4, y, 0, 9, '#F8C24E'); }
   // the road
@@ -679,7 +680,7 @@ function drawBadge(c, k, x, y) {
     const ph = P.time % 3, wob = !qs.ok && ph < 0.5 ? Math.sin(ph / 0.5 * TAU) * 0.0175 : 0;      // missing: a little wobble (1 degree) every 3 seconds, so it shows without color
     const shake = h.noT > 0 ? Math.sin(P.time * 70) * 5 * clamp(h.noT / 0.3, 0, 1) : 0;           // L1 with nothing to give
     c.save(); c.translate(x + 112 + shake, by); c.rotate(wob); c.scale(pop, pop);
-    c.save(); c.translate(10, 2); itemPath(c, 12); c.fillStyle = isLupta() ? '#7FB4E8' : '#F8CC4E'; c.fill(); c.strokeStyle = 'rgba(120,90,60,0.35)'; c.lineWidth = 2; c.stroke(); c.restore();
+    c.save(); c.translate(10, 2); itemPath(c, 12); c.fillStyle = giftOn() ? '#E25C52' : isLupta() ? '#7FB4E8' : '#F8CC4E'; c.fill(); c.strokeStyle = 'rgba(120,90,60,0.35)'; c.lineWidth = 2; c.stroke(); c.restore();
     fitText(c, qs.found + ' / ' + qs.q, 28, 0, 46, qs.ok ? 116 : 152, col, { align: 'left', halo: 0.12, haloCol: shade(col, -0.35), shadow: 0, weight: 'bold' });
     c.restore();
     if (qs.ok) drawTick(c, x + w - 24, by, 15);
@@ -750,6 +751,7 @@ function drawMidCard(c, ban) {
       if (ban.kind === 'more') iconArrow(c, ex + Math.sin(t * 6) * 6, yc, 0, 22, '#F8C24E');
       if (ban.kind === 'nest' || ban.kind === 'wait' || ban.kind === 'quotaBoth') { drawNest(c, ex, yc + 4, 32, 5, 0); iconArrow(c, W / 2 - cw / 2 + 48 + Math.sin(t * 6) * 6, yc, 0, 19, '#F8C24E'); }
       if (ban.kind === 'giant') drawEgg(c, ex, yc + 18, 19, t, 1, 0, 0, true);
+      if (ban.kind === 'thief' || ban.kind === 'thiefGone') drawGiftBox(c, ex, yc + 18, 19, t, 1, 0, 0);
       if (ban.kind === 'rainbow') for (let i = 0; i < 7; i++) { c.save(); c.translate(W / 2 + (i < 3 ? -cw / 2 + 34 + i * 24 : cw / 2 - 106 + (i - 3) * 24), yc + Math.sin(t * 6 + i) * 4); itemPath(c, 9); c.fillStyle = RAINBOW[i]; c.fill(); c.restore(); }
     }
     c.globalAlpha = 1; c.restore();

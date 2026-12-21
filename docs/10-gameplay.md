@@ -784,3 +784,28 @@ Acum (`updateSpin`, `updateThrow`, `CONFIG.powers`):
 - Ca inainte: o apasare cu mingile (oasele) plecate si pauza in curs le cheama inapoi. O apasare din timpul unei ametelii lungi nu porneste puterea mult mai tarziu.
 
 Test: `tests/puteri-apasari.js`.
+
+## Update 21 decembrie 2026: Hotul de cadouri si sacalul lui
+
+Cererea proprietarei: un monstru nou pentru nivelurile 1 si 2, iar pe nivelul 2 si cainele lui. Un Grinch nu se poate folosi (personaj protejat), asa ca e un personaj nou, facut cu Krea: Hotul de cadouri, verde, cu picioare foarte lungi, ochi rosii si limba albastra. Cainele lui e un sacal ciufulit, cu ochi portocalii, mic cat picioarele hotului. Proprietara a aprobat imaginile, mersul si regulile de mai jos ("aprob tot").
+
+Cod: `src/0795-thief.js`, `CONFIG.thief`.
+
+**Cadouri in loc de cristale** (`CONFIG.thief.gifts`, `giftOn`): pe nivelurile 1 (`glade`) si 2 (`robots`) monstrii scapa cadouri. `drawEgg` deseneaza o cutie cu funda (`drawGiftBox`), banda de sus si bara de progres au forma de cadou (`giftPath`, prin `itemPath`). Textele cu cristale au varianta `G:` in `STR` (`G:egg1`, `G:eggN`, `G:quota.*`, `G:pet.buy`); `T()` o ia intai pe aceasta cand `giftOn()`. Cota ramane 15 pe erou.
+
+**Hotul** (`P.thief`, nivelurile din `CONFIG.thief.levels`):
+1. Se plimba aproape de eroi (`thiefRoam`, `near`) si se opreste din cand in cand sa respire (`walkFor`, `restFor`).
+2. Fura doar cadourile lasate pe jos de cel putin `wait` secunde (4), pana la `see` de el (`thiefGift`, `e.lie`). Nu ia nimic din buzunarele eroilor. Cat e George pe nivel, sta pe loc si nu fura.
+3. Fiecare lovitura (rotire, minge, os; `thiefSwing`, `thiefBall`) scapa o parte din sac (`spillGifts`); a treia (`hits`) scapa tot ce a ramas. Atunci fuge (`fleeFor`) si se intoarce dupa `back` secunde (20), departe de eroi (`thiefSpot`). Intre doua lovituri trec cel putin `hitCool` secunde.
+4. Nu raneste pe nimeni. Cadourile scapate conteaza din nou la cota (`goal`).
+5. Deasupra lui se vede cate cadouri are in sac. Prima data cand il vad eroii, banda spune „Hoțul de cadouri!”; cand fuge, „A scăpat tot din sac!”.
+
+**Sacalul** (`P.jackal`, `CONFIG.thief.jackal`, doar nivelul 2):
+6. Sta langa hot. Dupa ce s-a odihnit (`rest`), fuge dupa un cadou lasat pe jos de `wait` secunde (2.5), il duce in gura si il da hotului (`q.sack++`).
+7. O lovitura il face sa scape cadoul si sa fuga inapoi la stapan (`jackalHit`). Lola si Caine il vad ca pe un monstru (`petFoes`, `petAlive`, `petKill`); prins, udat sau in norul Lolei, doar scapa cadoul (nu arde, nu se face cenusa: `peeHit`, `ashStart`). Si un animal care trece pe langa el (`petHit`) il prinde.
+
+**Imaginile** (`CONFIG.thief.films`): mersul hotului din profil (`anim_thief_walk`, un pas intreg = `stride`), respiratia (`anim_thief_idle`), lovitura cu cadourile care zboara din sac (`anim_thief_hit`), lovitura sacalului cu parul care zboara (`anim_jackal_hit`). Sacalul merge cu poza din profil (`jackal_side`) si sta cu poza din fata (`jackal`), cu `drawArtChar`: filmele lui de mers si respiratie se fac cand sunt credite Krea. Fara imagini (`CONFIG.look.art` oprit) nu exista hot; cadourile raman.
+
+Nu s-a schimbat inca: replicile inregistrate de pe cartonasul de inceput al nivelurilor 1 si 2 vorbesc tot de cristale. Se inregistreaza din nou cand sunt credite Krea.
+
+Test: `tests/hot.js`.

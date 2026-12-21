@@ -429,3 +429,12 @@ Cum se joaca: `docs/10-gameplay.md`, "Iarna pe nivelul 1". Cum s-au facut imagin
 - **Caderea** (`fall_boon`, `fall_killer`): filmul Krea al alunecarii si al caderii pe fund, cu steluțe, apoi ridicarea. Se joaca pe timpul caderii (1.1 s). Killer cade cu fata la noi: nu se oglindeste.
 - **George arunca** (`throw_george`): filmul aruncarii unui bulgare, cat tine `dur`.
 - Toate desenele noi folosesc imagini pictate o data: niciun gradient pe cadru (`tests/stil-grafic.js`).
+
+## Update 21 decembrie 2026: Hotul de cadouri si sacalul (imaginile)
+
+- `art/krea/thief.png` (din fata), `thief_side.png` (din profil), `jackal.png`, `jackal_side.png`; foile `anim_thief_walk`, `anim_thief_idle`, `anim_thief_hit`, `anim_jackal_hit` (`CONFIG.thief.films`).
+- Hotul e verde, deci pozele si filmele lui se fac pe magenta (#FF00FF), nu pe verde: `tools/hot/magenta.py` (aceeasi taiere ca `tools/animale/cadre.py`; tenta magenta se scoate doar de pe margine, ca nasul roz si ciorapii rosii sa ramana).
+- Sacalul se face pe albastru (`tools/iarna/albastru.py --fringe`): firele de par care zboara, pe jumatate transparente, primesc culoarea blanii.
+- `--parts N` (la ambele): pastreaza toate bucatile de cel putin N pixeli, nu doar cea mai mare. Asa raman cadourile care zboara din sac si parul care zboara.
+- In filmul loviturii hotului, Krea a desenat in primele 14 cadre un pumn verde care vine din stanga; foaia porneste de la cadrul 14.
+- Cadoul de pe jos (`drawGiftBox`) e pictat o data pe culoare (`sprite`), fara gradienti pe cadru.

@@ -136,6 +136,45 @@ const CONFIG = {
 
   // ---- Winter on level 1 (5 December 2026, src/079-winter.js, docs/10-gameplay.md "Iarna"): snow, ice that slides, George's
   // snowballs that leave ice, monsters on skates and skis. Nothing here can end the game or block a hero. ----
+  // The gift thief (21 December 2026, src/0795-thief.js, docs/10-gameplay.md "Hotul de cadouri"). An original character made with Krea.
+  // On levels 1 and 2 the monsters drop gifts instead of crystals; the thief walks around and steals the gifts left on the ground.
+  // Hit 3 times he has dropped everything he stole and runs away; he never hurts a hero. On level 2 his jackal fetches gifts for him.
+  thief: {
+    on: true,                  // false = no thief (the gifts stay)
+    gifts: ['glade', 'robots'],      // the levels where the monsters drop gifts instead of crystals
+    levels: ['glade', 'robots'],     // the levels with the thief
+    h: 260,                    // how tall he is drawn (Boon 150, George 270)
+    r: 60,                     // how close a power must come to his feet to hit him
+    speed: 110,                // walking around (units per second)
+    stealSpeed: 230,           // going for a gift
+    fleeSpeed: 470,            // running away after the last hit
+    wait: 4,                   // seconds a gift lies on the ground before he goes for it (time for the heroes to take it first)
+    see: 1100,                 // he goes only for gifts this close to him
+    near: 700,                 // he walks around this close to the heroes, so the children see him
+    walkFor: [5, 9], restFor: [2, 3.5],     // he walks a while, then stops and breathes a while (seconds, from - to)
+    hits: 3,                   // hits that empty his sack (each hit drops a part, the last one all that is left) and send him away
+    hitCool: 0.6,              // seconds after a hit before the next one counts (one spin is one hit)
+    back: 20,                  // seconds before he comes back after running away
+    fleeFor: 2.4,              // seconds he runs before he is gone
+    stride: 200,               // world units of one whole walking film (two steps), so the feet match the ground
+    idleFps: 12, hitFps: 14,
+    films: {                   // frame sheets cut from the Krea clips (tools/hot/magenta.py, tools/iarna/foaie.py)
+      walk: { sheet: 'anim_thief_walk', n: 20, cell: [250, 454], floor: 8, stand: 419 },
+      idle: { sheet: 'anim_thief_idle', n: 24, cell: [288, 450], floor: 8, stand: 418 },
+      hit: { sheet: 'anim_thief_hit', n: 26, cell: [354, 479], floor: 8, stand: 418 },
+      jhit: { sheet: 'anim_jackal_hit', n: 28, cell: [222, 254], floor: 8, stand: 218 }
+    },
+    jackal: {                  // level 2: he fetches the gifts on the ground and brings them to the thief
+      levels: ['robots'],
+      h: 132,                  // as tall as the thief's legs (the owner asked: he ends where the thief's legs end)
+      r: 44,
+      speed: 300, carrySpeed: 250, fleeSpeed: 520,
+      wait: 2.5,               // seconds a gift lies on the ground before he runs for it
+      see: 900,
+      rest: 3,                 // seconds he stays with the thief after he brought a gift (or after a hit)
+      petHit: 60               // Lola or Câine this close to him: he drops the gift and runs back (they chase him like a monster)
+    }
+  },
   winter: {
     on: true,                  // false = level 1 as before (summer)
     level: 'glade',            // the level that is in winter
@@ -459,7 +498,7 @@ const CONFIG = {
     view3dFlatRes: 1,      // sharpness of the layer with what lies on the ground (eggs, stars, guides), 1 = as the screen
     // the box of each painted thing around its foot, in world units: [width, up, down]. Too small cuts the picture; too big costs time
     view3dBox: { 0: [500, 330, 140], 1: [220, 240, 60], 2: [180, 160, 50], 4: [260, 220, 120], 5: [760, 880, 160], 6: [340, 400, 60], 7: [340, 440, 110],
-      mill: [220, 340, 60], pet: [300, 260, 50], pet_tree: [230, 370, 60], pet_gift: [220, 300, 60], pet_puddle: [260, 90, 90], pet_cloud: [460, 300, 120], pet_ash: [260, 300, 80], pet_jet: [560, 300, 120], pet_fire: [260, 320, 70], pet_fireBack: [260, 320, 70], pet_wet: [160, 220, 60], other: [500, 500, 140] },
+      mill: [220, 340, 60], pet: [300, 260, 50], pet_tree: [230, 370, 60], pet_gift: [220, 300, 60], pet_puddle: [260, 90, 90], pet_cloud: [460, 300, 120], pet_ash: [260, 300, 80], pet_jet: [560, 300, 120], pet_fire: [260, 320, 70], pet_fireBack: [260, 320, 70], pet_wet: [160, 220, 60], pet_thief: [320, 340, 50], pet_jackal: [200, 190, 40], other: [500, 500, 140] },
     preview: false,        // true = the new frame (light map, front plane, haze) also on levels 1 - 6, to see it before 7 - 12 exist
     frontFade: 0.2,        // seconds a thing of the front plane takes to fade when a hero comes near it
     frontMin: 0.15,        // how much of it stays when it fades

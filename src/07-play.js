@@ -149,6 +149,7 @@ function startPlay(L) {
   } else startWave(0);
   petsStart();                                                             // Lola and Câine: the gifts under the tree on the first level, or with the heroes already (076-pets.js)
   winterStart();                                                           // winter on level 1: frozen puddles, skates and skis (079-winter.js)
+  thiefStart();                                                            // the gift thief on levels 1 and 2, his jackal on 2 (0795-thief.js)
   Snd.georgeStop();                                                        // what the heroes said about George on the level before stops
   // the team total is the best result of every other chapter, plus what is gathered here (so playing a chapter again cannot spoil it)
   const ci = L.ch != null ? L.ch : Game.levelIdx, base = sumResults(Game.results.filter((r, i) => i !== ci));
@@ -484,7 +485,7 @@ function powerSweep(h, id) {
   crankSwing(h, id);                                  // T8: a spin close to a crank of the raft is a turn
   targetSwing(h, id);                                 // T8: a power close to a target of this hero's color is a hit on it
   cageSwing(h, id);                                   // T7.2: a power this close to the star cage is a hit on it
-  lanternSwing(h, id); chimeSwing(h, id); giftSwing(h, id);      // ... and opens the Christmas gifts of the first level (Lola and Câine)             // T9: a power lights the mushroom lanterns of the cave and makes its crystals sing
+  lanternSwing(h, id); chimeSwing(h, id); giftSwing(h, id); thiefSwing(h, id);      // ... and opens the Christmas gifts of the first level (Lola and Câine)             // T9: a power lights the mushroom lanterns of the cave and makes its crystals sing
   for (const s of P.stars) if (s.pillar && !s.got && !s.hidden && !s.pop && dist(s.x, s.y, h.x, h.y) < R + 110) collectStar(s, h.k);   // the star on the pillar: a stomp from the edge shakes it down too
   for (const b of L.beetles) if (b.state !== 'dead' && b.sweep !== id && dist(b.x, b.y, h.x, h.y) < R + b.r) {
     b.sweep = id; stunned++;
@@ -843,6 +844,7 @@ function stepFlyBall(b, dt) {
     for (const s of P.stars) if (!s.got && !s.hidden && !s.pop && dist(s.x, s.y, b.x, b.y) < 26 + b.r + 16 + (s.pillar ? 40 : 0)) collectStar(s, b.owner);
     if (P.boss) bossBall(b);
     if (P.duel) duelBall(b);
+    if (P.thief) thiefBall(b);                                           // the gift thief and his jackal (0795-thief.js)
     if (b.state !== 'fly') return true;
   }
   const fr = Math.max(0, 1 - 0.28 * dt); b.vx *= fr; b.vy *= fr; b.spin += sp0 * dt * 0.03;
@@ -1169,6 +1171,7 @@ function updatePlay(dt) {
   updateBall(dt);
   updatePets(dt);                        // Lola and Câine follow their heroes and defend them (076-pets.js)
   winterUpdate(dt);                      // winter: the fresh ice melts, the footprints fade (079-winter.js)
+  thiefUpdate(dt);                       // the gift thief and his jackal (0795-thief.js)
   updateMechs(dt);                       // T7: the gates of the bands, after the heroes and the thrown things
   updateEggs(dt);
   updateGifts(dt);

@@ -608,3 +608,23 @@ Adaugate seara (5 decembrie 2026):
 | Cheie | Valoare | Ce face |
 |---|---|---|
 | `words.georgeDelay` | 1 | Cate secunde dupa ragetul lui George incepe Boon sa-i spuna lui Killer ca a venit George (`Snd.georgeSay`). |
+
+## `thief` (21 decembrie 2026)
+
+Hotul de cadouri si sacalul lui (`src/0795-thief.js`, `docs/10-gameplay.md`).
+
+| Cheie | Valoare | Ce face |
+|---|---|---|
+| `on` | `true` | `false` = fara hot (cadourile raman). |
+| `gifts` | `['glade', 'robots']` | Nivelurile unde monstrii scapa cadouri in loc de cristale. |
+| `levels` | `['glade', 'robots']` | Nivelurile cu hotul. |
+| `h`, `r` | 260, 60 | Cat de inalt e desenat; cat de aproape trebuie sa vina o putere de picioarele lui. |
+| `speed`, `stealSpeed`, `fleeSpeed` | 110, 230, 470 | Plimbare, dupa un cadou, fuga dupa ultima lovitura. |
+| `wait`, `see`, `near` | 4, 1100, 700 | Secunde cat sta un cadou pe jos inainte sa-l fure; cat de departe vede cadouri; cat de aproape de eroi se plimba. |
+| `walkFor`, `restFor` | [5, 9], [2, 3.5] | Cat merge, cat sta si respira (de la, pana la). |
+| `hits`, `hitCool`, `back`, `fleeFor` | 3, 0.6, 20, 2.4 | Lovituri care golesc sacul; pauza intre doua lovituri; secunde pana se intoarce; cat fuge. |
+| `stride`, `idleFps`, `hitFps` | 200, 12, 14 | Unitati de mers ale unui film intreg; viteza filmelor. |
+| `films` | | Foile de cadre (`anim_thief_walk`, `anim_thief_idle`, `anim_thief_hit`, `anim_jackal_hit`). |
+| `jackal.levels`, `h`, `r` | `['robots']`, 132, 44 | Sacalul: doar pe nivelul 2, cat picioarele hotului. |
+| `jackal.speed`, `carrySpeed`, `fleeSpeed` | 300, 250, 520 | |
+| `jackal.wait`, `see`, `rest`, `petHit` | 2.5, 900, 3, 60 | Secunde inainte sa fuga dupa un cadou; cat vede; cat sta langa hot; Lola sau Caine atat de aproape il prind. |

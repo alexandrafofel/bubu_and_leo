@@ -860,3 +860,9 @@ Nivelul 1, cu iarna. Eroii merg incet pe drum un minut, invincibili si fara sa l
 ## Update 11 decembrie 2026: `puteri-apasari.js`
 
 Sapte verificari: □ cat Killer incarca ✕ (mingile pleaca, manusile se invart); ✕ cat Boon incarca □; □ in timpul invartirii lui Boon (oasele pleaca dupa ea); ✕ in pauza de dupa invartire (porneste cand se poate); ✕ tinut 6 s (Killer arunca de cel putin doua ori); o apasare cu mingile plecate le cheama inapoi (ca inainte); o apasare din timpul unei ametelii de 2.5 s nu porneste puterea dupa ea. Pe codul vechi, cinci pica. Este in `toate.sh`. In `puteri-doi.js`, 7b urmeaza regula noua.
+
+## Update 21 decembrie 2026: `hot.js`
+
+Hotul de cadouri si sacalul (`src/0795-thief.js`). Verifica: pe nivelul 1 cadouri, hotul, fara sacal, textele spun cadouri; hotul fura un cadou lasat pe jos; trei lovituri golesc sacul pe rand (6, 4, 2, 0); fuge, dispare si se intoarce; nu raneste pe nimeni in 8 s langa Killer; pe nivelul 3 cristale si fara hot; pe nivelul 2 si sacalul; sacalul aduce un cadou hotului; o lovitura il face sa-l scape; Lola si Caine il vad si il prind, pipi-ul si norul nu-l ard; desenul merge in toate starile; fara imagini nu exista hot. Este in `toate.sh`.
+
+`iarna.js`: verificarea animalelor pune ceilalti monstri deoparte (un patinator mai aproape facea testul la intamplare).
