@@ -97,12 +97,13 @@ const boot = require('./common.js');
     // Lola and Câine (11 December 2026): a little time for the skaters, then they defend. Nobody in the first seconds; a skater that only
     // swarms around once it comes close; one after the hero after a moment; one that fell at once.
     { const g0 = gear[0], t0 = P.time, W = CONFIG.winter.pets, tg = () => petTarget({ kind: 'dog', x: h.x, y: h.y }, h) === g0; g0.slipT = 0; out.petGuard = petGuard();
+      const others = P.L.beetles.filter(b => b !== g0 && b.state !== 'dead').map(b => [b, b.state]); others.forEach(([b]) => { b.state = 'dead'; });      // only g0 is near (another skater close by made it random)
       P.time = W.startCalm + 5; h.x = g0.x + W.roamNear + 50; h.y = g0.y; g0.state = 'roam'; out.petRoamFar = tg();
       h.x = g0.x + 120; out.petRoam = tg();
       g0.state = 'chase'; g0.chaseT = 3; P.time = 1; out.petStart = tg(); P.time = W.startCalm + 5;
       g0.chaseT = W.grace * 0.4; out.petEarly = tg();
       g0.chaseT = CONFIG.winter.pets.grace + 0.1; out.petLate = petTarget({ kind: 'dog', x: h.x, y: h.y }, h) === g0;
-      g0.state = 'stun'; out.petFallen = petTarget({ kind: 'dog', x: h.x, y: h.y }, h) === g0; g0.state = 'roam'; P.time = t0; }
+      g0.state = 'stun'; out.petFallen = petTarget({ kind: 'dog', x: h.x, y: h.y }, h) === g0; g0.state = 'roam'; P.time = t0; others.forEach(([b, st]) => { b.state = st; }); }
     // George throws snowballs often, in the middle fight and in the nest fight, and they make ice
     for (const kind of ['mid', 'nest']) {
       park(); P.ice.length = 0; for (const x of P.heroes) x.inv = 9999; for (const b of L.beetles) { b.state = 'dead'; b.t = 9999; }

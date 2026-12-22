@@ -110,6 +110,10 @@ const STR = {
     'spk.test': 'Încearcă sunetul', 'spk.lost': 'Difuzorul ales pentru {0} nu a fost găsit. Sunetele lui se aud în calculator.',
     // ---- the second game, "Cea mai grea luptă". A key that starts with L: takes the place of the same key without it.
     'L:title': 'Cea mai grea luptă', 'L:subtitle': 'Cristalele Curcubeu',
+    // levels 1 and 2: gifts instead of crystals (CONFIG.thief.gifts, 21 December 2026); T() takes 'G:' first there
+    'G:egg1': 'cadou', 'G:eggN': 'cadouri', 'G:quota.one': 'un cadou', 'G:quota.many': '{0} cadouri', 'G:quota.auto': '{0} îți trimite un cadou.',
+    'G:quota.done': 'Ai găsit toate cadourile! Acum ajută-l și pe {0}: poți să-i dai cu {1}.', 'G:pet.buy': '{0} te poate apăra! Apasă {1}. Costă {2} cadouri.',
+    'ban.thief': 'Hoțul de cadouri!', 'ban.thiefGone': 'A scăpat tot din sac!',
     'L:egg1': 'cristal', 'L:eggN': 'cristale', 'L:med.sun': 'Înainte de răsărit', 'L:ban.giant': 'Steaua secretă!',
     'L:sorry1': 'George cel Rău a fugit!', 'L:sorry2': 'Cristalele sunt ale voastre.', 'L:sorryVoice': 'George cel Rău a fugit! Cristalele sunt ale voastre.',
     'L:fest': 'Petrecerea Curcubeu', 'L:fest.v1': 'Petrecerea Curcubeu a început! Cristalele sunt cel mai frumos cadou.',
@@ -271,6 +275,9 @@ const STR = {
     'spk.pick': 'Change with left / right until you hear the sound in the controller.',
     'spk.test': 'Try the sound', 'spk.lost': 'The speaker chosen for {0} was not found. Their sounds play on the computer.',
     'L:title': 'The Hardest Fight', 'L:subtitle': 'The Rainbow Crystals',
+    'G:egg1': 'gift', 'G:eggN': 'gifts', 'G:quota.one': 'one gift', 'G:quota.many': '{0} gifts', 'G:quota.auto': '{0} sends you a gift.',
+    'G:quota.done': 'You found all the gifts! Now help {0}: you can give them with {1}.', 'G:pet.buy': '{0} can guard you! Press {1}. It costs {2} gifts.',
+    'ban.thief': 'The gift thief!', 'ban.thiefGone': 'His sack is empty!',
     'L:egg1': 'crystal', 'L:eggN': 'crystals', 'L:med.sun': 'Before sunrise', 'L:ban.giant': 'The secret star!',
     'L:sorry1': 'George the Bad ran away!', 'L:sorry2': 'The crystals are yours.', 'L:sorryVoice': 'George the Bad ran away! The crystals are yours.',
     'L:fest': 'The Rainbow Party', 'L:fest.v1': 'The Rainbow Party has begun! The crystals are the best present of all.',
@@ -357,7 +364,8 @@ const STR = {
    In the second game a text with the key 'L:key' takes the place of 'key' (its own title, its own words for crystals...). */
 function T(k, a, b) {
   const tab = STR[Opt.lang] || STR.ro;
-  let s = GAME === 'lupta' ? tab['L:' + k] : null;
+  let s = GAME === 'lupta' && giftOn() ? tab['G:' + k] : null;          // levels 1 and 2: gifts instead of crystals (0795-thief.js)
+  if (s == null && GAME === 'lupta') s = tab['L:' + k];
   if (s == null) s = tab[k];
   if (s == null) s = STR.ro[k];
   if (s == null) return k;

@@ -234,9 +234,10 @@ function eggPath(c, r) {
 function drawEgg(c, x, y, r, t, seed, z, hue, big) {
   if (!isLupta()) drawGoldEgg(c, x, y, r, t, seed, z);
   else if (big) drawSecretStar(c, x, y, r, t, z);
+  else if (giftOn()) drawGiftBox(c, x, y, r, t, seed, z, hue == null ? (seed * 7 | 0) % 7 : hue);      // levels 1 and 2: gifts (0795-thief.js)
   else drawCrystal(c, x, y, r, t, seed, z, hue == null ? (seed * 7 | 0) % 7 : hue);
 }
-const itemPath = (c, r) => isLupta() ? gemPath(c, r) : eggPath(c, r);      // the small egg (or crystal) shape used by the HUD and the progress bar
+const itemPath = (c, r) => isLupta() ? (giftOn() ? giftPath(c, r) : gemPath(c, r)) : eggPath(c, r);      // the small egg (or crystal) shape used by the HUD and the progress bar
 function drawGoldEgg(c, x, y, r, t, seed, z) {
   const bob = Math.sin(t * 2.2 + seed) * 2.5, R = 40, k = r / R;
   c.fillStyle = rgba(SHADOW, 0.24); c.beginPath(); c.ellipse(x - 3, y + r * 0.55, r * 0.9, r * 0.32, 0, 0, TAU); c.fill();

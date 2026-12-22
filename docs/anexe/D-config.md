@@ -138,6 +138,56 @@ Valorile asa cum sunt acum in src/01-config.js. Explicatia fiecarei valori si mo
 | `rescue.callEvery` | `5` |  |
 | `rescue.limit` | `10` |  |
 | `rescue.together` | `1.2` |  |
+| `thief.on` | `true` |  |
+| `thief.gifts` | `["glade","robots"]` |  |
+| `thief.levels` | `["glade","robots"]` |  |
+| `thief.h` | `260` |  |
+| `thief.r` | `60` |  |
+| `thief.speed` | `110` | Little George: follows the nearest hero (within `near`), never hits |
+| `thief.stealSpeed` | `230` |  |
+| `thief.fleeSpeed` | `470` |  |
+| `thief.wait` | `4` |  |
+| `thief.see` | `1100` |  |
+| `thief.near` | `700` | Little George: follows the nearest hero (within `near`), never hits |
+| `thief.walkFor` | `[5,9]` |  |
+| `thief.restFor` | `[2,3.5]` |  |
+| `thief.hits` | `3` |  |
+| `thief.hitCool` | `0.6` |  |
+| `thief.back` | `20` |  |
+| `thief.fleeFor` | `2.4` |  |
+| `thief.stride` | `200` |  |
+| `thief.idleFps` | `12` |  |
+| `thief.hitFps` | `14` |  |
+| `thief.films.walk.sheet` | `"anim_thief_walk"` |  |
+| `thief.films.walk.n` | `20` |  |
+| `thief.films.walk.cell` | `[250,454]` |  |
+| `thief.films.walk.floor` | `8` |  |
+| `thief.films.walk.stand` | `419` |  |
+| `thief.films.idle.sheet` | `"anim_thief_idle"` |  |
+| `thief.films.idle.n` | `24` |  |
+| `thief.films.idle.cell` | `[288,450]` |  |
+| `thief.films.idle.floor` | `8` |  |
+| `thief.films.idle.stand` | `418` |  |
+| `thief.films.hit.sheet` | `"anim_thief_hit"` |  |
+| `thief.films.hit.n` | `26` |  |
+| `thief.films.hit.cell` | `[354,479]` |  |
+| `thief.films.hit.floor` | `8` |  |
+| `thief.films.hit.stand` | `418` |  |
+| `thief.films.jhit.sheet` | `"anim_jackal_hit"` |  |
+| `thief.films.jhit.n` | `28` |  |
+| `thief.films.jhit.cell` | `[222,254]` |  |
+| `thief.films.jhit.floor` | `8` |  |
+| `thief.films.jhit.stand` | `218` |  |
+| `thief.jackal.levels` | `["robots"]` |  |
+| `thief.jackal.h` | `132` |  |
+| `thief.jackal.r` | `44` |  |
+| `thief.jackal.speed` | `300` | Little George: follows the nearest hero (within `near`), never hits |
+| `thief.jackal.carrySpeed` | `250` |  |
+| `thief.jackal.fleeSpeed` | `520` |  |
+| `thief.jackal.wait` | `2.5` |  |
+| `thief.jackal.see` | `900` |  |
+| `thief.jackal.rest` | `3` |  |
+| `thief.jackal.petHit` | `60` |  |
 | `winter.on` | `true` |  |
 | `winter.level` | `"glade"` | bones and balls George throws in the middle fight, per level: they daze, like pinecones |
 | `winter.flakes` | `150` |  |
@@ -500,6 +550,8 @@ Valorile asa cum sunt acum in src/01-config.js. Explicatia fiecarei valori si mo
 | `look.view3dBox.pet_fire` | `[260,320,70]` |  |
 | `look.view3dBox.pet_fireBack` | `[260,320,70]` |  |
 | `look.view3dBox.pet_wet` | `[160,220,60]` |  |
+| `look.view3dBox.pet_thief` | `[320,340,50]` |  |
+| `look.view3dBox.pet_jackal` | `[200,190,40]` |  |
 | `look.view3dBox.other` | `[500,500,140]` |  |
 | `look.preview` | `false` |  |
 | `look.frontFade` | `0.2` |  |
